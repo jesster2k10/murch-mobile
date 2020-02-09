@@ -1,0 +1,737 @@
+# source: http://localhost:3000/graphql
+# timestamp: Sun Feb 09 2020 13:36:32 GMT+0000 (Greenwich Mean Time)
+
+type Activity implements Node {
+  actor: User!
+  createdAt: Date
+  date: Date!
+  id: ID!
+  parent: ActivityTarget
+  parentType: ActivityTargetEnum
+  publicId: ID!
+  target: ActivityTarget!
+  targetType: ActivityTargetEnum!
+  updatedAt: Date
+  verb: ActivityVerbEnum!
+}
+
+"""The connection type for Activity."""
+type ActivityConnection {
+  """A list of edges."""
+  edges: [ActivityEdge]
+
+  """A list of nodes."""
+  nodes: [Activity]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type ActivityEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: Activity
+}
+
+union ActivityTarget = Listing
+
+enum ActivityTargetEnum {
+  LISTING
+}
+
+enum ActivityVerbEnum {
+  CREATED
+}
+
+type Category implements Node {
+  createdAt: Date
+  handle: String!
+  id: ID!
+  listings(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ListingConnection
+  name: String!
+  parentCategory: Category
+  publicId: ID!
+  subCateogires(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): CategoryConnection
+  updatedAt: Date
+}
+
+"""The connection type for Category."""
+type CategoryConnection {
+  """A list of edges."""
+  edges: [CategoryEdge]
+
+  """A list of nodes."""
+  nodes: [Category]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type CategoryEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: Category
+}
+
+type Comment implements Node {
+  commentables(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): CommentableConnection
+  content: String!
+  createdAt: String
+  id: ID!
+  publicId: ID!
+  sender: User!
+  updatedAt: Date
+}
+
+union Commentable = Listing | Comment
+
+"""The connection type for Commentable."""
+type CommentableConnection {
+  """A list of edges."""
+  edges: [CommentableEdge]
+
+  """A list of nodes."""
+  nodes: [Commentable]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type CommentableEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: Commentable
+}
+
+"""The connection type for Comment."""
+type CommentConnection {
+  """A list of edges."""
+  edges: [CommentEdge]
+
+  """A list of nodes."""
+  nodes: [Comment]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type CommentEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: Comment
+}
+
+type Country implements Node {
+  code: String!
+  createdAt: Date
+  id: ID!
+  name: String!
+  publicId: ID!
+  region: CountryRegion!
+  updatedAt: Date
+}
+
+enum CountryRegion {
+  EUROPE
+  NORTH_AMERICA
+  SOUTH_AMERICA
+  REST_OF_WORLD
+  OCEANIA
+  ASIA
+  AFRICA
+}
+
+enum Currency {
+  EUR
+  USD
+  NZD
+  AUD
+  CAD
+  GBP
+}
+
+scalar Date
+
+type Listing implements Node {
+  categories: [Category!]
+  comments(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): CommentConnection
+  compareAtPrice: Int
+  createdAt: Date
+  currency: Currency!
+  defaultVariant: ListingVariant!
+  description: String!
+  handle: String!
+  id: ID!
+  inventory: Int!
+  likes(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  offers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): OfferConnection
+  options: [ListingOption!]
+  price: Int!
+  priceVaries: Boolean!
+  publicId: ID!
+  shop: Shop!
+  tags: [String!]
+  title: String!
+  updatedAt: Date
+  variants: [ListingVariant!]!
+}
+
+"""The connection type for Listing."""
+type ListingConnection {
+  """A list of edges."""
+  edges: [ListingEdge]
+
+  """A list of nodes."""
+  nodes: [Listing]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type ListingEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: Listing
+}
+
+type ListingOption implements Node {
+  createdAt: Date
+  id: ID!
+  name: String!
+  position: Int!
+  publicId: ID!
+  slug: String!
+  updatedAt: Date
+  values: [String!]!
+}
+
+type ListingVariant implements Node {
+  compareAtPrice: Int
+  createdAt: Date
+  grams: Int!
+  id: ID!
+  inventory: Int
+  option1: String
+  option2: String
+  option3: String
+  price: Int!
+  publicId: ID!
+  title: String!
+  updatedAt: Date
+}
+
+type Mutation {
+  """An example field added by the generator"""
+  testField: String!
+}
+
+"""An object with an ID."""
+interface Node {
+  """ID of the object."""
+  id: ID!
+}
+
+type Offer implements Node {
+  amount: Int!
+  createdAt: Date
+  expiry: Date
+  id: ID!
+  listing: Listing!
+  publicId: ID!
+  receiver: User
+  sender: User!
+  shippingRate: ShippingRate
+  status: OfferStatus!
+  updatedAt: Date
+}
+
+"""The connection type for Offer."""
+type OfferConnection {
+  """A list of edges."""
+  edges: [OfferEdge]
+
+  """A list of nodes."""
+  nodes: [Offer]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type OfferEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: Offer
+}
+
+enum OfferStatus {
+  SUBMITTED
+  REJECTED
+  ACCEPTED
+  WITHDRAWN
+}
+
+"""Information about pagination in a connection."""
+type PageInfo {
+  """When paginating forwards, the cursor to continue."""
+  endCursor: String
+
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: String
+}
+
+type Query {
+  categories(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): CategoryConnection
+
+  """Fetches an object given its ID."""
+  node(
+    """ID of the object."""
+    id: ID!
+  ): Node
+
+  """Fetches a list of objects given a list of IDs."""
+  nodes(
+    """IDs of the objects."""
+    ids: [ID!]!
+  ): [Node]!
+  viewer: Viewer
+}
+
+type ShippingRate implements Node {
+  amount: Int!
+  createdAt: Date
+  currency: Currency!
+  id: ID!
+  maximumDays: Int
+  minimumDays: Int
+  name: String!
+  publicId: ID!
+  shippingZone: ShippingZone!
+  tracking: Int
+  updatedAt: Date
+}
+
+"""The connection type for ShippingRate."""
+type ShippingRateConnection {
+  """A list of edges."""
+  edges: [ShippingRateEdge]
+
+  """A list of nodes."""
+  nodes: [ShippingRate]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type ShippingRateEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: ShippingRate
+}
+
+type ShippingZone implements Node {
+  countries: [Country!]
+  createdAt: Date
+  id: ID!
+  name: String
+  publicId: ID!
+  updatedAt: Date
+}
+
+type Shop implements Node {
+  announcement: String
+  createdAt: Date
+  currency: Currency
+  id: ID!
+  listings(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ListingConnection!
+  policyAdditional: String
+  policyRefunds: String
+  policyShipping: String
+  policyWelcome: String
+  publicId: ID!
+  updatedAt: Date
+  vacationEnabled: Boolean
+  vacationMessage: String
+  vacationUntill: Date
+}
+
+type User implements UserInterface & Node {
+  bio: String
+  createdAt: Date
+  dateOfBirth: String
+  email: String
+  firstName: String
+  followers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  following(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  id: ID!
+  lastName: String
+  name: String
+  publicId: ID!
+  shop: Shop
+  updatedAt: Date
+  username: String
+}
+
+"""The connection type for User."""
+type UserConnection {
+  """A list of edges."""
+  edges: [UserEdge]
+
+  """A list of nodes."""
+  nodes: [User]
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+}
+
+"""An edge in a connection."""
+type UserEdge {
+  """A cursor for use in pagination."""
+  cursor: String!
+
+  """The item at the end of the edge."""
+  node: User
+}
+
+interface UserInterface {
+  bio: String
+  dateOfBirth: String
+  email: String
+  firstName: String
+  followers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  following(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  id: ID!
+  lastName: String
+  name: String
+  shop: Shop
+  username: String
+}
+
+type Viewer implements UserInterface & Node {
+  bio: String
+  createdAt: Date
+  dateOfBirth: String
+  email: String
+  feed(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ActivityConnection
+  firstName: String
+  followers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  following(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): UserConnection
+  id: ID!
+  lastName: String
+  listingBookmarks(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ListingConnection
+  listings(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ListingConnection
+  name: String
+  publicId: ID!
+  receivedOffers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): OfferConnection
+  sentOffers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): OfferConnection
+  shippingRates(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ShippingRateConnection
+  shop: Shop
+  updatedAt: Date
+  username: String
+}

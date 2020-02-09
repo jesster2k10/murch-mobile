@@ -1,0 +1,39 @@
+module.exports = {
+  presets: [
+    'module:metro-react-native-babel-preset',
+    'module:react-native-dotenv',
+  ],
+  plugins: [
+    'relay',
+    [
+      'module-resolver',
+      {
+        root: ['./'],
+        alias: {
+          generated: './app/generated',
+          assets: './app/assets',
+          components: './app/components',
+          lib: './app/lib',
+          hooks: './app/lib/hooks',
+          features: './app/features',
+          navigation: './app/navigation',
+          screens: './app/screens',
+          store: './app/store',
+          theme: './app/theme',
+          utils: './app/utils',
+          models: './app/models',
+          stores: './app/stores',
+        },
+      },
+    ],
+    [
+      '@babel/plugin-transform-modules-commonjs',
+      {
+        strictMode: false,
+        allowTopLevelThis: true,
+        loose: true,
+      },
+    ],
+    ['@babel/plugin-proposal-decorators', {legacy: true}],
+  ],
+}

@@ -1,0 +1,66 @@
+module.exports = {
+  root: true,
+  extends: [
+    'airbnb',
+    'airbnb/hooks',
+    'prettier',
+    'plugin:import/typescript',
+    '@react-native-community',
+  ],
+  parser: '@typescript-eslint/parser',
+  plugins: ['@typescript-eslint', 'react-hooks', 'detox'],
+  rules: {
+    semi: 'off',
+    'react/jsx-filename-extension': [1, {extensions: ['.js', '.tsx']}],
+    'lines-between-class-members': 'off',
+    'import/prefer-default-export': 'off',
+    'react/jsx-props-no-spreading': 'off',
+    'import/no-unresolved': [
+      2,
+      {
+        ignore: [
+          'hooks',
+          'components',
+          'modules',
+          'actions',
+          'types',
+          'theme',
+          'util',
+          'validation',
+          'assets',
+          'containers',
+          'lib',
+          'navigation',
+          'queries',
+          'reducers',
+          'sagas',
+          'screens',
+          'selectors',
+          'store',
+          'static',
+          'networking',
+          'models',
+          'generated',
+        ],
+      },
+    ],
+    'import/extensions': [
+      'error',
+      'ignorePackages',
+      {
+        js: 'never',
+        jsx: 'never',
+        ts: 'never',
+        tsx: 'never',
+      },
+    ],
+  },
+  settings: {
+    'import/resolver': {
+      'babel-module': {},
+      node: {
+        extensions: ['.js', '.jsx', '.ts', '.tsx'],
+      },
+    },
+  },
+}
