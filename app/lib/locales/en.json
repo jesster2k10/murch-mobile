@@ -1,1 +1,10 @@
-{}
+{
+  "general": {
+    "listings": {
+      "sold_out": "Sold Out",
+      "purchase": "Purchase"
+    }
+  },
+  "screens": {},
+  "features": {}
+}

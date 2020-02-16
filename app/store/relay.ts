@@ -1,7 +1,7 @@
 import {Environment, Network, RecordSource, Store} from 'relay-runtime'
 
 async function fetchQuery(operation: any, variables: Record<string, any>) {
-  const response = await fetch('/graphql', {
+  const response = await fetch('http://localhost:3000/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -15,6 +15,7 @@ module.exports = {
     'lines-between-class-members': 'off',
     'import/prefer-default-export': 'off',
     'react/jsx-props-no-spreading': 'off',
+    'react/state-in-constructor': 'off',
     'import/no-unresolved': [
       2,
       {

@@ -1,27 +1,29 @@
 import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
 import isEmpty from 'lodash/isEmpty'
 import {Text} from 'components'
 import {View} from 'react-native'
+import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
+import ListingItem from 'components/listings/item/ListingItem'
+import get from 'lodash/get'
 
 interface FeedListProps {
   viewer?: FeedList_viewer
 }
 
 const FeedList = ({viewer}: FeedListProps) => {
-  const listings =
+  const activities =
     viewer?.feed?.edges
       ?.map(edge => edge?.node)
       .filter(node => node?.targetType === 'LISTING')
-      .filter(node => !isEmpty(node?.target))
-      .map(node => node!.target) || []
+      .filter(node => !isEmpty(node?.target)) || []
 
   return (
     <View>
-      {listings.map((listing, index) => (
-        <Text key={index}>{JSON.stringify(listing)}</Text>
-      ))}
+      {activities.map((activity, index) => {
+        if (!activity) return null
+        return <ListingItem key={activity.id} listing={activity.target} />
+      })}
     </View>
   )
 }

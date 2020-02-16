@@ -1,0 +1,64 @@
+import React from 'react'
+import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
+import styled from 'styled-components/native'
+import {IconButton, Button} from 'components/buttons'
+import {LikeButton} from 'components/buttons/LikeButton'
+
+interface ListingItemActionsProps {
+  listing: ListingItem_listing
+  children: React.ReactNode
+}
+
+const ListingItemActions = ({listing, children}: ListingItemActionsProps) => {
+  return (
+    <Actions>
+      <Left>
+        <LikeButton liked={listing.liked} size={26} />
+        <Action icon="message-circle" type="feather" size={27} />
+        <Action icon="mail" type="feather" size={27} />
+      </Left>
+      <Middle pointerEvents="none">{children}</Middle>
+      <Right>
+        <Button theme="dark" size="small">
+          {listing.soldOut ? 'Sold Out' : 'Purchase'}
+        </Button>
+      </Right>
+    </Actions>
+  )
+}
+
+const Actions = styled.View`
+  margin-left: 5px;
+  padding: ${props => props.theme.containerPadding}px 10px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 55;
+  ${props => props.theme.borderBottom};
+`
+
+const Left = styled.View`
+  flex-direction: row;
+`
+
+const Middle = styled.View`
+  position: absolute;
+  left: 0;
+  right: 0;
+  align-items: center;
+`
+
+const Right = styled.View`
+  flex-direction: row;
+  align-items: center;
+  height: 35;
+  flex-grow: 0.33;
+  justify-content: flex-end;
+`
+
+const Action = styled(IconButton)`
+  padding-left: 8px;
+  align-items: flex-end;
+`
+
+export default ListingItemActions

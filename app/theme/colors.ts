@@ -1,4 +1,4 @@
-const baseColors = {
+export const baseColors = {
   blue: '#0032FF',
   fuschia: '#ff236a',
   green: '#2ec973',
@@ -20,7 +20,7 @@ const baseColors = {
   light: 'rgba(248, 248, 248, 0.9)',
 }
 
-const colors = {
+const lightColors = {
   ...baseColors,
   danger: 'rgb(252,97,86)',
   dangerBackground: 'rgb(255,234,238)',
@@ -42,9 +42,13 @@ const colors = {
   paragraphs: '#0e1111',
   background: baseColors.white,
   backgroundAlt: baseColors.snow,
+  backgroundContrast: baseColors.dirtysnow,
   header: baseColors.white,
   accentdisabled: baseColors.dirtysnow,
 }
 
-export default colors
+const colors = lightColors
+
+export default lightColors
 export {colors}
+export {lightColors}

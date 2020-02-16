@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Sun Feb 09 2020 13:36:32 GMT+0000 (Greenwich Mean Time)
+# timestamp: Sun Feb 16 2020 14:20:10 GMT+0000 (Greenwich Mean Time)
 
 type Activity implements Node {
   actor: User!
@@ -44,6 +44,37 @@ enum ActivityTargetEnum {
 
 enum ActivityVerbEnum {
   CREATED
+}
+
+type Attachment {
+  position: Int!
+  type: AttachmentContentTypeEnum!
+  url(variant: AttachmentVariant): String!
+}
+
+enum AttachmentContentTypeEnum {
+  IMAGE
+  VIDEO
+  UNKOWN
+}
+
+"""
+Image variant generated with libvips via the image_processing gem.
+Read more about options here https://github.com/janko/image_processing/blob/master/doc/vips.md#methods
+
+"""
+enum AttachmentVariant {
+  """resize_to_fill: [64, 64]"""
+  thumb
+
+  """resize_to_fill: [256, 256]"""
+  small
+
+  """resize_to_fill: [512, 512]"""
+  medium
+
+  """resize_to_fill: [1048, 1048]"""
+  large
 }
 
 type Category implements Node {
@@ -231,6 +262,7 @@ type Listing implements Node {
   handle: String!
   id: ID!
   inventory: Int!
+  liked: Boolean!
   likes(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
@@ -246,6 +278,7 @@ type Listing implements Node {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  media(variant: AttachmentVariant): [Attachment!]!
   offers(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
@@ -266,9 +299,11 @@ type Listing implements Node {
   priceVaries: Boolean!
   publicId: ID!
   shop: Shop!
+  soldOut: Boolean!
   tags: [String!]
   title: String!
   updatedAt: Date
+  user: User!
   variants: [ListingVariant!]!
 }
 
@@ -488,6 +523,7 @@ type Shop implements Node {
   policyWelcome: String
   publicId: ID!
   updatedAt: Date
+  user: User!
   vacationEnabled: Boolean
   vacationMessage: String
   vacationUntill: Date

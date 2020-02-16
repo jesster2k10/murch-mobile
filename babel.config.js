@@ -4,13 +4,13 @@ module.exports = {
     'module:react-native-dotenv',
   ],
   plugins: [
-    'relay',
+    ['relay', {artifactDirectory: './app/__generated__'}],
     [
       'module-resolver',
       {
         root: ['./'],
         alias: {
-          generated: './app/generated',
+          generated: './app/__generated__',
           assets: './app/assets',
           components: './app/components',
           lib: './app/lib',

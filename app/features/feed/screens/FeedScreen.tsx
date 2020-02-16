@@ -6,7 +6,7 @@ import {ActivityIndicator} from 'react-native'
 import FeedList from '../components/FeedList'
 
 const FEED_QUERY = graphql`
-  query FeedQuery {
+  query FeedScreenQuery {
     viewer {
       ...FeedList_viewer
     }
@@ -18,8 +18,9 @@ export const FeedScreen = observer(() => {
     <Container>
       <Query query={FEED_QUERY} variables={{}}>
         {({error, props}) => {
+          console.log(error, props)
           if (error) {
-            return <Text>{JSON.stringify(error)}</Text>
+            return <Text>Error {JSON.stringify(error)}</Text>
           }
 
           if (props) {
