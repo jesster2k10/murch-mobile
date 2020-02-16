@@ -17,19 +17,13 @@ export const FeedScreen = observer(() => {
   return (
     <Container>
       <Query query={FEED_QUERY} variables={{}}>
-        {({error, props}) => {
-          console.log(error, props)
-          if (error) {
-            return <Text>Error {JSON.stringify(error)}</Text>
-          }
-
-          if (props) {
-            const {viewer} = props
-            return <FeedList viewer={viewer} />
-          }
-
-          return <ActivityIndicator />
-        }}
+        {({error, props}) => (
+          <FeedList
+            loading={!props && !error}
+            viewer={props?.viewer}
+            error={error}
+          />
+        )}
       </Query>
     </Container>
   )

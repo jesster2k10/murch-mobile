@@ -32,14 +32,14 @@ const ProgressiveImage = ({
   }
   return (
     <Container>
-      <Animated.Image
+      <AnimatedImage
         {...props}
         source={{uri: thumbnailUri}}
         style={style}
         blurRadius={2}
-        onLoad={onThumbnailLoad}
+        onLoadEnd={onThumbnailLoad}
       />
-      <Animated.Image
+      <AnimatedImage
         {...props}
         source={{uri}}
         style={[styles.imageOverlay, style]}

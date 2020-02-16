@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 0bf6feef964ad5038eebb355e7de8a44 */
+/* @relayHash cb050bfe5f66e5e85eaa182a5b2d00f7 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -26,7 +26,7 @@ query FeedScreenQuery {
 }
 
 fragment FeedList_viewer on Viewer {
-  feed(first: 15) {
+  feed(first: 10) {
     edges {
       node {
         id
@@ -83,7 +83,7 @@ var v0 = [
   {
     "kind": "Literal",
     "name": "first",
-    "value": 15
+    "value": 10
   }
 ],
 v1 = {
@@ -168,7 +168,7 @@ return {
             "kind": "LinkedField",
             "alias": null,
             "name": "feed",
-            "storageKey": "feed(first:15)",
+            "storageKey": "feed(first:10)",
             "args": (v0/*: any*/),
             "concreteType": "ActivityConnection",
             "plural": false,
@@ -382,7 +382,7 @@ return {
     "operationKind": "query",
     "name": "FeedScreenQuery",
     "id": null,
-    "text": "query FeedScreenQuery {\n  viewer {\n    ...FeedList_viewer\n    id\n  }\n}\n\nfragment FeedList_viewer on Viewer {\n  feed(first: 15) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n}\n",
+    "text": "query FeedScreenQuery {\n  viewer {\n    ...FeedList_viewer\n    id\n  }\n}\n\nfragment FeedList_viewer on Viewer {\n  feed(first: 10) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n}\n",
     "metadata": {}
   }
 };

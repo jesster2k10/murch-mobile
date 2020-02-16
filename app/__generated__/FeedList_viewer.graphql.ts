@@ -33,8 +33,8 @@ const node: ReaderFragment = {
   "metadata": {
     "connection": [
       {
-        "count": null,
-        "cursor": null,
+        "count": "count",
+        "cursor": "cursor",
         "direction": "forward",
         "path": [
           "feed"
@@ -42,7 +42,20 @@ const node: ReaderFragment = {
       }
     ]
   },
-  "argumentDefinitions": [],
+  "argumentDefinitions": [
+    {
+      "kind": "LocalArgument",
+      "name": "count",
+      "type": "Int",
+      "defaultValue": 10
+    },
+    {
+      "kind": "LocalArgument",
+      "name": "cursor",
+      "type": "String",
+      "defaultValue": null
+    }
+  ],
   "selections": [
     {
       "kind": "LinkedField",
@@ -154,5 +167,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '61604e7c2b8608df55b2bbf118f28a2c';
+(node as any).hash = '737da295f4d16924a43610bb7bfd2fa4';
 export default node;

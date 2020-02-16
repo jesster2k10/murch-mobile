@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import styled from 'styled-components/native'
-import {Bold, Body} from 'components/typography'
+import {Body} from 'components/typography'
 import {titleCase, truncate} from 'utils/strings'
 import {formatMoney} from 'utils/money'
 import {rfs} from 'utils/rfs'

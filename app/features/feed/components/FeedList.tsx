@@ -1,51 +1,93 @@
-import React from 'react'
-import {createFragmentContainer, graphql} from 'react-relay'
+import React, {useCallback} from 'react'
+import {createPaginationContainer, graphql} from 'react-relay'
 import isEmpty from 'lodash/isEmpty'
-import {Text} from 'components'
-import {View} from 'react-native'
+import {Text, List} from 'components'
+import {View, ListRenderItemInfo} from 'react-native'
 import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
 import ListingItem from 'components/listings/item/ListingItem'
 import get from 'lodash/get'
 
 interface FeedListProps {
   viewer?: FeedList_viewer
+  loading?: boolean
+  error?: any
+  relay: any
 }
 
-const FeedList = ({viewer}: FeedListProps) => {
+const FeedList = ({viewer, loading, error, relay}: FeedListProps) => {
   const activities =
     viewer?.feed?.edges
       ?.map(edge => edge?.node)
       .filter(node => node?.targetType === 'LISTING')
       .filter(node => !isEmpty(node?.target)) || []
 
+  const renderItem = ({item}: ListRenderItemInfo<any>) => {
+    if (!item) return null
+    return <ListingItem listing={item.target} />
+  }
+  const keyExtractor = (item: any) => item.id
+  const fetchMore = useCallback(() => {
+    if (!relay.hasMore() || relay.isLoading()) {
+      return
+    }
+
+    relay.loadMore(
+      10, // Fetch the next 10 feed items
+      error => {
+        console.log(error)
+      },
+    )
+  }, [relay])
   return (
-    <View>
-      {activities.map((activity, index) => {
-        if (!activity) return null
-        return <ListingItem key={activity.id} listing={activity.target} />
-      })}
-    </View>
+    <List
+      data={activities}
+      keyExtractor={keyExtractor}
+      loading={loading}
+      error={error}
+      renderItem={renderItem}
+      fetchMore={fetchMore}
+    />
   )
 }
 
-export default createFragmentContainer(FeedList, {
-  viewer: graphql`
-    fragment FeedList_viewer on Viewer {
-      feed(first: 15) @connection(key: "FeedList_feed") {
-        edges {
-          node {
-            ... on Activity {
-              id
-              targetType
-              target {
-                ... on Listing {
-                  ...ListingItem_listing
+export default createPaginationContainer(
+  FeedList,
+  {
+    viewer: graphql`
+      fragment FeedList_viewer on Viewer
+        @argumentDefinitions(
+          count: {type: "Int", defaultValue: 10}
+          cursor: {type: "String"}
+        ) {
+        feed(first: $count, after: $cursor) @connection(key: "FeedList_feed") {
+          edges {
+            node {
+              ... on Activity {
+                id
+                targetType
+                target {
+                  ... on Listing {
+                    ...ListingItem_listing
+                  }
                 }
               }
             }
           }
         }
       }
-    }
-  `,
-})
+    `,
+  },
+  {
+    getVariables: (_, {count, cursor}, fragmentVariables) => ({
+      count,
+      cursor,
+    }),
+    query: graphql`
+      query FeedListPaginationQuery($count: Int!, $cursor: String) {
+        viewer {
+          ...FeedList_viewer @arguments(count: $count, cursor: $cursor)
+        }
+      }
+    `,
+  },
+)
