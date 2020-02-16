@@ -5,9 +5,13 @@ import {
   ListRenderItemInfo,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  PanResponder,
+  PanResponderInstance,
+  View,
 } from 'react-native'
 import styled from 'styled-components/native'
 import {ProgressiveImage} from 'components/media'
+import {ZoomImage} from 'components/zoom'
 import {metrics} from 'theme'
 
 interface ListingItemMediaProps {
@@ -22,8 +26,64 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   public state = {
     focused: false,
   }
+  private panResponder: PanResponderInstance
+  private photos: View[] = []
+
+  public constructor(props: ListingItemImagesProps) {
+    super(props)
+    this.panResponder = this.createPanResponder()
+  }
 
   private keyExtractor = (attachment: Attachment) => String(attachment.position)
+
+  private measureSelectedPhoto = async (forIndex: number) => {
+    return new Promise(resolve => {
+      this.photos[forIndex].measureInWindow((x, y, w, h) =>
+        resolve({
+          x,
+          y,
+          w,
+          h,
+        }),
+      )
+    })
+  }
+
+  private createPanResponder = () =>
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => {
+        return true
+      },
+      onMoveShouldSetPanResponder: () => {
+        return true
+      },
+      onPanResponderStart: async ({nativeEvent: {touches}}) => {
+        if (touches.length < 2) {
+          return
+        }
+
+        const {
+          activeIndex,
+          listing: {media},
+        } = this.props
+        const dimensions: any = await this.measureSelectedPhoto(activeIndex)
+        const image = media[activeIndex]
+        if (dimensions) {
+          ZoomImage.show({
+            dimensions,
+            image: image.url,
+            onShow: () =>
+              this.setState({
+                focused: true,
+              }),
+            onFinish: () =>
+              this.setState({
+                focused: false,
+              }),
+          })
+        }
+      },
+    })
 
   private onScroll = ({
     nativeEvent,
@@ -48,7 +108,11 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
     const thumb = thumbs[index]
     const itemFocused = focused && activeIndex === index
     return (
-      <ImageContainer>
+      <ImageContainer
+        ref={(image: any) => {
+          this.photos[index] = image
+        }}
+        {...this.panResponder.panHandlers}>
         {itemFocused && <BlankImage />}
         {!itemFocused && <Image thumbnailUri={thumb.url} uri={item.url} />}
       </ImageContainer>

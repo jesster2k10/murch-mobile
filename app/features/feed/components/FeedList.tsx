@@ -1,5 +1,9 @@
 import React, {useCallback} from 'react'
-import {createPaginationContainer, graphql} from 'react-relay'
+import {
+  createPaginationContainer,
+  graphql,
+  RelayPaginationProp,
+} from 'react-relay'
 import isEmpty from 'lodash/isEmpty'
 import {Text, List} from 'components'
 import {View, ListRenderItemInfo} from 'react-native'
@@ -11,7 +15,7 @@ interface FeedListProps {
   viewer?: FeedList_viewer
   loading?: boolean
   error?: any
-  relay: any
+  relay: RelayPaginationProp
 }
 
 const FeedList = ({viewer, loading, error, relay}: FeedListProps) => {
@@ -25,7 +29,7 @@ const FeedList = ({viewer, loading, error, relay}: FeedListProps) => {
     if (!item) return null
     return <ListingItem listing={item.target} />
   }
-  const keyExtractor = (item: any) => item.id
+  const keyExtractor = (item: any) => String(item.id)
   const fetchMore = useCallback(() => {
     if (!relay.hasMore() || relay.isLoading()) {
       return
@@ -45,7 +49,9 @@ const FeedList = ({viewer, loading, error, relay}: FeedListProps) => {
       loading={loading}
       error={error}
       renderItem={renderItem}
+      retry={() => relay.refetchConnection(15)}
       fetchMore={fetchMore}
+      fetchMoreLoading={relay.isLoading()}
     />
   )
 }
