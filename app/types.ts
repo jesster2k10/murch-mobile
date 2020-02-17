@@ -436,20 +436,29 @@ export type ShopListingsArgs = {
 
 export type User = UserInterface & Node & {
    __typename?: 'User',
+  avatar?: Maybe<Scalars['String']>,
   bio?: Maybe<Scalars['String']>,
   createdAt?: Maybe<Scalars['Date']>,
   dateOfBirth?: Maybe<Scalars['String']>,
   email?: Maybe<Scalars['String']>,
   firstName?: Maybe<Scalars['String']>,
   followers?: Maybe<UserConnection>,
+  followersCount?: Maybe<Scalars['Int']>,
   following?: Maybe<UserConnection>,
+  followingCount?: Maybe<Scalars['Int']>,
   id: Scalars['ID'],
   lastName?: Maybe<Scalars['String']>,
+  listingsCount?: Maybe<Scalars['Int']>,
   name?: Maybe<Scalars['String']>,
   publicId: Scalars['ID'],
   shop?: Maybe<Shop>,
   updatedAt?: Maybe<Scalars['Date']>,
   username?: Maybe<Scalars['String']>,
+};
+
+
+export type UserAvatarArgs = {
+  variant?: Maybe<AttachmentVariant>
 };
 
 
@@ -482,17 +491,26 @@ export type UserEdge = {
 };
 
 export type UserInterface = {
+  avatar?: Maybe<Scalars['String']>,
   bio?: Maybe<Scalars['String']>,
   dateOfBirth?: Maybe<Scalars['String']>,
   email?: Maybe<Scalars['String']>,
   firstName?: Maybe<Scalars['String']>,
   followers?: Maybe<UserConnection>,
+  followersCount?: Maybe<Scalars['Int']>,
   following?: Maybe<UserConnection>,
+  followingCount?: Maybe<Scalars['Int']>,
   id: Scalars['ID'],
   lastName?: Maybe<Scalars['String']>,
+  listingsCount?: Maybe<Scalars['Int']>,
   name?: Maybe<Scalars['String']>,
   shop?: Maybe<Shop>,
   username?: Maybe<Scalars['String']>,
+};
+
+
+export type UserInterfaceAvatarArgs = {
+  variant?: Maybe<AttachmentVariant>
 };
 
 
@@ -513,6 +531,7 @@ export type UserInterfaceFollowingArgs = {
 
 export type Viewer = UserInterface & Node & {
    __typename?: 'Viewer',
+  avatar?: Maybe<Scalars['String']>,
   bio?: Maybe<Scalars['String']>,
   createdAt?: Maybe<Scalars['Date']>,
   dateOfBirth?: Maybe<Scalars['String']>,
@@ -520,11 +539,14 @@ export type Viewer = UserInterface & Node & {
   feed?: Maybe<ActivityConnection>,
   firstName?: Maybe<Scalars['String']>,
   followers?: Maybe<UserConnection>,
+  followersCount?: Maybe<Scalars['Int']>,
   following?: Maybe<UserConnection>,
+  followingCount?: Maybe<Scalars['Int']>,
   id: Scalars['ID'],
   lastName?: Maybe<Scalars['String']>,
   listingBookmarks?: Maybe<ListingConnection>,
   listings?: Maybe<ListingConnection>,
+  listingsCount?: Maybe<Scalars['Int']>,
   name?: Maybe<Scalars['String']>,
   publicId: Scalars['ID'],
   receivedOffers?: Maybe<OfferConnection>,
@@ -533,6 +555,11 @@ export type Viewer = UserInterface & Node & {
   shop?: Maybe<Shop>,
   updatedAt?: Maybe<Scalars['Date']>,
   username?: Maybe<Scalars['String']>,
+};
+
+
+export type ViewerAvatarArgs = {
+  variant?: Maybe<AttachmentVariant>
 };
 
 

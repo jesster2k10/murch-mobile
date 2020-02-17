@@ -15,7 +15,6 @@ import Animated from 'react-native-reanimated'
 import {Bold} from 'components/typography'
 import {colors} from 'theme'
 import {rfs} from 'utils/rfs'
-import {getInitialsFromProfile} from 'util/initials'
 import get from 'lodash/get'
 import FastImage from 'react-native-fast-image'
 import styled from 'styled-components/native'
@@ -27,7 +26,7 @@ interface Props {
   style?: StyleProp<ImageStyle>
   onPress?: () => void
   background?: Boolean
-  user?: Partial<User>
+  user?: any
   children?: React.ReactNode
 }
 
@@ -61,7 +60,7 @@ export const Avatar: React.FunctionComponent<AvatarProps> = ({
 }: AvatarProps): JSX.Element => {
   const Touchable: any = onPress ? TouchableOpacity : View
   const size = avatarWidthHeight(_size)
-  const imageSource = get(user, 'avatar.url')
+  const imageSource = get(user, 'avatar')
   const style = {
     width: size,
     height: size,
@@ -71,7 +70,7 @@ export const Avatar: React.FunctionComponent<AvatarProps> = ({
   const name = user?.name || user?.username || ''
   const initials = name
     .split(' ')
-    .map(n => n[0])
+    .map((n: string[]) => n[0])
     .join('')
     .toUpperCase()
     .substr(0, 2)

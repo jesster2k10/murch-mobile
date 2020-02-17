@@ -2,9 +2,11 @@ import React, {useState} from 'react'
 import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import styled from 'styled-components/native'
 import {Body} from 'components/typography'
-import {titleCase, truncate} from 'utils/strings'
+import {titleCase, truncate, parsePatterns} from 'utils/strings'
 import {formatMoney} from 'utils/money'
 import {rfs} from 'utils/rfs'
+import ParsedText from 'react-native-parsed-text'
+import {fonts} from 'theme'
 
 interface ListingItemDescriptionProps {
   listing: ListingItem_listing
@@ -16,6 +18,7 @@ const ListingItemDescription = ({listing}: ListingItemDescriptionProps) => {
   const [expanded, setExpanded] = useState(false)
   const format = (amount: number) => formatMoney(amount, listing.currency)
   const toggleExpansion = () => setExpanded(!expanded)
+  const parse = parsePatterns(undefined, fonts.small)
   return (
     <DescriptionContainer>
       <Title>{titleCase(listing.title)}</Title>
@@ -26,7 +29,7 @@ const ListingItemDescription = ({listing}: ListingItemDescriptionProps) => {
           <CompareAtPrice>{format(listing.compareAtPrice)}</CompareAtPrice>
         ) : null}
       </PriceContainer>
-      <Description>
+      <Description parse={parse}>
         <Username>{`${listing.user.username} `}</Username>
         {expanded
           ? listing.description
@@ -70,12 +73,16 @@ const CompareAtPrice = styled(Price)`
   margin-left: 5px;
 `
 
-const Username = styled(Body)`
+const Username = styled(ParsedText)`
   font-family: ${({theme}) => theme.fonts.medium};
 `
 
-const Description = styled(Body)``
+const Description = styled(ParsedText)`
+  ${({theme}) => theme.fontStyles.paragraph};
+`
 
-const ReadMore = styled(Body)``
+const ReadMore = styled(Body)`
+  font-family: ${({theme}) => theme.fonts.bold};
+`
 
 export default ListingItemDescription

@@ -6,6 +6,8 @@ import {fontFamilies} from 'theme'
 import {Avatar} from 'components/media'
 import {rfs} from 'utils/rfs'
 import {BookmarkButton} from 'components/buttons'
+import {routes} from 'navigation/routes'
+import {useNavigation} from '@react-navigation/native'
 
 interface ListingItemTopBarProps {
   listing: ListingItem_listing
@@ -16,10 +18,12 @@ const ListingItemTopBar = ({listing}: ListingItemTopBarProps) => {
     paddingLeft: 8,
     alignItems: 'flex-end',
   }
+  const {navigate} = useNavigation()
   return (
     <TopBar>
       <Avatar user={listing.user} size="small" />
-      <TopBarTitle>
+      <TopBarTitle
+        onPress={() => navigate(routes.user, {userId: listing.user.id})}>
         <Username>{listing.user.username}</Username>
       </TopBarTitle>
       <BookmarkButton style={bookmarkStyle} />
@@ -36,7 +40,7 @@ const TopBar = styled.View`
   ${props => props.theme.borderBottom};
 `
 
-const TopBarTitle = styled.View`
+const TopBarTitle = styled.TouchableOpacity`
   flex: 1;
   margin-left: 10;
 `

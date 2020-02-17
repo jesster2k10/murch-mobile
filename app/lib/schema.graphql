@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Sun Feb 16 2020 14:20:10 GMT+0000 (Greenwich Mean Time)
+# timestamp: Mon Feb 17 2020 21:04:55 GMT+0000 (Greenwich Mean Time)
 
 type Activity implements Node {
   actor: User!
@@ -530,6 +530,7 @@ type Shop implements Node {
 }
 
 type User implements UserInterface & Node {
+  avatar(variant: AttachmentVariant): String
   bio: String
   createdAt: Date
   dateOfBirth: String
@@ -550,6 +551,7 @@ type User implements UserInterface & Node {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  followersCount: Int
   following(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
@@ -565,8 +567,10 @@ type User implements UserInterface & Node {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  followingCount: Int
   id: ID!
   lastName: String
+  listingsCount: Int
   name: String
   publicId: ID!
   shop: Shop
@@ -596,6 +600,7 @@ type UserEdge {
 }
 
 interface UserInterface {
+  avatar(variant: AttachmentVariant): String
   bio: String
   dateOfBirth: String
   email: String
@@ -615,6 +620,7 @@ interface UserInterface {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  followersCount: Int
   following(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
@@ -630,14 +636,17 @@ interface UserInterface {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  followingCount: Int
   id: ID!
   lastName: String
+  listingsCount: Int
   name: String
   shop: Shop
   username: String
 }
 
 type Viewer implements UserInterface & Node {
+  avatar(variant: AttachmentVariant): String
   bio: String
   createdAt: Date
   dateOfBirth: String
@@ -673,6 +682,7 @@ type Viewer implements UserInterface & Node {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  followersCount: Int
   following(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
@@ -688,6 +698,7 @@ type Viewer implements UserInterface & Node {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): UserConnection
+  followingCount: Int
   id: ID!
   lastName: String
   listingBookmarks(
@@ -720,6 +731,7 @@ type Viewer implements UserInterface & Node {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): ListingConnection
+  listingsCount: Int
   name: String
   publicId: ID!
   receivedOffers(

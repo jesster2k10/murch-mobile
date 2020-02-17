@@ -22,7 +22,7 @@ module.exports = {
         ignore: [
           'hooks',
           'components',
-          'modules',
+          'features',
           'actions',
           'types',
           'theme',

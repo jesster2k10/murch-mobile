@@ -35,7 +35,7 @@ const Button: React.FC<ButtonProps> = ({
   onPress,
   style,
   touchableStyle,
-  theme = 'primary-contrast',
+  theme = 'light',
   children,
   loading = false,
   block = false,
