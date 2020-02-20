@@ -2,12 +2,13 @@ import React from 'react'
 import {ListRenderItemInfo} from 'react-native'
 import {List, ListProps} from 'components/lists'
 import ListingGridItem from './ListingGridItem'
+import ListingCard from '../card/ListingCard'
 
 type ListingGridProps = {
   listings?: any
   loading?: boolean
   error?: any
-  onPress?: (listing: any) => void
+  onPress: (listing: any) => void
   display?: 'image' | 'card'
   retry?: () => void
   emptyStateMessage?: string
@@ -22,21 +23,17 @@ const ListingGrid = ({
   retry,
   emptyStateMessage = 'No listings yet',
   emptyStateIcon = 'user',
+  onPress,
   ...props
 }: ListingGridProps) => {
   const renderItem = ({item}: ListRenderItemInfo<any>) => {
     if (display === 'image') {
-      return <ListingGridItem listing={item} />
+      return <ListingGridItem onPress={() => onPress(item)} listing={item} />
     }
-    // return (
-    //   <ListingCard
-    //     onPress={() => onListingPress(item)}
-    //     key={item.id}
-    //     listing={item as any}
-    //     style={styles.card}
-    //   />
-    // )
-    return null
+
+    return (
+      <ListingCard onPress={() => onPress(item)} key={item.id} listing={item} />
+    )
   }
 
   return (

@@ -6,27 +6,29 @@ import {fontFamilies} from 'theme'
 import {Avatar} from 'components/media'
 import {rfs} from 'utils/rfs'
 import {BookmarkButton} from 'components/buttons'
-import {routes} from 'navigation/routes'
-import {useNavigation} from '@react-navigation/native'
+import {UserActions} from 'navigation/actions'
 
 interface ListingItemTopBarProps {
   listing: ListingItem_listing
+  onBookmark: (bookmarked: boolean) => void
 }
 
-const ListingItemTopBar = ({listing}: ListingItemTopBarProps) => {
+const ListingItemTopBar = ({listing, onBookmark}: ListingItemTopBarProps) => {
   const bookmarkStyle = {
     paddingLeft: 8,
     alignItems: 'flex-end',
   }
-  const {navigate} = useNavigation()
   return (
     <TopBar>
       <Avatar user={listing.user} size="small" />
-      <TopBarTitle
-        onPress={() => navigate(routes.user, {userId: listing.user.id})}>
+      <TopBarTitle onPress={() => UserActions.goToUser(listing.user)}>
         <Username>{listing.user.username}</Username>
       </TopBarTitle>
-      <BookmarkButton style={bookmarkStyle} />
+      <BookmarkButton
+        bookmarked={listing.bookmarked}
+        onBookmark={onBookmark}
+        style={bookmarkStyle}
+      />
     </TopBar>
   )
 }

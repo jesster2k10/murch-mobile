@@ -15,6 +15,7 @@ export type ListingItem_listing = {
     readonly compareAtPrice: number | null;
     readonly priceVaries: boolean;
     readonly currency: Currency;
+    readonly bookmarked: boolean;
     readonly thumbs: ReadonlyArray<{
         readonly url: string;
         readonly type: AttachmentContentTypeEnum;
@@ -29,6 +30,14 @@ export type ListingItem_listing = {
         readonly id: string;
         readonly username: string | null;
     };
+    readonly likesCount: number | null;
+    readonly likes: {
+        readonly nodes: ReadonlyArray<{
+            readonly id: string;
+            readonly username: string | null;
+            readonly avatar: string | null;
+        } | null> | null;
+    } | null;
     readonly " $refType": "ListingItem_listing";
 };
 export type ListingItem_listing$data = ListingItem_listing;
@@ -69,7 +78,14 @@ v1 = [
     "args": null,
     "storageKey": null
   }
-];
+],
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "username",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Fragment",
   "name": "ListingItem_listing",
@@ -135,6 +151,13 @@ return {
       "storageKey": null
     },
     {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "bookmarked",
+      "args": null,
+      "storageKey": null
+    },
+    {
       "kind": "LinkedField",
       "alias": "thumbs",
       "name": "media",
@@ -176,17 +199,55 @@ return {
       "plural": false,
       "selections": [
         (v0/*: any*/),
+        (v2/*: any*/)
+      ]
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "likesCount",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "likes",
+      "storageKey": "likes(first:2)",
+      "args": [
         {
-          "kind": "ScalarField",
+          "kind": "Literal",
+          "name": "first",
+          "value": 2
+        }
+      ],
+      "concreteType": "UserConnection",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "LinkedField",
           "alias": null,
-          "name": "username",
+          "name": "nodes",
+          "storageKey": null,
           "args": null,
-          "storageKey": null
+          "concreteType": "User",
+          "plural": true,
+          "selections": [
+            (v0/*: any*/),
+            (v2/*: any*/),
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "avatar",
+              "args": null,
+              "storageKey": null
+            }
+          ]
         }
       ]
     }
   ]
 };
 })();
-(node as any).hash = '5c5561f36958b0281e1aa6d94a25964b';
+(node as any).hash = 'bf9653af686cd02bba7dc6dfe41d4a8d';
 export default node;

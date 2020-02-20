@@ -1,0 +1,106 @@
+import React from 'react'
+import {View} from 'react-native'
+import {TouchableOpacity} from 'react-native-gesture-handler'
+import {ProgressiveImage} from 'components/media'
+import styled, {css} from 'styled-components/native'
+import {Body, Small, Uppercase} from 'components/typography'
+import {rfs} from 'utils/rfs'
+
+export interface RowProps {
+  image?: React.ReactNode | string
+  thumbnail?: string
+  extraContent?: React.ReactNode
+  title: string | React.ReactNode
+  caption?: string | null
+  message?: string | null
+  titleStyle?: any
+  messageStyle?: any
+  style?: any
+  onPress?: () => void
+  aside?: React.ReactNode
+}
+
+const Row = ({
+  image,
+  thumbnail,
+  extraContent,
+  title,
+  caption,
+  message,
+  titleStyle,
+  messageStyle,
+  style,
+  onPress,
+  aside,
+}: RowProps) => {
+  const activeOpacity = onPress ? 0.8 : 1
+  return (
+    <TouchableOpacity onPress={onPress} activeOpacity={activeOpacity}>
+      <Container style={style}>
+        {image && typeof image !== 'string' && React.isValidElement(image) ? (
+          <Icon>{image}</Icon>
+        ) : (
+          typeof image === 'string' && (
+            <Image uri={image} thumbnailUri={thumbnail || image} />
+          )
+        )}
+        <Details>
+          <View>
+            <Title style={titleStyle}>{title}</Title>
+            {caption && <Caption>{caption}</Caption>}
+            {React.isValidElement(extraContent) && extraContent}
+            {message && (
+              <Message hasExtraContent={!!extraContent} style={messageStyle}>
+                {message}
+              </Message>
+            )}
+          </View>
+        </Details>
+        {React.isValidElement(aside) && aside && <Aside>{aside}</Aside>}
+      </Container>
+    </TouchableOpacity>
+  )
+}
+
+const Container = styled.View`
+  ${({theme}) => theme.borderBottom}
+  flex-direction: row;
+  align-items: center;
+  padding-bottom: 15px;
+  margin-top: 15px;
+`
+
+const Image = styled(ProgressiveImage)`
+  width: ${({theme}) => theme.screenWidth * 0.16}px;
+  height: ${({theme}) => theme.screenWidth * 0.16}px;
+  border-radius: 5px;
+`
+
+const Details = styled.View`
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+`
+
+const Message = styled<any>(Body)`
+  font-size: ${rfs(12)};
+  ${({hasExtraContent}) =>
+    !hasExtraContent &&
+    css`
+      margin-top: 5px;
+    `}
+`
+
+const Aside = styled.View``
+
+const Icon = styled.View`
+  padding-right: 12px;
+`
+
+const Title = styled(Small)``
+const Caption = styled(Uppercase)`
+  font-size: ${rfs(10)};
+  margin-top: 2px;
+`
+
+export default Row

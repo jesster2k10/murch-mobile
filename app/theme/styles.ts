@@ -14,6 +14,7 @@ export type ButtonTheme =
   | 'light'
   | 'disabled'
   | 'monochrome'
+  | 'monochrome-light'
 
 export const themeStyles = {
   borderBottom: {
@@ -103,5 +104,12 @@ export const buttonThemes: Record<
   monochrome: {
     background: 'white',
     color: colors.text,
+  },
+  'monochrome-light': {
+    color: 'white',
+    background: 'transparent',
+    style: {
+      padding: 0,
+    },
   },
 }

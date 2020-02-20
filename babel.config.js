@@ -23,6 +23,7 @@ module.exports = {
           utils: './app/utils',
           models: './app/models',
           stores: './app/stores',
+          mutations: './app/mutations',
         },
       },
     ],

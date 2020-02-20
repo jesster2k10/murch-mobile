@@ -1,0 +1,71 @@
+import React from 'react'
+import {StyleSheet} from 'react-native'
+import {createFragmentContainer, graphql} from 'react-relay'
+import {UserListItem_user} from 'generated/UserListItem_user.graphql'
+import Row from 'components/layout/Row'
+import {Avatar} from 'components/media'
+import {fonts} from 'theme'
+import {Button} from 'components/buttons'
+import {UserActions} from 'navigation/actions'
+
+interface UserListItem {
+  user: UserListItem_user
+  action?: 'follow' | 'block'
+}
+
+const UserListItem = ({user, action}: UserListItem) => {
+  const aside = (() => {
+    switch (action) {
+      case 'follow':
+        return (
+          <Button size="small" theme="dark">
+            {user.isFollowing ? 'Unfollow' : 'Follow'}
+          </Button>
+        )
+      case 'block':
+        return <Button size="small">Block</Button>
+      default:
+        return null
+    }
+  })()
+  return (
+    <Row
+      image={<Avatar user={user} size="small" />}
+      title={user.username}
+      message={user.name}
+      titleStyle={styles.title}
+      style={styles.container}
+      messageStyle={styles.message}
+      aside={aside}
+      onPress={() => UserActions.goToUser(user)}
+    />
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    borderBottomWidth: 0,
+    marginBottom: 0,
+    paddingBottom: 5,
+    paddingHorizontal: 15,
+  },
+  title: {
+    ...fonts.medium,
+  },
+  message: {
+    marginTop: 2,
+    color: 'gray',
+  },
+})
+
+export default createFragmentContainer(UserListItem, {
+  user: graphql`
+    fragment UserListItem_user on User {
+      id
+      username
+      name
+      avatar
+      isFollowing
+    }
+  `,
+})

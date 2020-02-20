@@ -4,26 +4,40 @@ import {User_user} from 'generated/User_user.graphql'
 import {Container} from 'components'
 import {useNavigation} from '@react-navigation/native'
 import {ListingGrid} from 'components/listings'
+import {ListingActions} from 'navigation/actions'
+import isEmpty from 'lodash/isEmpty'
 import UserHeader from './UserHeader'
 
 interface UserProps {
   user: User_user
+  retry?: any
 }
 
-const User = ({user}: UserProps) => {
+const User = ({user, retry}: UserProps) => {
   const {setOptions} = useNavigation()
   useEffect(() => {
     setOptions({
       title: user.username,
     })
   }, [user, setOptions])
+  const isShop = Boolean(user.shop)
+  const listings =
+    (user.shop && user.shop.listings && user.shop.listings.nodes) || []
+  const emptyStateMessage = isShop
+    ? `@${user.username} has not published any listings yet.`
+    : ''
 
   return (
     <Container>
-      <UserHeader user={user} />
-      {user.shop && user.shop.listings && (
-        <ListingGrid listings={user.shop.listings?.nodes} />
-      )}
+      {isEmpty(listings) && <UserHeader user={user} />}
+      <ListingGrid
+        ListHeaderComponent={<UserHeader user={user} />}
+        listings={listings}
+        onPress={ListingActions.goToListing}
+        emptyStateMessage={emptyStateMessage}
+        emptyStateTitle="Nothing for sale"
+        retry={retry}
+      />
     </Container>
   )
 }
@@ -37,6 +51,8 @@ export default createFragmentContainer(User, {
       followingCount
       followersCount
       listingsCount
+      isFollowing
+      isFollower
       bio
       thumbAvatar: avatar(variant: thumb)
       avatar(variant: medium)

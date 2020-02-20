@@ -10,17 +10,24 @@ import {metrics} from 'theme'
 interface ListingGridItemProps {
   listing: ListingGridItem_listing
   size?: number
+  onPress?: () => void
 }
 
 const ONE_THIRD = metrics.screenWidth / 3
 
-const ListingGridItem = ({listing, size = ONE_THIRD}: ListingGridItemProps) => {
+const ListingGridItem = ({
+  listing,
+  size = ONE_THIRD,
+  onPress,
+}: ListingGridItemProps) => {
+  const media = listing?.media[0]
+  const thumbnails = listing?.thumbnails[0]
   return (
-    <TouchableOpacity activeOpacity={0.8}>
+    <TouchableOpacity activeOpacity={0.8} onPress={onPress}>
       <Brick
         resizeMode={FastImage.resizeMode.cover}
-        uri={listing.media[0].url}
-        thumbnailUri={listing.thumbnails[0].url}
+        uri={media?.url}
+        thumbnailUri={thumbnails?.url}
         style={{width: size, height: size}}
       />
     </TouchableOpacity>
@@ -30,12 +37,13 @@ const ListingGridItem = ({listing, size = ONE_THIRD}: ListingGridItemProps) => {
 const Brick = styled(ProgressiveImage)`
   width: ${ONE_THIRD};
   height: ${ONE_THIRD};
-  background-color: grey;
+  background-color: lightgray;
 `
 
 export default createFragmentContainer(ListingGridItem, {
   listing: graphql`
     fragment ListingGridItem_listing on Listing {
+      id
       media(variant: large) {
         url
       }

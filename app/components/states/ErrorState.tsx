@@ -16,7 +16,7 @@ import isEmpty from 'lodash/isEmpty'
 
 interface ErrorStateProps {
   message?: string
-  retry?: () => void
+  retry?: any
   icon?: string
   iconType?: IconProps['type']
   Illustration?: React.ComponentType

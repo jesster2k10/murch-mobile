@@ -1,8 +1,6 @@
 import React from 'react'
-import {Container, Text, Query} from 'components'
-import {observer} from 'mobx-react'
+import {Container, Query} from 'components'
 import {graphql} from 'react-relay'
-import {ActivityIndicator} from 'react-native'
 import FeedList from '../components/FeedList'
 
 const FEED_QUERY = graphql`
@@ -13,18 +11,19 @@ const FEED_QUERY = graphql`
   }
 `
 
-export const FeedScreen = observer(() => {
+export const FeedScreen = () => {
   return (
     <Container>
       <Query query={FEED_QUERY} variables={{}}>
-        {({error, props}) => (
+        {({error, props, retry}) => (
           <FeedList
             loading={!props && !error}
             viewer={props?.viewer}
             error={error}
+            retry={retry}
           />
         )}
       </Query>
     </Container>
   )
-})
+}

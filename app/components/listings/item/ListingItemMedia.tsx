@@ -13,14 +13,17 @@ import styled from 'styled-components/native'
 import {ProgressiveImage} from 'components/media'
 import {ZoomImage} from 'components/zoom'
 import {metrics} from 'theme'
+import {DoubleTapLike} from 'components/animation'
 
 interface ListingItemMediaProps {
-  listing: ListingItem_listing
+  listing: Omit<ListingItem_listing, ' $refType'>
   activeIndex: number
   setActiveIndex: (activeIndex: number) => void
+  onLike: (liked: boolean) => void
 }
 
 type Attachment = ListingItem_listing['media'][0]
+export const LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER = 0.4
 
 class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   public state = {
@@ -101,8 +104,9 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
 
   private renderItem = ({item, index}: ListRenderItemInfo<Attachment>) => {
     const {
-      listing: {thumbs},
+      listing: {thumbs, liked},
       activeIndex,
+      onLike,
     } = this.props
     const {focused} = this.state
     const thumb = thumbs[index]
@@ -111,10 +115,11 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
       <ImageContainer
         ref={(image: any) => {
           this.photos[index] = image
-        }}
-        {...this.panResponder.panHandlers}>
-        {itemFocused && <BlankImage />}
-        {!itemFocused && <Image thumbnailUri={thumb.url} uri={item.url} />}
+        }}>
+        <DoubleTapLike onLike={onLike} liked={liked}>
+          {itemFocused && <BlankImage />}
+          {!itemFocused && <Image thumbnailUri={thumb.url} uri={item.url} />}
+        </DoubleTapLike>
       </ImageContainer>
     )
   }
@@ -140,7 +145,8 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
 
 const ImageContainer = styled.View`
   width: ${props => props.theme.screenWidth};
-  height: ${props => props.theme.screenHeight * 0.4};
+  height: ${props =>
+    props.theme.screenHeight * LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER};
   flex: 1;
 `
 

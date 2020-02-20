@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash d47142b178f968d4484d86ab57343bdd */
+/* @relayHash 63c4d38b69fd30942681d04b9d783686 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -33,6 +33,7 @@ query UserScreenQuery(
 }
 
 fragment ListingGridItem_listing on Listing {
+  id
   media(variant: large) {
     url
   }
@@ -48,6 +49,8 @@ fragment User_user on User {
   followingCount
   followersCount
   listingsCount
+  isFollowing
+  isFollower
   bio
   thumbAvatar: avatar(variant: thumb)
   avatar(variant: medium)
@@ -200,6 +203,20 @@ return {
               {
                 "kind": "ScalarField",
                 "alias": null,
+                "name": "isFollowing",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "isFollower",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
                 "name": "bio",
                 "args": null,
                 "storageKey": null
@@ -320,6 +337,7 @@ return {
                         "concreteType": "Listing",
                         "plural": true,
                         "selections": [
+                          (v2/*: any*/),
                           {
                             "kind": "LinkedField",
                             "alias": null,
@@ -351,8 +369,7 @@ return {
                             "concreteType": "Attachment",
                             "plural": true,
                             "selections": (v3/*: any*/)
-                          },
-                          (v2/*: any*/)
+                          }
                         ]
                       }
                     ]
@@ -369,7 +386,7 @@ return {
     "operationKind": "query",
     "name": "UserScreenQuery",
     "id": null,
-    "text": "query UserScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ... on User {\n      ...User_user\n    }\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  name\n  followingCount\n  followersCount\n  listingsCount\n  bio\n  thumbAvatar: avatar(variant: thumb)\n  avatar(variant: medium)\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n    announcement\n    policyRefunds\n    policyWelcome\n    policyShipping\n    policyAdditional\n    listings(first: 10) {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n  }\n}\n",
+    "text": "query UserScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ... on User {\n      ...User_user\n    }\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  name\n  followingCount\n  followersCount\n  listingsCount\n  isFollowing\n  isFollower\n  bio\n  thumbAvatar: avatar(variant: thumb)\n  avatar(variant: medium)\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n    announcement\n    policyRefunds\n    policyWelcome\n    policyShipping\n    policyAdditional\n    listings(first: 10) {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

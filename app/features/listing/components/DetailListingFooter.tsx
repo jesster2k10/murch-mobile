@@ -1,0 +1,37 @@
+import React from 'react'
+import styled from 'styled-components/native'
+import {ifIphoneX} from 'react-native-iphone-x-helper'
+import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
+import {Button} from 'components'
+
+interface DetailListingFooterProps {
+  listing: DetailListing_listing
+}
+
+const DetailListingFooter = ({listing}: DetailListingFooterProps) => {
+  return (
+    <Footer>
+      <Button theme="dark" block size="small" disabled={listing.soldOut}>
+        {listing.soldOut ? 'Sold Out' : 'Purchase'}
+      </Button>
+    </Footer>
+  )
+}
+
+const Footer = styled.View`
+  ${({theme}) => theme.borderTop};
+  margin-top: 10px;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-top: 15px;
+  flex-direction: row;
+  background-color: ${({theme}) => theme.background};
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: ${ifIphoneX(24, 0)};
+`
+
+export default DetailListingFooter

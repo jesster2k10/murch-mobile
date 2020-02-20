@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 58773d566532db3c8dc5109b83455cb5 */
+/* @relayHash 9af633a9c19284455b3a83ae755969e8 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -31,7 +31,7 @@ query FeedListPaginationQuery(
   }
 }
 
-fragment FeedList_viewer_1G22uz on Viewer {
+fragment FeedList_viewer_1G22uz on User {
   feed(first: $count, after: $cursor) {
     edges {
       node {
@@ -67,6 +67,7 @@ fragment ListingItem_listing on Listing {
   compareAtPrice
   priceVaries
   currency
+  bookmarked
   thumbs: media(variant: small) {
     url
     type
@@ -80,6 +81,14 @@ fragment ListingItem_listing on Listing {
   user {
     id
     username
+  }
+  likesCount
+  likes(first: 2) {
+    nodes {
+      id
+      username
+      avatar
+    }
   }
 }
 */
@@ -147,7 +156,14 @@ v4 = [
     "args": null,
     "storageKey": null
   }
-];
+],
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "username",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Request",
   "fragment": {
@@ -163,7 +179,7 @@ return {
         "name": "viewer",
         "storageKey": null,
         "args": null,
-        "concreteType": "Viewer",
+        "concreteType": "User",
         "plural": false,
         "selections": [
           {
@@ -197,7 +213,7 @@ return {
         "name": "viewer",
         "storageKey": null,
         "args": null,
-        "concreteType": "Viewer",
+        "concreteType": "User",
         "plural": false,
         "selections": [
           {
@@ -307,6 +323,13 @@ return {
                                 "storageKey": null
                               },
                               {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "bookmarked",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
                                 "kind": "LinkedField",
                                 "alias": "thumbs",
                                 "name": "media",
@@ -348,12 +371,50 @@ return {
                                 "plural": false,
                                 "selections": [
                                   (v2/*: any*/),
+                                  (v5/*: any*/)
+                                ]
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "likesCount",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "LinkedField",
+                                "alias": null,
+                                "name": "likes",
+                                "storageKey": "likes(first:2)",
+                                "args": [
                                   {
-                                    "kind": "ScalarField",
+                                    "kind": "Literal",
+                                    "name": "first",
+                                    "value": 2
+                                  }
+                                ],
+                                "concreteType": "UserConnection",
+                                "plural": false,
+                                "selections": [
+                                  {
+                                    "kind": "LinkedField",
                                     "alias": null,
-                                    "name": "username",
+                                    "name": "nodes",
+                                    "storageKey": null,
                                     "args": null,
-                                    "storageKey": null
+                                    "concreteType": "User",
+                                    "plural": true,
+                                    "selections": [
+                                      (v2/*: any*/),
+                                      (v5/*: any*/),
+                                      {
+                                        "kind": "ScalarField",
+                                        "alias": null,
+                                        "name": "avatar",
+                                        "args": null,
+                                        "storageKey": null
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -418,7 +479,7 @@ return {
     "operationKind": "query",
     "name": "FeedListPaginationQuery",
     "id": null,
-    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment FeedList_viewer_1G22uz on Viewer {\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n}\n",
+    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

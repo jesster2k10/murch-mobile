@@ -1,12 +1,14 @@
 import React, {useState} from 'react'
 import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import styled from 'styled-components/native'
+import {TouchableOpacity} from 'react-native'
 import {Body} from 'components/typography'
 import {titleCase, truncate, parsePatterns} from 'utils/strings'
 import {formatMoney} from 'utils/money'
 import {rfs} from 'utils/rfs'
 import ParsedText from 'react-native-parsed-text'
 import {fonts} from 'theme'
+import {ListingActions} from 'navigation/actions'
 
 interface ListingItemDescriptionProps {
   listing: ListingItem_listing
@@ -21,7 +23,9 @@ const ListingItemDescription = ({listing}: ListingItemDescriptionProps) => {
   const parse = parsePatterns(undefined, fonts.small)
   return (
     <DescriptionContainer>
-      <Title>{titleCase(listing.title)}</Title>
+      <TouchableOpacity onPress={() => ListingActions.goToListing(listing)}>
+        <Title>{titleCase(listing.title)}</Title>
+      </TouchableOpacity>
       <PriceContainer>
         {!listing.priceVaries && <PriceVaries>from</PriceVaries>}
         <Price>{format(listing.price)}</Price>

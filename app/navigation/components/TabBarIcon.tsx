@@ -22,5 +22,5 @@ export const tabBarIcon: any = (routeName: string) => (props: any) => {
     }
   }
 
-  return <IconButton {...iconProps()} size={25} color={props.tintColor} />
+  return <IconButton {...iconProps()} size={25} color={props.color} />
 }

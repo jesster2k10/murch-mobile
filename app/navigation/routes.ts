@@ -7,5 +7,22 @@ export const routes = {
     create: 'Create',
     dashboard: 'Dashboard',
   },
-  user: 'user',
+  user: {
+    following: 'User/Following',
+    page: 'User/Page',
+  },
+  main: {
+    tabs: 'Tabs',
+    user: 'User',
+    listing: 'Listing',
+  },
+  listing: {
+    detail: 'Listing/Detail',
+    comments: 'Listing/Comments',
+    likes: 'Listing/Likes',
+    explorePage: 'Listing/ExplorePage',
+  },
+  explore: {
+    page: 'Explore/Page',
+  },
 }

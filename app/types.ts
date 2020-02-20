@@ -72,6 +72,18 @@ export enum AttachmentVariant {
   Large = 'large'
 }
 
+export type BookmarkListingInput = {
+  listingId: Scalars['ID'],
+  bookmarked: Scalars['Boolean'],
+  clientMutationId?: Maybe<Scalars['String']>,
+};
+
+export type BookmarkListingPayload = {
+   __typename?: 'BookmarkListingPayload',
+  clientMutationId?: Maybe<Scalars['String']>,
+  listing?: Maybe<Listing>,
+};
+
 export type Category = Node & {
    __typename?: 'Category',
   createdAt?: Maybe<Scalars['Date']>,
@@ -81,7 +93,7 @@ export type Category = Node & {
   name: Scalars['String'],
   parentCategory?: Maybe<Category>,
   publicId: Scalars['ID'],
-  subCateogires?: Maybe<CategoryConnection>,
+  subcategories?: Maybe<CategoryConnection>,
   updatedAt?: Maybe<Scalars['Date']>,
 };
 
@@ -94,7 +106,7 @@ export type CategoryListingsArgs = {
 };
 
 
-export type CategorySubCateogiresArgs = {
+export type CategorySubcategoriesArgs = {
   after?: Maybe<Scalars['String']>,
   before?: Maybe<Scalars['String']>,
   first?: Maybe<Scalars['Int']>,
@@ -116,7 +128,8 @@ export type CategoryEdge = {
 
 export type Comment = Node & {
    __typename?: 'Comment',
-  commentables?: Maybe<CommentableConnection>,
+  commentable?: Maybe<CommentableConnection>,
+  comments?: Maybe<CommentConnection>,
   content: Scalars['String'],
   createdAt?: Maybe<Scalars['String']>,
   id: Scalars['ID'],
@@ -126,7 +139,15 @@ export type Comment = Node & {
 };
 
 
-export type CommentCommentablesArgs = {
+export type CommentCommentableArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+
+export type CommentCommentsArgs = {
   after?: Maybe<Scalars['String']>,
   before?: Maybe<Scalars['String']>,
   first?: Maybe<Scalars['Int']>,
@@ -192,8 +213,22 @@ export enum Currency {
 }
 
 
+export type LikeListingInput = {
+  listingId: Scalars['ID'],
+  liked: Scalars['Boolean'],
+  clientMutationId?: Maybe<Scalars['String']>,
+};
+
+export type LikeListingPayload = {
+   __typename?: 'LikeListingPayload',
+  clientMutationId?: Maybe<Scalars['String']>,
+  listing?: Maybe<Listing>,
+};
+
 export type Listing = Node & {
    __typename?: 'Listing',
+  acceptsOffers: Scalars['Boolean'],
+  bookmarked: Scalars['Boolean'],
   categories?: Maybe<Array<Category>>,
   comments?: Maybe<CommentConnection>,
   compareAtPrice?: Maybe<Scalars['Int']>,
@@ -206,6 +241,7 @@ export type Listing = Node & {
   inventory: Scalars['Int'],
   liked: Scalars['Boolean'],
   likes?: Maybe<UserConnection>,
+  likesCount?: Maybe<Scalars['Int']>,
   media: Array<Attachment>,
   offers?: Maybe<OfferConnection>,
   options?: Maybe<Array<ListingOption>>,
@@ -293,7 +329,18 @@ export type ListingVariant = Node & {
 
 export type Mutation = {
    __typename?: 'Mutation',
-  testField: Scalars['String'],
+  bookmarkListing?: Maybe<BookmarkListingPayload>,
+  likeListing?: Maybe<LikeListingPayload>,
+};
+
+
+export type MutationBookmarkListingArgs = {
+  input: BookmarkListingInput
+};
+
+
+export type MutationLikeListingArgs = {
+  input: LikeListingInput
 };
 
 export type Node = {
@@ -348,7 +395,7 @@ export type Query = {
   categories?: Maybe<CategoryConnection>,
   node?: Maybe<Node>,
   nodes: Array<Maybe<Node>>,
-  viewer?: Maybe<Viewer>,
+  viewer?: Maybe<User>,
 };
 
 
@@ -434,23 +481,32 @@ export type ShopListingsArgs = {
   last?: Maybe<Scalars['Int']>
 };
 
-export type User = UserInterface & Node & {
+export type User = Node & {
    __typename?: 'User',
   avatar?: Maybe<Scalars['String']>,
   bio?: Maybe<Scalars['String']>,
   createdAt?: Maybe<Scalars['Date']>,
   dateOfBirth?: Maybe<Scalars['String']>,
   email?: Maybe<Scalars['String']>,
+  exploreFeed?: Maybe<ListingConnection>,
+  feed?: Maybe<ActivityConnection>,
   firstName?: Maybe<Scalars['String']>,
   followers?: Maybe<UserConnection>,
   followersCount?: Maybe<Scalars['Int']>,
   following?: Maybe<UserConnection>,
   followingCount?: Maybe<Scalars['Int']>,
   id: Scalars['ID'],
+  isFollower?: Maybe<Scalars['Boolean']>,
+  isFollowing?: Maybe<Scalars['Boolean']>,
   lastName?: Maybe<Scalars['String']>,
+  listingBookmarks?: Maybe<ListingConnection>,
+  listings?: Maybe<ListingConnection>,
   listingsCount?: Maybe<Scalars['Int']>,
   name?: Maybe<Scalars['String']>,
   publicId: Scalars['ID'],
+  receivedOffers?: Maybe<OfferConnection>,
+  sentOffers?: Maybe<OfferConnection>,
+  shippingRates?: Maybe<ShippingRateConnection>,
   shop?: Maybe<Shop>,
   updatedAt?: Maybe<Scalars['Date']>,
   username?: Maybe<Scalars['String']>,
@@ -459,6 +515,22 @@ export type User = UserInterface & Node & {
 
 export type UserAvatarArgs = {
   variant?: Maybe<AttachmentVariant>
+};
+
+
+export type UserExploreFeedArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+
+export type UserFeedArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
 };
 
 
@@ -477,6 +549,46 @@ export type UserFollowingArgs = {
   last?: Maybe<Scalars['Int']>
 };
 
+
+export type UserListingBookmarksArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+
+export type UserListingsArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+
+export type UserReceivedOffersArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+
+export type UserSentOffersArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+
+export type UserShippingRatesArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
 export type UserConnection = {
    __typename?: 'UserConnection',
   edges?: Maybe<Array<Maybe<UserEdge>>>,
@@ -488,140 +600,4 @@ export type UserEdge = {
    __typename?: 'UserEdge',
   cursor: Scalars['String'],
   node?: Maybe<User>,
-};
-
-export type UserInterface = {
-  avatar?: Maybe<Scalars['String']>,
-  bio?: Maybe<Scalars['String']>,
-  dateOfBirth?: Maybe<Scalars['String']>,
-  email?: Maybe<Scalars['String']>,
-  firstName?: Maybe<Scalars['String']>,
-  followers?: Maybe<UserConnection>,
-  followersCount?: Maybe<Scalars['Int']>,
-  following?: Maybe<UserConnection>,
-  followingCount?: Maybe<Scalars['Int']>,
-  id: Scalars['ID'],
-  lastName?: Maybe<Scalars['String']>,
-  listingsCount?: Maybe<Scalars['Int']>,
-  name?: Maybe<Scalars['String']>,
-  shop?: Maybe<Shop>,
-  username?: Maybe<Scalars['String']>,
-};
-
-
-export type UserInterfaceAvatarArgs = {
-  variant?: Maybe<AttachmentVariant>
-};
-
-
-export type UserInterfaceFollowersArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type UserInterfaceFollowingArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-export type Viewer = UserInterface & Node & {
-   __typename?: 'Viewer',
-  avatar?: Maybe<Scalars['String']>,
-  bio?: Maybe<Scalars['String']>,
-  createdAt?: Maybe<Scalars['Date']>,
-  dateOfBirth?: Maybe<Scalars['String']>,
-  email?: Maybe<Scalars['String']>,
-  feed?: Maybe<ActivityConnection>,
-  firstName?: Maybe<Scalars['String']>,
-  followers?: Maybe<UserConnection>,
-  followersCount?: Maybe<Scalars['Int']>,
-  following?: Maybe<UserConnection>,
-  followingCount?: Maybe<Scalars['Int']>,
-  id: Scalars['ID'],
-  lastName?: Maybe<Scalars['String']>,
-  listingBookmarks?: Maybe<ListingConnection>,
-  listings?: Maybe<ListingConnection>,
-  listingsCount?: Maybe<Scalars['Int']>,
-  name?: Maybe<Scalars['String']>,
-  publicId: Scalars['ID'],
-  receivedOffers?: Maybe<OfferConnection>,
-  sentOffers?: Maybe<OfferConnection>,
-  shippingRates?: Maybe<ShippingRateConnection>,
-  shop?: Maybe<Shop>,
-  updatedAt?: Maybe<Scalars['Date']>,
-  username?: Maybe<Scalars['String']>,
-};
-
-
-export type ViewerAvatarArgs = {
-  variant?: Maybe<AttachmentVariant>
-};
-
-
-export type ViewerFeedArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerFollowersArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerFollowingArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerListingBookmarksArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerListingsArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerReceivedOffersArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerSentOffersArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
-};
-
-
-export type ViewerShippingRatesArgs = {
-  after?: Maybe<Scalars['String']>,
-  before?: Maybe<Scalars['String']>,
-  first?: Maybe<Scalars['Int']>,
-  last?: Maybe<Scalars['Int']>
 };

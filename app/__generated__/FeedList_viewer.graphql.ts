@@ -29,7 +29,7 @@ export type FeedList_viewer$key = {
 const node: ReaderFragment = {
   "kind": "Fragment",
   "name": "FeedList_viewer",
-  "type": "Viewer",
+  "type": "User",
   "metadata": {
     "connection": [
       {
@@ -167,5 +167,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '737da295f4d16924a43610bb7bfd2fa4';
+(node as any).hash = '9664d21a0b99b00e990e34ffec5ff0b9';
 export default node;

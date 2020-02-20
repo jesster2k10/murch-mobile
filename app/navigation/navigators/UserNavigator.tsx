@@ -1,6 +1,6 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
-import {UserScreen} from 'features/user'
+import {UserScreen, UserFollowingScreen} from 'features/user'
 import {NavigationButton, NavigationButtons} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {routes} from '../routes'
@@ -19,7 +19,12 @@ const UserNavigator = () => {
           </NavigationButtons>
         ),
       }}>
-      <Stack.Screen name={routes.user} component={UserScreen} />
+      <Stack.Screen name={routes.user.page} component={UserScreen} />
+      <Stack.Screen
+        name={routes.user.following}
+        component={UserFollowingScreen}
+        options={{title: 'Following'}}
+      />
     </Stack.Navigator>
   )
 }

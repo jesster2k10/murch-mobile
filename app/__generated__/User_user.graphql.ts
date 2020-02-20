@@ -10,6 +10,8 @@ export type User_user = {
     readonly followingCount: number | null;
     readonly followersCount: number | null;
     readonly listingsCount: number | null;
+    readonly isFollowing: boolean | null;
+    readonly isFollower: boolean | null;
     readonly bio: string | null;
     readonly thumbAvatar: string | null;
     readonly avatar: string | null;
@@ -87,6 +89,20 @@ return {
       "kind": "ScalarField",
       "alias": null,
       "name": "listingsCount",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "isFollowing",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "isFollower",
       "args": null,
       "storageKey": null
     },
@@ -227,5 +243,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '51a8a7a5b0ffdab40950470ee2e701e1';
+(node as any).hash = '589eb4afeec6fc5fa93e96c6da658e03';
 export default node;

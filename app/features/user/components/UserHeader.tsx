@@ -3,6 +3,8 @@ import React from 'react'
 import {User_user} from 'generated/User_user.graphql'
 import {VStack, HStack, Avatar, Bold, Small, Button} from 'components'
 import styled from 'styled-components/native'
+import {routes} from 'navigation/routes'
+import {useNavigation} from '@react-navigation/native'
 import {rfs} from 'utils/rfs'
 import {fonts} from 'theme'
 import moment from 'moment'
@@ -13,6 +15,7 @@ interface UserHeaderProps {
 }
 
 const UserHeader = ({user}: UserHeaderProps) => {
+  const {navigate} = useNavigation()
   return (
     <Container>
       <VStack>
@@ -40,7 +43,11 @@ const UserHeader = ({user}: UserHeaderProps) => {
               <UserStat label="Listings" stat={user.listingsCount} />
             ) : null}
             <UserStat label="Followers" stat={user.followersCount} />
-            <UserStat label="Following" stat={user.followingCount} />
+            <UserStat
+              label="Following"
+              stat={user.followingCount}
+              onPress={() => navigate(routes.user.following)}
+            />
           </Stats>
         </HStack>
       </VStack>
@@ -49,7 +56,9 @@ const UserHeader = ({user}: UserHeaderProps) => {
         {user.bio ? <Bio>{user.bio}</Bio> : null}
       </Title>
       <Actions>
-        <FollowButton size="small">Follow</FollowButton>
+        <FollowButton size="small">
+          {user.isFollowing ? 'Unfollow' : 'Follow'}
+        </FollowButton>
       </Actions>
     </Container>
   )

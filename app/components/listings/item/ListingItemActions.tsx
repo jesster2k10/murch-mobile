@@ -4,26 +4,41 @@ import styled from 'styled-components/native'
 import {IconButton, Button} from 'components/buttons'
 import {LikeButton} from 'components/buttons/LikeButton'
 
+import {View} from 'react-native'
+import {ListingActions} from 'navigation/actions'
+
 interface ListingItemActionsProps {
   listing: ListingItem_listing
   children: React.ReactNode
+  onLike: (liked: boolean) => void
 }
 
-const ListingItemActions = ({listing, children}: ListingItemActionsProps) => {
+const ListingItemActions = ({
+  listing,
+  children,
+  onLike,
+}: ListingItemActionsProps) => {
   return (
-    <Actions>
-      <Left>
-        <LikeButton liked={listing.liked} size={26} />
-        <Action icon="message-circle" type="feather" size={27} />
-        <Action icon="mail" type="feather" size={27} />
-      </Left>
-      <Middle pointerEvents="none">{children}</Middle>
-      <Right>
-        <Button theme="dark" size="small">
-          {listing.soldOut ? 'Sold Out' : 'Purchase'}
-        </Button>
-      </Right>
-    </Actions>
+    <View>
+      <Actions>
+        <Left>
+          <LikeButton onLike={onLike} liked={listing.liked} size={26} />
+          <Action
+            icon="message-circle"
+            type="feather"
+            size={27}
+            onPress={() => ListingActions.goToListingComments(listing)}
+          />
+          <Action icon="mail" type="feather" size={27} />
+        </Left>
+        <Middle pointerEvents="none">{children}</Middle>
+        <Right>
+          <Button theme="dark" size="small">
+            {listing.soldOut ? 'Sold Out' : 'Purchase'}
+          </Button>
+        </Right>
+      </Actions>
+    </View>
   )
 }
 

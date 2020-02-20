@@ -27,6 +27,10 @@
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
+
+  // UISearchBar font size and font name
+  [[UITextField appearanceWhenContainedInInstancesOfClasses:@[[UISearchBar class]]] setDefaultTextAttributes:@{NSFontAttributeName: [UIFont fontWithName:@"Apercu-Regular" size:16]}];
+  [[UIBarButtonItem appearanceWhenContainedInInstancesOfClasses:@[[UISearchBar class]]] setTitleTextAttributes:@{NSFontAttributeName: [UIFont fontWithName:@"Apercu-Medium" size:16]} forState:UIControlStateNormal];
   return YES;
 }
 

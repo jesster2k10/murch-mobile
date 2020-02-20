@@ -1,0 +1,49 @@
+import {navigate, push} from 'navigation/service'
+import {routes} from 'navigation/routes'
+
+const goToListing = (listing: any) => {
+  navigate(routes.main.listing, {
+    screen: routes.listing.detail,
+    params: {
+      listing,
+      listingId: listing.id || listing.__id,
+    },
+  })
+}
+
+const goToListingComments = (listing: any) => {
+  navigate(routes.main.listing, {
+    screen: routes.listing.comments,
+    params: {
+      listing,
+      listingId: listing.id,
+    },
+  })
+}
+
+const goToListingLikes = (listing: any) => {
+  navigate(routes.main.listing, {
+    screen: routes.listing.likes,
+    params: {
+      listing,
+      listingId: listing.id,
+    },
+  })
+}
+
+const pushToExplorePage = (category: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.explorePage,
+    params: {
+      category,
+      categoryId: category?.id,
+    },
+  })
+}
+
+export default {
+  goToListing,
+  goToListingComments,
+  goToListingLikes,
+  pushToExplorePage,
+}

@@ -1,10 +1,11 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import {graphql} from 'react-relay'
 import {Query, Fade} from 'components'
 import {ActivityIndicator} from 'react-native'
-import {useRoute} from '@react-navigation/native'
+import {useRoute, useNavigation} from '@react-navigation/native'
 import styled from 'styled-components/native'
 import User from '../components/User'
+import get from 'lodash/get'
 
 const USER_QUERY = graphql`
   query UserScreenQuery($userId: ID!) {
@@ -17,18 +18,25 @@ const USER_QUERY = graphql`
 `
 
 export const UserScreen = () => {
-  // @ts-ignore
-  const {params: {userId} = {userId: 'VXNlci01Nw=='}} = useRoute()
+  const {
+    // @ts-ignore
+    params: {userId, user},
+  } = useRoute()
+  const {setOptions} = useNavigation()
+
+  useEffect(() => {
+    setOptions({title: get(user, 'username')})
+  }, [user, setOptions])
   return (
     <Query query={USER_QUERY} variables={{userId}}>
-      {({error, props}) => {
+      {({error, props, retry}) => {
         const loading = !error && !props
         return (
           <>
             <LoadingContainer visible={loading} direction="cross">
               <ActivityIndicator />
             </LoadingContainer>
-            {!loading && props.user && <User user={props.user} />}
+            {!loading && props.user && <User user={props.user} retry={retry} />}
           </>
         )
       }}
