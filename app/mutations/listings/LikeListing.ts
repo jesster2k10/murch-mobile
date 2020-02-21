@@ -1,5 +1,5 @@
 import {graphql} from 'react-relay'
-import {mutate} from 'store/muations'
+import {mutate} from 'store/mutations'
 import {LikeListingMutationVariables} from 'generated/LikeListingMutation.graphql'
 import {useCallback} from 'react'
 

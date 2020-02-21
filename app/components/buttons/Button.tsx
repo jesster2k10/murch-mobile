@@ -51,9 +51,10 @@ const Button: React.FC<ButtonProps> = ({
       style={[touchableStyle, block ? {flex: 1} : {}]}>
       <View
         style={[
+          {backgroundColor: background, padding: size === 'small' ? 8 : 15},
           styles.container,
           extraStyles,
-          {backgroundColor: background, padding: size === 'small' ? 8 : 15},
+          style,
         ]}>
         {loading ? (
           <ActivityIndicator color={color} />

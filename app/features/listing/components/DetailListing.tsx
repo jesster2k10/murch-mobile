@@ -25,9 +25,15 @@ const DetailListing = ({listing, retry}: DetailListingProps) => {
   useEffect(() => {
     setOptions({title: truncate(listing.title, 35)})
   }, [listing, setOptions])
+  const scrollContentStyle = {
+    paddingBottom: 100,
+  }
   return (
     <>
-      <Scroll refreshControl={refreshControl}>
+      <Scroll
+        refreshControl={refreshControl}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={scrollContentStyle}>
         <ListingItemMedia
           listing={listing}
           activeIndex={activeMediaIndex}

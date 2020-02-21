@@ -4,7 +4,7 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type Currency = "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingItem_listing = {
     readonly id: string;
     readonly title: string;
@@ -36,6 +36,16 @@ export type ListingItem_listing = {
             readonly id: string;
             readonly username: string | null;
             readonly avatar: string | null;
+        } | null> | null;
+    } | null;
+    readonly comments: {
+        readonly nodes: ReadonlyArray<{
+            readonly id: string;
+            readonly content: string;
+            readonly user: {
+                readonly id: string;
+                readonly username: string | null;
+            };
         } | null> | null;
     } | null;
     readonly " $refType": "ListingItem_listing";
@@ -85,6 +95,19 @@ v2 = {
   "name": "username",
   "args": null,
   "storageKey": null
+},
+v3 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "user",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "User",
+  "plural": false,
+  "selections": [
+    (v0/*: any*/),
+    (v2/*: any*/)
+  ]
 };
 return {
   "kind": "Fragment",
@@ -189,19 +212,7 @@ return {
       "plural": true,
       "selections": (v1/*: any*/)
     },
-    {
-      "kind": "LinkedField",
-      "alias": null,
-      "name": "user",
-      "storageKey": null,
-      "args": null,
-      "concreteType": "User",
-      "plural": false,
-      "selections": [
-        (v0/*: any*/),
-        (v2/*: any*/)
-      ]
-    },
+    (v3/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
@@ -245,9 +256,46 @@ return {
           ]
         }
       ]
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "comments",
+      "storageKey": "comments(last:1)",
+      "args": [
+        {
+          "kind": "Literal",
+          "name": "last",
+          "value": 1
+        }
+      ],
+      "concreteType": "CommentConnection",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "LinkedField",
+          "alias": null,
+          "name": "nodes",
+          "storageKey": null,
+          "args": null,
+          "concreteType": "Comment",
+          "plural": true,
+          "selections": [
+            (v0/*: any*/),
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "content",
+              "args": null,
+              "storageKey": null
+            },
+            (v3/*: any*/)
+          ]
+        }
+      ]
     }
   ]
 };
 })();
-(node as any).hash = 'bf9653af686cd02bba7dc6dfe41d4a8d';
+(node as any).hash = '1a24cc83ce589e714ecbb6d8e4a530dd';
 export default node;

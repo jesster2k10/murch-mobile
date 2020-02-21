@@ -15,6 +15,7 @@ export const routes = {
     tabs: 'Tabs',
     user: 'User',
     listing: 'Listing',
+    chat: 'Chat',
   },
   listing: {
     detail: 'Listing/Detail',
@@ -24,5 +25,8 @@ export const routes = {
   },
   explore: {
     page: 'Explore/Page',
+  },
+  chat: {
+    inbox: 'Inbox',
   },
 }

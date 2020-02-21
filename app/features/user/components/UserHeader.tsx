@@ -105,7 +105,8 @@ const VacationNotice = styled.View`
   margin-left: -${({theme}) => theme.containerPadding}px;
   margin-right: -${({theme}) => theme.containerPadding}px;
   align-items: center;
-  padding-bottom: 10px;
+  padding-bottom: 5px;
+  width: ${({theme}) => theme.screenWidth}px;
 `
 
 const VacationMessage = styled(Small)`
@@ -113,7 +114,7 @@ const VacationMessage = styled(Small)`
 `
 
 const VacationAction = styled(Button)`
-  margin-bottom: -15px;
+  margin-bottom: 2px;
 `
 
 export default UserHeader

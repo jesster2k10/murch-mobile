@@ -1,0 +1,88 @@
+import React from 'react'
+import {TouchableOpacity} from 'react-native'
+import {Chat_chat} from 'generated/Chat_chat.graphql'
+import styled from 'styled-components/native'
+import {
+  NavigationButton,
+  Avatar,
+  AutoUpdatingDate,
+  Bold,
+  Caption,
+  IconButton,
+  ListingRow,
+} from 'components'
+import {rfs} from 'utils/rfs'
+import {UserActions} from 'navigation/actions'
+
+interface ChatHeaderProps {
+  chat?: Chat_chat
+}
+
+const ChatHeader = ({chat}: ChatHeaderProps) => {
+  const onPress = () => {
+    if (!chat || !chat.receiver) return
+    UserActions.goToUser(chat.receiver)
+  }
+  return (
+    <SafeArea>
+      <Container>
+        <NavigationButton type="back" />
+        <AvatarContainer onPress={onPress}>
+          <Avatar size="small" user={chat?.receiver} />
+          <TitleContainer>
+            <Username>
+              {chat?.receiver.name || chat?.receiver.username}
+            </Username>
+            <AutoUpdatingDate date={chat?.receiver.lastActive}>
+              {date => <LastActive>{`Active ${date.fromNow()}`}</LastActive>}
+            </AutoUpdatingDate>
+          </TitleContainer>
+        </AvatarContainer>
+        <Actions>
+          <IconButton type="feather" icon="alert-triangle" />
+        </Actions>
+      </Container>
+      {chat?.listing ? (
+        <ListingRow listing={chat?.listing} display="small" />
+      ) : null}
+    </SafeArea>
+  )
+}
+
+const SafeArea = styled.SafeAreaView`
+  background-color: white;
+`
+
+const Container = styled.View`
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: ${({theme}) => theme.containerPadding}px;
+  padding-right: ${({theme}) => theme.containerPadding}px;
+  flex-direction: row;
+  align-items: center;
+  ${({theme}) => theme.borderBottom};
+`
+
+const AvatarContainer = styled.TouchableOpacity`
+  flex: 1;
+  flex-direction: row;
+  margin-left: 10px;
+`
+
+const TitleContainer = styled.View`
+  margin-left: 10px;
+  margin-top: -5px;
+`
+
+const Username = styled(Bold)`
+  font-size: ${rfs(11)};
+  margin-bottom: 3px;
+  font-family: ${({theme}) => theme.fonts.medium};
+`
+
+const LastActive = styled(Caption)`
+  font-size: ${rfs(10)};
+`
+const Actions = styled.View``
+
+export default ChatHeader

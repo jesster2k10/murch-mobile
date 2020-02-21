@@ -12,7 +12,7 @@ export interface RowProps {
   extraContent?: React.ReactNode
   title: string | React.ReactNode
   caption?: string | null
-  message?: string | null
+  message?: string | React.ReactNode
   titleStyle?: any
   messageStyle?: any
   style?: any
@@ -49,11 +49,19 @@ const Row = ({
             <Title style={titleStyle}>{title}</Title>
             {caption && <Caption>{caption}</Caption>}
             {React.isValidElement(extraContent) && extraContent}
-            {message && (
-              <Message hasExtraContent={!!extraContent} style={messageStyle}>
-                {message}
-              </Message>
-            )}
+            {message ? (
+              <>
+                {React.isValidElement(message) ? (
+                  message
+                ) : (
+                  <Message
+                    hasExtraContent={!!extraContent}
+                    style={messageStyle}>
+                    {message}
+                  </Message>
+                )}
+              </>
+            ) : null}
           </View>
         </Details>
         {React.isValidElement(aside) && aside && <Aside>{aside}</Aside>}

@@ -2,7 +2,6 @@ import {
   RelayNetworkLayer,
   urlMiddleware,
   loggerMiddleware,
-  errorMiddleware,
   perfMiddleware,
   retryMiddleware,
   cacheMiddleware,
@@ -10,9 +9,7 @@ import {
   uploadMiddleware,
 } from 'react-relay-network-modern'
 
-const devMiddleware = __DEV__
-  ? [loggerMiddleware(), perfMiddleware(), errorMiddleware()]
-  : []
+const devMiddleware = __DEV__ ? [loggerMiddleware(), perfMiddleware()] : []
 
 const network = new RelayNetworkLayer(
   [

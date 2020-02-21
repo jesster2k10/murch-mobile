@@ -1,0 +1,4 @@
+type PendingChatMessage {
+  message: ChatMessage
+  status: String
+}

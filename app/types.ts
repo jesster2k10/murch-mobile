@@ -126,6 +126,68 @@ export type CategoryEdge = {
   node?: Maybe<Category>,
 };
 
+export type Chat = Node & {
+   __typename?: 'Chat',
+  createdAt?: Maybe<Scalars['Date']>,
+  id: Scalars['ID'],
+  lastMessage?: Maybe<ChatMessage>,
+  listing: Listing,
+  messages?: Maybe<ChatMessageConnection>,
+  publicId: Scalars['ID'],
+  receiver: User,
+  sender: User,
+  typing?: Maybe<Scalars['Boolean']>,
+  updatedAt?: Maybe<Scalars['Date']>,
+};
+
+
+export type ChatMessagesArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
+};
+
+export type ChatConnection = {
+   __typename?: 'ChatConnection',
+  edges?: Maybe<Array<Maybe<ChatEdge>>>,
+  nodes?: Maybe<Array<Maybe<Chat>>>,
+  pageInfo: PageInfo,
+};
+
+export type ChatEdge = {
+   __typename?: 'ChatEdge',
+  cursor: Scalars['String'],
+  node?: Maybe<Chat>,
+};
+
+export type ChatMessage = Node & {
+   __typename?: 'ChatMessage',
+  chat: Chat,
+  content: Scalars['String'],
+  createdAt?: Maybe<Scalars['Date']>,
+  id: Scalars['ID'],
+  publicId: Scalars['ID'],
+  read?: Maybe<Scalars['Boolean']>,
+  sender: User,
+  systemMessage: Scalars['Boolean'],
+  updatedAt?: Maybe<Scalars['Date']>,
+  uuid?: Maybe<Scalars['String']>,
+};
+
+export type ChatMessageConnection = {
+   __typename?: 'ChatMessageConnection',
+  edges?: Maybe<Array<Maybe<ChatMessageEdge>>>,
+  nodes?: Maybe<Array<Maybe<ChatMessage>>>,
+  pageInfo: PageInfo,
+};
+
+export type ChatMessageEdge = {
+   __typename?: 'ChatMessageEdge',
+  cursor: Scalars['String'],
+  node?: Maybe<ChatMessage>,
+};
+
 export type Comment = Node & {
    __typename?: 'Comment',
   commentable?: Maybe<CommentableConnection>,
@@ -485,6 +547,7 @@ export type User = Node & {
    __typename?: 'User',
   avatar?: Maybe<Scalars['String']>,
   bio?: Maybe<Scalars['String']>,
+  chats?: Maybe<ChatConnection>,
   createdAt?: Maybe<Scalars['Date']>,
   dateOfBirth?: Maybe<Scalars['String']>,
   email?: Maybe<Scalars['String']>,
@@ -498,6 +561,7 @@ export type User = Node & {
   id: Scalars['ID'],
   isFollower?: Maybe<Scalars['Boolean']>,
   isFollowing?: Maybe<Scalars['Boolean']>,
+  lastActive: Scalars['Date'],
   lastName?: Maybe<Scalars['String']>,
   listingBookmarks?: Maybe<ListingConnection>,
   listings?: Maybe<ListingConnection>,
@@ -515,6 +579,14 @@ export type User = Node & {
 
 export type UserAvatarArgs = {
   variant?: Maybe<AttachmentVariant>
+};
+
+
+export type UserChatsArgs = {
+  after?: Maybe<Scalars['String']>,
+  before?: Maybe<Scalars['String']>,
+  first?: Maybe<Scalars['Int']>,
+  last?: Maybe<Scalars['Int']>
 };
 
 

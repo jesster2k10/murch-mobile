@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 9af633a9c19284455b3a83ae755969e8 */
+/* @relayHash 535b1d83784d84bd83972fb898a81540 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -90,6 +90,16 @@ fragment ListingItem_listing on Listing {
       avatar
     }
   }
+  comments(last: 1) {
+    nodes {
+      id
+      content
+      user {
+        id
+        username
+      }
+    }
+  }
 }
 */
 
@@ -163,6 +173,19 @@ v5 = {
   "name": "username",
   "args": null,
   "storageKey": null
+},
+v6 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "user",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "User",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/),
+    (v5/*: any*/)
+  ]
 };
 return {
   "kind": "Request",
@@ -361,19 +384,7 @@ return {
                                 "plural": true,
                                 "selections": (v4/*: any*/)
                               },
-                              {
-                                "kind": "LinkedField",
-                                "alias": null,
-                                "name": "user",
-                                "storageKey": null,
-                                "args": null,
-                                "concreteType": "User",
-                                "plural": false,
-                                "selections": [
-                                  (v2/*: any*/),
-                                  (v5/*: any*/)
-                                ]
-                              },
+                              (v6/*: any*/),
                               {
                                 "kind": "ScalarField",
                                 "alias": null,
@@ -414,6 +425,43 @@ return {
                                         "args": null,
                                         "storageKey": null
                                       }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "LinkedField",
+                                "alias": null,
+                                "name": "comments",
+                                "storageKey": "comments(last:1)",
+                                "args": [
+                                  {
+                                    "kind": "Literal",
+                                    "name": "last",
+                                    "value": 1
+                                  }
+                                ],
+                                "concreteType": "CommentConnection",
+                                "plural": false,
+                                "selections": [
+                                  {
+                                    "kind": "LinkedField",
+                                    "alias": null,
+                                    "name": "nodes",
+                                    "storageKey": null,
+                                    "args": null,
+                                    "concreteType": "Comment",
+                                    "plural": true,
+                                    "selections": [
+                                      (v2/*: any*/),
+                                      {
+                                        "kind": "ScalarField",
+                                        "alias": null,
+                                        "name": "content",
+                                        "args": null,
+                                        "storageKey": null
+                                      },
+                                      (v6/*: any*/)
                                     ]
                                   }
                                 ]
@@ -479,7 +527,7 @@ return {
     "operationKind": "query",
     "name": "FeedListPaginationQuery",
     "id": null,
-    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n}\n",
+    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n  comments(last: 1) {\n    nodes {\n      id\n      content\n      user {\n        id\n        username\n      }\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

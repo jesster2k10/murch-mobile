@@ -3,11 +3,13 @@ import {createFragmentContainer, graphql} from 'react-relay'
 import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import {Pagination} from 'components/lists'
 import {LikeListingMutation, BookmarkListingMutation} from 'mutations'
+import ListingItemComments from './ListingItemComments'
 import ListingItemTopBar from './ListingItemTopBar'
 import ListingItemMedia from './ListingItemMedia'
 import ListingItemActions from './ListingItemActions'
 import ListingItemDescription from './ListingItemDescription'
 import ListingItemLikes from './ListingItemLikes'
+import isEmpty from 'lodash/isEmpty'
 
 interface ListingItemProps {
   listing: ListingItem_listing
@@ -43,6 +45,9 @@ const ListingItem = memo(({listing}: ListingItemProps) => {
       </ListingItemActions>
       <ListingItemLikes listing={listing} />
       <ListingItemDescription listing={listing} />
+      {!isEmpty(listing.comments?.nodes) && (
+        <ListingItemComments listing={listing} />
+      )}
     </>
   )
 })
@@ -80,6 +85,16 @@ export default createFragmentContainer(ListingItem, {
           id
           username
           avatar
+        }
+      }
+      comments(last: 1) {
+        nodes {
+          id
+          content
+          user {
+            id
+            username
+          }
         }
       }
     }

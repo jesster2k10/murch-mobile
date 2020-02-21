@@ -37,7 +37,7 @@ const UserListItem = ({user, action}: UserListItem) => {
       style={styles.container}
       messageStyle={styles.message}
       aside={aside}
-      onPress={() => UserActions.goToUser(user)}
+      onPress={() => UserActions.pushToUser(user)}
     />
   )
 }

@@ -3,6 +3,7 @@ import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
 import {Pagination, IconButton, BookmarkButton, HStack} from 'components'
 import styled from 'styled-components/native'
 import {LikeButton} from 'components/buttons/LikeButton'
+import {ListingActions} from 'navigation/actions'
 
 interface DetailListingActionsProps {
   listing: DetailListing_listing
@@ -22,7 +23,12 @@ const DetailListingActions = ({
       <Actions>
         <HStack>
           <LikeButton liked={listing.liked} onLike={onLike} />
-          <Action icon="message-circle" type="feather" size={30} />
+          <Action
+            icon="message-circle"
+            type="feather"
+            size={30}
+            onPress={() => ListingActions.goToListingComments(listing)}
+          />
           <Action icon="mail" type="feather" size={30} />
         </HStack>
         <PaginationContainer>

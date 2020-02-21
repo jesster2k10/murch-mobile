@@ -11,6 +11,16 @@ const goToListing = (listing: any) => {
   })
 }
 
+const pushToListing = (listing: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.detail,
+    params: {
+      listing,
+      listingId: listing.id || listing.__id,
+    },
+  })
+}
+
 const goToListingComments = (listing: any) => {
   navigate(routes.main.listing, {
     screen: routes.listing.comments,
@@ -46,4 +56,5 @@ export default {
   goToListingComments,
   goToListingLikes,
   pushToExplorePage,
+  pushToListing,
 }

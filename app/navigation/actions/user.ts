@@ -1,8 +1,18 @@
-import {navigate} from 'navigation/service'
+import {navigate, push} from 'navigation/service'
 import {routes} from 'navigation/routes'
 
 const goToUser = (user: any) => {
   navigate(routes.main.user, {
+    screen: routes.user.page,
+    params: {
+      user,
+      userId: user.id,
+    },
+  })
+}
+
+const pushToUser = (user: any) => {
+  push(routes.main.user, {
     screen: routes.user.page,
     params: {
       user,
@@ -21,4 +31,4 @@ const goToFollowing = (user: any) => {
   })
 }
 
-export default {goToUser, goToFollowing}
+export default {goToUser, goToFollowing, pushToUser}

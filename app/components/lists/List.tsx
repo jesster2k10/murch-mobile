@@ -83,6 +83,7 @@ export function List<T>({
   animated = false,
   showRefreshControl = true,
   type = 'list',
+  keyExtractor = (item: any, index: number) => get(item, 'id', String(index)),
   ...props
 }: ListProps<T>) {
   const [refreshing, setRefreshing] = useState(false)
@@ -205,6 +206,7 @@ export function List<T>({
       onEndReachedThreshold={0.5}
       ListFooterComponent={renderFooter}
       renderRow={renderRow}
+      keyExtractor={keyExtractor}
       maintainVisibleContentPosition={{
         minIndexForVisible: 1,
       }}

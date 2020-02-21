@@ -1,45 +1,24 @@
-import React from 'react'
-import {View, ViewProps, StyleSheet} from 'react-native'
+import styled from 'styled-components/native'
 
-type StackProps = ViewProps & {
+interface StackProps {
   justify?:
-    | 'space-between'
-    | 'center'
-    | 'space-around'
-    | 'space-evenly'
     | 'flex-start'
     | 'flex-end'
+    | 'center'
+    | 'space-around'
+    | 'space-between'
+    | 'space-evenly'
+  align?: 'flex-start' | 'flex-end' | 'center'
 }
 
-export const HStack = (props: StackProps) => (
-  <View
-    {...props}
-    style={[styles.hStack, props.style, {justifyContent: props.justify}]}
-  />
-)
+export const HStack = styled.View<StackProps>`
+  flex-direction: row;
+  justify-content: ${({justify = 'flex-start'}) => justify};
+  align-items: ${({align = 'flex-start'}) => align};
+`
 
-export const VStack = (props: StackProps) => (
-  <View
-    {...props}
-    style={[styles.vStack, props.style, {justifyContent: props.justify}]}
-  />
-)
-
-const styles = StyleSheet.create({
-  hStack: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-  },
-  vStack: {
-    flexDirection: 'column',
-    justifyContent: 'flex-start',
-  },
-})
-
-HStack.defaultProps = {
-  justify: 'flex-start',
-}
-
-VStack.defaultProps = {
-  justify: 'flex-start',
-}
+export const VStack = styled.View<StackProps>`
+  flex-direction: column;
+  justify-content: ${({justify = 'flex-start'}) => justify};
+  align-items: ${({align = 'flex-start'}) => align};
+`

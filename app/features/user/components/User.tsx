@@ -33,7 +33,7 @@ const User = ({user, retry}: UserProps) => {
       <ListingGrid
         ListHeaderComponent={<UserHeader user={user} />}
         listings={listings}
-        onPress={ListingActions.goToListing}
+        onPress={ListingActions.pushToListing}
         emptyStateMessage={emptyStateMessage}
         emptyStateTitle="Nothing for sale"
         retry={retry}

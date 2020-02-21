@@ -4,8 +4,8 @@ import {Query, Fade} from 'components'
 import {ActivityIndicator} from 'react-native'
 import {useRoute, useNavigation} from '@react-navigation/native'
 import styled from 'styled-components/native'
-import User from '../components/User'
 import get from 'lodash/get'
+import User from '../components/User'
 
 const USER_QUERY = graphql`
   query UserScreenQuery($userId: ID!) {
@@ -36,7 +36,9 @@ export const UserScreen = () => {
             <LoadingContainer visible={loading} direction="cross">
               <ActivityIndicator />
             </LoadingContainer>
-            {!loading && props.user && <User user={props.user} retry={retry} />}
+            {!loading && props && props.user && (
+              <User user={props.user} retry={retry} />
+            )}
           </>
         )
       }}
