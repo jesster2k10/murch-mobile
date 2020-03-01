@@ -3,6 +3,7 @@ import {graphql} from 'react-relay'
 import {useRoute, useNavigation} from '@react-navigation/native'
 import {Query, Container, NavigationButtons, NavigationButton} from 'components'
 import Chat from '../components/Chat'
+import {ReadChatMessagesMutation} from 'mutations'
 
 const CHAT_QUERY = graphql`
   query ChatScreenQuery($chatId: ID!) {
@@ -10,6 +11,10 @@ const CHAT_QUERY = graphql`
       ... on Chat {
         ...Chat_chat
       }
+    }
+
+    viewer {
+      ...Chat_viewer
     }
   }
 `
@@ -33,6 +38,12 @@ const ChatScreen = () => {
     })
   }, [chat])
 
+  useEffect(() => {
+    ReadChatMessagesMutation.commit({
+      chatId,
+    }).catch(() => {})
+  }, [])
+
   return (
     <Container>
       <Query query={CHAT_QUERY} variables={{chatId}}>
@@ -42,6 +53,7 @@ const ChatScreen = () => {
             error={error}
             retry={retry}
             loading={!props && !error}
+            viewer={props && props.viewer}
           />
         )}
       </Query>

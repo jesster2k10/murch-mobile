@@ -4,6 +4,7 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type Chat_chat = {
+    readonly id: string;
     readonly receiver: {
         readonly id: string;
         readonly avatar: string | null;
@@ -23,7 +24,7 @@ export type Chat_chat = {
                     readonly _id: string;
                     readonly username: string | null;
                     readonly avatar: string | null;
-                };
+                } | null;
                 readonly system: boolean;
                 readonly createdAt: unknown | null;
             } | null;
@@ -43,7 +44,21 @@ const node: ReaderFragment = (function(){
 var v0 = {
   "kind": "ScalarField",
   "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v1 = {
+  "kind": "ScalarField",
+  "alias": null,
   "name": "avatar",
+  "args": null,
+  "storageKey": null
+},
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "username",
   "args": null,
   "storageKey": null
 };
@@ -51,9 +66,34 @@ return {
   "kind": "Fragment",
   "name": "Chat_chat",
   "type": "Chat",
-  "metadata": null,
-  "argumentDefinitions": [],
+  "metadata": {
+    "connection": [
+      {
+        "count": "count",
+        "cursor": "cursor",
+        "direction": "forward",
+        "path": [
+          "messages"
+        ]
+      }
+    ]
+  },
+  "argumentDefinitions": [
+    {
+      "kind": "LocalArgument",
+      "name": "count",
+      "type": "Int",
+      "defaultValue": 10
+    },
+    {
+      "kind": "LocalArgument",
+      "name": "cursor",
+      "type": "String",
+      "defaultValue": null
+    }
+  ],
   "selections": [
+    (v0/*: any*/),
     {
       "kind": "LinkedField",
       "alias": null,
@@ -63,21 +103,9 @@ return {
       "concreteType": "User",
       "plural": false,
       "selections": [
-        {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "id",
-          "args": null,
-          "storageKey": null
-        },
         (v0/*: any*/),
-        {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "username",
-          "args": null,
-          "storageKey": null
-        },
+        (v1/*: any*/),
+        (v2/*: any*/),
         {
           "kind": "ScalarField",
           "alias": null,
@@ -112,8 +140,8 @@ return {
     },
     {
       "kind": "LinkedField",
-      "alias": null,
-      "name": "messages",
+      "alias": "messages",
+      "name": "__Chat_messages_connection",
       "storageKey": null,
       "args": null,
       "concreteType": "ChatMessageConnection",
@@ -167,14 +195,8 @@ return {
                       "args": null,
                       "storageKey": null
                     },
-                    {
-                      "kind": "ScalarField",
-                      "alias": "username",
-                      "name": "name",
-                      "args": null,
-                      "storageKey": null
-                    },
-                    (v0/*: any*/)
+                    (v2/*: any*/),
+                    (v1/*: any*/)
                   ]
                 },
                 {
@@ -190,8 +212,47 @@ return {
                   "name": "createdAt",
                   "args": null,
                   "storageKey": null
+                },
+                {
+                  "kind": "ScalarField",
+                  "alias": null,
+                  "name": "__typename",
+                  "args": null,
+                  "storageKey": null
                 }
               ]
+            },
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "cursor",
+              "args": null,
+              "storageKey": null
+            }
+          ]
+        },
+        {
+          "kind": "LinkedField",
+          "alias": null,
+          "name": "pageInfo",
+          "storageKey": null,
+          "args": null,
+          "concreteType": "PageInfo",
+          "plural": false,
+          "selections": [
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "endCursor",
+              "args": null,
+              "storageKey": null
+            },
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "hasNextPage",
+              "args": null,
+              "storageKey": null
             }
           ]
         }
@@ -200,5 +261,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '3d33e0ef934955a4cd92235553d5a19a';
+(node as any).hash = '04b64400704c1e4433f53d83bf880f15';
 export default node;

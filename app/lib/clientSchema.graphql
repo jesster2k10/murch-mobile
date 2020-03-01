@@ -1,4 +1,15 @@
+enum PendingMessageStatus {
+  PENDING
+  FAILURE
+  SENT
+}
+
 type PendingChatMessage {
-  message: ChatMessage
-  status: String
+  messageId: String!
+  status: PendingMessageStatus!
+  error: String
+}
+
+extend type Query {
+  pendingMessages: [PendingChatMessage]
 }

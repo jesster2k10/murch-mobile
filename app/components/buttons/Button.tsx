@@ -1,7 +1,6 @@
 import React from 'react'
 import {
   TouchableOpacity,
-  GestureResponderEvent,
   StyleProp,
   ViewStyle,
   TextStyle,
@@ -20,7 +19,7 @@ type ButtonSize = 'small' | 'default'
 export interface ButtonProps {
   theme?: ButtonTheme
   disabled?: boolean
-  onPress?: (event: GestureResponderEvent) => void
+  onPress?: (event: any) => void
   style?: StyleProp<ViewStyle>
   touchableStyle?: StyleProp<ViewStyle>
   titleStyle?: StyleProp<TextStyle>

@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import colors from 'theme/colors'
 import {useNavigation} from '@react-navigation/native'
+import {routes} from 'navigation/routes'
 import {rfs} from 'utils/rfs'
 import {fontFamilies} from 'theme'
 import {IconButton} from './IconButton'
@@ -72,9 +73,12 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
       case 'back':
         return navigation.goBack()
       case 'cart':
-        return navigation.navigate('cart')
+        return navigation.navigate(routes.main.cart)
       case 'close':
         return navigation.goBack()
+      case 'drawer':
+        // @ts-ignore
+        return navigation.openDrawer()
       default:
         return onPress ? onPress() : null
     }

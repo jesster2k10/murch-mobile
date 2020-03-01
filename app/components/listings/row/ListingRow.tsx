@@ -11,30 +11,48 @@ import FastImage from 'react-native-fast-image'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
 import {ListingActions} from 'navigation/actions'
+import {ListingRow_lineItem} from 'generated/ListingRow_lineItem.graphql'
+import isEmpty from 'lodash/isEmpty'
 
 interface ListingRowProps {
   listing?: ListingRow_listing
+  lineItem?: ListingRow_lineItem
   display?: 'regular' | 'small'
 }
 
-const ListingRow = ({listing, display = 'regular'}: ListingRowProps) => {
-  if (!listing) return null
-  const {thumbnails = [], soldOut, inventory} = listing
-  const [image] = thumbnails
-  const lowInventory = !soldOut && inventory < 3
+const ListingRow = ({
+  listing,
+  lineItem,
+  display = 'regular',
+}: ListingRowProps) => {
+  const isLineItem = !isEmpty(lineItem) && isEmpty(listing)
+  const variant = lineItem?.variant
+  const title = listing?.title || variant?.title
+  const price = listing?.price || variant?.price
+  const currency = listing?.currency || variant?.listing.currency
+  const compareAtPrice = listing?.compareAtPrice || variant?.compareAtPrice
+  const [thumbnail] = listing?.thumbnails || variant?.listing.thumbnails || []
+  const onPress = () => ListingActions.goToListing(listing || variant?.listing)
 
   return (
-    <TouchableOpacity onPress={() => ListingActions.goToListing(listing)}>
+    <TouchableOpacity onPress={onPress}>
       <Container>
-        <Thumbnail itemDisplay={display} source={{uri: image?.url}} />
+        <Thumbnail itemDisplay={display} source={{uri: thumbnail?.url}} />
         <Details>
           <VStack>
-            <Title>{listing.title}</Title>
+            <Title>{title}</Title>
           </VStack>
           <PriceContainer>
-            <Price>{formatMoney(listing.price, listing.currency)}</Price>
-            {listing.compareAtPrice ? (
-              <CompareAtPrice>{listing.compareAtPrice}</CompareAtPrice>
+            {isLineItem ? (
+              <>
+                <Price>{formatMoney(price, currency)}</Price>
+                <Quantity>(x{lineItem?.quantity})</Quantity>
+              </>
+            ) : (
+              <Price>{formatMoney(price, currency)}</Price>
+            )}
+            {compareAtPrice ? (
+              <CompareAtPrice>{compareAtPrice}</CompareAtPrice>
             ) : null}
           </PriceContainer>
         </Details>
@@ -71,6 +89,10 @@ const Price = styled(Small)`
   font-size: ${rfs(11)};
 `
 
+const Quantity = styled(Price)`
+  margin-left: 5px;
+`
+
 const CompareAtPrice = styled(Price)`
   font-size: ${rfs(10)};
 `
@@ -102,6 +124,27 @@ export default createFragmentContainer(ListingRow, {
       inventory
       soldOut
       currency
+    }
+  `,
+  lineItem: graphql`
+    fragment ListingRow_lineItem on LineItem {
+      id
+      quantity
+      variant {
+        id
+        title
+        price
+        compareAtPrice
+        listing {
+          id
+          thumbnails: media(variant: small) {
+            url
+          }
+          currency
+          inventory
+          soldOut
+        }
+      }
     }
   `,
 })

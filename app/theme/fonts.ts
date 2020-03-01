@@ -75,6 +75,10 @@ export const fonts = {
     ...baseBodyStyle,
     fontSize: fontSizes.small,
   },
+  input: {
+    ...baseBodyStyle,
+    fontSize: rfs(11),
+  },
   largeTitle: {
     ...baseTitleStyle,
     fontSize: fontSizes.largeTitle,

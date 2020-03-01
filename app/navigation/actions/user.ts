@@ -6,7 +6,7 @@ const goToUser = (user: any) => {
     screen: routes.user.page,
     params: {
       user,
-      userId: user.id,
+      userId: user.id || user?._id || user.__id,
     },
   })
 }
@@ -16,7 +16,7 @@ const pushToUser = (user: any) => {
     screen: routes.user.page,
     params: {
       user,
-      userId: user.id,
+      userId: user.id || user?._id || user.__id,
     },
   })
 }
@@ -26,7 +26,7 @@ const goToFollowing = (user: any) => {
     screen: routes.user.following,
     params: {
       user,
-      userId: user.id,
+      userId: user.id || user?._id || user.__id,
     },
   })
 }

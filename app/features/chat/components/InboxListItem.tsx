@@ -14,6 +14,7 @@ import styled, {css} from 'styled-components/native'
 import FastImage from 'react-native-fast-image'
 import {rfs} from 'utils/rfs'
 import {ChatActions} from 'navigation/actions'
+import {truncate} from 'utils/strings'
 
 interface InboxListItemProps {
   chat: InboxListItem_chat
@@ -34,10 +35,9 @@ const InboxListItem = ({chat}: InboxListItemProps) => {
           <HStack align="center">
             {chat.lastMessage ? (
               <Preview unread={!chat.lastMessage.read}>
-                {chat.lastMessage.content}
+                {truncate(chat.lastMessage.content, 550)}
               </Preview>
             ) : null}
-            <UnreadDot />
           </HStack>
           <AutoUpdatingDate date={chat.lastActive}>
             {date => <LastActive>{date.fromNow()}</LastActive>}
@@ -77,8 +77,9 @@ const Preview = styled(Small)<{unread?: boolean}>`
   ${({unread, theme}) =>
     unread &&
     css`
-      font-family: ${theme.fonts.medium};
+      font-family: ${theme.fonts.regular};
     `}
+  max-width: 90%;
 `
 
 const LastActive = styled(Caption)`

@@ -31,7 +31,7 @@ const UserHeader = ({user}: UserHeaderProps) => {
             {user.shop.vacationMessage && (
               <VacationMessage>"{user.shop.vacationMessage}"</VacationMessage>
             )}
-            <VacationAction size="small" theme="danger">
+            <VacationAction size="small" theme="error">
               Learn more
             </VacationAction>
           </VacationNotice>

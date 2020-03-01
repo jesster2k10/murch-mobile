@@ -11,6 +11,7 @@ const MessageTextComponent = (props: MessageTextProps<IMessage>) => {
   const rightStyle = {
     ...fonts.small,
     fontSize: rfs(12),
+    color: 'white',
   }
   return (
     <MessageText

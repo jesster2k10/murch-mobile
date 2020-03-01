@@ -1,5 +1,6 @@
 platform :ios, '9.0'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+use_frameworks!
 
 target 'Murch' do
   # Pods for Murch
@@ -35,6 +36,9 @@ target 'Murch' do
   pod 'glog', :podspec => '../node_modules/react-native/third-party-podspecs/glog.podspec'
   pod 'Folly', :podspec => '../node_modules/react-native/third-party-podspecs/Folly.podspec'
 
+  # Native Modules
+  pod 'SVProgressHUD'
+  
   target 'MurchTests' do
     inherit! :search_paths
     # Pods for testing

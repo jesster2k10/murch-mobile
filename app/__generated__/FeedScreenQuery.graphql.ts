@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 0a070fb29c7f06a9a45746a879067161 */
+/* @relayHash 394dce088e7ab94f24b0e754a6edc852 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -75,6 +75,7 @@ fragment ListingItem_listing on Listing {
   user {
     id
     username
+    avatar
   }
   likesCount
   likes(first: 2) {
@@ -82,16 +83,6 @@ fragment ListingItem_listing on Listing {
       id
       username
       avatar
-    }
-  }
-  comments(last: 1) {
-    nodes {
-      id
-      content
-      user {
-        id
-        username
-      }
     }
   }
 }
@@ -142,26 +133,23 @@ v3 = [
     "storageKey": null
   }
 ],
-v4 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "username",
-  "args": null,
-  "storageKey": null
-},
-v5 = {
-  "kind": "LinkedField",
-  "alias": null,
-  "name": "user",
-  "storageKey": null,
-  "args": null,
-  "concreteType": "User",
-  "plural": false,
-  "selections": [
-    (v1/*: any*/),
-    (v4/*: any*/)
-  ]
-};
+v4 = [
+  (v1/*: any*/),
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "username",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "avatar",
+    "args": null,
+    "storageKey": null
+  }
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -348,7 +336,16 @@ return {
                                 "plural": true,
                                 "selections": (v3/*: any*/)
                               },
-                              (v5/*: any*/),
+                              {
+                                "kind": "LinkedField",
+                                "alias": null,
+                                "name": "user",
+                                "storageKey": null,
+                                "args": null,
+                                "concreteType": "User",
+                                "plural": false,
+                                "selections": (v4/*: any*/)
+                              },
                               {
                                 "kind": "ScalarField",
                                 "alias": null,
@@ -379,54 +376,7 @@ return {
                                     "args": null,
                                     "concreteType": "User",
                                     "plural": true,
-                                    "selections": [
-                                      (v1/*: any*/),
-                                      (v4/*: any*/),
-                                      {
-                                        "kind": "ScalarField",
-                                        "alias": null,
-                                        "name": "avatar",
-                                        "args": null,
-                                        "storageKey": null
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "kind": "LinkedField",
-                                "alias": null,
-                                "name": "comments",
-                                "storageKey": "comments(last:1)",
-                                "args": [
-                                  {
-                                    "kind": "Literal",
-                                    "name": "last",
-                                    "value": 1
-                                  }
-                                ],
-                                "concreteType": "CommentConnection",
-                                "plural": false,
-                                "selections": [
-                                  {
-                                    "kind": "LinkedField",
-                                    "alias": null,
-                                    "name": "nodes",
-                                    "storageKey": null,
-                                    "args": null,
-                                    "concreteType": "Comment",
-                                    "plural": true,
-                                    "selections": [
-                                      (v1/*: any*/),
-                                      {
-                                        "kind": "ScalarField",
-                                        "alias": null,
-                                        "name": "content",
-                                        "args": null,
-                                        "storageKey": null
-                                      },
-                                      (v5/*: any*/)
-                                    ]
+                                    "selections": (v4/*: any*/)
                                   }
                                 ]
                               }
@@ -491,7 +441,7 @@ return {
     "operationKind": "query",
     "name": "FeedScreenQuery",
     "id": null,
-    "text": "query FeedScreenQuery {\n  viewer {\n    ...FeedList_viewer\n    id\n  }\n}\n\nfragment FeedList_viewer on User {\n  feed(first: 10) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n  comments(last: 1) {\n    nodes {\n      id\n      content\n      user {\n        id\n        username\n      }\n    }\n  }\n}\n",
+    "text": "query FeedScreenQuery {\n  viewer {\n    ...FeedList_viewer\n    id\n  }\n}\n\nfragment FeedList_viewer on User {\n  feed(first: 10) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n    avatar\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

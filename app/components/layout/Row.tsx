@@ -88,6 +88,7 @@ const Details = styled.View`
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
+  margin-right: 10px;
 `
 
 const Message = styled<any>(Body)`

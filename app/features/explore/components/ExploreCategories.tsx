@@ -5,16 +5,16 @@ import {TagCollection} from 'components'
 import {ExploreActions} from 'navigation/actions'
 
 interface ExploreCategoriesProps {
-  categories: ExploreCategories_categories
+  categories?: ExploreCategories_categories
 }
 
-const ExploreCategories = ({categories: {nodes}}: ExploreCategoriesProps) => {
+const ExploreCategories = ({categories}: ExploreCategoriesProps) => {
   const styles = {
     list: {paddingHorizontal: 8},
   }
   return (
     <TagCollection
-      tags={nodes}
+      tags={categories?.nodes}
       titleExtractor={category => category.name}
       keyExtractor={category => category.id}
       theme="monochrome"

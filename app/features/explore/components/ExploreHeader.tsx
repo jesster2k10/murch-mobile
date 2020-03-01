@@ -10,7 +10,7 @@ import ExploreCategories from './ExploreCategories'
 
 const CATEGORIES_QUERY = graphql`
   query ExploreHeaderCategoriesQuery {
-    categories(first: 100) {
+    categories(first: 100, parentCategoriesOnly: true) {
       ...ExploreCategories_categories
     }
   }

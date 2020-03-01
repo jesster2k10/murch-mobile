@@ -1,4 +1,7 @@
 export const routes = {
+  auth: {
+    login: 'Login',
+  },
   tabs: {
     home: 'Home',
     inbox: 'Inbox',
@@ -16,6 +19,15 @@ export const routes = {
     user: 'User',
     listing: 'Listing',
     chat: 'Chat',
+    cart: 'Cart',
+    drawer: 'Drawer',
+    preferences: 'Preferences',
+    webView: 'WebView',
+    auth: 'Auth',
+    editProfile: 'Edit Profile',
+    bookmarks: 'Bookmarks',
+    sell: 'Sell',
+    categories: 'Categories',
   },
   listing: {
     detail: 'Listing/Detail',
@@ -29,4 +41,11 @@ export const routes = {
   chat: {
     inbox: 'Inbox',
   },
+  me: {
+    page: 'Me',
+  },
+  preferences: {},
+  address: {},
+  shippingPolicies: {},
+  sell: 'Sell',
 }

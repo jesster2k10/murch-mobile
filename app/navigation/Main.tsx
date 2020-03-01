@@ -1,0 +1,78 @@
+import React from 'react'
+import {createStackNavigator} from '@react-navigation/stack'
+import {ChatScreen} from 'features/chat'
+import {CartScreen} from 'features/cart'
+import {EditProfileScreen} from 'features/user'
+import {BookmarksScreen} from 'features/bookmarks'
+import {CategoriesScreen} from 'features/category'
+import {headerStyle, headerTitleStyle} from 'theme'
+import {UserNavigator} from './navigators/UserNavigator'
+import {ListingNavigator} from './navigators/ListingNavigator'
+import {routes} from './routes'
+import {DrawerNavigator} from './navigators/DrawerNavigator'
+import {AuthNavigator} from './navigators/AuthNavigator'
+import {PreferencesScreen, WebViewScreen} from '../screens'
+
+const Stack = createStackNavigator()
+
+const MainNavigator = () => {
+  const nullHeader = {header: () => null}
+  return (
+    <Stack.Navigator
+      screenOptions={{headerStyle, headerTitleStyle}}
+      initialRouteName={routes.main.drawer}>
+      <Stack.Screen
+        name={routes.main.auth}
+        component={AuthNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
+        name={routes.main.drawer}
+        component={DrawerNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
+        name={routes.main.listing}
+        component={ListingNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
+        name={routes.main.user}
+        component={UserNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
+        name={routes.main.chat}
+        component={ChatScreen}
+        options={{}}
+      />
+      <Stack.Screen
+        name={routes.main.cart}
+        component={CartScreen}
+        options={{}}
+      />
+      <Stack.Screen
+        name={routes.main.preferences}
+        component={PreferencesScreen}
+        options={{}}
+      />
+      <Stack.Screen
+        name={routes.main.webView}
+        component={WebViewScreen}
+        options={{}}
+      />
+      <Stack.Screen
+        name={routes.main.editProfile}
+        component={EditProfileScreen}
+        options={{title: 'Edit Profile'}}
+      />
+      <Stack.Screen name={routes.main.bookmarks} component={BookmarksScreen} />
+      <Stack.Screen
+        name={routes.main.categories}
+        component={CategoriesScreen}
+      />
+    </Stack.Navigator>
+  )
+}
+
+export default MainNavigator

@@ -2,10 +2,6 @@ import currencyjs from 'currency.js'
 import get from 'lodash/get'
 import {currencies} from '../lib/currencies'
 
-interface Currency {
-  code: string
-}
-
 export function currencySymbol(currency?: Currency) {
   const code = get(currency, 'code', 'USD')
   // @ts-ignore
@@ -13,11 +9,13 @@ export function currencySymbol(currency?: Currency) {
   return symbol
 }
 
+const DEFAULT_CURRENCY = 'USD'
+
 export function formatMoney(
-  cents: number | string,
-  currency: string | Currency = 'USD',
+  cents: number | string | null | undefined = 0,
+  currency?: string,
 ) {
-  const code = typeof currency === 'string' ? currency : currency.code
+  const code = currency || DEFAULT_CURRENCY
   const amount = Number(cents)
 
   // @ts-ignore

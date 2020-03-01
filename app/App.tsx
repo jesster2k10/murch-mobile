@@ -6,13 +6,16 @@ import {lightTheme} from 'theme/application'
 import {ThemeProvider} from 'styled-components'
 import {ZoomImageProvider} from 'components/zoom'
 import {navigationRef} from 'navigation/service'
+import {WhisperProvider} from './components'
 
 const App = () => {
   return (
     <ThemeProvider theme={lightTheme}>
       <ZoomImageProvider>
         <NavigationContainer ref={navigationRef}>
-          <RootNavigator />
+          <WhisperProvider>
+            <RootNavigator />
+          </WhisperProvider>
         </NavigationContainer>
       </ZoomImageProvider>
     </ThemeProvider>

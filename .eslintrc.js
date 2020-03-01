@@ -43,6 +43,7 @@ module.exports = {
           'networking',
           'mutations',
           'generated',
+          'subscriptions',
         ],
       },
     ],

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash e2efa15702cce1e7460e2f2f5c045ffc */
+/* @relayHash 7df844965781daf03c12a1c1d4a2f36e */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -10,6 +10,9 @@ export type ChatScreenQueryVariables = {
 export type ChatScreenQueryResponse = {
     readonly node: {
         readonly " $fragmentRefs": FragmentRefs<"Chat_chat">;
+    } | null;
+    readonly viewer: {
+        readonly " $fragmentRefs": FragmentRefs<"Chat_viewer">;
     } | null;
 };
 export type ChatScreenQuery = {
@@ -30,9 +33,14 @@ query ChatScreenQuery(
     }
     id
   }
+  viewer {
+    ...Chat_viewer
+    id
+  }
 }
 
 fragment Chat_chat on Chat {
+  id
   receiver {
     id
     avatar
@@ -44,23 +52,35 @@ fragment Chat_chat on Chat {
     ...ListingRow_listing
     id
   }
-  messages {
+  messages(first: 10) {
     edges {
       node {
         _id: uuid
         text: content
         user: sender {
           _id: id
-          username: name
+          username
           avatar
           id
         }
         system: systemMessage
         createdAt
         id
+        __typename
       }
+      cursor
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
     }
   }
+}
+
+fragment Chat_viewer on User {
+  _id: id
+  username
+  avatar
 }
 
 fragment ListingRow_listing on Listing {
@@ -96,17 +116,50 @@ v1 = [
 v2 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "id",
+  "name": "__typename",
   "args": null,
   "storageKey": null
 },
 v3 = {
   "kind": "ScalarField",
   "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
   "name": "avatar",
   "args": null,
   "storageKey": null
-};
+},
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "username",
+  "args": null,
+  "storageKey": null
+},
+v6 = [
+  {
+    "kind": "Literal",
+    "name": "first",
+    "value": 10
+  }
+],
+v7 = [
+  {
+    "kind": "ScalarField",
+    "alias": "_id",
+    "name": "id",
+    "args": null,
+    "storageKey": null
+  },
+  (v5/*: any*/),
+  (v4/*: any*/),
+  (v3/*: any*/)
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -137,6 +190,22 @@ return {
             ]
           }
         ]
+      },
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "viewer",
+        "storageKey": null,
+        "args": null,
+        "concreteType": "User",
+        "plural": false,
+        "selections": [
+          {
+            "kind": "FragmentSpread",
+            "name": "Chat_viewer",
+            "args": null
+          }
+        ]
       }
     ]
   },
@@ -154,14 +223,8 @@ return {
         "concreteType": null,
         "plural": false,
         "selections": [
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "__typename",
-            "args": null,
-            "storageKey": null
-          },
           (v2/*: any*/),
+          (v3/*: any*/),
           {
             "kind": "InlineFragment",
             "type": "Chat",
@@ -175,15 +238,9 @@ return {
                 "concreteType": "User",
                 "plural": false,
                 "selections": [
-                  (v2/*: any*/),
                   (v3/*: any*/),
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "username",
-                    "args": null,
-                    "storageKey": null
-                  },
+                  (v4/*: any*/),
+                  (v5/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -209,7 +266,7 @@ return {
                 "concreteType": "Listing",
                 "plural": false,
                 "selections": [
-                  (v2/*: any*/),
+                  (v3/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -282,8 +339,8 @@ return {
                 "kind": "LinkedField",
                 "alias": null,
                 "name": "messages",
-                "storageKey": null,
-                "args": null,
+                "storageKey": "messages(first:10)",
+                "args": (v6/*: any*/),
                 "concreteType": "ChatMessageConnection",
                 "plural": false,
                 "selections": [
@@ -327,24 +384,7 @@ return {
                             "args": null,
                             "concreteType": "User",
                             "plural": false,
-                            "selections": [
-                              {
-                                "kind": "ScalarField",
-                                "alias": "_id",
-                                "name": "id",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": "username",
-                                "name": "name",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              (v3/*: any*/),
-                              (v2/*: any*/)
-                            ]
+                            "selections": (v7/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -360,16 +400,68 @@ return {
                             "args": null,
                             "storageKey": null
                           },
+                          (v3/*: any*/),
                           (v2/*: any*/)
                         ]
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "cursor",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "pageInfo",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "PageInfo",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "endCursor",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "hasNextPage",
+                        "args": null,
+                        "storageKey": null
                       }
                     ]
                   }
                 ]
+              },
+              {
+                "kind": "LinkedHandle",
+                "alias": null,
+                "name": "messages",
+                "args": (v6/*: any*/),
+                "handle": "connection",
+                "key": "Chat_messages",
+                "filters": null
               }
             ]
           }
         ]
+      },
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "viewer",
+        "storageKey": null,
+        "args": null,
+        "concreteType": "User",
+        "plural": false,
+        "selections": (v7/*: any*/)
       }
     ]
   },
@@ -377,10 +469,10 @@ return {
     "operationKind": "query",
     "name": "ChatScreenQuery",
     "id": null,
-    "text": "query ChatScreenQuery(\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat\n    }\n    id\n  }\n}\n\nfragment Chat_chat on Chat {\n  receiver {\n    id\n    avatar\n    username\n    name\n    lastActive\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n  messages {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username: name\n          avatar\n          id\n        }\n        system: systemMessage\n        createdAt\n        id\n      }\n    }\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
+    "text": "query ChatScreenQuery(\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat\n    }\n    id\n  }\n  viewer {\n    ...Chat_viewer\n    id\n  }\n}\n\nfragment Chat_chat on Chat {\n  id\n  receiver {\n    id\n    avatar\n    username\n    name\n    lastActive\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n  messages(first: 10) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar\n          id\n        }\n        system: systemMessage\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment Chat_viewer on User {\n  _id: id\n  username\n  avatar\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '6bb74efa6ff3236ec98e3c94ae3bbdf6';
+(node as any).hash = '0e647205c29b5275d1cc03d3ad890b36';
 export default node;

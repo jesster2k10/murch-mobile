@@ -4,7 +4,7 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type Currency = "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingItem_listing = {
     readonly id: string;
     readonly title: string;
@@ -29,6 +29,7 @@ export type ListingItem_listing = {
     readonly user: {
         readonly id: string;
         readonly username: string | null;
+        readonly avatar: string | null;
     };
     readonly likesCount: number | null;
     readonly likes: {
@@ -36,16 +37,6 @@ export type ListingItem_listing = {
             readonly id: string;
             readonly username: string | null;
             readonly avatar: string | null;
-        } | null> | null;
-    } | null;
-    readonly comments: {
-        readonly nodes: ReadonlyArray<{
-            readonly id: string;
-            readonly content: string;
-            readonly user: {
-                readonly id: string;
-                readonly username: string | null;
-            };
         } | null> | null;
     } | null;
     readonly " $refType": "ListingItem_listing";
@@ -89,26 +80,23 @@ v1 = [
     "storageKey": null
   }
 ],
-v2 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "username",
-  "args": null,
-  "storageKey": null
-},
-v3 = {
-  "kind": "LinkedField",
-  "alias": null,
-  "name": "user",
-  "storageKey": null,
-  "args": null,
-  "concreteType": "User",
-  "plural": false,
-  "selections": [
-    (v0/*: any*/),
-    (v2/*: any*/)
-  ]
-};
+v2 = [
+  (v0/*: any*/),
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "username",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "avatar",
+    "args": null,
+    "storageKey": null
+  }
+];
 return {
   "kind": "Fragment",
   "name": "ListingItem_listing",
@@ -212,7 +200,16 @@ return {
       "plural": true,
       "selections": (v1/*: any*/)
     },
-    (v3/*: any*/),
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "user",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "User",
+      "plural": false,
+      "selections": (v2/*: any*/)
+    },
     {
       "kind": "ScalarField",
       "alias": null,
@@ -243,59 +240,12 @@ return {
           "args": null,
           "concreteType": "User",
           "plural": true,
-          "selections": [
-            (v0/*: any*/),
-            (v2/*: any*/),
-            {
-              "kind": "ScalarField",
-              "alias": null,
-              "name": "avatar",
-              "args": null,
-              "storageKey": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "LinkedField",
-      "alias": null,
-      "name": "comments",
-      "storageKey": "comments(last:1)",
-      "args": [
-        {
-          "kind": "Literal",
-          "name": "last",
-          "value": 1
-        }
-      ],
-      "concreteType": "CommentConnection",
-      "plural": false,
-      "selections": [
-        {
-          "kind": "LinkedField",
-          "alias": null,
-          "name": "nodes",
-          "storageKey": null,
-          "args": null,
-          "concreteType": "Comment",
-          "plural": true,
-          "selections": [
-            (v0/*: any*/),
-            {
-              "kind": "ScalarField",
-              "alias": null,
-              "name": "content",
-              "args": null,
-              "storageKey": null
-            },
-            (v3/*: any*/)
-          ]
+          "selections": (v2/*: any*/)
         }
       ]
     }
   ]
 };
 })();
-(node as any).hash = '1a24cc83ce589e714ecbb6d8e4a530dd';
+(node as any).hash = '693f70e2fbc272e4e191a9ce15a95e12';
 export default node;

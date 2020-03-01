@@ -6,7 +6,7 @@ import {metrics} from './metrics'
 export type ButtonTheme =
   | 'facebook'
   | 'google'
-  | 'danger'
+  | 'error'
   | 'primary'
   | 'primary-contrast'
   | 'primary-light'
@@ -15,6 +15,7 @@ export type ButtonTheme =
   | 'disabled'
   | 'monochrome'
   | 'monochrome-light'
+  | 'monochrome-bordered'
 
 export const themeStyles = {
   borderBottom: {
@@ -73,7 +74,7 @@ export const buttonThemes: Record<
     color: 'rgb(252,97,86)',
     background: 'rgb(255,234,238)',
   },
-  danger: {
+  error: {
     color: 'rgb(252,97,86)',
     background: 'rgb(255,234,238)',
   },
@@ -104,6 +105,15 @@ export const buttonThemes: Record<
   monochrome: {
     background: 'white',
     color: colors.text,
+  },
+  'monochrome-bordered': {
+    background: 'white',
+    color: colors.text,
+    style: {
+      borderWidth: 0.5,
+      borderRadius: 5,
+      borderColor: colors.extraLightGray,
+    },
   },
   'monochrome-light': {
     color: 'white',

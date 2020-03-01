@@ -45,9 +45,6 @@ const ListingItem = memo(({listing}: ListingItemProps) => {
       </ListingItemActions>
       <ListingItemLikes listing={listing} />
       <ListingItemDescription listing={listing} />
-      {!isEmpty(listing.comments?.nodes) && (
-        <ListingItemComments listing={listing} />
-      )}
     </>
   )
 })
@@ -78,6 +75,7 @@ export default createFragmentContainer(ListingItem, {
       user {
         id
         username
+        avatar
       }
       likesCount
       likes(first: 2) {
@@ -85,16 +83,6 @@ export default createFragmentContainer(ListingItem, {
           id
           username
           avatar
-        }
-      }
-      comments(last: 1) {
-        nodes {
-          id
-          content
-          user {
-            id
-            username
-          }
         }
       }
     }

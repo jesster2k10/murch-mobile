@@ -3,9 +3,9 @@ import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import styled from 'styled-components/native'
 import {IconButton, Button} from 'components/buttons'
 import {LikeButton} from 'components/buttons/LikeButton'
-
 import {View} from 'react-native'
 import {ListingActions} from 'navigation/actions'
+import {CreateChat} from 'mutations'
 
 interface ListingItemActionsProps {
   listing: ListingItem_listing
@@ -18,6 +18,7 @@ const ListingItemActions = ({
   children,
   onLike,
 }: ListingItemActionsProps) => {
+  const createChat = CreateChat.useCommit(listing)
   return (
     <View>
       <Actions>
@@ -29,7 +30,7 @@ const ListingItemActions = ({
             size={27}
             onPress={() => ListingActions.goToListingComments(listing)}
           />
-          <Action icon="mail" type="feather" size={27} />
+          <Action icon="mail" type="feather" size={27} onPress={createChat} />
         </Left>
         <Middle pointerEvents="none">{children}</Middle>
         <Right>

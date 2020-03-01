@@ -1,38 +1,20 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
-import {ChatScreen} from 'features/chat'
-import {headerStyle, headerTitleStyle} from 'theme'
-import {TabNavigator} from './navigators/TabNavigator'
-import {UserNavigator} from './navigators/UserNavigator'
-import {ListingNavigator} from './navigators/ListingNavigator'
+import {SellScreen} from 'features/sell'
 import {routes} from './routes'
+import MainNavigator from './Main'
 
 const Stack = createStackNavigator()
 
 const RootNavigator = () => {
-  const nullHeader = {header: () => null}
   return (
-    <Stack.Navigator screenOptions={{headerStyle, headerTitleStyle}}>
+    <Stack.Navigator mode="modal" initialRouteName="Main">
       <Stack.Screen
-        name={routes.main.tabs}
-        component={TabNavigator}
-        options={nullHeader}
+        name="Main"
+        component={MainNavigator}
+        options={{header: () => null}}
       />
-      <Stack.Screen
-        name={routes.main.listing}
-        component={ListingNavigator}
-        options={nullHeader}
-      />
-      <Stack.Screen
-        name={routes.main.user}
-        component={UserNavigator}
-        options={nullHeader}
-      />
-      <Stack.Screen
-        name={routes.main.chat}
-        component={ChatScreen}
-        options={{}}
-      />
+      <Stack.Screen name={routes.main.sell} component={SellScreen} />
     </Stack.Navigator>
   )
 }

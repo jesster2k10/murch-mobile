@@ -7,6 +7,7 @@ const mutation = graphql`
   mutation BookmarkListingMutation($listingId: ID!, $bookmarked: Boolean!) {
     bookmarkListing(input: {listingId: $listingId, bookmarked: $bookmarked}) {
       listing {
+        id
         bookmarked
       }
     }
@@ -20,7 +21,8 @@ function commit(variables: BookmarkListingMutationVariables) {
     optimisticResponse: {
       likeListing: {
         listing: {
-          liked: variables.bookmarked,
+          id: variables.listingId,
+          bookmarked: variables.bookmarked,
         },
       },
     },

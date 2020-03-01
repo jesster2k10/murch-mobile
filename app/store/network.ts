@@ -1,33 +1,33 @@
-import {
-  RelayNetworkLayer,
-  urlMiddleware,
-  loggerMiddleware,
-  perfMiddleware,
-  retryMiddleware,
-  cacheMiddleware,
-  progressMiddleware,
-  uploadMiddleware,
-} from 'react-relay-network-modern'
+import {Network, FetchFunction} from 'relay-runtime'
+import {getAuthHeaders, setAuthHeadersFromResponse} from './auth'
+import isEmpty from 'lodash/isEmpty'
+import createSubscriptionHandler from './subscriptions'
 
-const devMiddleware = __DEV__ ? [loggerMiddleware(), perfMiddleware()] : []
+const fetchQuery: FetchFunction = async (operation, variables) => {
+  const authHeaders = await getAuthHeaders()
+  const headers: Record<string, any> = {
+    'Content-type': 'application/json',
+  }
+  if (!isEmpty(authHeaders)) {
+    headers['uid'] = authHeaders?.uid
+    headers['client'] = authHeaders?.client
+    headers['access-token'] = authHeaders?.accessToken
+    headers['token-type'] = authHeaders?.tokenType
+    headers['client'] = authHeaders?.client
+  }
 
-const network = new RelayNetworkLayer(
-  [
-    cacheMiddleware({
-      size: 100,
-      ttl: 60 * 15 * 1000,
+  return fetch('http://localhost:3000/graphql', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      query: operation.text,
+      variables,
     }),
-    urlMiddleware({
-      url: 'http://localhost:3000/graphql',
-    }),
-    retryMiddleware({
-      fetchTimeout: 15000,
-      retryDelays: attempt => 2 ** (attempt + 4) * 100,
-      statusCodes: [500, 503, 504],
-    }),
-    uploadMiddleware(),
-    progressMiddleware(),
-  ].concat(devMiddleware),
-)
+  })
+    .then(setAuthHeadersFromResponse)
+    .then(response => response.json())
+}
 
-export default network
+const subscriptionHandler = createSubscriptionHandler(fetchQuery)
+
+export default Network.create(fetchQuery, subscriptionHandler)

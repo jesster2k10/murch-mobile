@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 0130c36c5c6b0cf2bce7cb40fba3ae39 */
+/* @relayHash d525d54a6c3413ee7a1fc6bd56af5e5f */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -19,7 +19,7 @@ export type ExploreHeaderCategoriesQuery = {
 
 /*
 query ExploreHeaderCategoriesQuery {
-  categories(first: 100) {
+  categories(first: 100, parentCategoriesOnly: true) {
     ...ExploreCategories_categories
   }
 }
@@ -38,6 +38,11 @@ var v0 = [
     "kind": "Literal",
     "name": "first",
     "value": 100
+  },
+  {
+    "kind": "Literal",
+    "name": "parentCategoriesOnly",
+    "value": true
   }
 ];
 return {
@@ -53,7 +58,7 @@ return {
         "kind": "LinkedField",
         "alias": null,
         "name": "categories",
-        "storageKey": "categories(first:100)",
+        "storageKey": "categories(first:100,parentCategoriesOnly:true)",
         "args": (v0/*: any*/),
         "concreteType": "CategoryConnection",
         "plural": false,
@@ -76,7 +81,7 @@ return {
         "kind": "LinkedField",
         "alias": null,
         "name": "categories",
-        "storageKey": "categories(first:100)",
+        "storageKey": "categories(first:100,parentCategoriesOnly:true)",
         "args": (v0/*: any*/),
         "concreteType": "CategoryConnection",
         "plural": false,
@@ -114,10 +119,10 @@ return {
     "operationKind": "query",
     "name": "ExploreHeaderCategoriesQuery",
     "id": null,
-    "text": "query ExploreHeaderCategoriesQuery {\n  categories(first: 100) {\n    ...ExploreCategories_categories\n  }\n}\n\nfragment ExploreCategories_categories on CategoryConnection {\n  nodes {\n    id\n    name\n  }\n}\n",
+    "text": "query ExploreHeaderCategoriesQuery {\n  categories(first: 100, parentCategoriesOnly: true) {\n    ...ExploreCategories_categories\n  }\n}\n\nfragment ExploreCategories_categories on CategoryConnection {\n  nodes {\n    id\n    name\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = 'a48e5afa3c2ef2bbc5d398e6516e4dd5';
+(node as any).hash = 'bfe1eab7f75f5b66a752884d49e52c54';
 export default node;

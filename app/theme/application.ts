@@ -1,3 +1,4 @@
+import {rfs} from 'utils/rfs'
 import {fontFamilies, fonts} from './fonts'
 import {colors} from './colors'
 import {themeStyles} from './styles'
@@ -9,4 +10,5 @@ export const lightTheme = {
   fontStyles: fonts,
   ...themeStyles,
   ...metrics,
+  rfs,
 }

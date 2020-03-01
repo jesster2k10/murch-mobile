@@ -12,7 +12,7 @@ import {ListRenderItemInfo} from 'react-native'
 import InboxListItem from './InboxListItem'
 
 interface InboxListProps {
-  viewer: InboxList_viewer
+  viewer?: InboxList_viewer
   loading?: boolean
   error?: any
   retry?: any

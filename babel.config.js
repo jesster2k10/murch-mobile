@@ -24,6 +24,7 @@ module.exports = {
           models: './app/models',
           stores: './app/stores',
           mutations: './app/mutations',
+          subscriptions: './app/subscriptions',
         },
       },
     ],
