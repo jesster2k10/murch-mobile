@@ -4,10 +4,10 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type SuggestionsInput_listings = {
-    readonly nodes: ReadonlyArray<{
+    readonly results: ReadonlyArray<{
         readonly id: string;
         readonly title: string;
-    } | null> | null;
+    }>;
     readonly " $refType": "SuggestionsInput_listings";
 };
 export type SuggestionsInput_listings$data = SuggestionsInput_listings;
@@ -21,14 +21,14 @@ export type SuggestionsInput_listings$key = {
 const node: ReaderFragment = {
   "kind": "Fragment",
   "name": "SuggestionsInput_listings",
-  "type": "ListingConnection",
+  "type": "ListingSearchResults",
   "metadata": null,
   "argumentDefinitions": [],
   "selections": [
     {
       "kind": "LinkedField",
       "alias": null,
-      "name": "nodes",
+      "name": "results",
       "storageKey": null,
       "args": null,
       "concreteType": "Listing",
@@ -52,5 +52,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = 'b1b1fa56ebd34fb00f9def571a456730';
+(node as any).hash = 'dbafc4254a98cbf7b67f2aa0486b5c63';
 export default node;

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {Fragment} from 'react'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 import {tabBarOptions} from 'theme/navigation'
 import {tabBarIcon} from '../components/TabBarIcon'
@@ -23,7 +23,7 @@ export const TabNavigator = () => {
       })}>
       <Tab.Screen name={routes.tabs.home} component={FeedNavigator} />
       <Tab.Screen name={routes.tabs.explore} component={ExploreNavigator} />
-      <Tab.Screen name={routes.tabs.create} component={SellNavigator} />
+      <Tab.Screen name={routes.tabs.create} component={Fragment} />
       <Tab.Screen name={routes.tabs.inbox} component={ChatNavigator} />
       <Tab.Screen name={routes.tabs.me} component={MeNavigator} />
     </Tab.Navigator>

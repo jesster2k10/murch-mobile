@@ -12,6 +12,7 @@ import {routes} from './routes'
 import {DrawerNavigator} from './navigators/DrawerNavigator'
 import {AuthNavigator} from './navigators/AuthNavigator'
 import {PreferencesScreen, WebViewScreen} from '../screens'
+import {SearchNavigator} from './navigators/SearchNavigator'
 
 const Stack = createStackNavigator()
 
@@ -29,6 +30,11 @@ const MainNavigator = () => {
       <Stack.Screen
         name={routes.main.drawer}
         component={DrawerNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
+        name={routes.main.search}
+        component={SearchNavigator}
         options={nullHeader}
       />
       <Stack.Screen

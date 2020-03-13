@@ -31,7 +31,7 @@ const SuggestionsInput = ({
   selected,
   ...props
 }: SuggestionsInputProps) => {
-  const results = (listings && listings.nodes) || []
+  const results = (listings && listings.results) || []
   const hasResults = results.length > 0
   const Suggestions: any = scrollable ? SuggestionsScroll : SuggestionsView
   return (
@@ -114,8 +114,8 @@ const SuggestionsTitle = styled(Uppercase)`
 
 export default createFragmentContainer(SuggestionsInput, {
   listings: graphql`
-    fragment SuggestionsInput_listings on ListingConnection {
-      nodes {
+    fragment SuggestionsInput_listings on ListingSearchResults {
+      results {
         id
         title
       }

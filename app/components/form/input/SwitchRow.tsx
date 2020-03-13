@@ -1,12 +1,13 @@
 import React from 'react'
 import {Switch} from 'react-native'
-import {Body} from 'components/typography'
+import {Body, Small} from 'components/typography'
 import styled from 'styled-components/native'
 import {BaseInputProps, TitleContainer, Message, Row} from './Base'
 
 export type SwitchRowProps = {
   value?: boolean
   onValueChange?: (value: boolean) => void
+  small?: boolean
 } & Pick<
   BaseInputProps,
   'contentContainerStyle' | 'title' | 'message' | 'titleStyle' | 'error'
@@ -19,10 +20,15 @@ const SwitchRow: React.FC<SwitchRowProps> = ({
   message,
   contentContainerStyle,
   titleStyle,
+  small,
 }: SwitchRowProps): JSX.Element => (
   <Container style={contentContainerStyle}>
     <Details>
-      <Title style={titleStyle}>{title}</Title>
+      {small ? (
+        <Small style={titleStyle}>{title}</Small>
+      ) : (
+        <Title style={titleStyle}>{title}</Title>
+      )}
       <Switch value={value} onValueChange={onValueChange} />
     </Details>
     {message && <Message>{message}</Message>}

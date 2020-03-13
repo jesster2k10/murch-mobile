@@ -1,6 +1,7 @@
 import React, {useEffect} from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {User_user} from 'generated/User_user.graphql'
+import {User_viewer} from 'generated/User_viewer.graphql'
 import {Container} from 'components'
 import {useNavigation} from '@react-navigation/native'
 import {ListingGrid} from 'components/listings'
@@ -10,10 +11,11 @@ import UserHeader from './UserHeader'
 
 interface UserProps {
   user: User_user
+  viewer: User_viewer
   retry?: any
 }
 
-const User = ({user, retry}: UserProps) => {
+const User = ({user, retry, viewer}: UserProps) => {
   const {setOptions} = useNavigation()
   useEffect(() => {
     setOptions({
@@ -29,9 +31,9 @@ const User = ({user, retry}: UserProps) => {
 
   return (
     <Container>
-      {isEmpty(listings) && <UserHeader user={user} />}
+      {isEmpty(listings) && <UserHeader user={user} viewer={viewer} />}
       <ListingGrid
-        ListHeaderComponent={<UserHeader user={user} />}
+        ListHeaderComponent={<UserHeader user={user} viewer={viewer} />}
         listings={listings}
         onPress={ListingActions.pushToListing}
         emptyStateMessage={emptyStateMessage}
@@ -73,6 +75,11 @@ export default createFragmentContainer(User, {
           }
         }
       }
+    }
+  `,
+  viewer: graphql`
+    fragment User_viewer on User {
+      id
     }
   `,
 })

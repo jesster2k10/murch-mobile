@@ -49,7 +49,7 @@ const SellScreen = () => {
   })
 
   return (
-    <Container>
+    <>
       <MultiStep
         steps={STEPS}
         page={page}
@@ -57,7 +57,7 @@ const SellScreen = () => {
         onSubmit={console.log}
         initialValues={sellFormInitialValues}
       />
-    </Container>
+    </>
   )
 }
 

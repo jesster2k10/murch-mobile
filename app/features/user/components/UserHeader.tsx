@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
-import React from 'react'
+import React, {useCallback} from 'react'
 import {User_user} from 'generated/User_user.graphql'
+import {User_viewer} from 'generated/User_viewer.graphql'
 import {VStack, HStack, Avatar, Bold, Small, Button} from 'components'
 import styled from 'styled-components/native'
 import {routes} from 'navigation/routes'
@@ -8,14 +9,21 @@ import {useNavigation} from '@react-navigation/native'
 import {rfs} from 'utils/rfs'
 import {fonts} from 'theme'
 import moment from 'moment'
+import {FollowUserMutation} from 'mutations'
 import UserStat from './UserStat'
+import {UserActions} from 'navigation/actions'
 
 interface UserHeaderProps {
   user: User_user
+  viewer: User_viewer
 }
 
-const UserHeader = ({user}: UserHeaderProps) => {
+const UserHeader = ({user, viewer}: UserHeaderProps) => {
   const {navigate} = useNavigation()
+  const isCurrentUser = viewer?.id === user?.id
+  const followUser = useCallback(() => {
+    FollowUserMutation.commit({userId: user.id, followed: !user.isFollowing})
+  }, [user])
   return (
     <Container>
       <VStack>
@@ -56,9 +64,21 @@ const UserHeader = ({user}: UserHeaderProps) => {
         {user.bio ? <Bio>{user.bio}</Bio> : null}
       </Title>
       <Actions>
-        <FollowButton size="small">
-          {user.isFollowing ? 'Unfollow' : 'Follow'}
-        </FollowButton>
+        {isCurrentUser ? (
+          <FollowButton
+            size="small"
+            theme="monochrome-bordered"
+            onPress={UserActions.goToEditProfile}>
+            Edit Profile
+          </FollowButton>
+        ) : (
+          <FollowButton
+            size="small"
+            theme={!user.isFollowing ? 'dark' : 'monochrome-bordered'}
+            onPress={followUser}>
+            {user.isFollowing ? 'Unfollow' : 'Follow'}
+          </FollowButton>
+        )}
       </Actions>
     </Container>
   )
@@ -95,7 +115,7 @@ const Actions = styled.View`
 const FollowButton = styled(Button)`
   height: 32px;
   padding: 0;
-`
+` as any
 
 const VacationNotice = styled.View`
   padding: ${({theme}) => theme.containerPadding}px;

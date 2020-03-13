@@ -14,8 +14,12 @@ import User from '../components/User'
 
 const ME_QUERY = graphql`
   query MeScreenQuery {
-    viewer {
+    user: viewer {
       ...User_user
+    }
+
+    viewer {
+      ...User_viewer
     }
   }
 `
@@ -39,8 +43,8 @@ const MeScreen = () => {
               <LoadingContainer visible={loading} direction="cross">
                 <ActivityIndicator />
               </LoadingContainer>
-              {!loading && props && props.viewer && (
-                <User user={props.viewer} retry={retry} />
+              {!loading && props && props.user && (
+                <User viewer={props.viewer} user={props.user} retry={retry} />
               )}
             </>
           )

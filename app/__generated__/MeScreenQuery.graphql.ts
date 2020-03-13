@@ -1,13 +1,16 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash c147faca5fc1c90a61f4a7923b5ac27d */
+/* @relayHash 54461288194889a2e2bb4aeac5c808e8 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type MeScreenQueryVariables = {};
 export type MeScreenQueryResponse = {
-    readonly viewer: {
+    readonly user: {
         readonly " $fragmentRefs": FragmentRefs<"User_user">;
+    } | null;
+    readonly viewer: {
+        readonly " $fragmentRefs": FragmentRefs<"User_viewer">;
     } | null;
 };
 export type MeScreenQuery = {
@@ -19,8 +22,12 @@ export type MeScreenQuery = {
 
 /*
 query MeScreenQuery {
-  viewer {
+  user: viewer {
     ...User_user
+    id
+  }
+  viewer {
+    ...User_viewer
     id
   }
 }
@@ -65,6 +72,10 @@ fragment User_user on User {
     }
   }
 }
+
+fragment User_viewer on User {
+  id
+}
 */
 
 const node: ConcreteRequest = (function(){
@@ -95,7 +106,7 @@ return {
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": null,
+        "alias": "user",
         "name": "viewer",
         "storageKey": null,
         "args": null,
@@ -105,6 +116,22 @@ return {
           {
             "kind": "FragmentSpread",
             "name": "User_user",
+            "args": null
+          }
+        ]
+      },
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "viewer",
+        "storageKey": null,
+        "args": null,
+        "concreteType": "User",
+        "plural": false,
+        "selections": [
+          {
+            "kind": "FragmentSpread",
+            "name": "User_viewer",
             "args": null
           }
         ]
@@ -118,7 +145,7 @@ return {
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": null,
+        "alias": "user",
         "name": "viewer",
         "storageKey": null,
         "args": null,
@@ -338,6 +365,18 @@ return {
             ]
           }
         ]
+      },
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "viewer",
+        "storageKey": null,
+        "args": null,
+        "concreteType": "User",
+        "plural": false,
+        "selections": [
+          (v0/*: any*/)
+        ]
       }
     ]
   },
@@ -345,10 +384,10 @@ return {
     "operationKind": "query",
     "name": "MeScreenQuery",
     "id": null,
-    "text": "query MeScreenQuery {\n  viewer {\n    ...User_user\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  name\n  followingCount\n  followersCount\n  listingsCount\n  isFollowing\n  isFollower\n  bio\n  thumbAvatar: avatar(variant: thumb)\n  avatar(variant: medium)\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n    announcement\n    policyRefunds\n    policyWelcome\n    policyShipping\n    policyAdditional\n    listings(first: 10) {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n  }\n}\n",
+    "text": "query MeScreenQuery {\n  user: viewer {\n    ...User_user\n    id\n  }\n  viewer {\n    ...User_viewer\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  name\n  followingCount\n  followersCount\n  listingsCount\n  isFollowing\n  isFollower\n  bio\n  thumbAvatar: avatar(variant: thumb)\n  avatar(variant: medium)\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n    announcement\n    policyRefunds\n    policyWelcome\n    policyShipping\n    policyAdditional\n    listings(first: 10) {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n  }\n}\n\nfragment User_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '53b2d40e6f56973fa582a522ffc0372f';
+(node as any).hash = 'f437400447c44e3016f537633ac1ae97';
 export default node;

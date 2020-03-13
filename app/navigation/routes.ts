@@ -28,6 +28,8 @@ export const routes = {
     bookmarks: 'Bookmarks',
     sell: 'Sell',
     categories: 'Categories',
+    search: 'Search',
+    modals: 'Modals',
   },
   listing: {
     detail: 'Listing/Detail',
@@ -47,5 +49,12 @@ export const routes = {
   preferences: {},
   address: {},
   shippingPolicies: {},
-  sell: 'Sell',
+  search: {
+    results: 'Results',
+    filter: 'Filter',
+    filters: 'Filters',
+  },
+  modals: {
+    sell: 'Sell',
+  },
 }

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash fab713d348c36c4aae948709d8fe1706 */
+/* @relayHash a403a411f7c8035a9c29ccaa798cd662 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -23,13 +23,13 @@ export type TitleSuggestionsQuery = {
 query TitleSuggestionsQuery(
   $query: String!
 ) {
-  listings(query: $query, first: 5) {
+  listings(query: $query, limit: 5) {
     ...SuggestionsInput_listings
   }
 }
 
-fragment SuggestionsInput_listings on ListingConnection {
-  nodes {
+fragment SuggestionsInput_listings on ListingSearchResults {
+  results {
     id
     title
   }
@@ -48,7 +48,7 @@ var v0 = [
 v1 = [
   {
     "kind": "Literal",
-    "name": "first",
+    "name": "limit",
     "value": 5
   },
   {
@@ -72,7 +72,7 @@ return {
         "name": "listings",
         "storageKey": null,
         "args": (v1/*: any*/),
-        "concreteType": "ListingConnection",
+        "concreteType": "ListingSearchResults",
         "plural": false,
         "selections": [
           {
@@ -95,13 +95,13 @@ return {
         "name": "listings",
         "storageKey": null,
         "args": (v1/*: any*/),
-        "concreteType": "ListingConnection",
+        "concreteType": "ListingSearchResults",
         "plural": false,
         "selections": [
           {
             "kind": "LinkedField",
             "alias": null,
-            "name": "nodes",
+            "name": "results",
             "storageKey": null,
             "args": null,
             "concreteType": "Listing",
@@ -131,10 +131,10 @@ return {
     "operationKind": "query",
     "name": "TitleSuggestionsQuery",
     "id": null,
-    "text": "query TitleSuggestionsQuery(\n  $query: String!\n) {\n  listings(query: $query, first: 5) {\n    ...SuggestionsInput_listings\n  }\n}\n\nfragment SuggestionsInput_listings on ListingConnection {\n  nodes {\n    id\n    title\n  }\n}\n",
+    "text": "query TitleSuggestionsQuery(\n  $query: String!\n) {\n  listings(query: $query, limit: 5) {\n    ...SuggestionsInput_listings\n  }\n}\n\nfragment SuggestionsInput_listings on ListingSearchResults {\n  results {\n    id\n    title\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = 'e627a018dd440c23cec5da0b24d2419c';
+(node as any).hash = 'dd3fcbbec4f036b2af269d035767573a';
 export default node;

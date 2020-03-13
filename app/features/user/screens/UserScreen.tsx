@@ -14,6 +14,10 @@ const USER_QUERY = graphql`
         ...User_user
       }
     }
+
+    viewer {
+      ...User_viewer
+    }
   }
 `
 
@@ -37,7 +41,7 @@ export const UserScreen = () => {
               <ActivityIndicator />
             </LoadingContainer>
             {!loading && props && props.user && (
-              <User user={props.user} retry={retry} />
+              <User user={props.user} viewer={props.viewer} retry={retry} />
             )}
           </>
         )

@@ -31,4 +31,8 @@ const goToFollowing = (user: any) => {
   })
 }
 
-export default {goToUser, goToFollowing, pushToUser}
+const goToEditProfile = () => {
+  return navigate(routes.main.editProfile, {})
+}
+
+export default {goToUser, goToFollowing, pushToUser, goToEditProfile}
