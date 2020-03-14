@@ -165,7 +165,7 @@ const Child = styled(Fade)`
 `
 
 const Header = styled.View`
-  padding-top: 5px;
+  padding-top: 10px;
   padding-bottom: 15px;
   ${({theme}) => theme.borderBottom}
 `

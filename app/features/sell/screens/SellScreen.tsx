@@ -37,8 +37,8 @@ const STEPS: Step<any>[] = [
 ]
 
 const SellScreen = () => {
-  const [page, setPage] = useState(1)
-  const {setOptions, addListener} = useNavigation()
+  const [page, setPage] = useState(0)
+  const {setOptions} = useNavigation()
 
   setOptions({
     headerLeft: () => (
@@ -46,10 +46,15 @@ const SellScreen = () => {
         <NavigationButton type="close" />
       </NavigationButtons>
     ),
+    headerRight: () => (
+      <NavigationButtons>
+        <NavigationButton>Bulk</NavigationButton>
+      </NavigationButtons>
+    ),
   })
 
   return (
-    <>
+    <Container>
       <MultiStep
         steps={STEPS}
         page={page}
@@ -57,7 +62,7 @@ const SellScreen = () => {
         onSubmit={console.log}
         initialValues={sellFormInitialValues}
       />
-    </>
+    </Container>
   )
 }
 

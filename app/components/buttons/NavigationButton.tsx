@@ -7,8 +7,10 @@ import {
   View,
   TextStyle,
   ActivityIndicator,
+  TouchableOpacity,
 } from 'react-native'
 import colors from 'theme/colors'
+import {Small} from 'components/typography'
 import {useNavigation} from '@react-navigation/native'
 import {routes} from 'navigation/routes'
 import {rfs} from 'utils/rfs'
@@ -24,6 +26,7 @@ interface Props {
   containerStyle?: StyleProp<ViewStyle>
   style?: StyleProp<TextStyle>
   route?: string
+  children?: string
 }
 
 type NavigationButtonProps = Props
@@ -37,6 +40,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
   style,
   iconType,
   route,
+  children,
 }: NavigationButtonProps) => {
   const navigation = useNavigation()
   // const cartItems = useSelector(cartItemCountSelector)
@@ -102,22 +106,26 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
   //     }),
   //   ]).start()
   // }, [cartItems])
-
+  const renderIcon = () => {
+    return children ? (
+      <TouchableOpacity onPress={handlePress}>
+        <Small style={styles.title}>{children}</Small>
+      </TouchableOpacity>
+    ) : (
+      <IconButton
+        icon={getIconName()}
+        color={tintColor || colors.headings}
+        size={type === 'drawer' ? 23 : 22}
+        style={style}
+        containerStyle={containerStyle}
+        onPress={handlePress}
+        type={(iconType as any) || 'feather'}
+      />
+    )
+  }
   return (
     <View>
-      {type !== 'loading' ? (
-        <IconButton
-          icon={getIconName()}
-          color={tintColor || colors.headings}
-          size={type === 'drawer' ? 23 : 22}
-          style={style}
-          containerStyle={containerStyle}
-          onPress={handlePress}
-          type={(iconType as any) || 'feather'}
-        />
-      ) : (
-        <ActivityIndicator />
-      )}
+      {type !== 'loading' ? renderIcon() : <ActivityIndicator />}
       {/* {showCartBadge && (
         <Animated.View style={[styles.badge, {transform: [{scale}]}]}>
           <Small style={styles.badgeText}>
@@ -190,5 +198,8 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: rfs(10),
     fontFamily: fontFamilies.medium,
+  },
+  title: {
+    fontSize: 15,
   },
 })
