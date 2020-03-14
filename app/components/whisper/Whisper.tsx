@@ -39,7 +39,7 @@ class Whisper extends Component {
 
   static whistle(
     message: string,
-    config?: Omit<WhisperConfig, 'actor' | 'title'>,
+    config?: Omit<WhisperConfig, 'actor' | 'title' | 'message'>,
   ) {
     this.whisperInstance?.show({
       ...config,

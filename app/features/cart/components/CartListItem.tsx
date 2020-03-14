@@ -1,12 +1,12 @@
 import React from 'react'
-import {FlatList, TouchableOpacity} from 'react-native'
+import {TouchableOpacity} from 'react-native'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {CartListItem_cart} from 'generated/CartListItem_cart.graphql'
 import styled from 'styled-components/native'
 import {Caption, Bold, Avatar, Button, ListingRow} from 'components'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
-import {UserActions} from 'navigation/actions'
+import {UserActions, CheckoutActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
 
 interface CartListItemProps {
@@ -44,7 +44,10 @@ const CartListItem = ({cart}: CartListItemProps) => {
         ))}
       </Body>
       <Footer>
-        <Button size="small" theme="monochrome-bordered">
+        <Button
+          size="small"
+          theme="monochrome-bordered"
+          onPress={CheckoutActions.goToCheckout}>
           Checkout
         </Button>
       </Footer>

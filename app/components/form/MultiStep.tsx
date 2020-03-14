@@ -1,7 +1,7 @@
 import React, {useCallback} from 'react'
 import {View} from 'react-native'
 import {FadeDirection, Fade} from 'components/animation/Fade'
-import {FormikProps, Formik} from 'formik'
+import {FormikConfig, Formik} from 'formik'
 import {Container} from 'components/layout'
 import styled from 'styled-components/native'
 import get from 'lodash/get'
@@ -36,7 +36,7 @@ export type MultiStepProps<T> = {
   useNativeDriver?: boolean
   title?: string
   fadeDirection?: FadeDirection
-} & Partial<FormikProps<T>>
+} & Partial<FormikConfig<T>>
 
 function MultiStep<T>({
   page,
@@ -131,14 +131,16 @@ function MultiStep<T>({
                   ) : (
                     <View />
                   )}
-                  {isValid ? (
+                  {valid ? (
                     <NextButton
                       type="feather"
                       icon={nextIcon}
                       onPress={childProps.submitForm}
                     />
                   ) : (
-                    <Message>Check for errors</Message>
+                    <Message>
+                      {childProps.touched ? 'Check for errors' : ''}
+                    </Message>
                   )}
                 </Toolbar>
               )}
@@ -177,7 +179,7 @@ const Toolbar = styled.View`
   padding-top: 15px;
   padding-left: ${({theme}) => theme.containerPadding}px;
   padding-right: ${({theme}) => theme.containerPadding}px;
-  padding-bottom: ${({theme}) => theme.ifIphoneX(30, 0)}px;
+  padding-bottom: ${({theme}) => theme.ifIphoneX(44, 24)}px;
   left: 0;
   bottom: 0;
   right: 0;
@@ -191,7 +193,9 @@ const BackButton = styled(IconButton)`
 
 const NextButton = styled(BackButton)``
 
-const Message = styled(Small)``
+const Message = styled(Small)`
+  color: grey;
+`
 
 const stepIndicatorStyles = {
   stepIndicatorSize: 20,

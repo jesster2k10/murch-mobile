@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Fri Mar 13 2020 10:41:10 GMT+0000 (Greenwich Mean Time)
+# timestamp: Sat Mar 14 2020 20:27:47 GMT+0000 (Greenwich Mean Time)
 
 type Activity implements Node {
   actor: User!
@@ -162,6 +162,7 @@ type CartEdge {
 type Category implements Node {
   createdAt: Date
   handle: String!
+  hasSubcategories: Boolean
   id: ID!
   listings(
     """Returns the elements in the list that come after the specified cursor."""
@@ -179,6 +180,7 @@ type Category implements Node {
     last: Int
   ): ListingConnection
   name: String!
+  nestedName: String!
   parentCategory: Category
   publicId: ID!
   subcategories(
@@ -698,6 +700,7 @@ type Listing implements CommentableInterface & Node {
   defaultVariant: ListingVariant!
   description: String!
   handle: String!
+  hasVariants: Boolean!
   id: ID!
   inventory: Int!
   liked: Boolean!

@@ -51,10 +51,21 @@ const pushToExplorePage = (category: any) => {
   })
 }
 
+const goToPurchase = (listing: any) => {
+  navigate(routes.modals.purchase, {
+    screen: routes.purchase.page,
+    params: {
+      listing,
+      listingId: listing?.id || listing?.__id,
+    },
+  })
+}
+
 export default {
   goToListing,
   goToListingComments,
   goToListingLikes,
   pushToExplorePage,
   pushToListing,
+  goToPurchase,
 }

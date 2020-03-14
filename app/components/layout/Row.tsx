@@ -33,9 +33,10 @@ const Row = ({
   onPress,
   aside,
 }: RowProps) => {
+  const Root: any = onPress ? TouchableOpacity : View
   const activeOpacity = onPress ? 0.8 : 1
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={activeOpacity}>
+    <Root onPress={onPress} activeOpacity={activeOpacity}>
       <Container style={style}>
         {image && typeof image !== 'string' && React.isValidElement(image) ? (
           <Icon>{image}</Icon>
@@ -66,7 +67,7 @@ const Row = ({
         </Details>
         {React.isValidElement(aside) && aside && <Aside>{aside}</Aside>}
       </Container>
-    </TouchableOpacity>
+    </Root>
   )
 }
 

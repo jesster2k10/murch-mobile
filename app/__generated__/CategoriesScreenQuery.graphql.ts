@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 63769108183520c4ae89a022a6e7d2b1 */
+/* @relayHash e0bd9b6465af0e6187fd245cbb5600fa */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -26,20 +26,10 @@ query CategoriesScreenQuery {
 
 fragment CategoriesList_categories on CategoryConnection {
   nodes {
-    name
     id
-    subcategories {
-      nodes {
-        id
-        name
-        subcategories {
-          nodes {
-            id
-            name
-          }
-        }
-      }
-    }
+    name
+    hasSubcategories
+    nestedName
   }
 }
 */
@@ -56,21 +46,7 @@ var v0 = [
     "name": "parentCategoriesOnly",
     "value": true
   }
-],
-v1 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "name",
-  "args": null,
-  "storageKey": null
-},
-v2 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "id",
-  "args": null,
-  "storageKey": null
-};
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -121,55 +97,33 @@ return {
             "concreteType": "Category",
             "plural": true,
             "selections": [
-              (v1/*: any*/),
-              (v2/*: any*/),
               {
-                "kind": "LinkedField",
+                "kind": "ScalarField",
                 "alias": null,
-                "name": "subcategories",
-                "storageKey": null,
+                "name": "id",
                 "args": null,
-                "concreteType": "CategoryConnection",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "LinkedField",
-                    "alias": null,
-                    "name": "nodes",
-                    "storageKey": null,
-                    "args": null,
-                    "concreteType": "Category",
-                    "plural": true,
-                    "selections": [
-                      (v2/*: any*/),
-                      (v1/*: any*/),
-                      {
-                        "kind": "LinkedField",
-                        "alias": null,
-                        "name": "subcategories",
-                        "storageKey": null,
-                        "args": null,
-                        "concreteType": "CategoryConnection",
-                        "plural": false,
-                        "selections": [
-                          {
-                            "kind": "LinkedField",
-                            "alias": null,
-                            "name": "nodes",
-                            "storageKey": null,
-                            "args": null,
-                            "concreteType": "Category",
-                            "plural": true,
-                            "selections": [
-                              (v2/*: any*/),
-                              (v1/*: any*/)
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "name",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "hasSubcategories",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "nestedName",
+                "args": null,
+                "storageKey": null
               }
             ]
           }
@@ -181,7 +135,7 @@ return {
     "operationKind": "query",
     "name": "CategoriesScreenQuery",
     "id": null,
-    "text": "query CategoriesScreenQuery {\n  categories(first: 100, parentCategoriesOnly: true) {\n    ...CategoriesList_categories\n  }\n}\n\nfragment CategoriesList_categories on CategoryConnection {\n  nodes {\n    name\n    id\n    subcategories {\n      nodes {\n        id\n        name\n        subcategories {\n          nodes {\n            id\n            name\n          }\n        }\n      }\n    }\n  }\n}\n",
+    "text": "query CategoriesScreenQuery {\n  categories(first: 100, parentCategoriesOnly: true) {\n    ...CategoriesList_categories\n  }\n}\n\nfragment CategoriesList_categories on CategoryConnection {\n  nodes {\n    id\n    name\n    hasSubcategories\n    nestedName\n  }\n}\n",
     "metadata": {}
   }
 };

@@ -37,6 +37,7 @@ export interface HeaderScrollViewProps<T extends any> {
   headlineStyle?: StyleProp<TextStyle>
   children?: React.ReactNode
   containerStyle?: StyleProp<ViewStyle>
+  largeHeaderStyle?: any
   headerContainerStyle?: StyleProp<ViewStyle>
   headerComponentContainerStyle?: StyleProp<ViewStyle>
   extraTitleComponents?: React.ReactNode
@@ -158,6 +159,7 @@ export class HeaderScrollView<T extends any> extends PureComponent<
       prompt,
       extraTitleComponents,
       headerLeft,
+      largeHeaderStyle,
     } = this.props
     const {
       isHeaderScrolled,
@@ -271,6 +273,7 @@ export class HeaderScrollView<T extends any> extends PureComponent<
                     }
                   : styles.largeHeaderWithoutSearch,
                 theme === 'bordered' ? styles.borderedHeaderContainer : {},
+                largeHeaderStyle,
               ]}
               onLayout={this.onLargeTitleLayout}>
               <View style={styles.scroll}>

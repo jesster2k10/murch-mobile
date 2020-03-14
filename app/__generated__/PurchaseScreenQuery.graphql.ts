@@ -1,0 +1,369 @@
+/* tslint:disable */
+/* eslint-disable */
+/* @relayHash abb427b2d41c709aa757dbe13efb76a3 */
+
+import { ConcreteRequest } from "relay-runtime";
+import { FragmentRefs } from "relay-runtime";
+export type PurchaseScreenQueryVariables = {
+    listingId: string;
+};
+export type PurchaseScreenQueryResponse = {
+    readonly listing: {
+        readonly " $fragmentRefs": FragmentRefs<"Purchase_listing">;
+    } | null;
+};
+export type PurchaseScreenQuery = {
+    readonly response: PurchaseScreenQueryResponse;
+    readonly variables: PurchaseScreenQueryVariables;
+};
+
+
+
+/*
+query PurchaseScreenQuery(
+  $listingId: ID!
+) {
+  listing: node(id: $listingId) {
+    __typename
+    ...Purchase_listing
+    id
+  }
+}
+
+fragment ListingRow_listing on Listing {
+  id
+  title
+  compareAtPrice
+  price
+  thumbnails: media(variant: small) {
+    url
+  }
+  inventory
+  soldOut
+  currency
+}
+
+fragment ListingRow_variant on ListingVariant {
+  price
+  compareAtPrice
+  inventory
+  title
+  listing {
+    id
+    currency
+  }
+}
+
+fragment Purchase_listing on Listing {
+  id
+  title
+  price
+  currency
+  hasVariants
+  defaultVariant {
+    id
+    title
+    inventory
+    price
+    compareAtPrice
+    option1
+    option2
+    option3
+  }
+  variants {
+    id
+    title
+    inventory
+    price
+    compareAtPrice
+    option1
+    option2
+    option3
+    ...ListingRow_variant
+  }
+  options {
+    id
+    name
+    values
+    position
+  }
+  ...ListingRow_listing
+}
+*/
+
+const node: ConcreteRequest = (function(){
+var v0 = [
+  {
+    "kind": "LocalArgument",
+    "name": "listingId",
+    "type": "ID!",
+    "defaultValue": null
+  }
+],
+v1 = [
+  {
+    "kind": "Variable",
+    "name": "id",
+    "variableName": "listingId"
+  }
+],
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v3 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "title",
+  "args": null,
+  "storageKey": null
+},
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "price",
+  "args": null,
+  "storageKey": null
+},
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "currency",
+  "args": null,
+  "storageKey": null
+},
+v6 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "inventory",
+  "args": null,
+  "storageKey": null
+},
+v7 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "compareAtPrice",
+  "args": null,
+  "storageKey": null
+},
+v8 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "option1",
+  "args": null,
+  "storageKey": null
+},
+v9 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "option2",
+  "args": null,
+  "storageKey": null
+},
+v10 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "option3",
+  "args": null,
+  "storageKey": null
+};
+return {
+  "kind": "Request",
+  "fragment": {
+    "kind": "Fragment",
+    "name": "PurchaseScreenQuery",
+    "type": "Query",
+    "metadata": null,
+    "argumentDefinitions": (v0/*: any*/),
+    "selections": [
+      {
+        "kind": "LinkedField",
+        "alias": "listing",
+        "name": "node",
+        "storageKey": null,
+        "args": (v1/*: any*/),
+        "concreteType": null,
+        "plural": false,
+        "selections": [
+          {
+            "kind": "FragmentSpread",
+            "name": "Purchase_listing",
+            "args": null
+          }
+        ]
+      }
+    ]
+  },
+  "operation": {
+    "kind": "Operation",
+    "name": "PurchaseScreenQuery",
+    "argumentDefinitions": (v0/*: any*/),
+    "selections": [
+      {
+        "kind": "LinkedField",
+        "alias": "listing",
+        "name": "node",
+        "storageKey": null,
+        "args": (v1/*: any*/),
+        "concreteType": null,
+        "plural": false,
+        "selections": [
+          {
+            "kind": "ScalarField",
+            "alias": null,
+            "name": "__typename",
+            "args": null,
+            "storageKey": null
+          },
+          (v2/*: any*/),
+          {
+            "kind": "InlineFragment",
+            "type": "Listing",
+            "selections": [
+              (v3/*: any*/),
+              (v4/*: any*/),
+              (v5/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "hasVariants",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "defaultVariant",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "ListingVariant",
+                "plural": false,
+                "selections": [
+                  (v2/*: any*/),
+                  (v3/*: any*/),
+                  (v6/*: any*/),
+                  (v4/*: any*/),
+                  (v7/*: any*/),
+                  (v8/*: any*/),
+                  (v9/*: any*/),
+                  (v10/*: any*/)
+                ]
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "variants",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "ListingVariant",
+                "plural": true,
+                "selections": [
+                  (v2/*: any*/),
+                  (v3/*: any*/),
+                  (v6/*: any*/),
+                  (v4/*: any*/),
+                  (v7/*: any*/),
+                  (v8/*: any*/),
+                  (v9/*: any*/),
+                  (v10/*: any*/),
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "listing",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Listing",
+                    "plural": false,
+                    "selections": [
+                      (v2/*: any*/),
+                      (v5/*: any*/)
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "options",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "ListingOption",
+                "plural": true,
+                "selections": [
+                  (v2/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "name",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "values",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "position",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
+              },
+              (v7/*: any*/),
+              {
+                "kind": "LinkedField",
+                "alias": "thumbnails",
+                "name": "media",
+                "storageKey": "media(variant:\"small\")",
+                "args": [
+                  {
+                    "kind": "Literal",
+                    "name": "variant",
+                    "value": "small"
+                  }
+                ],
+                "concreteType": "Attachment",
+                "plural": true,
+                "selections": [
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "url",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
+              },
+              (v6/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "soldOut",
+                "args": null,
+                "storageKey": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "params": {
+    "operationKind": "query",
+    "name": "PurchaseScreenQuery",
+    "id": null,
+    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  listing {\n    id\n    currency\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n  }\n  variants {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  ...ListingRow_listing\n}\n",
+    "metadata": {}
+  }
+};
+})();
+(node as any).hash = '7e348003e093a6db40b78536157b5505';
+export default node;

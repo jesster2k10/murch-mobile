@@ -1,0 +1,72 @@
+import React from 'react'
+import {ActivityIndicator} from 'react-native'
+import {BottomCard, Query, Small, ErrorState, Text} from 'components'
+import {useRoute} from '@react-navigation/native'
+import {graphql} from 'react-relay'
+import styled from 'styled-components/native'
+import Purchase from '../components/Purchase'
+
+const PURCHASE_QUERY = graphql`
+  query PurchaseScreenQuery($listingId: ID!) {
+    listing: node(id: $listingId) {
+      ...Purchase_listing
+    }
+  }
+`
+
+const PurchaseScreen = () => {
+  // @ts-ignore
+  const {params: {listingId} = {}} = useRoute()
+  const renderLoading = () => (
+    <LoadingContainer>
+      <ActivityIndicator size="small" />
+      <LoadingMessage>Fetching variants</LoadingMessage>
+    </LoadingContainer>
+  )
+
+  return (
+    <Container>
+      <BottomCard>
+        <Content>
+          <Query query={PURCHASE_QUERY} variables={{listingId}}>
+            {({props, error}) => {
+              if (!props && !error) {
+                return renderLoading()
+              }
+
+              if (props && props.listing) {
+                return <Purchase listing={props.listing} />
+              }
+
+              return <Text>{error.message}</Text>
+            }}
+          </Query>
+        </Content>
+      </BottomCard>
+    </Container>
+  )
+}
+
+const Container = styled.View`
+  height: ${({theme}) => theme.screenHeight}px;
+  justify-content: flex-end;
+  background-color: transparent;
+`
+
+const LoadingContainer = styled.View`
+  height: ${({theme}) => theme.screenHeight * 0.3}px;
+  justify-content: center;
+  align-items: center;
+`
+
+const LoadingMessage = styled(Small)`
+  color: grey;
+  margin-top: 15px;
+`
+
+const Content = styled.View`
+  width: 100%;
+  height: auto;
+`
+
+export default PurchaseScreen

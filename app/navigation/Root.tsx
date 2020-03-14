@@ -1,8 +1,11 @@
 import React from 'react'
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
 import {SellScreen} from 'features/sell'
+import {CheckoutScreen} from 'features/checkout'
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
+import {CategoryNavigator} from './navigators/CategoryNavigator'
+import {PurchaseNavigator} from './navigators/PurchaseNavigator'
 import MainNavigator from './Main'
 
 const Stack = createStackNavigator()
@@ -25,6 +28,25 @@ const RootNavigator = () => {
         options={{header: () => null}}
       />
       <Stack.Screen name={routes.modals.sell} component={SellScreen} />
+      <Stack.Screen
+        name={routes.modals.categories}
+        component={CategoryNavigator}
+        options={{header: () => null}}
+      />
+      <Stack.Screen
+        name={routes.modals.checkout}
+        component={CheckoutScreen}
+        options={{header: () => null}}
+      />
+      <Stack.Screen
+        name={routes.modals.purchase}
+        component={PurchaseNavigator}
+        options={{
+          header: () => null,
+          cardStyle: {backgroundColor: 'transparent'},
+          gestureResponseDistance: {vertical: 1000},
+        }}
+      />
     </Stack.Navigator>
   )
 }

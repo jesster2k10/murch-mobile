@@ -5,20 +5,10 @@ import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type CategoriesList_categories = {
     readonly nodes: ReadonlyArray<{
-        readonly name: string;
         readonly id: string;
-        readonly subcategories: {
-            readonly nodes: ReadonlyArray<{
-                readonly id: string;
-                readonly name: string;
-                readonly subcategories: {
-                    readonly nodes: ReadonlyArray<{
-                        readonly id: string;
-                        readonly name: string;
-                    } | null> | null;
-                } | null;
-            } | null> | null;
-        } | null;
+        readonly name: string;
+        readonly hasSubcategories: boolean | null;
+        readonly nestedName: string;
     } | null> | null;
     readonly " $refType": "CategoriesList_categories";
 };
@@ -30,22 +20,7 @@ export type CategoriesList_categories$key = {
 
 
 
-const node: ReaderFragment = (function(){
-var v0 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "name",
-  "args": null,
-  "storageKey": null
-},
-v1 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "id",
-  "args": null,
-  "storageKey": null
-};
-return {
+const node: ReaderFragment = {
   "kind": "Fragment",
   "name": "CategoriesList_categories",
   "type": "CategoryConnection",
@@ -61,60 +36,37 @@ return {
       "concreteType": "Category",
       "plural": true,
       "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
         {
-          "kind": "LinkedField",
+          "kind": "ScalarField",
           "alias": null,
-          "name": "subcategories",
-          "storageKey": null,
+          "name": "id",
           "args": null,
-          "concreteType": "CategoryConnection",
-          "plural": false,
-          "selections": [
-            {
-              "kind": "LinkedField",
-              "alias": null,
-              "name": "nodes",
-              "storageKey": null,
-              "args": null,
-              "concreteType": "Category",
-              "plural": true,
-              "selections": [
-                (v1/*: any*/),
-                (v0/*: any*/),
-                {
-                  "kind": "LinkedField",
-                  "alias": null,
-                  "name": "subcategories",
-                  "storageKey": null,
-                  "args": null,
-                  "concreteType": "CategoryConnection",
-                  "plural": false,
-                  "selections": [
-                    {
-                      "kind": "LinkedField",
-                      "alias": null,
-                      "name": "nodes",
-                      "storageKey": null,
-                      "args": null,
-                      "concreteType": "Category",
-                      "plural": true,
-                      "selections": [
-                        (v1/*: any*/),
-                        (v0/*: any*/)
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "name",
+          "args": null,
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "hasSubcategories",
+          "args": null,
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "nestedName",
+          "args": null,
+          "storageKey": null
         }
       ]
     }
   ]
 };
-})();
-(node as any).hash = '01bc194eefdc657662196ef135ddf80a';
+(node as any).hash = '2779f030d976d2f3dae2c3202d6c654f';
 export default node;

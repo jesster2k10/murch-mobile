@@ -1,17 +1,17 @@
 import React, {useState} from 'react'
-import {Form, TagInputRow} from 'components'
+import {Form, TagInputRow, TextRow, TagCollection} from 'components'
 import {fonts} from 'theme'
-import {useFormikContext} from 'formik'
-import isEmpty from 'lodash/isEmpty'
+import {CategoriesActions} from 'navigation/actions'
 import TitleSuggestions from './TitleSuggestions'
 import PlaceholderImageGrid from './PlaceholderImageGrid'
-import {SellFormSchema} from '../forms/schema'
+import useForm from '../forms/useForm'
+import styled from 'styled-components/native'
 
 const {InputRow, Group} = Form
 const FEE_PERCENTAGE = 7.5 / 100
 
 const SellDetails = () => {
-  const {values, setFieldValue} = useFormikContext<SellFormSchema>()
+  const {values, setFieldValue, errors} = useForm()
   const [tagText, setTagText] = useState()
   const [priceReturn, setPriceReturn] = useState()
   const handlePriceChange = (text: string, price: number) => {
@@ -25,6 +25,17 @@ const SellDetails = () => {
     unit: '$',
     suffixUnit: '',
   }
+  const renderCategories = () => (
+    <TagContainer>
+      <TagCollection
+        tags={values.categories}
+        titleExtractor={item => item.nestedName}
+        keyExtractor={item => item.id}
+        theme="monochrome"
+      />
+    </TagContainer>
+  )
+
   return (
     <>
       <TitleSuggestions />
@@ -47,7 +58,7 @@ const SellDetails = () => {
         onChangeText={handlePriceChange}
         masked
       />
-      <InputRow
+      {/* <InputRow
         name="compareAtPrice"
         title="Compare At Price"
         placeholder="$0.00"
@@ -55,6 +66,13 @@ const SellDetails = () => {
         maskType="money"
         options={moneyMaskOptions}
         masked
+      /> */}
+      <TextRow
+        title="Categories"
+        message={renderCategories()}
+        onPress={CategoriesActions.goToCategories}
+        error={errors.categories}
+        small
       />
       <Group
         title="Images & Videos"
@@ -62,7 +80,7 @@ const SellDetails = () => {
         titleStyle={fonts.input}>
         <PlaceholderImageGrid />
       </Group>
-      <TagInputRow
+      {/* <TagInputRow
         value={values.tags}
         text={tagText}
         onChangeText={setTagText}
@@ -71,9 +89,14 @@ const SellDetails = () => {
         message="Add up to 10 relevant tags"
         title="Tags"
         max={10}
-      />
+      /> */}
     </>
   )
 }
+
+const TagContainer = styled.View`
+  margin-top: 8px;
+  margin-bottom: -5px;
+`
 
 export default SellDetails

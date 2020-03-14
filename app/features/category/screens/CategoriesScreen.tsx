@@ -1,6 +1,7 @@
 import React from 'react'
 import {graphql} from 'react-relay'
-import {Container, Query} from 'components'
+import {Container, Query, NavigationButtons, NavigationButton} from 'components'
+import {useNavigation} from '@react-navigation/native'
 import CategoriesList from '../components/CategoriesList'
 
 const CATEGORIES_QUERY = graphql`
@@ -12,6 +13,16 @@ const CATEGORIES_QUERY = graphql`
 `
 
 const CategoriesScreen = () => {
+  const {setOptions} = useNavigation()
+
+  setOptions({
+    headerLeft: () => (
+      <NavigationButtons>
+        <NavigationButton type="close" />
+      </NavigationButtons>
+    ),
+  })
+
   return (
     <Container>
       <Query query={CATEGORIES_QUERY}>

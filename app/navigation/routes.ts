@@ -56,5 +56,19 @@ export const routes = {
   },
   modals: {
     sell: 'Sell',
+    categories: 'Categories',
+    checkout: 'Checkout',
+    purchase: 'Purchase',
+  },
+  categories: {
+    page: 'Category',
+    list: 'Categories',
+  },
+  checkout: {
+    detail: 'detail',
+  },
+  purchase: {
+    page: 'Purchase',
+    shipping: 'Shipping',
   },
 }

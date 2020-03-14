@@ -5,19 +5,21 @@ import {
   NavigationButtons,
   NavigationButton,
 } from 'components'
+import {useSelector} from 'react-redux'
 import {Step} from 'components/form/MultiStep'
 import {View} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import SellDetails from '../components/SellDetails'
 import SellPrice from '../components/SellPrice'
-import {sellFormInitialValues} from '../forms/schema'
+import selectors from '../store/selectors'
+import validationSchema from '../forms/validation'
 
 const STEPS: Step<any>[] = [
   {
     key: 'details',
     component: <SellDetails />,
     title: 'Details',
-    requiredFields: ['title', 'description'],
+    requiredFields: ['title', 'description', 'price', 'categories'],
   },
   {
     key: 'variants',
@@ -39,6 +41,7 @@ const STEPS: Step<any>[] = [
 const SellScreen = () => {
   const [page, setPage] = useState(0)
   const {setOptions} = useNavigation()
+  const initialValues = useSelector(selectors.form)
 
   setOptions({
     headerLeft: () => (
@@ -60,7 +63,8 @@ const SellScreen = () => {
         page={page}
         onChangePage={setPage}
         onSubmit={console.log}
-        initialValues={sellFormInitialValues}
+        initialValues={initialValues}
+        validationSchema={validationSchema}
       />
     </Container>
   )

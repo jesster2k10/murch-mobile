@@ -13,29 +13,37 @@ import {formatMoney} from 'utils/money'
 import {ListingActions} from 'navigation/actions'
 import {ListingRow_lineItem} from 'generated/ListingRow_lineItem.graphql'
 import isEmpty from 'lodash/isEmpty'
+import {ListingRow_variant} from 'generated/ListingRow_variant.graphql'
 
 interface ListingRowProps {
   listing?: ListingRow_listing
-  lineItem?: ListingRow_lineItem
+  lineItem?: ListingRow_lineItem | null
+  variant?: ListingRow_variant | null
   display?: 'regular' | 'small'
+  touchable?: boolean
 }
 
 const ListingRow = ({
   listing,
   lineItem,
   display = 'regular',
+  variant: itemVariant,
+  touchable = true,
 }: ListingRowProps) => {
   const isLineItem = !isEmpty(lineItem) && isEmpty(listing)
-  const variant = lineItem?.variant
-  const title = listing?.title || variant?.title
-  const price = listing?.price || variant?.price
+  const variant = lineItem?.variant || itemVariant
+  const title = variant?.title || listing?.title
+  const price = variant?.price || listing?.price
   const currency = listing?.currency || variant?.listing.currency
-  const compareAtPrice = listing?.compareAtPrice || variant?.compareAtPrice
+  const compareAtPrice = variant?.compareAtPrice || listing?.compareAtPrice
   const [thumbnail] = listing?.thumbnails || variant?.listing.thumbnails || []
-  const onPress = () => ListingActions.goToListing(listing || variant?.listing)
+  const onPress = () => {
+    if (!touchable) return
+    ListingActions.goToListing(listing || variant?.listing)
+  }
 
   return (
-    <TouchableOpacity onPress={onPress}>
+    <TouchableOpacity onPress={onPress} activeOpacity={touchable ? 0.8 : 1}>
       <Container>
         <Thumbnail itemDisplay={display} source={{uri: thumbnail?.url}} />
         <Details>
@@ -144,6 +152,18 @@ export default createFragmentContainer(ListingRow, {
           inventory
           soldOut
         }
+      }
+    }
+  `,
+  variant: graphql`
+    fragment ListingRow_variant on ListingVariant {
+      price
+      compareAtPrice
+      inventory
+      title
+      listing {
+        id
+        currency
       }
     }
   `,
