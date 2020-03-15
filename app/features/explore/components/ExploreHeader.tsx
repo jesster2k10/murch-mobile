@@ -8,6 +8,10 @@ import {useTheme} from 'styled-components'
 import {Fade, NavigationButton, Query} from 'components'
 import ExploreCategories from './ExploreCategories'
 
+interface ExploreHeaderProps {
+  setSearchVisible: (visible: boolean) => void
+}
+
 const CATEGORIES_QUERY = graphql`
   query ExploreHeaderCategoriesQuery {
     categories(first: 100, parentCategoriesOnly: true) {
@@ -16,9 +20,18 @@ const CATEGORIES_QUERY = graphql`
   }
 `
 
-const ExploreHeader = () => {
+const ExploreHeader = ({setSearchVisible}: ExploreHeaderProps) => {
   const {headings, background} = useTheme()
   const [focused, setFocused] = useState(false)
+  const onFocus = () => {
+    setFocused(true)
+    setSearchVisible(true)
+  }
+  const onBlur = () => {
+    setFocused(false)
+    setSearchVisible(false)
+  }
+
   return (
     <SafeAreaView style={{backgroundColor: background}}>
       <Header>
@@ -27,8 +40,9 @@ const ExploreHeader = () => {
             placeholder="Search"
             searchBarStyle="minimal"
             tintColor={headings}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+            onFocus={onFocus}
+            onBlur={onBlur}
+            onCancelButtonPress={onBlur}
           />
           <Cart visible={!focused} direction="right" useNativeDriver>
             <NavigationButton type="cart" />
@@ -36,7 +50,7 @@ const ExploreHeader = () => {
         </SearchBarContainer>
         <Query query={CATEGORIES_QUERY}>
           {({props}) => {
-            if (!props) return null
+            if (!props || focused) return null
             return <ExploreCategories categories={props.categories} />
           }}
         </Query>

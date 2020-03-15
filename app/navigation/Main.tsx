@@ -21,7 +21,7 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.auth}>
+      initialRouteName={routes.main.drawer}>
       <Stack.Screen
         name={routes.main.auth}
         component={AuthNavigator}
@@ -66,11 +66,6 @@ const MainNavigator = () => {
         name={routes.main.webView}
         component={WebViewScreen}
         options={{}}
-      />
-      <Stack.Screen
-        name={routes.main.editProfile}
-        component={EditProfileScreen}
-        options={{title: 'Edit Profile'}}
       />
       <Stack.Screen name={routes.main.bookmarks} component={BookmarksScreen} />
       <Stack.Screen

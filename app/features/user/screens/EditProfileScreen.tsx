@@ -25,7 +25,7 @@ const EditProfileScreen = () => {
   setOptions({
     headerLeft: () => (
       <NavigationButtons>
-        <NavigationButton type="back" />
+        <NavigationButton type="close" />
       </NavigationButtons>
     ),
   })

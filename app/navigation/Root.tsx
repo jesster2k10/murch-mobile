@@ -2,6 +2,7 @@ import React from 'react'
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
 import {SellScreen} from 'features/sell'
 import {CheckoutScreen} from 'features/checkout'
+import {EditProfileScreen} from 'features/user'
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
@@ -46,6 +47,11 @@ const RootNavigator = () => {
           cardStyle: {backgroundColor: 'transparent'},
           gestureResponseDistance: {vertical: 1000},
         }}
+      />
+      <Stack.Screen
+        name={routes.modals.editProfile}
+        component={EditProfileScreen}
+        options={{title: 'Edit Profile'}}
       />
     </Stack.Navigator>
   )

@@ -24,7 +24,6 @@ export const routes = {
     preferences: 'Preferences',
     webView: 'WebView',
     auth: 'Auth',
-    editProfile: 'Edit Profile',
     bookmarks: 'Bookmarks',
     sell: 'Sell',
     categories: 'Categories',
@@ -59,6 +58,7 @@ export const routes = {
     categories: 'Categories',
     checkout: 'Checkout',
     purchase: 'Purchase',
+    editProfile: 'Edit Profile',
   },
   categories: {
     page: 'Category',

@@ -1,19 +1,18 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react'
-import {View, Text, TouchableOpacity} from 'react-native'
+import {TouchableOpacity} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {ListingRow_listing} from 'generated/ListingRow_listing.graphql'
-import Row from 'components/layout/Row'
+import {ListingRow_variant} from 'generated/ListingRow_variant.graphql'
+import {ListingRow_lineItem} from 'generated/ListingRow_lineItem.graphql'
 import {Small} from 'components'
-import styled, {css} from 'styled-components/native'
-import {VStack} from 'components/layout'
-import FastImage from 'react-native-fast-image'
+import {VStack} from 'components/layout/Stack'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
 import {ListingActions} from 'navigation/actions'
-import {ListingRow_lineItem} from 'generated/ListingRow_lineItem.graphql'
 import isEmpty from 'lodash/isEmpty'
-import {ListingRow_variant} from 'generated/ListingRow_variant.graphql'
+import FastImage from 'react-native-fast-image'
+import styled, {css} from 'styled-components/native'
 
 interface ListingRowProps {
   listing?: ListingRow_listing | null

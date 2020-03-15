@@ -13,7 +13,7 @@ const ExploreGridEvenRow: React.FC<ExploreGridEvenRowProps> = ({listings}) => {
     <View style={styles.container}>
       {listings.map(listing => (
         <ListingGridItem
-          key={listing.id}
+          key={`${listing.__id}--even`}
           listing={listing}
           onPress={() => ListingActions.goToListing(listing)}
         />

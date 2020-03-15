@@ -27,7 +27,7 @@ const ExploreGridOddRow: React.FC<ExploreGridOddRowProps> = ({
       {position === 'left' && (
         <View style={styles.featuredItem}>
           <ListingGridItem
-            key={lastItem.id}
+            key={`${lastItem.id}--odd_left`}
             listing={lastItem}
             size={itemWidth * 2}
             onPress={() => ListingActions.goToListing(lastItem)}
@@ -37,7 +37,7 @@ const ExploreGridOddRow: React.FC<ExploreGridOddRowProps> = ({
       <View style={styles.items}>
         {firstTwoItems.map(item => (
           <ListingGridItem
-            key={item.handle}
+            key={`${item.__id}--odd`}
             listing={item}
             size={itemWidth}
             onPress={() => ListingActions.goToListing(item)}
@@ -47,7 +47,7 @@ const ExploreGridOddRow: React.FC<ExploreGridOddRowProps> = ({
       {position === 'right' && (
         <View style={styles.featuredItem}>
           <ListingGridItem
-            key={lastItem.id}
+            key={`${lastItem.id}--odd_right`}
             listing={lastItem}
             size={itemWidth * 2}
             onPress={() => ListingActions.goToListing(lastItem)}

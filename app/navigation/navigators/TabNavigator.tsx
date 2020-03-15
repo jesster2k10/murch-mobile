@@ -7,7 +7,6 @@ import {ExploreNavigator} from './ExploreNavigator'
 import {ChatNavigator} from './ChatNavigator'
 import {routes} from '../routes'
 import {MeNavigator} from './MeNavigator'
-import {SellNavigator} from './SellNavigator'
 import TabBar from '../components/TabBar'
 
 const Tab = createBottomTabNavigator()
@@ -15,7 +14,7 @@ const Tab = createBottomTabNavigator()
 export const TabNavigator = () => {
   return (
     <Tab.Navigator
-      initialRouteName={routes.tabs.home}
+      initialRouteName={routes.tabs.explore}
       tabBarOptions={tabBarOptions}
       tabBar={props => <TabBar {...props} />}
       screenOptions={({route}) => ({
