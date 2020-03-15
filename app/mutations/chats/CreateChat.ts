@@ -39,7 +39,7 @@ function commit(variables: CreateChatMutationVariables) {
         edgeName: 'chatEdge',
       },
     ],
-  })
+  }).catch(() => {})
 }
 
 function useCommit(listing: any) {

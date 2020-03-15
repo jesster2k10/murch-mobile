@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
 import {
   Row,
   TagCollection,
@@ -15,65 +15,52 @@ import PurchaseOptions from './PurchaseOptions'
 
 interface VariantsProps {
   listing: Purchase_listing
+  onChooseVariant: (variant: any) => void
+  chosenVariant: Purchase_listing['variants'][0] | null
 }
 
-const Variants = ({listing}: VariantsProps) => {
+const Variants = ({listing, onChooseVariant, chosenVariant}: VariantsProps) => {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string>
   >({})
-  const [page, setPage] = useState(0)
   const onSelectOptionValue = (option: any, value: any) => {
     setSelectedOptions({
       ...selectedOptions,
       [option.position]: value,
     })
   }
-  const chosenVariant = findVariant(listing.variants, selectedOptions)
-  const nextVisible = !isEmpty(chosenVariant) && page === 0
-  const left = page === 1 && (
-    <NavigationButton icon="arrow-left" onPress={() => setPage(0)} />
-  )
+  useEffect(() => {
+    const variant = findVariant(listing.variants, selectedOptions)
+    onChooseVariant(variant)
+  }, [selectedOptions, listing.variants])
 
   return (
-    <>
-      <TopBar listing={listing} left={left}>
-        {nextVisible && (
-          <NavigationButton icon="arrow-right" onPress={() => setPage(1)} />
-        )}
-        {page === 1 && <NavigationButton type="close" />}
-      </TopBar>
-      {page === 0 && (
-        <Options>
-          {listing.options?.map(option => {
-            const tags = (
-              <Values>
-                <TagCollection
-                  theme="monochrome"
-                  selectedTheme="dark"
-                  tags={option.values}
-                  selected={selectedOptions[option.position] as any}
-                  onTagPress={value => onSelectOptionValue(option, value)}
-                />
-              </Values>
-            )
-            return <Row key={option.id} title={option.name} message={tags} />
-          })}
-          {!isEmpty(chosenVariant) && (
-            <Footer>
-              <ListingRow
-                listing={listing}
-                variant={chosenVariant}
-                lineItem={null}
-                touchable={false}
-              />
-            </Footer>
-          )}
-        </Options>
+    <Options>
+      {listing.options?.map(option => {
+        const tags = (
+          <Values>
+            <TagCollection
+              theme="monochrome"
+              selectedTheme="dark"
+              tags={option.values}
+              selected={selectedOptions[option.position] as any}
+              onTagPress={value => onSelectOptionValue(option, value)}
+            />
+          </Values>
+        )
+        return <Row key={option.id} title={option.name} message={tags} />
+      })}
+      {!isEmpty(chosenVariant) && (
+        <Footer>
+          <ListingRow
+            listing={listing}
+            variant={chosenVariant}
+            lineItem={null}
+            touchable={false}
+          />
+        </Footer>
       )}
-      <Fade visible={page === 1} direction="right">
-        <PurchaseOptions listing={listing} hideTopBar />
-      </Fade>
-    </>
+    </Options>
   )
 }
 

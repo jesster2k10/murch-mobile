@@ -1,0 +1,367 @@
+/* tslint:disable */
+/* eslint-disable */
+/* @relayHash 45668d4072be4e0350c13c05530aae80 */
+
+import { ConcreteRequest } from "relay-runtime";
+import { FragmentRefs } from "relay-runtime";
+export type CreateCartMutationVariables = {
+    shopId: string;
+};
+export type CreateCartMutationResponse = {
+    readonly createCart: {
+        readonly cartEdge: {
+            readonly node: {
+                readonly id: string;
+                readonly " $fragmentRefs": FragmentRefs<"CartListItem_cart">;
+            } | null;
+        } | null;
+    } | null;
+};
+export type CreateCartMutation = {
+    readonly response: CreateCartMutationResponse;
+    readonly variables: CreateCartMutationVariables;
+};
+
+
+
+/*
+mutation CreateCartMutation(
+  $shopId: ID!
+) {
+  createCart(input: {shopId: $shopId}) {
+    cartEdge {
+      node {
+        id
+        ...CartListItem_cart
+      }
+    }
+  }
+}
+
+fragment CartListItem_cart on Cart {
+  id
+  currency
+  totalPrice
+  totalItems
+  user {
+    id
+    avatar
+    name
+    username
+  }
+  lineItems {
+    ...ListingRow_lineItem
+    id
+  }
+}
+
+fragment ListingRow_lineItem on LineItem {
+  id
+  quantity
+  variant {
+    id
+    title
+    price
+    compareAtPrice
+    listing {
+      id
+      thumbnails: media(variant: small) {
+        url
+      }
+      currency
+      inventory
+      soldOut
+    }
+  }
+}
+*/
+
+const node: ConcreteRequest = (function(){
+var v0 = [
+  {
+    "kind": "LocalArgument",
+    "name": "shopId",
+    "type": "ID!",
+    "defaultValue": null
+  }
+],
+v1 = [
+  {
+    "kind": "ObjectValue",
+    "name": "input",
+    "fields": [
+      {
+        "kind": "Variable",
+        "name": "shopId",
+        "variableName": "shopId"
+      }
+    ]
+  }
+],
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v3 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "currency",
+  "args": null,
+  "storageKey": null
+};
+return {
+  "kind": "Request",
+  "fragment": {
+    "kind": "Fragment",
+    "name": "CreateCartMutation",
+    "type": "Mutation",
+    "metadata": null,
+    "argumentDefinitions": (v0/*: any*/),
+    "selections": [
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "createCart",
+        "storageKey": null,
+        "args": (v1/*: any*/),
+        "concreteType": "CreateCartPayload",
+        "plural": false,
+        "selections": [
+          {
+            "kind": "LinkedField",
+            "alias": null,
+            "name": "cartEdge",
+            "storageKey": null,
+            "args": null,
+            "concreteType": "CartEdge",
+            "plural": false,
+            "selections": [
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "node",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Cart",
+                "plural": false,
+                "selections": [
+                  (v2/*: any*/),
+                  {
+                    "kind": "FragmentSpread",
+                    "name": "CartListItem_cart",
+                    "args": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "operation": {
+    "kind": "Operation",
+    "name": "CreateCartMutation",
+    "argumentDefinitions": (v0/*: any*/),
+    "selections": [
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "createCart",
+        "storageKey": null,
+        "args": (v1/*: any*/),
+        "concreteType": "CreateCartPayload",
+        "plural": false,
+        "selections": [
+          {
+            "kind": "LinkedField",
+            "alias": null,
+            "name": "cartEdge",
+            "storageKey": null,
+            "args": null,
+            "concreteType": "CartEdge",
+            "plural": false,
+            "selections": [
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "node",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Cart",
+                "plural": false,
+                "selections": [
+                  (v2/*: any*/),
+                  (v3/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "totalPrice",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "totalItems",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "user",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "User",
+                    "plural": false,
+                    "selections": [
+                      (v2/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "avatar",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "name",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "username",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "lineItems",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "LineItem",
+                    "plural": true,
+                    "selections": [
+                      (v2/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "quantity",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "LinkedField",
+                        "alias": null,
+                        "name": "variant",
+                        "storageKey": null,
+                        "args": null,
+                        "concreteType": "ListingVariant",
+                        "plural": false,
+                        "selections": [
+                          (v2/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "title",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "price",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "compareAtPrice",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "listing",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "Listing",
+                            "plural": false,
+                            "selections": [
+                              (v2/*: any*/),
+                              {
+                                "kind": "LinkedField",
+                                "alias": "thumbnails",
+                                "name": "media",
+                                "storageKey": "media(variant:\"small\")",
+                                "args": [
+                                  {
+                                    "kind": "Literal",
+                                    "name": "variant",
+                                    "value": "small"
+                                  }
+                                ],
+                                "concreteType": "Attachment",
+                                "plural": true,
+                                "selections": [
+                                  {
+                                    "kind": "ScalarField",
+                                    "alias": null,
+                                    "name": "url",
+                                    "args": null,
+                                    "storageKey": null
+                                  }
+                                ]
+                              },
+                              (v3/*: any*/),
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "inventory",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "soldOut",
+                                "args": null,
+                                "storageKey": null
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "params": {
+    "operationKind": "mutation",
+    "name": "CreateCartMutation",
+    "id": null,
+    "text": "mutation CreateCartMutation(\n  $shopId: ID!\n) {\n  createCart(input: {shopId: $shopId}) {\n    cartEdge {\n      node {\n        id\n        ...CartListItem_cart\n      }\n    }\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice\n  totalItems\n  user {\n    id\n    avatar\n    name\n    username\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "metadata": {}
+  }
+};
+})();
+(node as any).hash = 'bff0eee43d265f730c4fdbd504dceba8';
+export default node;

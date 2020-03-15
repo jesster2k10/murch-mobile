@@ -19,6 +19,11 @@ export type Purchase_listing = {
         readonly option1: string | null;
         readonly option2: string | null;
         readonly option3: string | null;
+        readonly listing: {
+            readonly shop: {
+                readonly id: string;
+            };
+        };
     };
     readonly variants: ReadonlyArray<{
         readonly id: string;
@@ -29,6 +34,11 @@ export type Purchase_listing = {
         readonly option1: string | null;
         readonly option2: string | null;
         readonly option3: string | null;
+        readonly listing: {
+            readonly shop: {
+                readonly id: string;
+            };
+        };
         readonly " $fragmentRefs": FragmentRefs<"ListingRow_variant">;
     }>;
     readonly options: ReadonlyArray<{
@@ -36,6 +46,12 @@ export type Purchase_listing = {
         readonly name: string;
         readonly values: ReadonlyArray<string>;
         readonly position: number;
+    }> | null;
+    readonly user: {
+        readonly username: string | null;
+    };
+    readonly shippingRates: ReadonlyArray<{
+        readonly " $fragmentRefs": FragmentRefs<"ShippingRate_rate">;
     }> | null;
     readonly " $fragmentRefs": FragmentRefs<"ListingRow_listing">;
     readonly " $refType": "Purchase_listing";
@@ -104,6 +120,29 @@ v7 = {
   "name": "option3",
   "args": null,
   "storageKey": null
+},
+v8 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "listing",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "Listing",
+  "plural": false,
+  "selections": [
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "shop",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "Shop",
+      "plural": false,
+      "selections": [
+        (v0/*: any*/)
+      ]
+    }
+  ]
 };
 return {
   "kind": "Fragment",
@@ -145,7 +184,8 @@ return {
         (v4/*: any*/),
         (v5/*: any*/),
         (v6/*: any*/),
-        (v7/*: any*/)
+        (v7/*: any*/),
+        (v8/*: any*/)
       ]
     },
     {
@@ -165,6 +205,7 @@ return {
         (v5/*: any*/),
         (v6/*: any*/),
         (v7/*: any*/),
+        (v8/*: any*/),
         {
           "kind": "FragmentSpread",
           "name": "ListingRow_variant",
@@ -206,6 +247,48 @@ return {
       ]
     },
     {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "user",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "User",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "username",
+          "args": null,
+          "storageKey": null
+        }
+      ]
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "shippingRates",
+      "storageKey": "shippingRates(countryCodes:[\"IE\"])",
+      "args": [
+        {
+          "kind": "Literal",
+          "name": "countryCodes",
+          "value": [
+            "IE"
+          ]
+        }
+      ],
+      "concreteType": "ShippingRate",
+      "plural": true,
+      "selections": [
+        {
+          "kind": "FragmentSpread",
+          "name": "ShippingRate_rate",
+          "args": null
+        }
+      ]
+    },
+    {
       "kind": "FragmentSpread",
       "name": "ListingRow_listing",
       "args": null
@@ -213,5 +296,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'afaaaccedbc0f4a0371653841060b0f1';
+(node as any).hash = '87c7dd4cd39b4610e935ea9ab3fb1756';
 export default node;

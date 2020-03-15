@@ -41,7 +41,7 @@ function commit(variables: CreateCommentMutationVariables) {
         edgeName: 'commentEdge',
       },
     ],
-  })
+  }).catch(() => {})
 }
 
 function useCommit() {

@@ -15,11 +15,11 @@ const BottomCard = ({
 }: BottomCardProps) => {
   return (
     <Panel>
+      <IndicatorContainer>
+        <Indicator />
+      </IndicatorContainer>
       {title && (
         <>
-          <IndicatorContainer>
-            <Indicator />
-          </IndicatorContainer>
           <Header bordered={borderedHeader}>
             {title && <Title>{title}</Title>}
           </Header>
@@ -43,6 +43,8 @@ const Panel = styled.View`
 
 const IndicatorContainer = styled.View`
   align-items: center;
+  margin-bottom: 5px;
+  margin-top: -5px;
 `
 
 const Indicator = styled.View`

@@ -16,7 +16,7 @@ function commit(variables: ReadChatMessagesMutationVariables) {
   return mutate({
     variables,
     mutation,
-  })
+  }).catch(() => {})
 }
 
 export default {commit}

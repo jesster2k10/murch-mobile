@@ -16,7 +16,7 @@ import isEmpty from 'lodash/isEmpty'
 import {ListingRow_variant} from 'generated/ListingRow_variant.graphql'
 
 interface ListingRowProps {
-  listing?: ListingRow_listing
+  listing?: ListingRow_listing | null
   lineItem?: ListingRow_lineItem | null
   variant?: ListingRow_variant | null
   display?: 'regular' | 'small'

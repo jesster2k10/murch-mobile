@@ -43,7 +43,12 @@ const ChatHeader = ({chat}: ChatHeaderProps) => {
         </Actions>
       </Container>
       {chat?.listing ? (
-        <ListingRow listing={chat?.listing} display="small" />
+        <ListingRow
+          listing={chat?.listing}
+          variant={null}
+          lineItem={null}
+          display="small"
+        />
       ) : null}
     </SafeArea>
   )

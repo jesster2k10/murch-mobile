@@ -3,16 +3,21 @@ import {useState, useCallback} from 'react'
 import {MutationConfig, MutationParameters} from 'relay-runtime'
 import {environment} from './relay'
 
-export function mutate(
+export function mutate<T = any>(
   config: Omit<MutationConfig<MutationParameters>, 'onCompleted' | 'onError'>,
 ) {
-  return new Promise((resolve, reject) => {
+  return new Promise<T>((resolve, reject) => {
     return commitMutation(environment, {
       ...config,
-      onCompleted: resolve,
-      onError: reject,
+      onCompleted: (response, errors) => {
+        if (!response && errors) reject(errors)
+        resolve(response as T)
+      },
+      onError: error => {
+        reject(error)
+      },
     })
-  }).catch(() => {})
+  })
 }
 
 export function useMutationCommit<V>(

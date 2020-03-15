@@ -38,7 +38,7 @@ function commit(variables: LikeListingMutationVariables, listing: any) {
         },
       },
     },
-  })
+  }).catch(() => {})
 }
 
 function useCommit(listing: any) {

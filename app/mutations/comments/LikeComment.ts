@@ -24,7 +24,7 @@ function commit(variables: LikeCommentMutationVariables) {
         liked: variables.liked,
       },
     },
-  })
+  }).catch(() => {})
 }
 
 function useCommit(comment: any) {

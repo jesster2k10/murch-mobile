@@ -59,7 +59,7 @@ function commit(variables: CreateChatMessageMutationVariables) {
         edgeName: 'chatMessageEdge',
       },
     ],
-  })
+  }).catch(() => {})
 }
 
 function useCommit() {

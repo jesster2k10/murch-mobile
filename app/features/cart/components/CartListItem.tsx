@@ -40,7 +40,7 @@ const CartListItem = ({cart}: CartListItemProps) => {
       </Header>
       <Body>
         {cart.lineItems.map(lineItem => (
-          <ListingRow lineItem={lineItem} />
+          <ListingRow lineItem={lineItem} variant={null} listing={null} />
         ))}
       </Body>
       <Footer>

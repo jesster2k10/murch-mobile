@@ -16,11 +16,11 @@ const PURCHASE_QUERY = graphql`
 
 const PurchaseScreen = () => {
   // @ts-ignore
-  const {params: {listingId} = {}} = useRoute()
+  const {params: {listingId, listing} = {}} = useRoute()
   const renderLoading = () => (
     <LoadingContainer>
-      <ActivityIndicator size="small" />
-      <LoadingMessage>Fetching variants</LoadingMessage>
+      <ActivityIndicator size="large" />
+      <LoadingMessage>Fetching {listing?.title || 'product'}</LoadingMessage>
     </LoadingContainer>
   )
 

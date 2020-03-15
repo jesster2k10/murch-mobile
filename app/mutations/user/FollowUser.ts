@@ -25,7 +25,7 @@ function commit(variables: FollowUserMutationVariables) {
         },
       },
     },
-  })
+  }).catch(() => {})
 }
 
 function useCommit() {

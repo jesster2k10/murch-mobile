@@ -6,6 +6,7 @@ import {metrics, fonts} from 'theme'
 export interface CheckRowProps {
   title: string
   message?: string
+  messageStyle?: any
   small?: boolean
   value: boolean
   onChange: (checked: boolean) => void
@@ -18,6 +19,7 @@ const CheckRow = ({
   onChange,
   message,
   value: checked,
+  messageStyle,
 }: CheckRowProps) => {
   const disclosure = checked && (
     <Icon type="ion-icons" icon="ios-checkmark" size={15} />
@@ -28,6 +30,7 @@ const CheckRow = ({
       style={styles.container}
       message={message}
       titleStyle={!small ? fonts.body : fonts.small}
+      messageStyle={messageStyle}
       onPress={() => onChange(!checked)}
       aside={disclosure}
     />

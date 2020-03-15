@@ -26,7 +26,7 @@ function commit(variables: BookmarkListingMutationVariables) {
         },
       },
     },
-  })
+  }).catch(() => {})
 }
 
 function useCommit(listing: any) {

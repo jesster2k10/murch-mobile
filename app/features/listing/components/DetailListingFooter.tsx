@@ -3,6 +3,7 @@ import styled from 'styled-components/native'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
 import {Button} from 'components'
+import {ListingActions} from 'navigation/actions'
 
 interface DetailListingFooterProps {
   listing: DetailListing_listing
@@ -11,7 +12,12 @@ interface DetailListingFooterProps {
 const DetailListingFooter = ({listing}: DetailListingFooterProps) => {
   return (
     <Footer>
-      <Button theme="dark" block size="small" disabled={listing.soldOut}>
+      <Button
+        theme="monochrome-bordered"
+        block
+        size="small"
+        disabled={listing.soldOut}
+        onPress={() => ListingActions.goToPurchase(listing)}>
         {listing.soldOut ? 'Sold Out' : 'Purchase'}
       </Button>
     </Footer>

@@ -35,7 +35,7 @@ const ListingItemActions = ({
         <Middle pointerEvents="none">{children}</Middle>
         <Right>
           <Button
-            theme="dark"
+            theme={listing.soldOut ? 'disabled' : 'monochrome-bordered'}
             size="small"
             onPress={() => ListingActions.goToPurchase(listing)}>
             {listing.soldOut ? 'Sold Out' : 'Purchase'}
