@@ -1,0 +1,71 @@
+import React from 'react'
+import {ScrollView} from 'react-native'
+import {NavigationButtons, NavigationButton, TextRow} from 'components'
+import {useNavigation} from '@react-navigation/native'
+import routes from 'navigation/routes'
+import {Container, Section} from '../components/Common'
+
+const SettingsScreen = () => {
+  const {setOptions, navigate} = useNavigation()
+  setOptions({
+    headerLeft: () => (
+      <NavigationButtons>
+        <NavigationButton type="back" />
+      </NavigationButtons>
+    ),
+  })
+
+  return (
+    <ScrollView>
+      <Container>
+        <Section first>
+          <TextRow
+            title="Edit Profile"
+            onPress={() => navigate(routes.modals.editProfile)}
+          />
+          <TextRow title="Change Password" />
+          <TextRow title="Change Email" />
+          <TextRow title="Preferences" />
+        </Section>
+        <Section>
+          <TextRow title="Notifications" />
+          <TextRow
+            title="Bookmarks"
+            onPress={() => navigate(routes.main.bookmarks)}
+          />
+          <TextRow title="Orders" />
+          <TextRow title="Offers" />
+          <TextRow title="Addresses" />
+          <TextRow title="Payment Methods" />
+        </Section>
+        <Section>
+          <TextRow
+            title="Dashboard"
+            onPress={() => navigate(routes.settings.dashboard)}
+          />
+          <TextRow title="Shipping" />
+          <TextRow title="Discounts" />
+        </Section>
+        <Section>
+          <TextRow title="Interactions" />
+          <TextRow title="Request Verification" />
+          <TextRow title="Request Data" />
+          <TextRow title="Blocked Accounts" />
+        </Section>
+        <Section>
+          <TextRow title="About" />
+          <TextRow title="Accessibility" />
+          <TextRow
+            title="Policies"
+            onPress={() => navigate(routes.settings.policies)}
+          />
+        </Section>
+        <Section>
+          <TextRow title="Logout" />
+        </Section>
+      </Container>
+    </ScrollView>
+  )
+}
+
+export default SettingsScreen

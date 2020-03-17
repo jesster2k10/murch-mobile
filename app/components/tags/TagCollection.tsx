@@ -53,7 +53,7 @@ export class TagCollection<T> extends PureComponent<
         return themeExtractor(item, index)
       }
 
-      return theme || 'primary-contrast'
+      return theme || 'monochrome'
     }
     if (scrollable) {
       return (

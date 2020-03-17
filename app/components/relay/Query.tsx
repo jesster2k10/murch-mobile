@@ -9,6 +9,7 @@ export interface QueryProps<T extends OperationType> {
     error?: Error | null
     props?: T['response']
     retry: (() => void) | null
+    loading: boolean
   }) => React.ReactNode
   variables?: T['variables']
 }
@@ -22,7 +23,9 @@ export function Query<T extends OperationType = any>({
     <QueryRenderer
       environment={environment}
       variables={variables}
-      render={children}
+      render={props =>
+        children({...props, loading: !props.props && !props.error})
+      }
       query={query}
     />
   )

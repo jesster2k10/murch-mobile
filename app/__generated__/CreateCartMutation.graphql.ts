@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 45668d4072be4e0350c13c05530aae80 */
+/* @relayHash b653bfc18b764790cb2bb7d8ce265f8a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -14,7 +14,7 @@ export type CreateCartMutationResponse = {
                 readonly id: string;
                 readonly " $fragmentRefs": FragmentRefs<"CartListItem_cart">;
             } | null;
-        } | null;
+        };
     } | null;
 };
 export type CreateCartMutation = {

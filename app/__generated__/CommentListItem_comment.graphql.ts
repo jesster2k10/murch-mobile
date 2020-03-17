@@ -6,7 +6,7 @@ import { FragmentRefs } from "relay-runtime";
 export type CommentListItem_comment = {
     readonly id: string;
     readonly content: string;
-    readonly createdAt: string | null;
+    readonly createdAt: unknown | null;
     readonly liked: boolean | null;
     readonly user: {
         readonly id: string;

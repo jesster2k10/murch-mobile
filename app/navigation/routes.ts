@@ -1,4 +1,4 @@
-export const routes = {
+const routes = {
   auth: {
     login: 'Login',
   },
@@ -29,6 +29,8 @@ export const routes = {
     categories: 'Categories',
     search: 'Search',
     modals: 'Modals',
+    addresses: 'Address',
+    settings: 'Settings',
   },
   listing: {
     detail: 'Listing/Detail',
@@ -46,7 +48,6 @@ export const routes = {
     page: 'Me',
   },
   preferences: {},
-  address: {},
   shippingPolicies: {},
   search: {
     results: 'Results',
@@ -59,6 +60,7 @@ export const routes = {
     checkout: 'Checkout',
     purchase: 'Purchase',
     editProfile: 'Edit Profile',
+    onboarding: 'On Boarding',
   },
   categories: {
     page: 'Category',
@@ -71,4 +73,26 @@ export const routes = {
     page: 'Purchase',
     shipping: 'Shipping',
   },
+  onboarding: {
+    startSelling: 'Start Selling',
+  },
+  address: {
+    create: 'Create Address',
+    list: 'Addresses',
+    edit: 'Edit Address',
+  },
+  pickers: {
+    country: 'Pick A Country',
+  },
+  settings: {
+    page: 'Settings',
+    dashboard: 'Dashboard',
+    interactions: 'Interactions',
+    changePassword: 'Change Password',
+    changeEmail: 'Change Email',
+    policies: 'Policies',
+  },
 }
+
+export {routes}
+export default routes

@@ -7,6 +7,7 @@ export interface CheckRowProps {
   title: string
   message?: string
   messageStyle?: any
+  titleStyle?: any
   small?: boolean
   value: boolean
   onChange: (checked: boolean) => void
@@ -20,6 +21,7 @@ const CheckRow = ({
   message,
   value: checked,
   messageStyle,
+  titleStyle,
 }: CheckRowProps) => {
   const disclosure = checked && (
     <Icon type="ion-icons" icon="ios-checkmark" size={15} />
@@ -29,7 +31,7 @@ const CheckRow = ({
       title={title}
       style={styles.container}
       message={message}
-      titleStyle={!small ? fonts.body : fonts.small}
+      titleStyle={[!small ? fonts.body : fonts.small, titleStyle]}
       messageStyle={messageStyle}
       onPress={() => onChange(!checked)}
       aside={disclosure}

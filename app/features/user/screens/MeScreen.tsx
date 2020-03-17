@@ -10,6 +10,7 @@ import {
 } from 'components'
 import styled from 'styled-components/native'
 import {useNavigation} from '@react-navigation/native'
+import routes from 'navigation/routes'
 import User from '../components/User'
 
 const ME_QUERY = graphql`
@@ -29,7 +30,7 @@ const MeScreen = () => {
   setOptions({
     headerRight: () => (
       <NavigationButtons>
-        <NavigationButton type="drawer" />
+        <NavigationButton icon="settings" route={routes.main.settings} />
       </NavigationButtons>
     ),
   })

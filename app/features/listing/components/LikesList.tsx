@@ -16,15 +16,23 @@ interface LikesListProps {
   error?: any
   retry?: any
   relay: RelayPaginationProp
+  viewer?: {id: string}
 }
 
-const LikesList = ({loading, error, retry, listing, relay}: LikesListProps) => {
+const LikesList = ({
+  loading,
+  error,
+  retry,
+  listing,
+  relay,
+  viewer,
+}: LikesListProps) => {
   const users = listing?.likes?.edges
     ?.map(edge => edge?.node)
     .filter(node => node !== undefined && node !== null)
   const keyExtractor = (item: any) => item.id || item.__id
   const renderItem = ({item}: ListRenderItemInfo<any>) => (
-    <UserListItem user={item} action="follow" />
+    <UserListItem user={item} viewer={viewer} action="follow" />
   )
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   return (

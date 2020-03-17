@@ -3,11 +3,13 @@ import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
 import {SellScreen} from 'features/sell'
 import {CheckoutScreen} from 'features/checkout'
 import {EditProfileScreen} from 'features/user'
+import {CountryPickerScreen} from 'features/pickers'
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
 import {PurchaseNavigator} from './navigators/PurchaseNavigator'
 import MainNavigator from './Main'
+import {OnBoardingNavigator} from './navigators/OnBoardingNavigator'
 
 const Stack = createStackNavigator()
 
@@ -52,6 +54,15 @@ const RootNavigator = () => {
         name={routes.modals.editProfile}
         component={EditProfileScreen}
         options={{title: 'Edit Profile'}}
+      />
+      <Stack.Screen
+        name={routes.modals.onboarding}
+        component={OnBoardingNavigator}
+        options={{header: () => null}}
+      />
+      <Stack.Screen
+        name={routes.pickers.country}
+        component={CountryPickerScreen}
       />
     </Stack.Navigator>
   )

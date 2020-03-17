@@ -22,7 +22,6 @@ export class SpinnerOverlay extends PureComponent<SpinnerOverlayProps> {
         <StatusBar barStyle="dark-content" />
         <View style={styles.progressHud}>
           <ActivityIndicator size="large" />
-          <Small style={styles.message}>Loading</Small>
         </View>
       </Modal>
     )
@@ -40,7 +39,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     width: 90,
     height: 90,
-    borderRadius: 5,
+    borderRadius: 15,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 2,

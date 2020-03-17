@@ -210,7 +210,8 @@ const TabBar = ({
 
                 if (!focused && route.name === navigationRoutes.tabs.create) {
                   console.log(navigation)
-                  navigation.navigate(navigationRoutes.modals.sell)
+                  // TODO:
+                  navigation.navigate(navigationRoutes.modals.onboarding)
                   return
                 }
 

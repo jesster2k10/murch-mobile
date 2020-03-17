@@ -14,7 +14,6 @@ import {
 import isEmpty from 'lodash/isEmpty'
 import get from 'lodash/get'
 import SortableList from 'react-native-sortable-list'
-import {ApolloError} from 'apollo-client'
 import {nodesFromConnection} from 'utils/connections'
 import {parseError} from 'utils/errors'
 import {Small} from 'components/typography/Small'
@@ -36,7 +35,7 @@ interface Props {
   loadingTextStyle?: StyleProp<TextStyle>
   loadingContainerStyle?: StyleProp<ViewStyle>
   loadingStyle?: StyleProp<ViewStyle>
-  error?: ApolloError | Error | ApolloError[] | Error[] | string
+  error?: Error | Error[] | string
   errorMessage?: string
   retry?: (() => void) | null
   fetchMore?: () => void

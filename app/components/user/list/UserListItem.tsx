@@ -4,26 +4,39 @@ import {createFragmentContainer, graphql} from 'react-relay'
 import {UserListItem_user} from 'generated/UserListItem_user.graphql'
 import Row from 'components/layout/Row'
 import {Avatar} from 'components/media'
-import {fonts} from 'theme'
+import {fonts, metrics} from 'theme'
 import {Button} from 'components/buttons'
 import {UserActions} from 'navigation/actions'
 
 interface UserListItem {
   user: UserListItem_user
   action?: 'follow' | 'block'
+  viewer?: {id: string}
 }
 
-const UserListItem = ({user, action}: UserListItem) => {
+const UserListItem = ({user, action, viewer}: UserListItem) => {
+  const width = metrics.screenWidth * 0.2
   const aside = (() => {
     switch (action) {
       case 'follow':
         return (
-          <Button size="small" theme="dark">
-            {user.isFollowing ? 'Unfollow' : 'Follow'}
+          <Button
+            size="small"
+            theme={user.isFollowing ? 'monochrome-bordered' : 'dark'}
+            style={{width}}>
+            {viewer?.id === user.id
+              ? 'Edit Profile'
+              : user.isFollowing
+              ? 'Unfollow'
+              : 'Follow'}
           </Button>
         )
       case 'block':
-        return <Button size="small">Block</Button>
+        return (
+          <Button size="small" theme="monochrome-bordered">
+            Block
+          </Button>
+        )
       default:
         return null
     }

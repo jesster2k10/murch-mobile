@@ -2,17 +2,18 @@ import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {ChatScreen} from 'features/chat'
 import {CartScreen} from 'features/cart'
-import {EditProfileScreen} from 'features/user'
 import {BookmarksScreen} from 'features/bookmarks'
 import {CategoriesScreen} from 'features/category'
 import {headerStyle, headerTitleStyle} from 'theme'
 import {UserNavigator} from './navigators/UserNavigator'
 import {ListingNavigator} from './navigators/ListingNavigator'
 import {routes} from './routes'
-import {DrawerNavigator} from './navigators/DrawerNavigator'
 import {AuthNavigator} from './navigators/AuthNavigator'
-import {PreferencesScreen, WebViewScreen} from '../screens'
+import {WebViewScreen} from '../screens'
 import {SearchNavigator} from './navigators/SearchNavigator'
+import {AddressNavigator} from './navigators/AddressNavigator'
+import {TabNavigator} from './navigators/TabNavigator'
+import {SettingsNavigator} from './navigators/SettingsNavigator'
 
 const Stack = createStackNavigator()
 
@@ -21,15 +22,15 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.drawer}>
+      initialRouteName={routes.main.settings}>
       <Stack.Screen
         name={routes.main.auth}
         component={AuthNavigator}
         options={nullHeader}
       />
       <Stack.Screen
-        name={routes.main.drawer}
-        component={DrawerNavigator}
+        name={routes.main.tabs}
+        component={TabNavigator}
         options={nullHeader}
       />
       <Stack.Screen
@@ -48,6 +49,11 @@ const MainNavigator = () => {
         options={nullHeader}
       />
       <Stack.Screen
+        name={routes.main.addresses}
+        component={AddressNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
         name={routes.main.chat}
         component={ChatScreen}
         options={{}}
@@ -58,9 +64,9 @@ const MainNavigator = () => {
         options={{}}
       />
       <Stack.Screen
-        name={routes.main.preferences}
-        component={PreferencesScreen}
-        options={{}}
+        name={routes.main.settings}
+        component={SettingsNavigator}
+        options={nullHeader}
       />
       <Stack.Screen
         name={routes.main.webView}

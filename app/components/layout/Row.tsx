@@ -18,6 +18,7 @@ export interface RowProps {
   style?: any
   onPress?: () => void
   aside?: React.ReactNode
+  renderFooter?: () => React.ReactNode
 }
 
 const Row = ({
@@ -32,6 +33,7 @@ const Row = ({
   style,
   onPress,
   aside,
+  renderFooter,
 }: RowProps) => {
   const Root: any = onPress ? TouchableOpacity : View
   const activeOpacity = onPress ? 0.8 : 1
@@ -63,6 +65,7 @@ const Row = ({
                 )}
               </>
             ) : null}
+            {renderFooter && <Footer>{renderFooter()}</Footer>}
           </View>
         </Details>
         {React.isValidElement(aside) && aside && <Aside>{aside}</Aside>}
@@ -102,6 +105,9 @@ const Message = styled<any>(Body)`
 `
 
 const Aside = styled.View``
+const Footer = styled.View`
+  margin-top: 5px;
+`
 
 const Icon = styled.View`
   padding-right: 12px;

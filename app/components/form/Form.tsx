@@ -12,6 +12,7 @@ import SuggestionsInput, {SuggestionsInputProps} from './input/SuggestionsInput'
 import TextRow from './input/TextRow'
 import FormSubmit from './FormSubmit'
 import CheckRow, {CheckRowProps} from './input/CheckRow'
+import FormErrorMessages from './FormErrorMessages'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -25,6 +26,7 @@ function connected<T>(
 
 export class Form extends Component<ViewProps> {
   public static Submit = FormSubmit
+  public static ErrorMessages = FormErrorMessages
 
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)

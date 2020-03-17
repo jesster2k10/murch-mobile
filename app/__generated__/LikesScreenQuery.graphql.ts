@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash b18c010f0afd6cdd31c64530f66f3ec0 */
+/* @relayHash 3fa09ae48ad1ac5254f966ce983aafcf */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -10,6 +10,9 @@ export type LikesScreenQueryVariables = {
 export type LikesScreenQueryResponse = {
     readonly node: {
         readonly " $fragmentRefs": FragmentRefs<"LikesList_listing">;
+    } | null;
+    readonly viewer: {
+        readonly id: string;
     } | null;
 };
 export type LikesScreenQuery = {
@@ -28,6 +31,9 @@ query LikesScreenQuery(
     ... on Listing {
       ...LikesList_listing
     }
+    id
+  }
+  viewer {
     id
   }
 }
@@ -78,18 +84,30 @@ v1 = [
 v2 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "__typename",
-  "args": null,
-  "storageKey": null
-},
-v3 = {
-  "kind": "ScalarField",
-  "alias": null,
   "name": "id",
   "args": null,
   "storageKey": null
 },
-v4 = [
+v3 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "viewer",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "User",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/)
+  ]
+},
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "__typename",
+  "args": null,
+  "storageKey": null
+},
+v5 = [
   {
     "kind": "Literal",
     "name": "first",
@@ -126,7 +144,8 @@ return {
             ]
           }
         ]
-      }
+      },
+      (v3/*: any*/)
     ]
   },
   "operation": {
@@ -143,8 +162,8 @@ return {
         "concreteType": null,
         "plural": false,
         "selections": [
+          (v4/*: any*/),
           (v2/*: any*/),
-          (v3/*: any*/),
           {
             "kind": "InlineFragment",
             "type": "Listing",
@@ -154,7 +173,7 @@ return {
                 "alias": null,
                 "name": "likes",
                 "storageKey": "likes(first:10)",
-                "args": (v4/*: any*/),
+                "args": (v5/*: any*/),
                 "concreteType": "UserConnection",
                 "plural": false,
                 "selections": [
@@ -176,7 +195,7 @@ return {
                         "concreteType": "User",
                         "plural": false,
                         "selections": [
-                          (v3/*: any*/),
+                          (v2/*: any*/),
                           {
                             "kind": "ScalarField",
                             "alias": null,
@@ -205,7 +224,7 @@ return {
                             "args": null,
                             "storageKey": null
                           },
-                          (v2/*: any*/)
+                          (v4/*: any*/)
                         ]
                       },
                       {
@@ -248,7 +267,7 @@ return {
                 "kind": "LinkedHandle",
                 "alias": null,
                 "name": "likes",
-                "args": (v4/*: any*/),
+                "args": (v5/*: any*/),
                 "handle": "connection",
                 "key": "LikesList_likes",
                 "filters": null
@@ -256,17 +275,18 @@ return {
             ]
           }
         ]
-      }
+      },
+      (v3/*: any*/)
     ]
   },
   "params": {
     "operationKind": "query",
     "name": "LikesScreenQuery",
     "id": null,
-    "text": "query LikesScreenQuery(\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...LikesList_listing\n    }\n    id\n  }\n}\n\nfragment LikesList_listing on Listing {\n  id\n  likes(first: 10) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  isFollowing\n}\n",
+    "text": "query LikesScreenQuery(\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...LikesList_listing\n    }\n    id\n  }\n  viewer {\n    id\n  }\n}\n\nfragment LikesList_listing on Listing {\n  id\n  likes(first: 10) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  isFollowing\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '41a8218cb75473803306f5be02e763b2';
+(node as any).hash = '4a1dfe1e0425829ece5a6152b9ee2d20';
 export default node;

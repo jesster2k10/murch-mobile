@@ -26,6 +26,7 @@ const TextRow = ({
   messageStyle,
   icon,
   iconType = 'feather',
+  renderFooter,
 }: TextRowProps) => {
   const disclosure = onPress && <Icon type="antd" icon="right" size={15} />
   const renderIcon = () => {
@@ -50,6 +51,7 @@ const TextRow = ({
       onPress={onPress}
       aside={disclosure}
       image={renderIcon()}
+      renderFooter={renderFooter}
     />
   )
 }
