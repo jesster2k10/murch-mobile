@@ -11,7 +11,6 @@ import {navigationRef} from 'navigation/service'
 import {WhisperProvider} from './components'
 import store, {persistor} from './store/redux'
 import SplashScreen from './screens/SplashScreen'
-
 const App = () => {
   return (
     <Provider store={store}>

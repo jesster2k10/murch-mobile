@@ -1,4 +1,4 @@
-import {countries, CountryWithFlag} from './countries'
+import countries, {CountryWithFlag} from './countries'
 
 interface Region {
   name: string

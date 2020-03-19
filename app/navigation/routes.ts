@@ -75,6 +75,7 @@ const routes = {
   },
   onboarding: {
     startSelling: 'Start Selling',
+    shopSetup: 'Setup Your Shop',
   },
   address: {
     create: 'Create Address',

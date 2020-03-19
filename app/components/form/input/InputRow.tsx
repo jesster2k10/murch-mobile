@@ -84,6 +84,12 @@ const TextInput = styled.TextInput<any>`
     css`
       color: ${theme.dangerDark};
     `}
+  ${({multiline}) =>
+    multiline &&
+    css`
+      font-size: ${rfs(11)};
+      line-height: ${rfs(16)};
+    `}
 `
 
 const MessageContainer = styled.View`

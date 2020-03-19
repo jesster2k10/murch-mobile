@@ -1,10 +1,10 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 7e35716fcd2e68a6ab4d0fe666f08e29 */
+/* @relayHash 05dbdee78bc57ee8803eff56b05ae074 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type CountryCode = "%future added value" | "CA" | "IE" | "UK" | "US" | "%future added value";
+export type IsoCountryCode = "%future added value" | "%future added value" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AN" | "AO" | "AQ" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BR" | "BS" | "BT" | "BV" | "BW" | "BY" | "BZ" | "CA" | "CC" | "CD" | "CF" | "CG" | "CH" | "CI" | "CK" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CX" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GS" | "GT" | "GU" | "GW" | "GY" | "HK" | "HM" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PN" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SJ" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "ST" | "SV" | "SY" | "SZ" | "TC" | "TD" | "TF" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "UM" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "WS" | "YE" | "YT" | "ZA" | "ZM" | "ZW" | "%future added value";
 export type UpdateAddressMutationVariables = {
     addressId: string;
     line1: string;
@@ -12,7 +12,7 @@ export type UpdateAddressMutationVariables = {
     firstName?: string | null;
     lastName?: string | null;
     city: string;
-    countryCode: CountryCode;
+    countryCode: IsoCountryCode;
     company?: string | null;
     state: string;
     postalCode: string;
@@ -43,7 +43,7 @@ mutation UpdateAddressMutation(
   $firstName: String
   $lastName: String
   $city: String!
-  $countryCode: CountryCode!
+  $countryCode: IsoCountryCode!
   $company: String
   $state: String!
   $postalCode: String!
@@ -119,7 +119,7 @@ var v0 = [
   {
     "kind": "LocalArgument",
     "name": "countryCode",
-    "type": "CountryCode!",
+    "type": "IsoCountryCode!",
     "defaultValue": null
   },
   {
@@ -387,10 +387,10 @@ return {
     "operationKind": "mutation",
     "name": "UpdateAddressMutation",
     "id": null,
-    "text": "mutation UpdateAddressMutation(\n  $addressId: ID!\n  $line1: String!\n  $line2: String!\n  $firstName: String\n  $lastName: String\n  $city: String!\n  $countryCode: CountryCode!\n  $company: String\n  $state: String!\n  $postalCode: String!\n) {\n  updateAddress(input: {addressId: $addressId, line1: $line1, line2: $line2, firstName: $firstName, lastName: $lastName, company: $company, state: $state, postalCode: $postalCode, countryCode: $countryCode, city: $city}) {\n    address {\n      ...AddressRow_address\n      id\n    }\n    errors {\n      fullMessages\n      messages\n    }\n  }\n}\n\nfragment AddressRow_address on Address {\n  id\n  line1\n  line2\n  firstName\n  lastName\n  company\n  city\n  postalCode\n  country {\n    code\n    name\n    id\n  }\n  state\n}\n",
+    "text": "mutation UpdateAddressMutation(\n  $addressId: ID!\n  $line1: String!\n  $line2: String!\n  $firstName: String\n  $lastName: String\n  $city: String!\n  $countryCode: IsoCountryCode!\n  $company: String\n  $state: String!\n  $postalCode: String!\n) {\n  updateAddress(input: {addressId: $addressId, line1: $line1, line2: $line2, firstName: $firstName, lastName: $lastName, company: $company, state: $state, postalCode: $postalCode, countryCode: $countryCode, city: $city}) {\n    address {\n      ...AddressRow_address\n      id\n    }\n    errors {\n      fullMessages\n      messages\n    }\n  }\n}\n\nfragment AddressRow_address on Address {\n  id\n  line1\n  line2\n  firstName\n  lastName\n  company\n  city\n  postalCode\n  country {\n    code\n    name\n    id\n  }\n  state\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '1f0e6312203a964bf1e4aafb4ff3e6e4';
+(node as any).hash = 'ec6c81b0848c9e28f0bd82da04b9aeea';
 export default node;

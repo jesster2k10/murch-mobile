@@ -17,6 +17,7 @@ module.exports = {
     'react/jsx-props-no-spreading': 'off',
     'react/state-in-constructor': 'off',
     'react/jsx-closing-bracket-location': 'off',
+    'class-methods-use-this': 'off',
     'import/no-unresolved': [
       2,
       {

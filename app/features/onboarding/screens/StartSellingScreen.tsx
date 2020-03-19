@@ -14,9 +14,10 @@ import {
 } from 'components'
 import {fonts} from 'theme'
 import styled from 'styled-components/native'
+import routes from 'navigation/routes'
 
 const StartSellingScreen = memo(() => {
-  const {setOptions} = useNavigation()
+  const {setOptions, navigate} = useNavigation()
   setOptions({
     headerLeft: () => (
       <NavigationButtons>
@@ -80,7 +81,11 @@ const StartSellingScreen = memo(() => {
         />
       </Main>
       <Footer>
-        <Button theme="monochrome-bordered">Get Started</Button>
+        <Button
+          theme="monochrome-bordered"
+          onPress={() => navigate(routes.onboarding.shopSetup)}>
+          Get Started
+        </Button>
       </Footer>
     </Page>
   )

@@ -68,7 +68,7 @@ export const fonts = {
     ...baseBodyStyle,
     fontFamily: fontFamilies.medium,
     fontSize: fontSizes.caption,
-    color: colors.carbon,
+    color: 'grey',
     textTransform: 'uppercase',
   },
   small: {

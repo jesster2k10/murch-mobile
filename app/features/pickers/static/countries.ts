@@ -7,7 +7,7 @@ export interface CountryWithFlag {
   dialCode?: string | null
 }
 
-export const countries: CountryWithFlag[] = [
+const countries: CountryWithFlag[] = [
   {
     code: 'AD',
     emoji: '🇦🇩',
@@ -2007,3 +2007,5 @@ export const countries: CountryWithFlag[] = [
     dialCode: '+263',
   },
 ]
+
+export default countries

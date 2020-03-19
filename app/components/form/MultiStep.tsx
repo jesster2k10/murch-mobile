@@ -1,10 +1,11 @@
-import React, {useCallback} from 'react'
-import {View} from 'react-native'
+import React from 'react'
+import {View, StyleSheet} from 'react-native'
 import {FadeDirection, Fade} from 'components/animation/Fade'
-import {FormikConfig, Formik} from 'formik'
+import {FormikConfig, Formik, FormikProps} from 'formik'
 import {Container} from 'components/layout'
 import styled from 'styled-components/native'
 import get from 'lodash/get'
+import isEmpty from 'lodash/isEmpty'
 import {IconButton} from 'components/buttons'
 import {Small} from 'components/typography'
 import StepIndicator from 'react-native-step-indicator'
@@ -18,7 +19,7 @@ export interface Step<T> {
   title: string
   description?: string
   component: React.ReactNode
-  requiredFields?: (keyof Partial<T>)[]
+  requiredFields?: string[]
   showToolbar?: boolean
 }
 
@@ -53,34 +54,34 @@ function MultiStep<T>({
   const toolbarVisible = currentStep?.showToolbar || true
   const nextIcon = isLastPage ? 'check' : 'arrow-right'
   const {setOptions} = useNavigation()
-  const handleBack = useCallback(() => {
+  const handleBack = () => {
     if (page > 0) {
       onChangePage(page - 1)
     }
-  }, [page])
-  const handleSubmit = useCallback(
-    (values: T) => {
-      if (!isLastPage) {
-        onChangePage(page + 1, values)
-      } else {
-        onSubmit(values)
-      }
-    },
-    [page],
-  )
-  const isValid = ({errors, values}: any) => {
+  }
+  const handleSubmit = (values: T) => {
+    if (!isLastPage) {
+      onChangePage(page + 1, values)
+    } else {
+      onSubmit(values)
+    }
+  }
+  const isValid = ({errors, values, touched}: FormikProps<T>) => {
     const step = steps[page]
     if (step && step.requiredFields) {
-      return step.requiredFields.every(
-        field => !get(errors, field) && get(values, field),
+      return (
+        touched &&
+        step.requiredFields.every(
+          field => !get(errors, field) && get(values, field),
+        )
       )
     }
 
-    return true
+    return touched && isEmpty(errors)
   }
   setOptions({
     headerStyle: {
-      ...headerStyle,
+      ...StyleSheet.flatten(headerStyle),
       borderBottomWidth: 0,
     },
   })
@@ -135,7 +136,7 @@ function MultiStep<T>({
                     <NextButton
                       type="feather"
                       icon={nextIcon}
-                      onPress={childProps.submitForm}
+                      onPress={() => handleSubmit(childProps.values)}
                     />
                   ) : (
                     <Message>

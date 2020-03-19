@@ -85,7 +85,7 @@ export const Icon: React.FunctionComponent<IconProps> = ({
   const Container = onPress ? TouchableOpacity : View
   return (
     // @ts-ignore
-    <Container>
+    <Container onPress={onPress} activeOpacity={0.8}>
       <AnimatedIcon name={icon} size={iconSize} color={color} style={style} />
     </Container>
   )

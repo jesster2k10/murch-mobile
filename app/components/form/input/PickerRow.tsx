@@ -1,0 +1,113 @@
+import React from 'react'
+import PickerSelect, {Item} from 'react-native-picker-select'
+import styled from 'styled-components/native'
+import isEmpty from 'lodash/isEmpty'
+import {TextInputProps, StyleSheet} from 'react-native'
+import {fonts, themeStyles} from 'theme'
+import {rfs} from 'utils/rfs'
+import {MessageContainer, Message, Row, Title} from './Base'
+
+export type PickerRowProps = {
+  title?: string
+  titleStyle?: any
+  message?: string
+  messageStyle?: object
+  style?: object
+  contentContainerStyle?: object
+  items: Item[]
+  value?: any
+  onChange?: (value: any) => void
+  onChangeText?: (value: any) => void
+} & Omit<TextInputProps, 'value' | 'onChange' | 'onChangeText'>
+
+const PickerRow = ({
+  items,
+  title,
+  titleStyle,
+  error,
+  message,
+  messageStyle,
+  style,
+  contentContainerStyle,
+  onChange,
+  onChangeText,
+  value,
+  ...textInputProps
+}: PickerRowProps) => {
+  const hasError = !isEmpty(error)
+  const hasMessage = !isEmpty(message) || hasError
+  const displayMessage = hasError ? error : message
+  const handleChange = (changedValue: any) => {
+    const handler = onChange || onChangeText
+    if (handler) {
+      handler(changedValue)
+    }
+  }
+
+  return (
+    <Container style={style}>
+      <Column style={contentContainerStyle}>
+        {title ? (
+          <Title hasError={hasError} style={titleStyle}>
+            {title}
+          </Title>
+        ) : null}
+        <PickerSelect
+          items={items}
+          textInputProps={textInputProps}
+          onValueChange={newValue => handleChange(newValue)}
+          value={value}
+          style={pickerSelectStyles}
+          pickerProps={{
+            itemStyle: pickerSelectStyles.itemStyle,
+          }}
+        />
+      </Column>
+      {hasMessage && (
+        <MessageContainer>
+          <Message hasError={hasError} style={messageStyle}>
+            {displayMessage}
+          </Message>
+        </MessageContainer>
+      )}
+    </Container>
+  )
+}
+
+const Container = styled.View``
+
+const Column = styled(Row)`
+  flex-direction: column;
+`
+
+const pickerSelectStyles = StyleSheet.create({
+  inputIOS: {
+    ...fonts.body,
+    fontSize: rfs(12),
+    marginTop: 3.5,
+  },
+  inputAndroid: {
+    ...fonts.body,
+    fontSize: rfs(12),
+    marginTop: 3.5,
+  },
+  done: {
+    ...fonts.medium,
+  },
+  doneDepressed: {
+    ...fonts.medium,
+  },
+  modalViewBottom: {
+    backgroundColor: 'white',
+  },
+  modalViewMiddle: {
+    backgroundColor: 'white',
+    ...themeStyles.borderBottom,
+    ...themeStyles.borderTop,
+  },
+  itemStyle: {
+    ...fonts.body,
+  },
+})
+
+export default PickerRow

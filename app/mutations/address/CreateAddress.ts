@@ -16,7 +16,7 @@ const mutation = graphql`
     $firstName: String
     $lastName: String
     $city: String!
-    $countryCode: CountryCode!
+    $countryCode: IsoCountryCode!
     $company: String
     $state: String!
     $postalCode: String!

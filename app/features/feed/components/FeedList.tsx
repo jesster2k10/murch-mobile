@@ -12,7 +12,7 @@ import ListingItem from 'components/listings/item/ListingItem'
 import {useFetchMore} from 'store/relay'
 
 interface FeedListProps {
-  viewer?: FeedList_viewer
+  viewer?: FeedList_viewer | null
   loading?: boolean
   error?: any
   relay: RelayPaginationProp
@@ -24,7 +24,13 @@ const viewabilityConfig = {
   viewAreaCoveragePercentThreshold: 80,
 }
 
-const FeedList = ({viewer, loading, error, relay, retry}: FeedListProps) => {
+const FeedList = ({
+  viewer = null,
+  loading,
+  error,
+  relay,
+  retry,
+}: FeedListProps) => {
   const [viewedItems, setViewedItems] = useState<ViewToken[]>([])
   const activities =
     viewer?.feed?.edges

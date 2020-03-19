@@ -14,11 +14,12 @@ import {Bold, Small} from 'components/typography'
 import {metrics} from 'theme/metrics'
 import colors from 'theme/colors'
 import isEmpty from 'lodash/isEmpty'
+import {fonts} from 'theme'
 
 interface FormGroupProps {
   title?: string
   message?: string
-  children: React.ReactNode
+  children?: React.ReactNode
   childrenStyle?: StyleProp<ViewStyle>
   titleStyle?: any
   bordered?: boolean
@@ -61,7 +62,7 @@ export class FormGroup extends PureComponent<FormGroupProps> {
       children,
       childrenStyle,
       bordered = false,
-      titleStyle: titleStyles,
+      titleStyle: titleStyles = fonts.medium,
       error,
       style,
       aside,
@@ -69,11 +70,11 @@ export class FormGroup extends PureComponent<FormGroupProps> {
       collapsible = false,
       onTitlePress,
       expanded,
-      messageStyle,
+      messageStyle = fonts.small,
     } = this.props
     const {scaleOpacity} = this.state
     const hasError = !isEmpty(error)
-    const hasMessage = !isEmpty(message) || hasError
+    const hasMessage = !isEmpty(message)
     const titleStyle = [
       hasError ? styles.errorTitle : {},
       disabled ? {color: '#BAB7B7'} : {},
@@ -106,16 +107,16 @@ export class FormGroup extends PureComponent<FormGroupProps> {
           )}
           {hasMessage ? (
             <View style={styles.messageContainer}>
-              <Small
-                style={[
-                  styles.message,
-                  hasError ? styles.error : {},
-                  messageStyle,
-                ]}>
-                {hasError ? error : message}
-              </Small>
+              <Small style={[styles.message, messageStyle]}>{message}</Small>
             </View>
           ) : null}
+          {hasError && (
+            <View>
+              <Small style={[styles.message, messageStyle, styles.error]}>
+                {error}
+              </Small>
+            </View>
+          )}
         </View>
         {!disabled && (
           <Animated.View
@@ -167,10 +168,11 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   messageContainer: {
-    marginTop: 10,
+    marginTop: 5,
   },
   message: {
-    color: 'gray',
+    ...fonts.small,
+    lineHeight: fonts.small.fontSize * 1.55,
   },
   error: {
     color: colors.danger,

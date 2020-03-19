@@ -51,3 +51,10 @@ export const Message = styled<any>(Small)`
       color: ${theme.dangerDark};
     `}
 `
+
+export const MessageContainer = styled.View`
+  padding-left: ${({theme}) => theme.containerPadding}px;
+  padding-right: ${({theme}) => theme.containerPadding}px;
+  padding-bottom: ${({theme}) => theme.containerPadding}px;
+  padding-top: 10px;
+`

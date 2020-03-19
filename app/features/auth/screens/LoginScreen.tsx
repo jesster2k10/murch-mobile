@@ -29,8 +29,12 @@ interface LoginScreenProps {
 class LoginScreen extends Component<LoginScreenProps> {
   // eslint-disable-next-line class-methods-use-this
   private get initialValues(): SignInMutationVariables {
+    // return {
+    //   email: 'jesster2k10@gmail.com',
+    //   password: 'password',
+    // }
     return {
-      email: 'jesster2k10@gmail.com',
+      email: 'erik@hackett.co',
       password: 'password',
     }
   }
@@ -57,7 +61,7 @@ class LoginScreen extends Component<LoginScreenProps> {
       if (!error) {
         await storeAuthResponse(authToken, user)
         ProgressHUD.show(null, 'success')
-        navigation.navigate(routes.main.drawer)
+        navigation.navigate(routes.main.tabs)
       } else {
         ProgressHUD.show(error, 'error')
       }

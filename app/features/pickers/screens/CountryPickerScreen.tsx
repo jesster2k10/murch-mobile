@@ -10,7 +10,7 @@ import {
 } from 'components'
 import {ListRenderItemInfo, SectionListData} from 'react-native'
 import {useDispatch, useSelector} from 'react-redux'
-import {countries, CountryWithFlag} from '../static/countries'
+import countries, {CountryWithFlag} from '../static/countries'
 import {regions} from '../static/regions'
 import selectors from '../store/selectors'
 import actions from '../store/actions'

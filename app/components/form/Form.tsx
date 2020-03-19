@@ -13,6 +13,7 @@ import TextRow from './input/TextRow'
 import FormSubmit from './FormSubmit'
 import CheckRow, {CheckRowProps} from './input/CheckRow'
 import FormErrorMessages from './FormErrorMessages'
+import PickerRow, {PickerRowProps} from './input/PickerRow'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -31,6 +32,7 @@ export class Form extends Component<ViewProps> {
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)
   public static SwitchRow = connected<SwitchRowProps>(SwitchRow)
+  public static PickerRow = connected<PickerRowProps>(PickerRow)
   public static SuggestionsInput = connected<SuggestionsInputProps>(
     SuggestionsInput as any,
   )

@@ -2,6 +2,8 @@ import React from 'react'
 import {StyleSheet} from 'react-native'
 import {Row, Icon} from 'components/layout'
 import {metrics, fonts, colors} from 'theme'
+import styled from 'styled-components/native'
+import {Small} from 'components/typography'
 
 interface TextRowProps {
   title?: string
@@ -14,6 +16,7 @@ interface TextRowProps {
   messageStyle?: any
   icon?: string
   iconType?: any
+  value?: string | React.ReactNode
 }
 
 const TextRow = ({
@@ -27,8 +30,16 @@ const TextRow = ({
   icon,
   iconType = 'feather',
   renderFooter,
+  value,
 }: TextRowProps) => {
-  const disclosure = onPress && <Icon type="antd" icon="right" size={15} />
+  const disclosure = (
+    <Disclosure>
+      {React.isValidElement(value)
+        ? value
+        : value && <Small>{String(value)}</Small>}
+      {onPress && <Icon type="antd" icon="right" size={15} />}
+    </Disclosure>
+  )
   const renderIcon = () => {
     if (!icon) return null
     return <Icon type={iconType} icon={icon} size={small ? 18 : 23} />
@@ -55,6 +66,10 @@ const TextRow = ({
     />
   )
 }
+
+const Disclosure = styled.View`
+  flex-direction: row;
+`
 
 const styles = StyleSheet.create({
   container: {
