@@ -14,7 +14,7 @@ class OnboardingService {
   }
 
   public async setupShop(validationErrorHandler?: ValidationErrorHandler) {
-    // await this.updateProfile(validationErrorHandler)
+    await this.updateProfile(validationErrorHandler)
     const authorizeURI = await this.getStripeURI()
     return {authorizeURI}
   }
@@ -30,7 +30,6 @@ class OnboardingService {
       throw new Error('Failed to setup store')
     }
     const {errors} = updateProfile
-    console.log(errors)
 
     if (!isEmpty(errors) && errors) {
       if (validationErrorHandler) {
