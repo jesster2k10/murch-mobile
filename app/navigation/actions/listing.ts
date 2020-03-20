@@ -61,6 +61,16 @@ const goToPurchase = (listing: any) => {
   })
 }
 
+const goToEdit = (listing: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.edit,
+    params: {
+      listing,
+      listingId: listing?.id || listing?.__id,
+    },
+  })
+}
+
 export default {
   goToListing,
   goToListingComments,
@@ -68,4 +78,5 @@ export default {
   pushToExplorePage,
   pushToListing,
   goToPurchase,
+  goToEdit,
 }

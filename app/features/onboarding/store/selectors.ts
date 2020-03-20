@@ -1,4 +1,4 @@
-import {State} from 'store/reducers'
+import {State} from 'reducers'
 import {initialValues} from '../form/schema'
 
 export default {

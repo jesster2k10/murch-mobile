@@ -80,7 +80,7 @@ const SellDetails = () => {
         titleStyle={fonts.input}>
         <PlaceholderImageGrid />
       </Group>
-      {/* <TagInputRow
+      <TagInputRow
         value={values.tags}
         text={tagText}
         onChangeText={setTagText}
@@ -89,7 +89,7 @@ const SellDetails = () => {
         message="Add up to 10 relevant tags"
         title="Tags"
         max={10}
-      /> */}
+      />
     </>
   )
 }

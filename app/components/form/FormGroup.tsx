@@ -138,16 +138,20 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: metrics.containerPadding,
     paddingTop: 15,
+    backgroundColor: colors.background,
+    width: '100%',
   },
   titleContainer: {
     marginBottom: 5,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    width: '100%',
   },
   children: {
     paddingHorizontal: -metrics.containerPadding,
     width: '100%',
+    backgroundColor: colors.background,
   },
   unexpandedChildren: {
     marginTop: 5,

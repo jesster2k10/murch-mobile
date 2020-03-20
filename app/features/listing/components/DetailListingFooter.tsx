@@ -7,19 +7,31 @@ import {ListingActions} from 'navigation/actions'
 
 interface DetailListingFooterProps {
   listing: DetailListing_listing
+  viewerId?: string
 }
 
-const DetailListingFooter = ({listing}: DetailListingFooterProps) => {
+const DetailListingFooter = ({listing, viewerId}: DetailListingFooterProps) => {
+  const isOwner = viewerId === listing.user.id
   return (
     <Footer>
-      <Button
-        theme="monochrome-bordered"
-        block
-        size="small"
-        disabled={listing.soldOut}
-        onPress={() => ListingActions.goToPurchase(listing)}>
-        {listing.soldOut ? 'Sold Out' : 'Purchase'}
-      </Button>
+      {isOwner ? (
+        <Button
+          theme="monochrome-bordered"
+          size="small"
+          block
+          onPress={() => ListingActions.goToEdit(listing)}>
+          Edit Listing
+        </Button>
+      ) : (
+        <Button
+          theme="monochrome-bordered"
+          block
+          size="small"
+          disabled={listing.soldOut}
+          onPress={() => ListingActions.goToPurchase(listing)}>
+          {listing.soldOut ? 'Sold Out' : 'Purchase'}
+        </Button>
+      )}
     </Footer>
   )
 }

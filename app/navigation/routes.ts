@@ -37,6 +37,7 @@ const routes = {
     comments: 'Listing/Comments',
     likes: 'Listing/Likes',
     explorePage: 'Listing/ExplorePage',
+    edit: 'Edit Listing',
   },
   explore: {
     page: 'Explore/Page',

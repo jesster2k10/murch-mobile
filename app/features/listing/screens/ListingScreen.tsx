@@ -13,6 +13,10 @@ const LISTING_QUERY = graphql`
         ...DetailListing_listing
       }
     }
+
+    viewer {
+      id
+    }
   }
 `
 
@@ -36,7 +40,11 @@ const ListingScreen = () => {
                 <ActivityIndicator />
               </LoadingContainer>
               {!loading && props && props.node && (
-                <DetailListing retry={retry} listing={props.node} />
+                <DetailListing
+                  retry={retry}
+                  listing={props.node}
+                  viewer={props.viewer}
+                />
               )}
               {error && !props && (
                 <ErrorState message={error.message} retry={retry} />

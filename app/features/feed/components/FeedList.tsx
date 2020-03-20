@@ -41,7 +41,13 @@ const FeedList = ({
   const renderItem = ({item}: ListRenderItemInfo<any>) => {
     if (!item) return null
     const viewed = viewedItems.filter(token => token.key === item.id).length > 0
-    return <ListingItem listing={item.target} viewed={Boolean(viewed)} />
+    return (
+      <ListingItem
+        viewerId={viewer?.id}
+        listing={item.target}
+        viewed={Boolean(viewed)}
+      />
+    )
   }
   const keyExtractor = (item: any) => String(item.id)
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
@@ -77,6 +83,7 @@ export default createPaginationContainer(
           count: {type: "Int", defaultValue: 10}
           cursor: {type: "String"}
         ) {
+        id
         feed(first: $count, after: $cursor) @connection(key: "FeedList_feed") {
           edges {
             node {

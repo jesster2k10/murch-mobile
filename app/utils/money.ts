@@ -1,10 +1,7 @@
 import currencyjs from 'currency.js'
-import get from 'lodash/get'
 import {currencies} from '../lib/currencies'
 
-export function currencySymbol(currency?: Currency) {
-  const code = get(currency, 'code', 'USD')
-  // @ts-ignore
+export function currencySymbol(code: String) {
   const {symbol} = currencies[code.toUpperCase()]
   return symbol
 }

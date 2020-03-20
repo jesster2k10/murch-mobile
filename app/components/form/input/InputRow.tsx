@@ -9,6 +9,7 @@ import {BaseInputProps, Title, Row, Message} from './Base'
 export type InputRowProps = {
   masked?: boolean
   maskType?: TextInputMask['type']
+  value?: string | number
 } & BaseInputProps &
   Partial<Omit<TextInputMaskProps, 'type'>>
 
@@ -87,8 +88,8 @@ const TextInput = styled.TextInput<any>`
   ${({multiline}) =>
     multiline &&
     css`
-      font-size: ${rfs(11)};
-      line-height: ${rfs(16)};
+      font-size: ${rfs(11.5)};
+      line-height: ${rfs(18)};
     `}
 `
 

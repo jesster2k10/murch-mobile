@@ -18,7 +18,7 @@ interface AddImageProps {
   removable?: boolean
   message?: string
   progress?: number
-  uploadStatus: UploadStatus
+  uploadStatus?: UploadStatus
   uri?: string
   onChangeUri: (uri?: string) => void
 }
@@ -103,7 +103,7 @@ const AddImage = ({
       {uri ? (
         <>
           <Image source={{uri}} imageDisplay={display} />
-          <Remove imageDisplay={display}>
+          <Remove>
             <RemoveIcon
               type="entypo"
               icon="circle-with-minus"
@@ -186,7 +186,7 @@ const Retry = styled(Small)`
   color: white;
 `
 
-const Remove = styled.View<any>`
+const Remove = styled.View`
   position: absolute;
   left: 0;
   right: 0;
@@ -195,7 +195,7 @@ const Remove = styled.View<any>`
   align-items: flex-end;
 `
 
-const RemoveIcon = styled(Icon)`
+const RemoveIcon = styled(Icon)<any>`
   color: ${({theme}) => theme.dangerDark};
   font-size: ${({theme}) => theme.rfs(12)};
 `

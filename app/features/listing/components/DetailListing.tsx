@@ -2,6 +2,8 @@ import React, {useState, useEffect} from 'react'
 import {RefreshControl} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
+import {truncate} from 'utils/strings'
+import {DetailListing_viewer} from 'generated/DetailListing_viewer.graphql'
 import styled from 'styled-components/native'
 import {useNavigation} from '@react-navigation/native'
 import ListingItemMedia from 'components/listings/item/ListingItemMedia'
@@ -9,14 +11,14 @@ import {LikeListingMutation, BookmarkListingMutation} from 'mutations'
 import DetailListingDescription from './DetailListingDescription'
 import DetailListingActions from './DetailListingActions'
 import DetailListingFooter from './DetailListingFooter'
-import {truncate} from 'utils/strings'
 
 interface DetailListingProps {
   listing: DetailListing_listing
+  viewer?: DetailListing_viewer | null
   retry?: any
 }
 
-const DetailListing = ({listing, retry}: DetailListingProps) => {
+const DetailListing = ({listing, retry, viewer = null}: DetailListingProps) => {
   const [activeMediaIndex, setActiveMediaIndex] = useState(0)
   const refreshControl = <RefreshControl onRefresh={retry} refreshing={false} />
   const onLike = LikeListingMutation.useCommit(listing)
@@ -48,7 +50,7 @@ const DetailListing = ({listing, retry}: DetailListingProps) => {
         />
         <DetailListingDescription listing={listing} />
       </Scroll>
-      <DetailListingFooter listing={listing} />
+      <DetailListingFooter listing={listing} viewerId={viewer?.id} />
     </>
   )
 }
@@ -87,6 +89,11 @@ export default createFragmentContainer(DetailListing, {
         id
         username
       }
+    }
+  `,
+  viewer: graphql`
+    fragment DetailListing_viewer on User {
+      id
     }
   `,
 })

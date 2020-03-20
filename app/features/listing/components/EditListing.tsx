@@ -1,0 +1,105 @@
+import React from 'react'
+import {Formik} from 'formik'
+import {Form} from 'components'
+import {createFragmentContainer, graphql} from 'react-relay'
+import {EditListing_listing} from 'generated/EditListing_listing.graphql'
+import {StyleSheet} from 'react-native'
+import EditListingVariants from './EditListingVariants'
+import EditListingPhotos from './EditListingPhotos'
+import {EditListingForm} from '../forms/edit'
+import EditListingTitle from './EditListingTitle'
+
+interface EditListingProps {
+  listing: EditListing_listing
+}
+
+const EditListing = ({listing}: EditListingProps) => {
+  const initialValues = {
+    ...listing,
+    mediaUris: listing.media.map(media => media.url),
+  }
+
+  return (
+    <Formik<EditListingForm>
+      initialValues={initialValues}
+      onSubmit={console.log}>
+      <Form>
+        <Form.Group style={styles.details}>
+          <Form.InputRow name="title" title="Title" />
+          <Form.InputRow name="description" title="Description" multiline />
+          {listing.hasVariants && (
+            <>
+              <Form.MoneyRow
+                name="price"
+                title="Price"
+                currency={listing.currency}
+              />
+              <Form.MoneyRow
+                name="compareAtPrice"
+                title="Compare At Price"
+                message="The price that the listing original would have sold for, when an item is on sale."
+                currency={listing.currency}
+              />
+              <Form.InputRow name="inventory" title="Inventory" />
+            </>
+          )}
+        </Form.Group>
+        <EditListingPhotos />
+        {!listing.hasVariants && <EditListingVariants listing={listing} />}
+        <EditListingTitle />
+      </Form>
+    </Formik>
+  )
+}
+
+const styles = StyleSheet.create({
+  details: {
+    marginBottom: 15,
+    marginTop: -15,
+  },
+})
+
+export default createFragmentContainer(EditListing, {
+  listing: graphql`
+    fragment EditListing_listing on Listing {
+      id
+      title
+      description
+      acceptsOffers
+      minimumOffer
+      price
+      inventory
+      compareAtPrice
+      options {
+        id
+        name
+        position
+        slug
+      }
+      hasVariants
+      variants {
+        id
+        title
+        formattedOptions
+        price
+        compareAtPrice
+        inventory
+        grams
+        option1
+        option2
+        option3
+      }
+      acceptDate
+      withdrawDate
+      status
+      rejectDate
+      rejectReason
+      currency
+      media(variant: small) {
+        type
+        position
+        url
+      }
+    }
+  `,
+})

@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Thu Mar 19 2020 09:51:00 GMT+0000 (Greenwich Mean Time)
+# timestamp: Fri Mar 20 2020 09:30:39 GMT+0000 (Greenwich Mean Time)
 
 type Activity implements Node {
   actor: User!
@@ -2091,8 +2091,10 @@ type LineItem implements Node {
   variant: ListingVariant!
 }
 
-type Listing implements CommentableInterface & Node {
-  acceptsOffers: Boolean!
+type Listing implements CommentableInterface & PrivateListing & Node {
+  acceptDate: Date
+  acceptsOffers: Boolean
+  acceptsPickup: Boolean
   bookmarked: Boolean!
   categories: [Category!]
   comments(
@@ -2137,6 +2139,7 @@ type Listing implements CommentableInterface & Node {
   ): UserConnection
   likesCount: Int
   media(variant: AttachmentVariant): [Attachment!]!
+  minimumOffer: Int
   offers(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
@@ -2156,14 +2159,18 @@ type Listing implements CommentableInterface & Node {
   price: Int!
   priceVaries: Boolean!
   publicId: ID!
+  rejectDate: Date
+  rejectReason: String
   shippingRates(countryCodes: [String!]): [ShippingRate!]
   shop: Shop!
   soldOut: Boolean!
+  status: ListingStatus!
   tags: [String!]
   title: String!
   updatedAt: Date
   user: User!
   variants: [ListingVariant!]!
+  withdrawDate: Date
 }
 
 """The connection type for Listing."""
@@ -2221,6 +2228,13 @@ type ListingSearchResults {
   hasPreviousPage: Boolean
   results: [Listing!]!
   totalCount: Int!
+}
+
+enum ListingStatus {
+  IN_REVIEW
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
 }
 
 type ListingVariant implements Node {
@@ -2343,6 +2357,29 @@ type PageInfo {
 
   """When paginating backwards, the cursor to continue."""
   startCursor: String
+}
+
+interface PrivateListing {
+  acceptDate: Date
+  offers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): OfferConnection
+  rejectDate: Date
+  rejectReason: String
+  status: ListingStatus!
+  withdrawDate: Date
 }
 
 interface PrivateUser {

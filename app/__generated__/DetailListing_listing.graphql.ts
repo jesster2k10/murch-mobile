@@ -3,8 +3,8 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type AttachmentContentTypeEnum = "%future added value" | "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type DetailListing_listing = {
     readonly id: string;
     readonly title: string;
@@ -16,7 +16,7 @@ export type DetailListing_listing = {
     readonly bookmarked: boolean;
     readonly liked: boolean;
     readonly soldOut: boolean;
-    readonly acceptsOffers: boolean;
+    readonly acceptsOffers: boolean | null;
     readonly categories: ReadonlyArray<{
         readonly id: string;
         readonly name: string;

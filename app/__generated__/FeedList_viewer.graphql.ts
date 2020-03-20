@@ -5,6 +5,7 @@ import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type ActivityTargetEnum = "LISTING" | "%future added value";
 export type FeedList_viewer = {
+    readonly id: string;
     readonly feed: {
         readonly edges: ReadonlyArray<{
             readonly node: {
@@ -26,7 +27,15 @@ export type FeedList_viewer$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+};
+return {
   "kind": "Fragment",
   "name": "FeedList_viewer",
   "type": "User",
@@ -57,6 +66,7 @@ const node: ReaderFragment = {
     }
   ],
   "selections": [
+    (v0/*: any*/),
     {
       "kind": "LinkedField",
       "alias": "feed",
@@ -84,13 +94,7 @@ const node: ReaderFragment = {
               "concreteType": "Activity",
               "plural": false,
               "selections": [
-                {
-                  "kind": "ScalarField",
-                  "alias": null,
-                  "name": "id",
-                  "args": null,
-                  "storageKey": null
-                },
+                (v0/*: any*/),
                 {
                   "kind": "ScalarField",
                   "alias": null,
@@ -167,5 +171,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '9664d21a0b99b00e990e34ffec5ff0b9';
+})();
+(node as any).hash = '379e6a22ca68210185346ee7b44eccec';
 export default node;

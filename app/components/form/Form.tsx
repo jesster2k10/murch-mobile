@@ -4,7 +4,9 @@ import {
   withNextInputAutoFocusForm,
   handleTextInput,
   makeInputGreatAgainProps,
+  withFormik,
 } from 'react-native-formik'
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
 import {FormGroup} from './FormGroup'
 import InputRow, {InputRowProps} from './input/InputRow'
 import SwitchRow, {SwitchRowProps} from './input/SwitchRow'
@@ -14,6 +16,7 @@ import FormSubmit from './FormSubmit'
 import CheckRow, {CheckRowProps} from './input/CheckRow'
 import FormErrorMessages from './FormErrorMessages'
 import PickerRow, {PickerRowProps} from './input/PickerRow'
+import MoneyRow from './input/MoneyRow'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -31,6 +34,7 @@ export class Form extends Component<ViewProps> {
 
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)
+  public static MoneyRow = withFormik(MoneyRow)
   public static SwitchRow = connected<SwitchRowProps>(SwitchRow)
   public static PickerRow = connected<PickerRowProps>(PickerRow)
   public static SuggestionsInput = connected<SuggestionsInputProps>(
@@ -41,6 +45,10 @@ export class Form extends Component<ViewProps> {
   public static Group = FormGroup
 
   render() {
-    return <FormComponent {...this.props} />
+    return (
+      <KeyboardAwareScrollView>
+        <FormComponent {...this.props} />
+      </KeyboardAwareScrollView>
+    )
   }
 }

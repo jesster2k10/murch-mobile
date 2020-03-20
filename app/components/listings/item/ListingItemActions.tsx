@@ -11,14 +11,17 @@ interface ListingItemActionsProps {
   listing: ListingItem_listing
   children: React.ReactNode
   onLike: (liked: boolean) => void
+  viewerId?: string
 }
 
 const ListingItemActions = ({
   listing,
   children,
   onLike,
+  viewerId,
 }: ListingItemActionsProps) => {
   const createChat = CreateChat.useCommit(listing)
+  const isOwner = viewerId === listing.user.id
   return (
     <View>
       <Actions>
@@ -34,12 +37,18 @@ const ListingItemActions = ({
         </Left>
         <Middle pointerEvents="none">{children}</Middle>
         <Right>
-          <Button
-            theme={listing.soldOut ? 'disabled' : 'monochrome-bordered'}
-            size="small"
-            onPress={() => ListingActions.goToPurchase(listing)}>
-            {listing.soldOut ? 'Sold Out' : 'Purchase'}
-          </Button>
+          {isOwner ? (
+            <Button theme="monochrome-bordered" size="small">
+              Edit Listing
+            </Button>
+          ) : (
+            <Button
+              theme={listing.soldOut ? 'disabled' : 'monochrome-bordered'}
+              size="small"
+              onPress={() => ListingActions.goToPurchase(listing)}>
+              {listing.soldOut ? 'Sold Out' : 'Purchase'}
+            </Button>
+          )}
         </Right>
       </Actions>
     </View>

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 8dd9a66c87aeb426a0f4ce1de7d0c791 */
+/* @relayHash 8129dbd5e6ef723111761c9aee27c250 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -32,6 +32,7 @@ query FeedListPaginationQuery(
 }
 
 fragment FeedList_viewer_1G22uz on User {
+  id
   feed(first: $count, after: $cursor) {
     edges {
       node {
@@ -109,7 +110,14 @@ var v0 = [
     "defaultValue": null
   }
 ],
-v1 = [
+v1 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v2 = [
   {
     "kind": "Variable",
     "name": "after",
@@ -121,13 +129,6 @@ v1 = [
     "variableName": "count"
   }
 ],
-v2 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "id",
-  "args": null,
-  "storageKey": null
-},
 v3 = {
   "kind": "ScalarField",
   "alias": null,
@@ -159,7 +160,7 @@ v4 = [
   }
 ],
 v5 = [
-  (v2/*: any*/),
+  (v1/*: any*/),
   {
     "kind": "ScalarField",
     "alias": null,
@@ -227,12 +228,13 @@ return {
         "concreteType": "User",
         "plural": false,
         "selections": [
+          (v1/*: any*/),
           {
             "kind": "LinkedField",
             "alias": null,
             "name": "feed",
             "storageKey": null,
-            "args": (v1/*: any*/),
+            "args": (v2/*: any*/),
             "concreteType": "ActivityConnection",
             "plural": false,
             "selections": [
@@ -254,7 +256,7 @@ return {
                     "concreteType": "Activity",
                     "plural": false,
                     "selections": [
-                      (v2/*: any*/),
+                      (v1/*: any*/),
                       {
                         "kind": "ScalarField",
                         "alias": null,
@@ -272,7 +274,7 @@ return {
                         "plural": false,
                         "selections": [
                           (v3/*: any*/),
-                          (v2/*: any*/),
+                          (v1/*: any*/),
                           {
                             "kind": "InlineFragment",
                             "type": "Listing",
@@ -463,12 +465,11 @@ return {
             "kind": "LinkedHandle",
             "alias": null,
             "name": "feed",
-            "args": (v1/*: any*/),
+            "args": (v2/*: any*/),
             "handle": "connection",
             "key": "FeedList_feed",
             "filters": null
-          },
-          (v2/*: any*/)
+          }
         ]
       }
     ]
@@ -477,7 +478,7 @@ return {
     "operationKind": "query",
     "name": "FeedListPaginationQuery",
     "id": null,
-    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n    avatar\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n}\n",
+    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  id\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n    avatar\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

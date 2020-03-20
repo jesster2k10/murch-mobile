@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 10c1473c97f068f856e9d0a717e890c9 */
+/* @relayHash 8b16a8a0f33714313868766d6e0f0d95 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -10,6 +10,9 @@ export type ListingScreenQueryVariables = {
 export type ListingScreenQueryResponse = {
     readonly node: {
         readonly " $fragmentRefs": FragmentRefs<"DetailListing_listing">;
+    } | null;
+    readonly viewer: {
+        readonly id: string;
     } | null;
 };
 export type ListingScreenQuery = {
@@ -28,6 +31,9 @@ query ListingScreenQuery(
     ... on Listing {
       ...DetailListing_listing
     }
+    id
+  }
+  viewer {
     id
   }
 }
@@ -88,7 +94,19 @@ v2 = {
   "args": null,
   "storageKey": null
 },
-v3 = [
+v3 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "viewer",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "User",
+  "plural": false,
+  "selections": [
+    (v2/*: any*/)
+  ]
+},
+v4 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -141,7 +159,8 @@ return {
             ]
           }
         ]
-      }
+      },
+      (v3/*: any*/)
     ]
   },
   "operation": {
@@ -273,7 +292,7 @@ return {
                 ],
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v3/*: any*/)
+                "selections": (v4/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -289,7 +308,7 @@ return {
                 ],
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v3/*: any*/)
+                "selections": (v4/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -313,17 +332,18 @@ return {
             ]
           }
         ]
-      }
+      },
+      (v3/*: any*/)
     ]
   },
   "params": {
     "operationKind": "query",
     "name": "ListingScreenQuery",
     "id": null,
-    "text": "query ListingScreenQuery(\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListing_listing\n    }\n    id\n  }\n}\n\nfragment DetailListing_listing on Listing {\n  id\n  title\n  description\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  liked\n  soldOut\n  acceptsOffers\n  categories {\n    id\n    name\n  }\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n}\n",
+    "text": "query ListingScreenQuery(\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListing_listing\n    }\n    id\n  }\n  viewer {\n    id\n  }\n}\n\nfragment DetailListing_listing on Listing {\n  id\n  title\n  description\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  liked\n  soldOut\n  acceptsOffers\n  categories {\n    id\n    name\n  }\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '337da33ed5d4af8c63af9e82772792f9';
+(node as any).hash = 'b1cc853e95dea68eecd4ff0f6abb6f30';
 export default node;

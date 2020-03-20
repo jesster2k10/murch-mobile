@@ -3,20 +3,19 @@ import {createFragmentContainer, graphql} from 'react-relay'
 import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import {Pagination} from 'components/lists'
 import {LikeListingMutation, BookmarkListingMutation} from 'mutations'
-import ListingItemComments from './ListingItemComments'
 import ListingItemTopBar from './ListingItemTopBar'
 import ListingItemMedia from './ListingItemMedia'
 import ListingItemActions from './ListingItemActions'
 import ListingItemDescription from './ListingItemDescription'
 import ListingItemLikes from './ListingItemLikes'
-import isEmpty from 'lodash/isEmpty'
 
 interface ListingItemProps {
   listing: ListingItem_listing
   viewed?: boolean
+  viewerId?: string
 }
 
-const ListingItem = memo(({listing}: ListingItemProps) => {
+const ListingItem = memo(({listing, viewerId}: ListingItemProps) => {
   const [activeMediaIndex, setActiveMediaIndex] = useState(0)
   const likeListing = LikeListingMutation.useCommit(listing)
   const bookmarkListing = useCallback(
@@ -37,7 +36,10 @@ const ListingItem = memo(({listing}: ListingItemProps) => {
         setActiveIndex={setActiveMediaIndex}
         onLike={() => likeListing(true)}
       />
-      <ListingItemActions listing={listing} onLike={likeListing}>
+      <ListingItemActions
+        listing={listing}
+        onLike={likeListing}
+        viewerId={viewerId}>
         <Pagination
           activeIndex={activeMediaIndex}
           length={listing.media.length}

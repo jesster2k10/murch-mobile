@@ -1,4 +1,4 @@
-import {State} from 'store/reducers'
+import {State} from 'reducers'
 
 export default {
   countryPicker: {
