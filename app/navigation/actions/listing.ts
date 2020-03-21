@@ -71,6 +71,26 @@ const goToEdit = (listing: any) => {
   })
 }
 
+const goToEditVariant = (variant: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.editVariant,
+    params: {
+      variant,
+      variantId: variant?.id || variant?.__id,
+    },
+  })
+}
+
+const goToEditMedia = (listing: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.editMedia,
+    params: {
+      listing,
+      listingId: listing?.id || listing?.__id,
+    },
+  })
+}
+
 export default {
   goToListing,
   goToListingComments,
@@ -79,4 +99,6 @@ export default {
   pushToListing,
   goToPurchase,
   goToEdit,
+  goToEditVariant,
+  goToEditMedia,
 }

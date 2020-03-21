@@ -22,7 +22,7 @@ const EditListingScreen = () => {
   const {setOptions} = useNavigation()
   useEffect(() => {
     setOptions({
-      title: truncate(`Edit ${listing?.title}`, 35),
+      title: truncate(listing?.title, 35),
     })
   }, [listing])
 

@@ -13,20 +13,29 @@ const FormErrorMessages = ({messages}: FormErrorMessagesProps) => {
   }
 
   return (
-    <Banner>
-      {messages.map(message => (
-        <Message key={message}>• {message}</Message>
-      ))}
-    </Banner>
+    <Container>
+      <Banner>
+        {messages.map(message => (
+          <Message key={message}>• {message}</Message>
+        ))}
+      </Banner>
+    </Container>
   )
 }
 
+const Container = styled.View`
+  padding-top: ${({theme}) => theme.containerPadding}px;
+  padding-left: ${({theme}) => theme.containerPadding}px;
+  padding-right: ${({theme}) => theme.containerPadding}px;
+  background-color: #fff;
+`
+
 const Banner = styled.View`
-  margin: ${({theme}) => theme.containerPadding}px;
   padding: 10px;
   background-color: ${({theme}) => theme.dangerBackground};
   border: 0.5px solid ${({theme}) => theme.dangerDark};
   border-radius: 2px;
+  padding-top: 12.5px;
 `
 
 const Message = styled(Small)`

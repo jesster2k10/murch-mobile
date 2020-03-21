@@ -32,6 +32,13 @@ const MoneyRow = ({
     },
     [name, inputRef, onChangeText, formik],
   )
+
+  useEffect(() => {
+    const newValue = inputRef.current?.getRawValue() * 100
+    if (formik && formik.values[name] !== newValue) {
+      formik.setFieldValue(name, newValue)
+    }
+  }, [formik?.values[textKey]])
   const value = formik
     ? get(formik.values, textKey, get(formik.values, name, text))
     : text

@@ -27,7 +27,7 @@ const EditListing = ({listing}: EditListingProps) => {
         <Form.Group style={styles.details}>
           <Form.InputRow name="title" title="Title" />
           <Form.InputRow name="description" title="Description" multiline />
-          {listing.hasVariants && (
+          {!listing.hasVariants && (
             <>
               <Form.MoneyRow
                 name="price"
@@ -44,8 +44,8 @@ const EditListing = ({listing}: EditListingProps) => {
             </>
           )}
         </Form.Group>
-        <EditListingPhotos />
-        {!listing.hasVariants && <EditListingVariants listing={listing} />}
+        <EditListingPhotos listing={listing} />
+        {listing.hasVariants && <EditListingVariants listing={listing} />}
         <EditListingTitle />
       </Form>
     </Formik>
@@ -88,6 +88,7 @@ export default createFragmentContainer(EditListing, {
         option1
         option2
         option3
+        ...ListingRow_variant
       }
       acceptDate
       withdrawDate
@@ -95,7 +96,7 @@ export default createFragmentContainer(EditListing, {
       rejectDate
       rejectReason
       currency
-      media(variant: small) {
+      media(variant: medium) {
         type
         position
         url

@@ -137,11 +137,11 @@ export class FormGroup extends PureComponent<FormGroupProps> {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: metrics.containerPadding,
-    paddingTop: 15,
     backgroundColor: colors.background,
     width: '100%',
   },
   titleContainer: {
+    paddingTop: 15,
     marginBottom: 5,
     flexDirection: 'row',
     justifyContent: 'space-between',

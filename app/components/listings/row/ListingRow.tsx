@@ -10,6 +10,7 @@ import {VStack} from 'components/layout/Stack'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
 import {ListingActions} from 'navigation/actions'
+import {Icon} from 'components/layout'
 import isEmpty from 'lodash/isEmpty'
 import FastImage from 'react-native-fast-image'
 import styled, {css} from 'styled-components/native'
@@ -18,8 +19,11 @@ interface ListingRowProps {
   listing?: ListingRow_listing | null
   lineItem?: ListingRow_lineItem | null
   variant?: ListingRow_variant | null
+  showOptions?: boolean
+  showDisclosure?: boolean
   display?: 'regular' | 'small'
   touchable?: boolean
+  onPress?: () => void
 }
 
 const ListingRow = ({
@@ -28,27 +32,39 @@ const ListingRow = ({
   display = 'regular',
   variant: itemVariant,
   touchable = true,
+  showOptions,
+  showDisclosure,
+  onPress,
 }: ListingRowProps) => {
   const isLineItem = !isEmpty(lineItem) && isEmpty(listing)
   const variant = lineItem?.variant || itemVariant
   const title = variant?.title || listing?.title
   const price = variant?.price || listing?.price
-  const currency = listing?.currency || variant?.listing.currency
+  const currency = listing?.currency || variant?.currency
   const compareAtPrice = variant?.compareAtPrice || listing?.compareAtPrice
   const [thumbnail] = listing?.thumbnails || variant?.listing.thumbnails || []
-  const onPress = () => {
+  const handlePress = () => {
     if (!touchable) return
-    ListingActions.goToListing(listing || variant?.listing)
+    if (onPress) {
+      onPress()
+    } else {
+      ListingActions.goToListing(listing || variant?.listing)
+    }
   }
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={touchable ? 0.8 : 1}>
+    <Root onPress={handlePress} activeOpacity={touchable ? 0.8 : 1}>
       <Container>
         <Thumbnail itemDisplay={display} source={{uri: thumbnail?.url}} />
         <Details>
           <VStack>
             <Title>{title}</Title>
           </VStack>
+          {showOptions && variant && variant.formattedOptions && (
+            <Options>
+              <Option>{variant.formattedOptions}</Option>
+            </Options>
+          )}
           <PriceContainer>
             {isLineItem ? (
               <>
@@ -59,23 +75,45 @@ const ListingRow = ({
               <Price>{formatMoney(price, currency)}</Price>
             )}
             {compareAtPrice ? (
-              <CompareAtPrice>{compareAtPrice}</CompareAtPrice>
+              <CompareAtPrice>
+                {formatMoney(compareAtPrice, currency)}
+              </CompareAtPrice>
             ) : null}
           </PriceContainer>
         </Details>
       </Container>
-    </TouchableOpacity>
+      {showDisclosure && (
+        <DisclosureContainer>
+          <Disclosure icon="chevron-right" type="feather" />
+        </DisclosureContainer>
+      )}
+    </Root>
   )
 }
 
+const Root = styled.TouchableOpacity`
+  flex-direction: row;
+  align-items: center;
+`
+
 const Container = styled.View`
   flex-direction: row;
+  flex: 1;
   ${({theme}) => theme.borderBottom};
   padding-bottom: 15px;
   margin-top: 15px;
   padding-left: ${({theme}) => theme.containerPadding}px;
   padding-right: ${({theme}) => theme.containerPadding}px;
+  align-items: center;
 `
+
+const DisclosureContainer = styled.View`
+  margin-right: 10px;
+`
+const Disclosure = styled(Icon)`
+  font-size: ${({theme}) => theme.rfs(16)};
+`
+
 const Details = styled.View`
   flex: 1;
   margin-left: 10px;
@@ -91,7 +129,7 @@ const PriceContainer = styled.View`
   padding-top: 5px;
 `
 
-const Price = styled(Small)`
+const Price = styled(Small)<{strike?: boolean}>`
   font-family: ${({theme}) => theme.fonts.medium};
   font-size: ${rfs(11)};
 `
@@ -101,8 +139,15 @@ const Quantity = styled(Price)`
 `
 
 const CompareAtPrice = styled(Price)`
-  font-size: ${rfs(10)};
+  margin-left: 5px;
+  text-decoration: line-through;
 `
+
+const Options = styled.View`
+  margin-top: 5px;
+`
+
+const Option = styled(Small)``
 
 const Thumbnail = styled<any>(FastImage)`
   ${({itemDisplay, theme}) =>
@@ -160,9 +205,13 @@ export default createFragmentContainer(ListingRow, {
       compareAtPrice
       inventory
       title
+      currency
+      formattedOptions
       listing {
         id
-        currency
+        thumbnails: media(variant: small) {
+          url
+        }
       }
     }
   `,

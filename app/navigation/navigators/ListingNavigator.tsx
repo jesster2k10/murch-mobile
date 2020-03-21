@@ -5,6 +5,8 @@ import {
   CommentsScreen,
   LikesScreen,
   EditListingScreen,
+  EditVariantScreen,
+  EditMediaScreen,
 } from 'features/listing'
 import {ExplorePageScreen} from 'features/explore'
 import {NavigationButton, NavigationButtons} from 'components'
@@ -31,6 +33,14 @@ const ListingNavigator = () => {
         options={{title: ''}}
       />
       <Stack.Screen name={routes.listing.edit} component={EditListingScreen} />
+      <Stack.Screen
+        name={routes.listing.editVariant}
+        component={EditVariantScreen}
+      />
+      <Stack.Screen
+        name={routes.listing.editMedia}
+        component={EditMediaScreen}
+      />
       <Stack.Screen
         name={routes.listing.comments}
         component={CommentsScreen}

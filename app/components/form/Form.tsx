@@ -17,6 +17,7 @@ import CheckRow, {CheckRowProps} from './input/CheckRow'
 import FormErrorMessages from './FormErrorMessages'
 import PickerRow, {PickerRowProps} from './input/PickerRow'
 import MoneyRow from './input/MoneyRow'
+import FormSubmitHeader from './FormSubmitHeader'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -43,6 +44,7 @@ export class Form extends Component<ViewProps> {
 
   public static TextRow = TextRow
   public static Group = FormGroup
+  public static SubmitHeader = FormSubmitHeader
 
   render() {
     return (

@@ -3,8 +3,8 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type AttachmentContentTypeEnum = "%future added value" | "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingStatus = "ACCEPTED" | "IN_REVIEW" | "REJECTED" | "WITHDRAWN" | "%future added value";
 export type EditListing_listing = {
     readonly id: string;
@@ -33,6 +33,7 @@ export type EditListing_listing = {
         readonly option1: string | null;
         readonly option2: string | null;
         readonly option3: string | null;
+        readonly " $fragmentRefs": FragmentRefs<"ListingRow_variant">;
     }>;
     readonly acceptDate: unknown | null;
     readonly withdrawDate: unknown | null;
@@ -213,6 +214,11 @@ return {
           "name": "option3",
           "args": null,
           "storageKey": null
+        },
+        {
+          "kind": "FragmentSpread",
+          "name": "ListingRow_variant",
+          "args": null
         }
       ]
     },
@@ -262,12 +268,12 @@ return {
       "kind": "LinkedField",
       "alias": null,
       "name": "media",
-      "storageKey": "media(variant:\"small\")",
+      "storageKey": "media(variant:\"medium\")",
       "args": [
         {
           "kind": "Literal",
           "name": "variant",
-          "value": "small"
+          "value": "medium"
         }
       ],
       "concreteType": "Attachment",
@@ -293,5 +299,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'c87af9b7bcac1022e52306a2c90f4b08';
+(node as any).hash = 'fd70d9e1abb50a81c024f32219d602e3';
 export default node;

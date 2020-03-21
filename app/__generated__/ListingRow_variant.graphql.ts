@@ -9,9 +9,13 @@ export type ListingRow_variant = {
     readonly compareAtPrice: number | null;
     readonly inventory: number | null;
     readonly title: string;
+    readonly currency: Currency;
+    readonly formattedOptions: string | null;
     readonly listing: {
         readonly id: string;
-        readonly currency: Currency;
+        readonly thumbnails: ReadonlyArray<{
+            readonly url: string;
+        }>;
     };
     readonly " $refType": "ListingRow_variant";
 };
@@ -59,6 +63,20 @@ const node: ReaderFragment = {
       "storageKey": null
     },
     {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "currency",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "formattedOptions",
+      "args": null,
+      "storageKey": null
+    },
+    {
       "kind": "LinkedField",
       "alias": null,
       "name": "listing",
@@ -75,15 +93,32 @@ const node: ReaderFragment = {
           "storageKey": null
         },
         {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "currency",
-          "args": null,
-          "storageKey": null
+          "kind": "LinkedField",
+          "alias": "thumbnails",
+          "name": "media",
+          "storageKey": "media(variant:\"small\")",
+          "args": [
+            {
+              "kind": "Literal",
+              "name": "variant",
+              "value": "small"
+            }
+          ],
+          "concreteType": "Attachment",
+          "plural": true,
+          "selections": [
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "url",
+              "args": null,
+              "storageKey": null
+            }
+          ]
         }
       ]
     }
   ]
 };
-(node as any).hash = 'dbd2ac627365b2c0b9638adec8031318';
+(node as any).hash = 'cc4d66d96d84a08c2dff32848f724914';
 export default node;

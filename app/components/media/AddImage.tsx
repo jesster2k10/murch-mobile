@@ -9,6 +9,7 @@ import {Small} from 'components/typography'
 import ProgressBar from 'react-native-progress/Bar'
 import {Icon} from '../layout/Icon'
 import {UploadStatus} from '../../services/upload/useUpload'
+import FastImage from 'react-native-fast-image'
 
 interface AddImageProps {
   onAdd?: (response: ImagePickerResponse) => void
@@ -20,7 +21,8 @@ interface AddImageProps {
   progress?: number
   uploadStatus?: UploadStatus
   uri?: string
-  onChangeUri: (uri?: string) => void
+  onChangeUri?: (uri?: string) => void
+  touchable?: boolean
 }
 
 const AddImage = ({
@@ -33,6 +35,8 @@ const AddImage = ({
   uri,
   onChangeUri,
   onRemove,
+  touchable = true,
+  removable = true,
 }: AddImageProps) => {
   const [pickerResponse, setPickerResponse] = useState<ImagePickerResponse>()
   const [progressBarWidth, setProgressBarWidth] = useState<number>(null)
@@ -48,6 +52,10 @@ const AddImage = ({
   }
 
   const showPicker = useCallback(() => {
+    if (!touchable || !onChangeUri) {
+      return
+    }
+
     onChangeUri(undefined)
     setPickerResponse(undefined)
     ImagePicker.showImagePicker(
@@ -70,13 +78,15 @@ const AddImage = ({
         }
       },
     )
-  }, [onAdd, onChangeUri, pickerOptions])
+  }, [onAdd, onChangeUri, pickerOptions, touchable])
   const retry = () => {
     if (onAdd && pickerResponse) {
       onAdd(pickerResponse)
     }
   }
   const handleRemove = () => {
+    if (!onChangeUri) return
+
     onChangeUri(undefined)
     if (onRemove) {
       onRemove()
@@ -100,7 +110,7 @@ const AddImage = ({
           <Retry>Upload Failed</Retry>
         </OverlayContainer>
       )}
-      {uri ? (
+      {uri && touchable && removable ? (
         <>
           <Image source={{uri}} imageDisplay={display} />
           <Remove>
@@ -113,7 +123,7 @@ const AddImage = ({
         </>
       ) : (
         <Placeholder
-          activeOpacity={0.8}
+          activeOpacity={touchable ? 0.8 : 1}
           onPress={showPicker}
           imageDisplay={display}>
           {uploadStatus !== 'uploading' && (
@@ -151,7 +161,7 @@ const Placeholder = styled.TouchableOpacity<any>`
   ${rounded}
 `
 
-const Image = styled.Image<any>`
+const Image = styled(FastImage)<any>`
   height: ${({theme}) => theme.screenWidth * 0.3}px;
   aspect-ratio: 1;
   align-items: center;

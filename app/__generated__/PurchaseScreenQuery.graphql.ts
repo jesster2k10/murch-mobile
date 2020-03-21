@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 6d34f9fc415f65cb1238356ee2eecb33 */
+/* @relayHash 0f5294be2f8dc8c106720e958ec82d83 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -48,9 +48,13 @@ fragment ListingRow_variant on ListingVariant {
   compareAtPrice
   inventory
   title
+  currency
+  formattedOptions
   listing {
     id
-    currency
+    thumbnails: media(variant: small) {
+      url
+    }
   }
 }
 
@@ -213,6 +217,30 @@ v11 = {
   ]
 },
 v12 = {
+  "kind": "LinkedField",
+  "alias": "thumbnails",
+  "name": "media",
+  "storageKey": "media(variant:\"small\")",
+  "args": [
+    {
+      "kind": "Literal",
+      "name": "variant",
+      "value": "small"
+    }
+  ],
+  "concreteType": "Attachment",
+  "plural": true,
+  "selections": [
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "url",
+      "args": null,
+      "storageKey": null
+    }
+  ]
+},
+v13 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "name",
@@ -342,8 +370,16 @@ return {
                     "selections": [
                       (v11/*: any*/),
                       (v2/*: any*/),
-                      (v5/*: any*/)
+                      (v12/*: any*/)
                     ]
+                  },
+                  (v5/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "formattedOptions",
+                    "args": null,
+                    "storageKey": null
                   }
                 ]
               },
@@ -357,7 +393,7 @@ return {
                 "plural": true,
                 "selections": [
                   (v2/*: any*/),
-                  (v12/*: any*/),
+                  (v13/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -411,7 +447,7 @@ return {
                 "plural": true,
                 "selections": [
                   (v2/*: any*/),
-                  (v12/*: any*/),
+                  (v13/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -444,30 +480,7 @@ return {
                 ]
               },
               (v7/*: any*/),
-              {
-                "kind": "LinkedField",
-                "alias": "thumbnails",
-                "name": "media",
-                "storageKey": "media(variant:\"small\")",
-                "args": [
-                  {
-                    "kind": "Literal",
-                    "name": "variant",
-                    "value": "small"
-                  }
-                ],
-                "concreteType": "Attachment",
-                "plural": true,
-                "selections": [
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "url",
-                    "args": null,
-                    "storageKey": null
-                  }
-                ]
-              },
+              (v12/*: any*/),
               (v6/*: any*/),
               {
                 "kind": "ScalarField",
@@ -486,7 +499,7 @@ return {
     "operationKind": "query",
     "name": "PurchaseScreenQuery",
     "id": null,
-    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  listing {\n    id\n    currency\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n  }\n  variants {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  user {\n    username\n    id\n  }\n  shippingRates(countryCodes: [\"IE\"]) {\n    ...ShippingRate_rate\n    id\n  }\n  ...ListingRow_listing\n}\n\nfragment ShippingRate_rate on ShippingRate {\n  id\n  name\n  amount\n  currency\n  maximumDays\n  minimumDays\n  tracking\n}\n",
+    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n  }\n  variants {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  user {\n    username\n    id\n  }\n  shippingRates(countryCodes: [\"IE\"]) {\n    ...ShippingRate_rate\n    id\n  }\n  ...ListingRow_listing\n}\n\nfragment ShippingRate_rate on ShippingRate {\n  id\n  name\n  amount\n  currency\n  maximumDays\n  minimumDays\n  tracking\n}\n",
     "metadata": {}
   }
 };

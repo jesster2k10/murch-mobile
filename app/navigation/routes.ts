@@ -38,6 +38,8 @@ const routes = {
     likes: 'Listing/Likes',
     explorePage: 'Listing/ExplorePage',
     edit: 'Edit Listing',
+    editVariant: 'Edit Variant',
+    editMedia: 'Edit Media',
   },
   explore: {
     page: 'Explore/Page',

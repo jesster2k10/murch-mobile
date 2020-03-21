@@ -10,7 +10,7 @@ const EditListingTitle = () => {
 
   useEffect(() => {
     setOptions({
-      title: truncate(`Edit ${values.title}`, 35),
+      title: truncate(values.title, 35),
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [values.title])

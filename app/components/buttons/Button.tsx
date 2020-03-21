@@ -34,11 +34,11 @@ const Button: React.FC<ButtonProps> = ({
   onPress,
   style,
   touchableStyle,
-  theme = 'light',
+  theme = 'monochrome-bordered',
   children,
   loading = false,
   block = false,
-  size = 'default',
+  size = 'small',
   titleStyle,
 }: ButtonProps) => {
   const {background, color, style: extraStyles = {}} =

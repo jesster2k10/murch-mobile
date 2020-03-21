@@ -1,37 +1,28 @@
 /* eslint-disable react/jsx-curly-newline */
 import React from 'react'
-import {Form} from 'components'
+import {Form, ListingRow} from 'components'
 import {useFormikContext, FieldArray} from 'formik'
 import {EditListing_listing} from 'generated/EditListing_listing.graphql'
 import styled from 'styled-components/native'
+import {ListingActions} from 'navigation/actions'
 
 interface EditListingVariants {
   listing: EditListing_listing
 }
 
 const EditListingVariants = ({listing}: EditListingVariants) => {
-  const {
-    values: {variants},
-  } = useFormikContext<EditListing_listing>()
-  const name = (key: string, index: number) => `variants.${index}.${key}`
   return (
     <Group
       title="Variations"
       message="Add available options like color or size. Buyers can choose from these during checkout">
-      <FieldArray name="variants">
-        {() =>
-          variants.map((_, index) => (
-            <Variant>
-              <Form.InputRow name={name('title', index)} title="Title" />
-              <Form.MoneyRow
-                name={name('price', index)}
-                title="Price"
-                currency={listing.currency}
-              />
-            </Variant>
-          ))
-        }
-      </FieldArray>
+      {listing.variants.map(variant => (
+        <ListingRow
+          variant={variant}
+          onPress={() => ListingActions.goToEditVariant(variant)}
+          showOptions
+          showDisclosure
+        />
+      ))}
     </Group>
   )
 }
