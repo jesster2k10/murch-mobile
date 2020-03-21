@@ -105,5 +105,5 @@ const BlankAvatar = styled.View`
 `
 
 const BlankTitle = styled<any>(Bold)`
-  font-size: ${props => (props.size === 'tiny' ? rfs(8) : rfs(11))};
+  font-size: ${props => (props.size === 'tiny' ? rfs(8) : rfs(11))}px;
 `

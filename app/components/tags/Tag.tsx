@@ -77,7 +77,7 @@ const Container = styled.View<{backgroundColor: string; small?: boolean}>`
 const Title = styled.Text`
   ${fonts.medium}
   font-weight: 600;
-  font-size: ${rfs(11)};
+  font-size: ${rfs(11)}px;
   color: white;
 `
 

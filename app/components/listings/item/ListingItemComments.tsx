@@ -76,7 +76,7 @@ const Composer = styled.View`
 
 const Input = styled.TextInput`
   ${({theme}) => theme.fontStyles.small};
-  font-size: ${rfs(11)};
+  font-size: ${rfs(11)}px;
   margin-left: 5px;
   color: ${({theme}) => theme.carbon};
 `

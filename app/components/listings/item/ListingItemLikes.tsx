@@ -79,7 +79,7 @@ const LikedBy = styled(Body)`
   margin-left: 10px;
   justify-content: center;
   align-items: center;
-  font-size: ${rfs(12)};
+  font-size: ${rfs(12)}px;
   width: 95%;
 `
 

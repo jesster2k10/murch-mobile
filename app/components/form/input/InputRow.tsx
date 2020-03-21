@@ -68,7 +68,7 @@ const Column = styled(Row)`
 `
 
 const MaskedInput = styled<any>(TextInputMask)`
-  font-size: ${rfs(12)};
+  font-size: ${rfs(12)}px;
   ${({theme}) => theme.fontStyles.body}
   ${({hasError, theme}) =>
     hasError &&
@@ -79,7 +79,7 @@ const MaskedInput = styled<any>(TextInputMask)`
 
 const TextInput = styled.TextInput<any>`
   ${({theme}) => theme.fontStyles.body}
-  font-size: ${rfs(12)};
+  font-size: ${rfs(12)}px;
   ${({hasError, theme}) =>
     hasError &&
     css`
@@ -88,8 +88,8 @@ const TextInput = styled.TextInput<any>`
   ${({multiline}) =>
     multiline &&
     css`
-      font-size: ${rfs(11.5)};
-      line-height: ${rfs(18)};
+      font-size: ${rfs(11.5)}px;
+      line-height: ${rfs(18)}px;
     `}
 `
 

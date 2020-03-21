@@ -143,7 +143,7 @@ const Other = styled.View`
 `
 
 const OtherAction = styled(Small)`
-  font-size: ${({theme}) => theme.rfs(11)};
+  font-size: ${({theme}) => theme.rfs(11)}px;
   font-family: ${({theme}) => theme.fonts.regular};
 `
 

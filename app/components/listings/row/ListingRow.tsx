@@ -1,11 +1,10 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react'
-import {TouchableOpacity} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {ListingRow_listing} from 'generated/ListingRow_listing.graphql'
 import {ListingRow_variant} from 'generated/ListingRow_variant.graphql'
 import {ListingRow_lineItem} from 'generated/ListingRow_lineItem.graphql'
-import {Small} from 'components'
+import {Small} from 'components/typography'
 import {VStack} from 'components/layout/Stack'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
@@ -111,7 +110,7 @@ const DisclosureContainer = styled.View`
   margin-right: 10px;
 `
 const Disclosure = styled(Icon)`
-  font-size: ${({theme}) => theme.rfs(16)};
+  font-size: ${({theme}) => theme.rfs(16)}px;
 `
 
 const Details = styled.View`
@@ -131,7 +130,7 @@ const PriceContainer = styled.View`
 
 const Price = styled(Small)<{strike?: boolean}>`
   font-family: ${({theme}) => theme.fonts.medium};
-  font-size: ${rfs(11)};
+  font-size: ${rfs(11)}px;
 `
 
 const Quantity = styled(Price)`

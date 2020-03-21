@@ -96,7 +96,7 @@ const Details = styled.View`
 `
 
 const Message = styled<any>(Body)`
-  font-size: ${rfs(12)};
+  font-size: ${rfs(12)}px;
   ${({hasExtraContent}) =>
     !hasExtraContent &&
     css`
@@ -115,7 +115,7 @@ const Icon = styled.View`
 
 const Title = styled(Small)``
 const Caption = styled(Uppercase)`
-  font-size: ${rfs(10)};
+  font-size: ${rfs(10)}px;
   margin-top: 2px;
 `
 

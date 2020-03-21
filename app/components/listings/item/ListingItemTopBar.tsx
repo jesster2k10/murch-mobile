@@ -49,7 +49,7 @@ const TopBarTitle = styled.TouchableOpacity`
 
 const Username = styled(Bold)`
   font-family: ${fontFamilies.medium};
-  font-size: ${rfs(12)};
+  font-size: ${rfs(12)}px;
   margin-bottom: 5;
 `
 

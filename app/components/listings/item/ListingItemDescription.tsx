@@ -56,7 +56,7 @@ const DescriptionContainer = styled.View`
 const Title = styled(Body)`
   font-family: ${({theme}) => theme.fonts.medium};
   margin-bottom: 10px;
-  font-size: ${rfs(16)};
+  font-size: ${rfs(16)}px;
 `
 
 const PriceContainer = styled.View`
@@ -65,7 +65,7 @@ const PriceContainer = styled.View`
 `
 
 const Price = styled(Body)`
-  font-size: ${rfs(15)};
+  font-size: ${rfs(15)}px;
 `
 
 const PriceVaries = styled(Body)`

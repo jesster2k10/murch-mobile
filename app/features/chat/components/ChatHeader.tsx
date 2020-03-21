@@ -80,13 +80,13 @@ const TitleContainer = styled.View`
 `
 
 const Username = styled(Bold)`
-  font-size: ${rfs(11)};
+  font-size: ${rfs(11)}px;
   margin-bottom: 3px;
   font-family: ${({theme}) => theme.fonts.medium};
 `
 
 const LastActive = styled(Caption)`
-  font-size: ${rfs(10)};
+  font-size: ${rfs(10)}px;
 `
 const Actions = styled.View``
 

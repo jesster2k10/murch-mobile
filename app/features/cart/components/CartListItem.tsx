@@ -78,14 +78,14 @@ const TitleContainer = styled.View`
 
 const Username = styled(Bold)`
   font-family: ${({theme}) => theme.fonts.medium};
-  font-size: ${rfs(11)};
+  font-size: ${rfs(11)}px;
   margin-bottom: 5px;
 `
 
 const Items = styled(Caption)``
 const Total = styled.View``
 const Price = styled(Username)`
-  font-size: ${rfs(12.5)};
+  font-size: ${rfs(12.5)}px;
   text-align: right;
 `
 const Shipping = styled(Items)`

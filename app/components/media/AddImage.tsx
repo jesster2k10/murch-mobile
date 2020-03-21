@@ -207,7 +207,7 @@ const Remove = styled.View`
 
 const RemoveIcon = styled(Icon)<any>`
   color: ${({theme}) => theme.dangerDark};
-  font-size: ${({theme}) => theme.rfs(12)};
+  font-size: ${({theme}) => theme.rfs(12)}px;
 `
 
 export default AddImage

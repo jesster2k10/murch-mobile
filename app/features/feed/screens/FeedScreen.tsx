@@ -19,7 +19,7 @@ export const FeedScreen = () => {
         {({error, props, retry}) => (
           <FeedList
             loading={!props && !error}
-            viewer={props?.viewer}
+            viewer={props?.viewer || null}
             error={error}
             retry={retry}
           />

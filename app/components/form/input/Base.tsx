@@ -30,7 +30,7 @@ export const TitleContainer = styled.View`
 `
 
 export const Title = styled<any>(Body)`
-  font-size: ${rfs(11)};
+  font-size: ${rfs(11)}px;
   font-family: ${({theme}) => theme.fonts.regular}
   padding-bottom: 5px;
   ${({hasError, theme}) =>
