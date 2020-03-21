@@ -19,6 +19,11 @@ const MeNavigator = () => {
         component={MeScreen}
         options={{title: ''}}
       />
+      <Stack.Screen
+        name={routes.me.editProfile}
+        component={EditProfileScreen}
+        options={{title: 'Edit Profile'}}
+      />
     </Stack.Navigator>
   )
 }

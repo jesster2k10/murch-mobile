@@ -49,6 +49,7 @@ const routes = {
   },
   me: {
     page: 'Me',
+    editProfile: 'Edit Profile',
   },
   preferences: {},
   shippingPolicies: {},
@@ -62,7 +63,6 @@ const routes = {
     categories: 'Categories',
     checkout: 'Checkout',
     purchase: 'Purchase',
-    editProfile: 'Edit Profile',
     onboarding: 'On Boarding',
   },
   categories: {

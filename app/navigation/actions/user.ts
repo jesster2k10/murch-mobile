@@ -32,7 +32,7 @@ const goToFollowing = (user: any) => {
 }
 
 const goToEditProfile = () => {
-  return navigate(routes.modals.editProfile, {})
+  return navigate(routes.me.editProfile)
 }
 
 export default {goToUser, goToFollowing, pushToUser, goToEditProfile}

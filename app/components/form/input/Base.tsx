@@ -10,6 +10,7 @@ export type BaseInputProps = {
   inputStyle?: object
   error?: string | React.ReactNode
   message?: string
+  style?: object
 } & TextInputProps
 
 export const Row = styled.View`

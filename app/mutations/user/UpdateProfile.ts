@@ -3,7 +3,7 @@ import {
   UpdateProfileMutationVariables,
   UpdateProfileMutationResponse,
 } from 'generated/UpdateProfileMutation.graphql'
-import {mutate} from 'store/mutations'
+import {mutate, useMutationCommit} from 'store/mutations'
 
 const mutation = graphql`
   mutation UpdateProfileMutation(
@@ -46,4 +46,11 @@ function commit(variables: UpdateProfileMutationVariables) {
   })
 }
 
-export default {commit}
+function useCommit() {
+  return useMutationCommit<
+    UpdateProfileMutationVariables,
+    UpdateProfileMutationResponse
+  >(vars => commit(vars))
+}
+
+export default {commit, useCommit}

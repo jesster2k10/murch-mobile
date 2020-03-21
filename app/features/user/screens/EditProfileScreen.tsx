@@ -1,6 +1,6 @@
 import React from 'react'
 import {useNavigation} from '@react-navigation/native'
-import {ScrollView} from 'react-native'
+import {ScrollView, ActivityIndicator} from 'react-native'
 import {
   NavigationButtons,
   NavigationButton,
@@ -9,8 +9,8 @@ import {
   ErrorState,
 } from 'components'
 import {graphql} from 'react-relay'
-import EditProfileLoading from '../components/EditProfileLoading'
 import EditProfile from '../components/EditProfile'
+import styled from 'styled-components/native'
 
 const VIEWER_QUERY = graphql`
   query EditProfileScreenQuery {
@@ -25,7 +25,7 @@ const EditProfileScreen = () => {
   setOptions({
     headerLeft: () => (
       <NavigationButtons>
-        <NavigationButton type="close" />
+        <NavigationButton type="back" />
       </NavigationButtons>
     ),
   })
@@ -34,21 +34,28 @@ const EditProfileScreen = () => {
     <Container>
       <ScrollView>
         <Query query={VIEWER_QUERY}>
-          {({props, error, retry}) => {
-            if (!props && !error) {
-              return <EditProfileLoading />
-            }
-
+          {({props, loading, error, retry}) => {
             if (props && props.viewer) {
               return <EditProfile viewer={props.viewer} />
+            } else if (!props && error) {
+              return <ErrorState message={error?.message} retry={retry} />
             }
 
-            return <ErrorState message={error?.message} retry={retry} />
+            return (
+              <LoadingContainer>
+                <ActivityIndicator />
+              </LoadingContainer>
+            )
           }}
         </Query>
       </ScrollView>
     </Container>
   )
 }
+
+const LoadingContainer = styled(Container)`
+  justify-content: center;
+  align-items: center;
+`
 
 export default EditProfileScreen

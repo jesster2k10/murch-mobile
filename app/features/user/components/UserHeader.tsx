@@ -30,9 +30,10 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
         {user.shop && user.shop.vacationEnabled && (
           <VacationNotice>
             <VacationMessage>
-              This store is on vacation mode, you will not be able to purchase
-              items from them until{' '}
-              <Small style={fonts.boldSmall}>
+              {isCurrentUser ? 'You are on' : 'This store is on'} vacation mode,
+              {isCurrentUser ? ' customers' : ' you'} will not be able to
+              purchase items from {isCurrentUser ? 'you' : 'them'} until{' '}
+              <Small>
                 {moment(user.shop.vacationUntill).format('MMM Do YYYY')}
               </Small>
             </VacationMessage>
@@ -40,7 +41,7 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
               <VacationMessage>"{user.shop.vacationMessage}"</VacationMessage>
             )}
             <VacationAction size="small" theme="error">
-              Learn more
+              {isCurrentUser ? 'Edit Profile' : 'Learn more'}
             </VacationAction>
           </VacationNotice>
         )}

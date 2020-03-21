@@ -73,6 +73,10 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
       return navigation.navigate(route)
     }
 
+    if (onPress) {
+      return onPress()
+    }
+
     switch (type) {
       case 'back':
         return navigation.goBack()

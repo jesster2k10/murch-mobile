@@ -20,7 +20,7 @@ interface AddImageProps {
   message?: string
   progress?: number
   uploadStatus?: UploadStatus
-  uri?: string
+  uri?: string | null
   onChangeUri?: (uri?: string) => void
   touchable?: boolean
 }

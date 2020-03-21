@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash f0a8865f2226b125c585812e5231264f */
+/* @relayHash db933dc82794118d8ffee7e1b01d9025 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -32,9 +32,9 @@ fragment EditProfile_viewer on User {
   firstName
   lastName
   dateOfBirth
-  avatar
+  avatarUri: avatar
   bio
-  shop {
+  shopAttributes: shop {
     currency
     vacationEnabled
     vacationUntill
@@ -136,7 +136,7 @@ return {
           },
           {
             "kind": "ScalarField",
-            "alias": null,
+            "alias": "avatarUri",
             "name": "avatar",
             "args": null,
             "storageKey": null
@@ -150,7 +150,7 @@ return {
           },
           {
             "kind": "LinkedField",
-            "alias": null,
+            "alias": "shopAttributes",
             "name": "shop",
             "storageKey": null,
             "args": null,
@@ -231,7 +231,7 @@ return {
     "operationKind": "query",
     "name": "EditProfileScreenQuery",
     "id": null,
-    "text": "query EditProfileScreenQuery {\n  viewer {\n    ...EditProfile_viewer\n    id\n  }\n}\n\nfragment EditProfile_viewer on User {\n  id\n  username\n  name\n  firstName\n  lastName\n  dateOfBirth\n  avatar\n  bio\n  shop {\n    currency\n    vacationEnabled\n    vacationUntill\n    vacationMessage\n    announcement\n    policyWelcome\n    policyAdditional\n    policyShipping\n    policyRefunds\n    id\n  }\n}\n",
+    "text": "query EditProfileScreenQuery {\n  viewer {\n    ...EditProfile_viewer\n    id\n  }\n}\n\nfragment EditProfile_viewer on User {\n  id\n  username\n  name\n  firstName\n  lastName\n  dateOfBirth\n  avatarUri: avatar\n  bio\n  shopAttributes: shop {\n    currency\n    vacationEnabled\n    vacationUntill\n    vacationMessage\n    announcement\n    policyWelcome\n    policyAdditional\n    policyShipping\n    policyRefunds\n    id\n  }\n}\n",
     "metadata": {}
   }
 };

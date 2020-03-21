@@ -5,7 +5,7 @@ import './stripe'
 import {fonts} from 'theme'
 import ProgressHUD from './native/ProgressHUD'
 
-console.disableYellowBox = true
+console.disableYellowBox = false
 
 ProgressHUD.setFont(fonts.small.fontFamily, fonts.small.fontSize)
 ProgressHUD.setMaskType('black')

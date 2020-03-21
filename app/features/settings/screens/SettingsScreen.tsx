@@ -21,7 +21,7 @@ const SettingsScreen = () => {
         <Section first>
           <TextRow
             title="Edit Profile"
-            onPress={() => navigate(routes.modals.editProfile)}
+            onPress={() => navigate(routes.me.editProfile)}
           />
           <TextRow title="Change Password" />
           <TextRow title="Change Email" />

@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect} from 'react'
-import {ActivityIndicator} from 'react-native'
+import {ActivityIndicator, Alert} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import {useFormikContext} from 'formik'
 import shallowEqual from 'shallowequal'
@@ -8,6 +8,7 @@ import {
   NavigationButton,
   NavigationButtons,
 } from 'components/buttons/NavigationButton'
+import {goBack} from 'navigation/service'
 
 interface FormSubmitHeaderProps {
   loading?: boolean
@@ -21,16 +22,37 @@ const FormSubmitHeader = ({loading}: FormSubmitHeaderProps) => {
       <NavigationButton icon="check" onPress={handleSubmit} />
     </NavigationButtons>
   )
+  const confirmGoingBack = () => {
+    Alert.alert(
+      'Unsaved Changes',
+      'Are you sure you want to leave? All your changes will be lost',
+      [
+        {text: 'Ok', style: 'destructive', onPress: () => goBack()},
+        {text: 'Cancel', style: 'cancel'},
+      ],
+    )
+  }
+
+  useEffect(() => {
+    setOptions({
+      headerRight: () => <></>,
+    })
+  }, [])
 
   useEffect(() => {
     const changed = !shallowEqual(values, initialValues)
     if (changed) {
       setOptions({
         headerRight: () => checkRight,
+        headerLeft: () => (
+          <NavigationButtons>
+            <NavigationButton type="back" onPress={confirmGoingBack} />
+          </NavigationButtons>
+        ),
       })
     } else {
       setOptions({
-        headerRight: () => null,
+        headerRight: () => <></>,
       })
     }
   }, [values, initialValues])
@@ -43,7 +65,7 @@ const FormSubmitHeader = ({loading}: FormSubmitHeaderProps) => {
             <ActivityIndicator />
           </NavigationButtons>
         ),
-        headerLeft: () => null,
+        headerLeft: () => <></>,
       })
     } else {
       setOptions({

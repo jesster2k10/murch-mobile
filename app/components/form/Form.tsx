@@ -5,6 +5,7 @@ import {
   handleTextInput,
   makeInputGreatAgainProps,
   withFormik,
+  withFormikControl,
 } from 'react-native-formik'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
 import {FormGroup} from './FormGroup'
@@ -18,26 +19,35 @@ import FormErrorMessages from './FormErrorMessages'
 import PickerRow, {PickerRowProps} from './input/PickerRow'
 import MoneyRow from './input/MoneyRow'
 import FormSubmitHeader from './FormSubmitHeader'
+import DatePickerRow, {DatePickerRowProps} from './input/DatePickerRow'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
 function connected<T>(
-  component: React.ComponentType<Partial<T>>,
+  component: React.ComponentType<T>,
 ): React.ComponentType<
   Partial<T> & Omit<makeInputGreatAgainProps, 'type' | 'error'>
 > {
   return handleTextInput(component) as any
 }
 
-export class Form extends Component<ViewProps> {
-  public static Submit = FormSubmit
-  public static ErrorMessages = FormErrorMessages
+function connectedControl<T>(
+  component: React.ComponentType<T>,
+): React.ComponentType<
+  Partial<T> & Omit<makeInputGreatAgainProps, 'type' | 'error'>
+> {
+  return withFormikControl(component) as any
+}
 
+export class Form extends Component<ViewProps> {
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)
   public static MoneyRow = withFormik(MoneyRow)
   public static SwitchRow = connected<SwitchRowProps>(SwitchRow)
   public static PickerRow = connected<PickerRowProps>(PickerRow)
+  public static DatePickerRow = connectedControl<DatePickerRowProps>(
+    DatePickerRow,
+  )
   public static SuggestionsInput = connected<SuggestionsInputProps>(
     SuggestionsInput as any,
   )
@@ -45,6 +55,8 @@ export class Form extends Component<ViewProps> {
   public static TextRow = TextRow
   public static Group = FormGroup
   public static SubmitHeader = FormSubmitHeader
+  public static Submit = FormSubmit
+  public static ErrorMessages = FormErrorMessages
 
   render() {
     return (
