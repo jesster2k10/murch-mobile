@@ -3,7 +3,7 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type EditVariant_variant = {
     readonly id: string;
     readonly variantId: string;
@@ -11,7 +11,7 @@ export type EditVariant_variant = {
     readonly price: number;
     readonly compareAtPrice: number | null;
     readonly inventory: number | null;
-    readonly grams: number;
+    readonly grams: number | null;
     readonly option1: string | null;
     readonly option2: string | null;
     readonly option3: string | null;

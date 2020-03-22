@@ -7,7 +7,7 @@ export type UploadStatus =
   | 'cancelled'
   | 'failure'
   | 'completed'
-type UploadResponse = {
+export type UploadResponse = {
   signedId: string
   id: string
 }

@@ -1,7 +1,5 @@
-/* eslint-disable react/jsx-curly-newline */
 import React from 'react'
 import {Form, ListingRow} from 'components'
-import {useFormikContext, FieldArray} from 'formik'
 import {EditListing_listing} from 'generated/EditListing_listing.graphql'
 import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
@@ -26,8 +24,6 @@ const EditListingVariants = ({listing}: EditListingVariants) => {
     </Group>
   )
 }
-
-const Variant = styled.View``
 
 const Group = styled(Form.Group)`
   ${({theme}) => theme.borderTop};

@@ -20,6 +20,7 @@ import PickerRow, {PickerRowProps} from './input/PickerRow'
 import MoneyRow from './input/MoneyRow'
 import FormSubmitHeader from './FormSubmitHeader'
 import DatePickerRow, {DatePickerRowProps} from './input/DatePickerRow'
+import TagInputRow from './input/TagInputRow'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -51,6 +52,7 @@ export class Form extends Component<ViewProps> {
   public static SuggestionsInput = connected<SuggestionsInputProps>(
     SuggestionsInput as any,
   )
+  public static TagInputRow = withFormik(TagInputRow)
 
   public static TextRow = TextRow
   public static Group = FormGroup

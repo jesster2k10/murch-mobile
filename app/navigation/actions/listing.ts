@@ -91,6 +91,10 @@ const goToEditMedia = (listing: any) => {
   })
 }
 
+const goToCreateVariation = () => {
+  navigate(routes.modals.createVariation, {})
+}
+
 export default {
   goToListing,
   goToListingComments,
@@ -101,4 +105,5 @@ export default {
   goToEdit,
   goToEditVariant,
   goToEditMedia,
+  goToCreateVariation,
 }

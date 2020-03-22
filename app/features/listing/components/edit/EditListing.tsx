@@ -4,10 +4,10 @@ import {Form} from 'components'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {EditListing_listing} from 'generated/EditListing_listing.graphql'
 import {StyleSheet} from 'react-native'
+import {EditListingForm} from '../../forms/edit'
+import ListingFormTitle from '../misc/ListingFormTitle'
 import EditListingVariants from './EditListingVariants'
 import EditListingPhotos from './EditListingPhotos'
-import {EditListingForm} from '../forms/edit'
-import EditListingTitle from './EditListingTitle'
 
 interface EditListingProps {
   listing: EditListing_listing
@@ -46,7 +46,7 @@ const EditListing = ({listing}: EditListingProps) => {
         </Form.Group>
         <EditListingPhotos listing={listing} />
         {listing.hasVariants && <EditListingVariants listing={listing} />}
-        <EditListingTitle />
+        <ListingFormTitle />
       </Form>
     </Formik>
   )
@@ -92,7 +92,7 @@ export default createFragmentContainer(EditListing, {
       }
       acceptDate
       withdrawDate
-      status
+      state
       rejectDate
       rejectReason
       currency

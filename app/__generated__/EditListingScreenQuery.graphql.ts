@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 2255392985ac630ae77aec9e5e8b309f */
+/* @relayHash 957c2bfeee20b522966499ed6f05e188 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -61,7 +61,7 @@ fragment EditListing_listing on Listing {
   }
   acceptDate
   withdrawDate
-  status
+  state
   rejectDate
   rejectReason
   currency
@@ -371,7 +371,7 @@ return {
               {
                 "kind": "ScalarField",
                 "alias": null,
-                "name": "status",
+                "name": "state",
                 "args": null,
                 "storageKey": null
               },
@@ -426,7 +426,7 @@ return {
     "operationKind": "query",
     "name": "EditListingScreenQuery",
     "id": null,
-    "text": "query EditListingScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...EditListing_listing\n    id\n  }\n}\n\nfragment EditListing_listing on Listing {\n  id\n  title\n  description\n  acceptsOffers\n  minimumOffer\n  price\n  inventory\n  compareAtPrice\n  options {\n    id\n    name\n    position\n    slug\n  }\n  hasVariants\n  variants {\n    id\n    title\n    formattedOptions\n    price\n    compareAtPrice\n    inventory\n    grams\n    option1\n    option2\n    option3\n    ...ListingRow_variant\n  }\n  acceptDate\n  withdrawDate\n  status\n  rejectDate\n  rejectReason\n  currency\n  media(variant: medium) {\n    type\n    position\n    url\n  }\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n",
+    "text": "query EditListingScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...EditListing_listing\n    id\n  }\n}\n\nfragment EditListing_listing on Listing {\n  id\n  title\n  description\n  acceptsOffers\n  minimumOffer\n  price\n  inventory\n  compareAtPrice\n  options {\n    id\n    name\n    position\n    slug\n  }\n  hasVariants\n  variants {\n    id\n    title\n    formattedOptions\n    price\n    compareAtPrice\n    inventory\n    grams\n    option1\n    option2\n    option3\n    ...ListingRow_variant\n  }\n  acceptDate\n  withdrawDate\n  state\n  rejectDate\n  rejectReason\n  currency\n  media(variant: medium) {\n    type\n    position\n    url\n  }\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

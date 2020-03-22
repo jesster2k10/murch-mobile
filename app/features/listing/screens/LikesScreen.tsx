@@ -2,7 +2,7 @@ import React from 'react'
 import {graphql} from 'react-relay'
 import {Container, Query} from 'components'
 import {useRoute} from '@react-navigation/native'
-import LikesList from '../components/LikesList'
+import LikesList from '../components/likes/LikesList'
 
 const LIKES_QUERY = graphql`
   query LikesScreenQuery($listingId: ID!) {

@@ -3,9 +3,9 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "%future added value" | "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
-export type ListingStatus = "ACCEPTED" | "IN_REVIEW" | "REJECTED" | "WITHDRAWN" | "%future added value";
+export type AttachmentContentTypeEnum = "%future added value" | "%future added value" | "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type ListingState = "ACCEPTED" | "PENDING" | "REJECTED" | "WITHDRAWN" | "%future added value";
 export type EditListing_listing = {
     readonly id: string;
     readonly title: string;
@@ -29,7 +29,7 @@ export type EditListing_listing = {
         readonly price: number;
         readonly compareAtPrice: number | null;
         readonly inventory: number | null;
-        readonly grams: number;
+        readonly grams: number | null;
         readonly option1: string | null;
         readonly option2: string | null;
         readonly option3: string | null;
@@ -37,7 +37,7 @@ export type EditListing_listing = {
     }>;
     readonly acceptDate: unknown | null;
     readonly withdrawDate: unknown | null;
-    readonly status: ListingStatus;
+    readonly state: ListingState;
     readonly rejectDate: unknown | null;
     readonly rejectReason: string | null;
     readonly currency: Currency;
@@ -239,7 +239,7 @@ return {
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "status",
+      "name": "state",
       "args": null,
       "storageKey": null
     },
@@ -299,5 +299,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'fd70d9e1abb50a81c024f32219d602e3';
+(node as any).hash = 'b61a77d8569b259f62affb22e6252ef2';
 export default node;

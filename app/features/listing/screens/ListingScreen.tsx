@@ -4,7 +4,7 @@ import {graphql} from 'react-relay'
 import {Container, Query, Fade, ErrorState} from 'components'
 import {useRoute, useNavigation} from '@react-navigation/native'
 import styled from 'styled-components/native'
-import DetailListing from '../components/DetailListing'
+import DetailListing from '../components/detail/DetailListing'
 
 const LISTING_QUERY = graphql`
   query ListingScreenQuery($listingId: ID!) {

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 0f5294be2f8dc8c106720e958ec82d83 */
+/* @relayHash 1cdd2082d37d4b1c9ea088ec46e00cf3 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -116,12 +116,16 @@ fragment Purchase_listing on Listing {
 
 fragment ShippingRate_rate on ShippingRate {
   id
-  name
-  amount
-  currency
-  maximumDays
+  primaryCost
+  secondaryCost
   minimumDays
+  maximumDays
   tracking
+  currency
+  destinationCountry {
+    name
+    id
+  }
 }
 */
 
@@ -447,19 +451,17 @@ return {
                 "plural": true,
                 "selections": [
                   (v2/*: any*/),
-                  (v13/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
-                    "name": "amount",
+                    "name": "primaryCost",
                     "args": null,
                     "storageKey": null
                   },
-                  (v5/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
-                    "name": "maximumDays",
+                    "name": "secondaryCost",
                     "args": null,
                     "storageKey": null
                   },
@@ -473,9 +475,30 @@ return {
                   {
                     "kind": "ScalarField",
                     "alias": null,
+                    "name": "maximumDays",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
                     "name": "tracking",
                     "args": null,
                     "storageKey": null
+                  },
+                  (v5/*: any*/),
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "destinationCountry",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Country",
+                    "plural": false,
+                    "selections": [
+                      (v13/*: any*/),
+                      (v2/*: any*/)
+                    ]
                   }
                 ]
               },
@@ -499,7 +522,7 @@ return {
     "operationKind": "query",
     "name": "PurchaseScreenQuery",
     "id": null,
-    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n  }\n  variants {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  user {\n    username\n    id\n  }\n  shippingRates(countryCodes: [\"IE\"]) {\n    ...ShippingRate_rate\n    id\n  }\n  ...ListingRow_listing\n}\n\nfragment ShippingRate_rate on ShippingRate {\n  id\n  name\n  amount\n  currency\n  maximumDays\n  minimumDays\n  tracking\n}\n",
+    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price\n  compareAtPrice\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n  }\n  variants {\n    id\n    title\n    inventory\n    price\n    compareAtPrice\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  user {\n    username\n    id\n  }\n  shippingRates(countryCodes: [\"IE\"]) {\n    ...ShippingRate_rate\n    id\n  }\n  ...ListingRow_listing\n}\n\nfragment ShippingRate_rate on ShippingRate {\n  id\n  primaryCost\n  secondaryCost\n  minimumDays\n  maximumDays\n  tracking\n  currency\n  destinationCountry {\n    name\n    id\n  }\n}\n",
     "metadata": {}
   }
 };

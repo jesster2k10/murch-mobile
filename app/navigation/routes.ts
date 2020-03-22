@@ -40,6 +40,7 @@ const routes = {
     edit: 'Edit Listing',
     editVariant: 'Edit Variant',
     editMedia: 'Edit Media',
+    create: 'Create Listing',
   },
   explore: {
     page: 'Explore/Page',
@@ -64,6 +65,7 @@ const routes = {
     checkout: 'Checkout',
     purchase: 'Purchase',
     onboarding: 'On Boarding',
+    createVariation: 'Create Variation',
   },
   categories: {
     page: 'Category',

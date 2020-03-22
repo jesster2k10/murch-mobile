@@ -22,7 +22,7 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.tabs}>
+      initialRouteName={routes.main.listing}>
       <Stack.Screen
         name={routes.main.auth}
         component={AuthNavigator}

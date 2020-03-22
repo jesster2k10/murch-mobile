@@ -2,7 +2,7 @@ import React from 'react'
 import {graphql} from 'react-relay'
 import {Query, Container} from 'components'
 import {useRoute} from '@react-navigation/native'
-import CommentsList from '../components/CommentsList'
+import CommentsList from '../components/comment/CommentsList'
 
 const COMMENTS_QUERY = graphql`
   query CommentsScreenQuery($listingId: ID!) {

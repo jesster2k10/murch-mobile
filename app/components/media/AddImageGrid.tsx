@@ -9,11 +9,11 @@ import AddImage from './AddImage'
 
 type AddImageGridProps = {
   count?: number
-  onChangeUri?: (uri: string | undefined, index: number) => void
+  onChangeUri?: (index: number, uri?: string) => void
   uriExtractor?: (index: number) => string | undefined
   pickerOptions?: ImagePickerOptions
   removable?: boolean
-  onAdd?: (response: ImagePickerResponse, index: number) => void
+  onAdd?: (index: number, response: ImagePickerResponse) => void
   onRemove?: (index: number) => void
   progress?: (index: number) => number
   uploadStatus?: (index: number) => UploadStatus
@@ -37,12 +37,12 @@ const AddImageGrid = ({
       {items.map((key, index) => (
         <AddImage
           key={key}
-          onChangeUri={uri => onChangeUri && onChangeUri(uri, index)}
+          onChangeUri={uri => onChangeUri && onChangeUri(index, uri)}
           uri={uriExtractor && uriExtractor(index)}
           pickerOptions={pickerOptions}
           progress={progress && progress(index)}
           uploadStatus={uploadStatus ? uploadStatus(index) : 'idle'}
-          onAdd={response => onAdd && onAdd(response, index)}
+          onAdd={response => onAdd && onAdd(index, response)}
           onRemove={() => onRemove && onRemove(index)}
           touchable={touchable}
         />

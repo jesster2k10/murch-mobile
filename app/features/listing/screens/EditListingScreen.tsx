@@ -6,7 +6,7 @@ import {graphql} from 'relay-hooks'
 import {useRoute, useNavigation} from '@react-navigation/native'
 import {truncate} from 'utils/strings'
 import styled from 'styled-components/native'
-import EditListing from '../components/EditListing'
+import EditListing from '../components/edit/EditListing'
 
 const LISTING_QUERY = graphql`
   query EditListingScreenQuery($listingId: ID!) {

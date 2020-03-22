@@ -4,7 +4,7 @@ import {ActivityIndicator} from 'react-native'
 import {graphql} from 'react-relay'
 import {useRoute} from '@react-navigation/native'
 import styled from 'styled-components/native'
-import EditMedia from '../components/EditMedia'
+import EditMedia from '../components/edit/EditMedia'
 
 const EDIT_MEDIA_QUERY = graphql`
   query EditMediaScreenQuery($listingId: ID!) {

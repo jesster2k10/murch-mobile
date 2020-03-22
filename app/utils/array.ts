@@ -13,3 +13,9 @@ export function chunk<T>(array: T[], upper: number, lower: number): T[][] {
 
   return output
 }
+
+export const insert = <T>(array: T[], index: number, newItem: T) => [
+  ...array.slice(0, index),
+  newItem,
+  ...array.slice(index),
+]

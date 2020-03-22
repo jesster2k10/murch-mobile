@@ -18,12 +18,8 @@ const Container = styled.View`
   align-items: center;
 `
 
-const Title = styled(Body)`
-  font-size: ${({theme}) => theme.rfs(18)};
-`
+const Title = styled(Body)``
 
-const Amount = styled(Title)`
-  font-size: ${({theme}) => theme.rfs(18)};
-`
+const Amount = styled(Body)``
 
 export default SalesChartHeader

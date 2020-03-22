@@ -5,7 +5,7 @@ import get from 'lodash/get'
 import InputRow, {InputRowProps} from './InputRow'
 
 export type MoneyRowProps = InputRowProps & {
-  currency: string
+  currency?: string | null
   name: string
   formik?: FormikProps<any>
 }

@@ -14,7 +14,7 @@ import {Bold, Small} from 'components/typography'
 import {metrics} from 'theme/metrics'
 import colors from 'theme/colors'
 import isEmpty from 'lodash/isEmpty'
-import {fonts} from 'theme'
+import {fonts, themeStyles} from 'theme'
 
 interface FormGroupProps {
   title?: string
@@ -157,10 +157,9 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   bordered: {
-    borderBottomColor: colors.dirtysnow,
-    borderBottomWidth: 0.5,
-    paddingBottom: 8,
-    marginBottom: 20,
+    ...themeStyles.borderBottom,
+    ...themeStyles.borderTop,
+    marginBottom: 15,
   },
   errorTitle: {
     color: colors.danger,

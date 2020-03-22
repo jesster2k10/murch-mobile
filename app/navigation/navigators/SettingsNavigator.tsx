@@ -11,6 +11,7 @@ const Stack = createStackNavigator()
 const SettingsNavigator = () => {
   return (
     <Stack.Navigator
+      initialRouteName={routes.settings.dashboard}
       screenOptions={{
         headerStyle,
         headerTitleStyle,

@@ -58,6 +58,11 @@ export const fonts = {
     fontFamily: fontFamilies.medium,
     fontSize: fontSizes.body,
   },
+  mediumSmall: {
+    ...baseBodyStyle,
+    fontFamily: fontFamilies.medium,
+    fontSize: fontSizes.small,
+  },
   caption: {
     ...baseBodyStyle,
     fontFamily: fontFamilies.regular,

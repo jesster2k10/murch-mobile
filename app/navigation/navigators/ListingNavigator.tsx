@@ -7,6 +7,7 @@ import {
   EditListingScreen,
   EditVariantScreen,
   EditMediaScreen,
+  CreateListingScreen,
 } from 'features/listing'
 import {ExplorePageScreen} from 'features/explore'
 import {NavigationButton, NavigationButtons} from 'components'
@@ -18,6 +19,7 @@ const Stack = createStackNavigator()
 const ListingNavigator = () => {
   return (
     <Stack.Navigator
+      initialRouteName={routes.listing.create}
       screenOptions={{
         headerStyle,
         headerTitleStyle,
@@ -31,6 +33,10 @@ const ListingNavigator = () => {
         name={routes.listing.detail}
         component={ListingScreen}
         options={{title: ''}}
+      />
+      <Stack.Screen
+        name={routes.listing.create}
+        component={CreateListingScreen}
       />
       <Stack.Screen name={routes.listing.edit} component={EditListingScreen} />
       <Stack.Screen

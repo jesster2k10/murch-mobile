@@ -5,6 +5,7 @@ import {Uppercase} from 'components/typography'
 import {ActivityIndicator} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {SuggestionsInput_listings} from 'generated/SuggestionsInput_listings.graphql'
+import isEmpty from 'lodash/isEmpty'
 import InputRow, {InputRowProps} from './InputRow'
 import CheckRow from './CheckRow'
 
@@ -34,6 +35,7 @@ const SuggestionsInput = ({
   const results = (listings && listings.results) || []
   const hasResults = results.length > 0
   const Suggestions: any = scrollable ? SuggestionsScroll : SuggestionsView
+  const hideResults = results.filter(item => item.title === selected).length > 0
   return (
     <Container>
       <InputContainer>
@@ -49,7 +51,7 @@ const SuggestionsInput = ({
           <Hint emoji={hintEmoji}>{hint}</Hint>
         </HintContainer>
       ) : null}
-      {hasResults && (
+      {hasResults && !hideResults && (
         <SuggestionsContainer>
           <SuggestionsTitle>Suggestions</SuggestionsTitle>
           <Suggestions>
@@ -109,7 +111,6 @@ const SuggestionsContainer = styled.View`
 const SuggestionsTitle = styled(Uppercase)`
   padding-left: ${({theme}) => theme.containerPadding}px;
   padding-right: ${({theme}) => theme.containerPadding}px;
-  padding-bottom: 5px;
 `
 
 export default createFragmentContainer(SuggestionsInput, {

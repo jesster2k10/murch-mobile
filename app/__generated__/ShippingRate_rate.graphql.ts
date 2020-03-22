@@ -3,15 +3,18 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ShippingRate_rate = {
     readonly id: string;
-    readonly name: string;
-    readonly amount: number;
-    readonly currency: Currency;
-    readonly maximumDays: number | null;
+    readonly primaryCost: number;
+    readonly secondaryCost: number;
     readonly minimumDays: number | null;
+    readonly maximumDays: number | null;
     readonly tracking: boolean | null;
+    readonly currency: Currency;
+    readonly destinationCountry: {
+        readonly name: string;
+    } | null;
     readonly " $refType": "ShippingRate_rate";
 };
 export type ShippingRate_rate$data = ShippingRate_rate;
@@ -39,28 +42,14 @@ const node: ReaderFragment = {
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "name",
+      "name": "primaryCost",
       "args": null,
       "storageKey": null
     },
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "amount",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "currency",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "maximumDays",
+      "name": "secondaryCost",
       "args": null,
       "storageKey": null
     },
@@ -74,11 +63,43 @@ const node: ReaderFragment = {
     {
       "kind": "ScalarField",
       "alias": null,
+      "name": "maximumDays",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
       "name": "tracking",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "currency",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "destinationCountry",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "Country",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "name",
+          "args": null,
+          "storageKey": null
+        }
+      ]
     }
   ]
 };
-(node as any).hash = '362c7491a217ecce65cc6b6599c17594';
+(node as any).hash = '5ade78d862538784246dd1f5b1f55692';
 export default node;

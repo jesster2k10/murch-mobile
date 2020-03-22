@@ -4,7 +4,7 @@ import {Container, ErrorState, Query} from 'components'
 import {graphql} from 'relay-hooks'
 import {useRoute} from '@react-navigation/native'
 import styled from 'styled-components/native'
-import EditVariant from '../components/EditVariant'
+import EditVariant from '../components/edit/EditVariant'
 
 const VARIANT_QUERY = graphql`
   query EditVariantScreenQuery($variantId: ID!) {

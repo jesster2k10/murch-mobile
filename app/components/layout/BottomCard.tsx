@@ -11,7 +11,7 @@ interface BottomCardProps {
 const BottomCard = ({
   children,
   title,
-  borderedHeader = false,
+  borderedHeader = true,
 }: BottomCardProps) => {
   return (
     <Panel>
@@ -52,16 +52,19 @@ const Indicator = styled.View`
   height: 4px;
   background-color: ${({theme}) => theme.extraLightGray};
   border-radius: 100px;
+  margin-top: -5px;
+  margin-bottom: 5px;
 `
 
 const Header = styled.View<any>`
   flex-direction: row;
   justify-content: space-between;
   margin-bottom: 10px;
+  align-items: center;
   ${({bordered, theme}) =>
     bordered &&
     css`
-      padding-bottom: 15px;
+      padding-bottom: 10px;
       ${theme.borderBottom}
       margin-bottom: 0;
       margin-left: -${theme.containerPadding}px;
@@ -77,7 +80,10 @@ const Content = styled.View`
 `
 
 const Title = styled(Text)`
-  font-family: ${({theme}) => theme.fonts.medium};
+  font-size: 15px;
+  flex: 1;
+  align-items: center;
+  text-align: center;
 `
 
 export default BottomCard

@@ -15,7 +15,10 @@ interface ShippingRateProps {
 }
 
 const ShippingRate = ({rate, checked, setChecked}: ShippingRateProps) => {
-  const title = `${rate.name} - ${formatMoney(rate.amount, rate.currency)}`
+  const title =
+    rate.primaryCost > 0
+      ? `Fixed Rate - ${formatMoney(rate.primaryCost, rate.currency)}`
+      : 'Free Shipping'
   const renderMessage = () => {
     let message = ''
     if (rate.minimumDays) {
@@ -55,12 +58,15 @@ export default createFragmentContainer(ShippingRate, {
   rate: graphql`
     fragment ShippingRate_rate on ShippingRate {
       id
-      name
-      amount
-      currency
-      maximumDays
+      primaryCost
+      secondaryCost
       minimumDays
+      maximumDays
       tracking
+      currency
+      destinationCountry {
+        name
+      }
     }
   `,
 })
