@@ -1,0 +1,82 @@
+{
+  "title": "🏔 Patagonia T Shirt 🏔",
+  "description": "🏔 Patagonia T Shirt 🏔\n\n- Size L (looks good oversized)\n\n- 50% Recycled Polyester, 50% Recycled Cotton\n\n- Sustainably made: responsibiliti-tee\n\n- Eco brand 🌍 ✔️\n\n- Great Condition",
+  "price": 2499,
+  "inventory": 1,
+  "minimumOffer": 2099,
+  "acceptsOffers": true,
+  "tags": [
+    "patagonia",
+    "patagonia tee shirt",
+    "tee shirt",
+    "tee",
+    "patagonia white",
+    "t-shirt",
+    "patagonia t-shirt"
+  ],
+  "categoryIds": [111, 112, 122],
+  "shippingPolicy": {
+    "originCountryCode": "IE",
+    "minProcessingDays": 1,
+    "maxProcessingDays": 7
+  },
+  "shippingRates": [
+    {
+      "destinationCountryCode": "IE",
+      "primaryCost": 499,
+      "secondaryCost": 0,
+      "minimumDays": 1,
+      "maximumDays": 5,
+      "tracking": false
+    },
+    {
+      "destinationCountryCode": "IE",
+      "primaryCost": 999,
+      "secondaryCost": 0,
+      "minimumDays": 1,
+      "maximumDays": 2,
+      "tracking": true
+    },
+    {
+      "destinationCountryCode": "GB",
+      "primaryCost": 1499,
+      "secondaryCost": 0,
+      "minimumDays": 5,
+      "maximumDays": 15,
+      "tracking": true
+    },
+    {
+      "destinationCountryCode": "US",
+      "primaryCost": 1499,
+      "secondaryCost": 0,
+      "minimumDays": 5,
+      "maximumDays": 15,
+      "tracking": false
+    },
+    {
+      "primaryCost": 2000,
+      "secondaryCost": 0,
+      "minimumDays": 5,
+      "maximumDays": 15,
+      "tracking": false
+    }
+  ],
+  "media": [
+    {
+      "blobId": "eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBcTRHIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--ba91cd00f26b0c52421705bedfb2fc817bf7678b",
+      "position": 0
+    },
+    {
+      "blobId": "eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBcThHIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--079c0767f9314f6c96bb4c23390b28fdace302b0",
+      "position": 1
+    },
+    {
+      "blobId": "eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBckFHIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--4d6aaf0b53eed78dc818aee7615adf400884ea7f",
+      "position": 2
+    },
+    {
+      "blobId": "eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBckVHIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--31d559184256000a55c82b690518a2b68e73e46b",
+      "position": 3
+    }
+  ]
+}

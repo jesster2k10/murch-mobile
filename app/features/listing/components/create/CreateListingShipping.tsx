@@ -28,22 +28,17 @@ const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
   }
 
   useEffect(() => {
+    const originCountryCode = viewer?.shop?.country?.code
     setFieldValue(
       'shippingPolicy.originCountryCode',
       viewer?.shop?.country?.code,
     )
-  }, [])
-
-  useEffect(() => {
-    const {
-      shippingPolicy: {originCountryCode},
-    } = values
-    if (originCountryCode && isEmpty(values.shippingRates)) {
+    if (isEmpty(values.shippingRates) && originCountryCode) {
       setFieldValue('shippingRates', [
         {destinationCountryCode: originCountryCode, rateType: 'free-shipping'},
       ])
     }
-  }, [values])
+  }, [])
 
   return (
     <Section
@@ -69,11 +64,7 @@ const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
               {values.shippingRates.map((rate, index) => (
                 <Rate
                   title={rateTitle(rate, index)}
-                  aside={
-                    index > 0 && (
-                      <Button onPress={() => remove(index)}>Remove</Button>
-                    )
-                  }
+                  aside={<Button onPress={() => remove(index)}>Remove</Button>}
                   key={`rate.${index}`}>
                   <PickerRow
                     name={`shippingRates.${index}.destinationCountryCode`}

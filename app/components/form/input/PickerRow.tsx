@@ -5,6 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 import {TextInputProps, StyleSheet} from 'react-native'
 import {fonts, themeStyles} from 'theme'
 import {rfs} from 'utils/rfs'
+import {Icon} from '../../layout'
 import {MessageContainer, Message, Row, Title} from './Base'
 
 export type PickerRowProps = {
@@ -52,16 +53,19 @@ const PickerRow = ({
             {title}
           </Title>
         ) : null}
-        <PickerSelect
-          items={items}
-          textInputProps={textInputProps}
-          onValueChange={newValue => handleChange(newValue)}
-          value={value}
-          style={pickerSelectStyles}
-          pickerProps={{
-            itemStyle: pickerSelectStyles.itemStyle,
-          }}
-        />
+        <Input>
+          <PickerSelect
+            items={items}
+            textInputProps={textInputProps}
+            onValueChange={newValue => handleChange(newValue)}
+            value={value}
+            style={pickerSelectStyles}
+            pickerProps={{
+              itemStyle: pickerSelectStyles.itemStyle,
+            }}
+          />
+          <Disclosure icon="chevron-down" type="feather" />
+        </Input>
       </Column>
       {hasMessage && (
         <MessageContainer>
@@ -80,7 +84,18 @@ const Column = styled(Row)`
   flex-direction: column;
 `
 
+const Input = styled.View`
+  flex-direction: row;
+`
+
+const Disclosure = styled(Icon)`
+  font-size: ${({theme}) => theme.rfs(12)};
+`
+
 const pickerSelectStyles = StyleSheet.create({
+  viewContainer: {
+    flex: 1,
+  },
   inputIOS: {
     ...fonts.body,
     fontSize: rfs(12),

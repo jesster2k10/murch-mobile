@@ -1,15 +1,16 @@
 import React, {useState, useCallback} from 'react'
-import {LayoutChangeEvent} from 'react-native'
+import {LayoutChangeEvent, TouchableOpacity, Platform} from 'react-native'
 import ImagePicker, {
   ImagePickerResponse,
   ImagePickerOptions,
 } from 'react-native-image-picker'
 import styled, {css} from 'styled-components/native'
 import {Small} from 'components/typography'
+import FastImage from 'react-native-fast-image'
 import ProgressBar from 'react-native-progress/Bar'
+import ActionSheet from 'react-native-action-sheet'
 import {Icon} from '../layout/Icon'
 import {UploadStatus} from '../../services/upload/useUpload'
-import FastImage from 'react-native-fast-image'
 
 interface AddImageProps {
   onAdd?: (response: ImagePickerResponse) => void
@@ -79,18 +80,30 @@ const AddImage = ({
       },
     )
   }, [onAdd, onChangeUri, pickerOptions, touchable])
+
   const retry = () => {
     if (onAdd && pickerResponse) {
       onAdd(pickerResponse)
     }
   }
-  const handleRemove = () => {
-    if (!onChangeUri) return
 
-    onChangeUri(undefined)
-    if (onRemove) {
-      onRemove()
-    }
+  const showRemoveActionSheet = () => {
+    ActionSheet.showActionSheetWithOptions(
+      {
+        options:
+          Platform.OS === 'ios' ? ['Remove Image', 'Cancel'] : ['Remove Image'],
+        cancelButtonIndex: 1,
+        destructiveButtonIndex: 0,
+      },
+      index => {
+        if (index === 0 && onChangeUri) {
+          onChangeUri(undefined)
+          if (onRemove) {
+            onRemove()
+          }
+        }
+      },
+    )
   }
 
   return (
@@ -111,16 +124,9 @@ const AddImage = ({
         </OverlayContainer>
       )}
       {uri && touchable && removable ? (
-        <>
+        <TouchableOpacity onPress={showRemoveActionSheet} activeOpacity={0.8}>
           <Image source={{uri}} imageDisplay={display} />
-          <Remove>
-            <RemoveIcon
-              type="entypo"
-              icon="circle-with-minus"
-              onPress={handleRemove}
-            />
-          </Remove>
-        </>
+        </TouchableOpacity>
       ) : (
         <Placeholder
           activeOpacity={touchable ? 0.8 : 1}
