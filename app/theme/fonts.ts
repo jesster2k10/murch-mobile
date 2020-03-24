@@ -5,7 +5,7 @@ import {colors} from './colors'
 export const fontFamilies = {
   bold: Platform.OS === 'ios' ? 'Apercu-Bold' : 'Apercu Bold',
   medium: Platform.OS === 'ios' ? 'Apercu-Medium' : 'Apercu Medium',
-  regular: Platform.OS === 'ios' ? 'Apercu-Regular' : 'Apercu-Regular',
+  regular: Platform.OS === 'ios' ? 'Apercu-Regular' : 'Apercu Regular',
   boldHeading: Platform.OS === 'ios' ? 'Apercu-Bold' : 'Apercu Bold',
   light: 'Apercu-Light',
 }

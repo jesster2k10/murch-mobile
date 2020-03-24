@@ -3,7 +3,7 @@ import {Form, AddImageGrid} from 'components'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import {Formik} from 'formik'
-import {StyleSheet} from 'react-native'
+import {StyleSheet, Platform} from 'react-native'
 import {themeStyles, fonts} from 'theme'
 import {CategoriesActions} from 'navigation/actions'
 import {initialValues} from '../../forms/create'
@@ -12,9 +12,11 @@ import ListingFormTitle from '../misc/ListingFormTitle'
 import CreateListingPhotos from './CreateListingPhotos'
 import CreateListingVariations from './CreateListingVariations'
 import CreateListingShipping from './CreateListingShipping'
+import RangeSlider from '@jesster2k10/react-native-range-slider'
+import {View} from 'react-native-animatable'
 
 interface CreateListingProps {
-  viewer: CreateListing_viewer
+  viewer?: CreateListing_viewer
 }
 
 const {Group, InputRow, MoneyRow, TextRow, SubmitHeader} = Form
@@ -22,7 +24,7 @@ const {Group, InputRow, MoneyRow, TextRow, SubmitHeader} = Form
 const CreateListing = ({viewer}: CreateListingProps) => {
   return (
     <Formik initialValues={initialValues} onSubmit={console.log}>
-      <Form>
+      <Form style={{flex: 1}}>
         <Group
           title="Details"
           message="Let the world all about your item and why they're going to love it.">
@@ -32,7 +34,7 @@ const CreateListing = ({viewer}: CreateListingProps) => {
             title="Description"
             placeholder="Some fancy description"
             message="Keep your descriptions short and sweet"
-            numberOfLines={999}
+            numberOfLines={Platform.OS === 'ios' ? 999 : undefined}
             multiline
           />
           <TextRow
@@ -45,7 +47,7 @@ const CreateListing = ({viewer}: CreateListingProps) => {
           <MoneyRow
             name="price"
             title="Selling Price"
-            currency={viewer.shop?.currency}
+            currency={viewer?.shop?.currency}
           />
           <CreateListingVariations />
         </Group>

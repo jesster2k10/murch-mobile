@@ -13,6 +13,9 @@ export const headerTitleStyle: any = {
   ...Platform.select({
     android: {
       textAlign: 'center',
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
     },
   }),
   ...fonts.navigation,

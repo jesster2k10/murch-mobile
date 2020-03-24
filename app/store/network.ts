@@ -2,6 +2,7 @@ import {Network, FetchFunction} from 'relay-runtime'
 import {getAuthHeaders, setAuthHeadersFromResponse} from './auth'
 import isEmpty from 'lodash/isEmpty'
 import createSubscriptionHandler from './subscriptions'
+import {Platform} from 'react-native'
 
 const fetchQuery: FetchFunction = async (operation, variables) => {
   const authHeaders = await getAuthHeaders()
@@ -16,7 +17,12 @@ const fetchQuery: FetchFunction = async (operation, variables) => {
     headers['client'] = authHeaders?.client
   }
 
-  return fetch('http://localhost:3000/graphql', {
+  const url = Platform.select({
+    ios: 'http://localhost:3000/graphql',
+    android: 'http://localhost:3000/graphql',
+  })
+
+  return fetch(url!, {
     method: 'POST',
     headers,
     body: JSON.stringify({

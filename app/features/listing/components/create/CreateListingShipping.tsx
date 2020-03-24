@@ -10,10 +10,10 @@ import Section from '../misc/Section'
 import isEmpty from 'lodash/isEmpty'
 
 interface CreateListingShippingProps {
-  viewer: CreateListing_viewer
+  viewer?: CreateListing_viewer
 }
 
-const {Group, PickerRow, InputRow, MoneyRow} = Form
+const {Group, PickerRow, SliderRow, MoneyRow} = Form
 
 const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
   const {values, setFieldValue} = useFormikContext<CreateListingForm>()
@@ -52,6 +52,17 @@ const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
           label: country.name,
           value: country.code,
         }))}
+      />
+      <SliderRow
+        title="Processing Time"
+        min={1}
+        max={14}
+        step={1}
+        minDistance={1}
+        suffix=" days"
+        minName="shippingPolicy.minProcessingDays"
+        maxName="shippingPolicy.maxProcessingDays"
+        message="How long does it take to ship the order once it has been placed."
       />
       <Group
         title="Shipping Rates"

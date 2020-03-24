@@ -1,3 +1,6 @@
 rootProject.name = 'Murch'
 apply from: file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesSettingsGradle(settings)
 include ':app'
+
+include ':rangeseekbar'
+project(':rangeseekbar').projectDir = new File('../node_modules/@jesster2k10/react-native-range-slider/android/crystalrangeseekbar')

@@ -5,6 +5,7 @@ import {TextInputMaskProps, TextInputMask} from 'react-native-masked-text'
 import {rfs} from 'utils/rfs'
 import {colors} from 'theme'
 import {BaseInputProps, Title, Row, Message} from './Base'
+import {Platform} from 'react-native'
 
 export type InputRowProps = {
   masked?: boolean
@@ -90,6 +91,10 @@ const TextInput = styled.TextInput<any>`
     css`
       font-size: ${rfs(11.5)}px;
       line-height: ${rfs(18)}px;
+    `}
+  ${Platform.OS === 'android' &&
+    css`
+      margin-bottom: -10px;
     `}
 `
 

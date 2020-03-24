@@ -2,7 +2,7 @@ import React from 'react'
 import PickerSelect, {Item} from 'react-native-picker-select'
 import styled from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
-import {TextInputProps, StyleSheet} from 'react-native'
+import {TextInputProps, StyleSheet, Platform} from 'react-native'
 import {fonts, themeStyles} from 'theme'
 import {rfs} from 'utils/rfs'
 import {Icon} from '../../layout'
@@ -64,7 +64,9 @@ const PickerRow = ({
               itemStyle: pickerSelectStyles.itemStyle,
             }}
           />
-          <Disclosure icon="chevron-down" type="feather" />
+          {Platform.OS === 'ios' && (
+            <Disclosure icon="chevron-down" type="feather" />
+          )}
         </Input>
       </Column>
       {hasMessage && (
@@ -95,6 +97,14 @@ const Disclosure = styled(Icon)`
 const pickerSelectStyles = StyleSheet.create({
   viewContainer: {
     flex: 1,
+    ...Platform.select({
+      android: {
+        marginBottom: -10,
+        marginLeft: -5,
+        marginRight: -5,
+        marginTop: -5,
+      },
+    }),
   },
   inputIOS: {
     ...fonts.body,
@@ -122,6 +132,7 @@ const pickerSelectStyles = StyleSheet.create({
   },
   itemStyle: {
     ...fonts.body,
+    fontWeight: 'normal',
   },
 })
 

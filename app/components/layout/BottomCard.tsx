@@ -1,4 +1,6 @@
 import React from 'react'
+import {Platform, View} from 'react-native'
+import {NavigationButton} from 'components/buttons'
 import styled, {css} from 'styled-components/native'
 import {Text} from 'components/typography'
 
@@ -15,13 +17,17 @@ const BottomCard = ({
 }: BottomCardProps) => {
   return (
     <Panel>
-      <IndicatorContainer>
-        <Indicator />
-      </IndicatorContainer>
-      {title && (
+      {Platform.OS === 'ios' && (
+        <IndicatorContainer>
+          <Indicator />
+        </IndicatorContainer>
+      )}
+      {(title || Platform.OS === 'android') && (
         <>
           <Header bordered={borderedHeader}>
+            {Platform.OS === 'android' && <NavigationButton type="close" />}
             {title && <Title>{title}</Title>}
+            {Platform.OS === 'android' && <View style={{width: 20}}></View>}
           </Header>
         </>
       )}

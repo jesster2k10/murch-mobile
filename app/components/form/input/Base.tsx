@@ -23,6 +23,10 @@ export const Row = styled.View`
   ${({theme}) => theme.borderBottom};
 `
 
+export const Column = styled(Row)`
+  flex-direction: column;
+`
+
 export const TitleContainer = styled.View`
   padding-bottom: 5px;
   flex-direction: row;

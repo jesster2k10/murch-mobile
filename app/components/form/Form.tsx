@@ -21,6 +21,7 @@ import MoneyRow from './input/MoneyRow'
 import FormSubmitHeader from './FormSubmitHeader'
 import DatePickerRow, {DatePickerRowProps} from './input/DatePickerRow'
 import TagInputRow from './input/TagInputRow'
+import SliderRow from './input/SliderRow'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -35,7 +36,7 @@ function connected<T>(
 function connectedControl<T>(
   component: React.ComponentType<T>,
 ): React.ComponentType<
-  Partial<T> & Omit<makeInputGreatAgainProps, 'type' | 'error'>
+  Partial<T> & Omit<makeInputGreatAgainProps, 'type' | 'error' | 'touched'>
 > {
   return withFormikControl(component) as any
 }
@@ -53,6 +54,7 @@ export class Form extends Component<ViewProps> {
     SuggestionsInput as any,
   )
   public static TagInputRow = withFormik(TagInputRow)
+  public static SliderRow = withFormik(SliderRow)
 
   public static TextRow = TextRow
   public static Group = FormGroup
