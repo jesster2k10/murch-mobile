@@ -960,6 +960,11 @@
   resolved "https://registry.yarnpkg.com/@react-native-community/async-storage/-/async-storage-1.8.1.tgz#c93e69dcf948667b207e409b8039b7edf199159b"
   integrity sha512-MA1fTp4SB7OOtDmNAwds6jIpiwwty1NIoFboWjEWkoyWW35zIuxlhHxD4joSy21aWEzUVwvv6JJ2hSsP/HTb7A==
 
+"@react-native-community/cameraroll@^1.5.2":
+  version "1.5.2"
+  resolved "https://registry.yarnpkg.com/@react-native-community/cameraroll/-/cameraroll-1.5.2.tgz#6db66bd39816ef19051e024e44f31f4a8de5b3c1"
+  integrity sha512-xrkrmcI5V8IzWoGQOqycs2YZRmGqASqZMDkjOzFFg6bCy95+OMquPnCmGdaUx1ONO1x6tsQSCv87xM/oL+9m/A==
+
 "@react-native-community/cli-debugger-ui@^3.0.0":
   version "3.0.0"
   resolved "https://registry.yarnpkg.com/@react-native-community/cli-debugger-ui/-/cli-debugger-ui-3.0.0.tgz#d01d08d1e5ddc1633d82c7d84d48fff07bd39416"
@@ -6861,6 +6866,11 @@ range-parser@~1.2.1:
   resolved "https://registry.yarnpkg.com/range-parser/-/range-parser-1.2.1.tgz#3cf37023d199e1c24d1a55b84800c2f3e6468031"
   integrity sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==
 
+react-content-loader@^5.0.2:
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/react-content-loader/-/react-content-loader-5.0.2.tgz#f4d417ac2b3a913a4b5e406b8b36ff724bcfe15b"
+  integrity sha512-d9+/FX640VXyO+9dBgMWaHD5IL0+tGsCAFBhYPGNziPx2abTMUBXL1+oIlenOTYlxuOWDcUcpmgjj4Ws+0xdhA==
+
 react-devtools-core@^3.6.3:
   version "3.6.3"
   resolved "https://registry.yarnpkg.com/react-devtools-core/-/react-devtools-core-3.6.3.tgz#977d95b684c6ad28205f0c62e1e12c5f16675814"
@@ -7269,14 +7279,16 @@ react-relay-network-modern@^4.6.0:
   dependencies:
     extract-files "^5.0.1"
 
-react-relay-offline@^1.1.0:
+"react-relay-offline@https://github.com/morrys/react-relay-offline.git#relay-v9":
   version "1.1.0"
-  resolved "https://registry.yarnpkg.com/react-relay-offline/-/react-relay-offline-1.1.0.tgz#e75a8d9741f16587e70f89d201f2095640129e35"
-  integrity sha512-t3KQTp3TbhYxz0o+VFkzU3I1j969+cy2cagKJ2hdYpQ+1RAr0CD/mcYsfEhVJpDxGddXVnaC6lSzqqGE7j5Jkw==
+  resolved "https://github.com/morrys/react-relay-offline.git#70b168b2fdc317fd6555a6e1108793c8780bcf6a"
   dependencies:
     "@babel/runtime" "^7.0.0"
+    "@wora/cache-persist" "^2.0.4"
     "@wora/detect-network" "^1.3.0"
+    "@wora/offline-first" "^2.0.4"
     "@wora/relay-offline" "^2.1.0"
+    "@wora/relay-store" "^2.0.3"
     fbjs "^1.0.0"
     nullthrows "^1.1.0"
     relay-hooks "^2.1.0"

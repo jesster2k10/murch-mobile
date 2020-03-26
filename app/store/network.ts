@@ -1,37 +1,39 @@
-import {Network, FetchFunction} from 'relay-runtime'
-import {getAuthHeaders, setAuthHeadersFromResponse} from './auth'
-import isEmpty from 'lodash/isEmpty'
+import {Network, FetchFunction, QueryResponseCache} from 'relay-runtime'
 import createSubscriptionHandler from './subscriptions'
-import {Platform} from 'react-native'
+import api from './api'
 
-const fetchQuery: FetchFunction = async (operation, variables) => {
-  const authHeaders = await getAuthHeaders()
-  const headers: Record<string, any> = {
-    'Content-type': 'application/json',
+const oneMinute = 60 * 1000
+const cache = new QueryResponseCache({size: 250, ttl: oneMinute})
+
+const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
+  const queryID = operation.text
+  const isMutation = operation.operationKind === 'mutation'
+  const isQuery = operation.operationKind === 'query'
+  const forceFetch = cacheConfig && cacheConfig.force
+
+  const fromCache = cache.get(queryID!, variables)
+  if (isQuery && fromCache !== null && !forceFetch) {
+    return fromCache
   }
-  if (!isEmpty(authHeaders)) {
-    headers['uid'] = authHeaders?.uid
-    headers['client'] = authHeaders?.client
-    headers['access-token'] = authHeaders?.accessToken
-    headers['token-type'] = authHeaders?.tokenType
-    headers['client'] = authHeaders?.client
-  }
 
-  const url = Platform.select({
-    ios: 'http://localhost:3000/graphql',
-    android: 'http://localhost:3000/graphql',
-  })
-
-  return fetch(url!, {
+  return api('http://172.20.10.4:3000/graphql', {
     method: 'POST',
-    headers,
-    body: JSON.stringify({
+    data: {
       query: operation.text,
       variables,
-    }),
+    },
   })
-    .then(setAuthHeadersFromResponse)
-    .then(response => response.json())
+    .then(response => response.data)
+    .then(json => {
+      if (isQuery && json) {
+        cache.set(queryID!, variables, json)
+      }
+      if (isMutation) {
+        cache.clear()
+      }
+
+      return json
+    })
 }
 
 const subscriptionHandler = createSubscriptionHandler(fetchQuery)

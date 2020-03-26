@@ -1,6 +1,7 @@
 const routes = {
   auth: {
     login: 'Login',
+    register: 'Register',
   },
   tabs: {
     home: 'Home',
@@ -60,12 +61,12 @@ const routes = {
     filters: 'Filters',
   },
   modals: {
-    sell: 'Sell',
     categories: 'Categories',
     checkout: 'Checkout',
     purchase: 'Purchase',
     onboarding: 'On Boarding',
     createVariation: 'Create Variation',
+    createListing: 'Create Listing',
   },
   categories: {
     page: 'Category',
@@ -89,6 +90,7 @@ const routes = {
   },
   pickers: {
     country: 'Pick A Country',
+    photo: 'Photo Picker',
   },
   settings: {
     page: 'Settings',

@@ -22,23 +22,26 @@ export const AutoUpdatingDate: React.FC<AutoUpdatingDateProps> = props => {
   const [date, setDate] = useState(moment(props.date))
 
   useEffect(() => {
-    const timeInterval = getTimeInterval(date)
-    let interval: any
+    const hourDiff = moment().diff(props.date, 'hours')
+    if (hourDiff < 24) {
+      const timeInterval = getTimeInterval(date)
+      let interval: any
 
-    if (timeInterval) {
-      interval = setInterval(() => {
-        setDate(date)
-      }, timeInterval)
-    }
+      if (timeInterval) {
+        interval = setInterval(() => {
+          setDate(date)
+        }, timeInterval)
+      }
 
-    if (!timeInterval && interval) {
-      clearInterval(interval)
-    }
+      if (!timeInterval && interval) {
+        clearInterval(interval)
+      }
 
-    return function() {
-      clearInterval(interval)
+      return function() {
+        clearInterval(interval)
+      }
     }
-  }, [date])
+  }, [date, props.date])
 
   return props.children(date)
 }

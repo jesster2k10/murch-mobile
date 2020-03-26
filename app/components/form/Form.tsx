@@ -22,13 +22,14 @@ import FormSubmitHeader from './FormSubmitHeader'
 import DatePickerRow, {DatePickerRowProps} from './input/DatePickerRow'
 import TagInputRow from './input/TagInputRow'
 import SliderRow from './input/SliderRow'
+import {ifIphoneX} from 'react-native-iphone-x-helper'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
 function connected<T>(
   component: React.ComponentType<T>,
 ): React.ComponentType<
-  Partial<T> & Omit<makeInputGreatAgainProps, 'type' | 'error'>
+  Partial<T> & Omit<makeInputGreatAgainProps, 'type' | 'error' | 'touched'>
 > {
   return handleTextInput(component) as any
 }
@@ -63,8 +64,16 @@ export class Form extends Component<ViewProps> {
   public static ErrorMessages = FormErrorMessages
 
   render() {
+    const contentStyle = {
+      ...ifIphoneX(
+        {
+          paddingBottom: 25,
+        },
+        {},
+      ),
+    }
     return (
-      <KeyboardAwareScrollView>
+      <KeyboardAwareScrollView contentContainerStyle={contentStyle}>
         <FormComponent {...this.props} />
       </KeyboardAwareScrollView>
     )

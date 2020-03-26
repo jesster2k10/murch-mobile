@@ -1,9 +1,8 @@
 import React from 'react'
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
-import {SellScreen} from 'features/sell'
 import {CheckoutScreen} from 'features/checkout'
-import {CountryPickerScreen} from 'features/pickers'
-import {CreateVariationScreen} from 'features/listing'
+import {CountryPickerScreen, PhotoPickerScreen} from 'features/pickers'
+import {CreateVariationScreen, CreateListingScreen} from 'features/listing'
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
@@ -36,7 +35,11 @@ const RootNavigator = () => {
         component={MainNavigator}
         options={{header: () => null}}
       />
-      <Stack.Screen name={routes.modals.sell} component={SellScreen} />
+      <Stack.Screen
+        name={routes.modals.createListing}
+        component={CreateListingScreen}
+        options={{title: 'Sell', gestureEnabled: false}}
+      />
       <Stack.Screen
         name={routes.modals.categories}
         component={CategoryNavigator}
@@ -60,6 +63,11 @@ const RootNavigator = () => {
       <Stack.Screen
         name={routes.pickers.country}
         component={CountryPickerScreen}
+      />
+      <Stack.Screen
+        name={routes.pickers.photo}
+        component={PhotoPickerScreen}
+        options={cardModal}
       />
       <Stack.Screen
         name={routes.modals.createVariation}

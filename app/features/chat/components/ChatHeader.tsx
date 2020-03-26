@@ -13,6 +13,7 @@ import {
 } from 'components'
 import {rfs} from 'utils/rfs'
 import {UserActions} from 'navigation/actions'
+import moment from 'moment'
 
 interface ChatHeaderProps {
   chat?: Chat_chat
@@ -23,6 +24,8 @@ const ChatHeader = ({chat}: ChatHeaderProps) => {
     if (!chat || !chat.receiver) return
     UserActions.goToUser(chat.receiver)
   }
+  const lastActiveString: string = chat?.receiver.lastActive
+  const lastActive = moment(lastActiveString).fromNow()
   return (
     <SafeArea>
       <Container>
@@ -33,9 +36,7 @@ const ChatHeader = ({chat}: ChatHeaderProps) => {
             <Username>
               {chat?.receiver.name || chat?.receiver.username}
             </Username>
-            <AutoUpdatingDate date={chat?.receiver.lastActive}>
-              {date => <LastActive>{`Active ${date.fromNow()}`}</LastActive>}
-            </AutoUpdatingDate>
+            <LastActive>{`Active ${lastActive}`}</LastActive>
           </TitleContainer>
         </AvatarContainer>
         <Actions>

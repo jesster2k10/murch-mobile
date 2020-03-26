@@ -17,11 +17,8 @@ const mutation = graphql`
       }
 
       authToken {
-        tokenType
-        client
-        uid
-        expiry
         accessToken
+        refreshToken
       }
 
       error

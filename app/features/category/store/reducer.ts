@@ -11,12 +11,13 @@ const {select, remove, clearSelection} = actions
 const initialState: CategoriesReducerState = {
   selected: {
     sell: [],
+    createListing: [],
   },
 }
 
 const CategoriesReducer = createReducer(initialState, {
   'persist/REHYDRATE': state => {
-    state.selected = {sell: []}
+    state.selected = initialState.selected
   },
   [select.type]: (state, {payload: {category, destination}}) => {
     state.selected[destination]?.push(category)

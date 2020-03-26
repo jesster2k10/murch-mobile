@@ -16,6 +16,7 @@ export type ButtonTheme =
   | 'monochrome'
   | 'monochrome-light'
   | 'monochrome-bordered'
+  | 'ios-blue'
 
 export const themeStyles = {
   borderBottom: {
@@ -121,5 +122,9 @@ export const buttonThemes: Record<
     style: {
       padding: 0,
     },
+  },
+  'ios-blue': {
+    background: colors.iosblue,
+    color: 'white',
   },
 }

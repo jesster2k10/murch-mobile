@@ -3,8 +3,8 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "%future added value" | "%future added value" | "%future added value" | "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingState = "ACCEPTED" | "PENDING" | "REJECTED" | "WITHDRAWN" | "%future added value";
 export type EditListing_listing = {
     readonly id: string;

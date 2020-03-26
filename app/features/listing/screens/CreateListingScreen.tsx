@@ -15,21 +15,19 @@ const CREATE_LISTING_QUERY = graphql`
 
 const CreateListingScreen = () => {
   return (
-    <View style={{flex: 1}}>
-      <Query query={CREATE_LISTING_QUERY}>
-        {({props, loading, error, retry}) => {
-          if (!loading) {
-            return <CreateListing viewer={props?.viewer} />
-          } else if (!props && error) {
-            return (
-              <LoadingContainer>
-                <ActivityIndicator />
-              </LoadingContainer>
-            )
-          }
-        }}
-      </Query>
-    </View>
+    <Query query={CREATE_LISTING_QUERY}>
+      {({props, loading, error}) => {
+        if (!loading) {
+          return <CreateListing viewer={props?.viewer} />
+        } else if (!props && error) {
+          return (
+            <LoadingContainer>
+              <ActivityIndicator />
+            </LoadingContainer>
+          )
+        }
+      }}
+    </Query>
   )
 }
 
@@ -37,6 +35,7 @@ const LoadingContainer = styled(Container)`
   flex: 1;
   justify-content: center;
   align-items: center;
+  background-color: ${({theme}) => theme.background};
 `
 
 export default CreateListingScreen

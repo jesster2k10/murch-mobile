@@ -13,7 +13,7 @@ import {NavigationProp} from '@react-navigation/native'
 import {SignInMutationVariables} from 'generated/SignInMutation.graphql'
 import ProgressHUD from 'lib/native/ProgressHUD'
 import {SignInMutation} from 'mutations'
-import {storeAuthResponse} from 'store/auth'
+import {storeSignInMutationResponse} from 'store/auth'
 import {Formik} from 'formik'
 import styled from 'styled-components/native'
 import {buttonThemes} from 'theme'
@@ -29,13 +29,9 @@ interface LoginScreenProps {
 class LoginScreen extends Component<LoginScreenProps> {
   // eslint-disable-next-line class-methods-use-this
   private get initialValues(): SignInMutationVariables {
-    // return {
-    //   email: 'jesster2k10@gmail.com',
-    //   password: 'password',
-    // }
     return {
-      email: 'erik@hackett.co',
-      password: 'password',
+      email: 'jesster2k10@gmail.com',
+      password: 'Crunchie2k10!',
     }
   }
 
@@ -55,15 +51,15 @@ class LoginScreen extends Component<LoginScreenProps> {
     const {navigation} = this.props
     ProgressHUD.show()
     try {
-      const {
-        signIn: {error, authToken, user},
-      } = await SignInMutation.commit(values)
-      if (!error) {
-        await storeAuthResponse(authToken, user)
+      const response = await SignInMutation.commit(values)
+      if (!response?.signIn?.error) {
+        await storeSignInMutationResponse(response)
         ProgressHUD.show(null, 'success')
-        navigation.navigate(routes.main.tabs)
+        navigation.navigate('Root', {
+          screen: routes.main.tabs,
+        })
       } else {
-        ProgressHUD.show(error, 'error')
+        ProgressHUD.show(response?.signIn?.error, 'error')
       }
     } catch (error) {
       ProgressHUD.show('Failed to sign in', 'error')

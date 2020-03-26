@@ -26,4 +26,5 @@ export const initialValues: CreateListingForm = {
   shippingPolicy: {},
   shippingRates: [],
   options: [],
+  inventory: '1',
 }

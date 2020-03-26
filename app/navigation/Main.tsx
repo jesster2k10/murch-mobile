@@ -8,7 +8,6 @@ import {headerStyle, headerTitleStyle} from 'theme'
 import {UserNavigator} from './navigators/UserNavigator'
 import {ListingNavigator} from './navigators/ListingNavigator'
 import {routes} from './routes'
-import {AuthNavigator} from './navigators/AuthNavigator'
 import {WebViewScreen} from '../screens'
 import {SearchNavigator} from './navigators/SearchNavigator'
 import {AddressNavigator} from './navigators/AddressNavigator'
@@ -22,12 +21,7 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.listing}>
-      <Stack.Screen
-        name={routes.main.auth}
-        component={AuthNavigator}
-        options={nullHeader}
-      />
+      initialRouteName={routes.main.tabs}>
       <Stack.Screen
         name={routes.main.tabs}
         component={TabNavigator}

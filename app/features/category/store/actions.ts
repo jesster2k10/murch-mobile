@@ -1,6 +1,6 @@
 import {createAction} from '@reduxjs/toolkit'
 
-export type Destination = 'sell'
+export type Destination = 'createListing'
 export type Category = {
   name: string
   id: string

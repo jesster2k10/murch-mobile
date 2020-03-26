@@ -15,6 +15,8 @@ export interface RowProps {
   message?: string | React.ReactNode
   titleStyle?: any
   messageStyle?: any
+  imageStyle?: any
+  containerStyle?: any
   style?: any
   onPress?: () => void
   aside?: React.ReactNode
@@ -34,17 +36,26 @@ const Row = ({
   onPress,
   aside,
   renderFooter,
+  imageStyle,
+  containerStyle,
 }: RowProps) => {
   const Root: any = onPress ? TouchableOpacity : View
   const activeOpacity = onPress ? 0.8 : 1
   return (
-    <Root onPress={onPress} activeOpacity={activeOpacity}>
+    <Root
+      onPress={onPress}
+      activeOpacity={activeOpacity}
+      style={containerStyle}>
       <Container style={style}>
         {image && typeof image !== 'string' && React.isValidElement(image) ? (
           <Icon>{image}</Icon>
         ) : (
           typeof image === 'string' && (
-            <Image uri={image} thumbnailUri={thumbnail || image} />
+            <Image
+              style={imageStyle}
+              uri={image}
+              thumbnailUri={thumbnail || image}
+            />
           )
         )}
         <Details>

@@ -5,4 +5,7 @@ export default {
     selection: (key: string) => (state: State) =>
       state.pickers.country[key] || [],
   },
+  photoPicker: {
+    selection: (key: string) => (state: State) => state.pickers.photo[key],
+  },
 }

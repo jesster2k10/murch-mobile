@@ -1,11 +1,12 @@
-import React, {forwardRef} from 'react'
+import React, {forwardRef, useState, Fragment} from 'react'
 import styled, {css} from 'styled-components/native'
+import {Platform} from 'react-native'
 import isEmpty from 'lodash/isEmpty'
 import {TextInputMaskProps, TextInputMask} from 'react-native-masked-text'
 import {rfs} from 'utils/rfs'
 import {colors} from 'theme'
 import {BaseInputProps, Title, Row, Message} from './Base'
-import {Platform} from 'react-native'
+import {Icon} from '../../layout'
 
 export type InputRowProps = {
   masked?: boolean
@@ -26,6 +27,7 @@ const InputRow = forwardRef(
       inputStyle,
       titleStyle,
       maskType,
+      secureTextEntry,
       ...props
     }: InputRowProps,
     ref,
@@ -34,6 +36,8 @@ const InputRow = forwardRef(
     const hasMessage = !isEmpty(message) || hasError
     const displayMessage = hasError ? error : message
     const Input: any = masked ? MaskedInput : TextInput
+    const [textVisible, setTextVisible] = useState(!secureTextEntry)
+    const InputComponent: any = secureTextEntry ? InputContainer : Fragment
 
     return (
       <Container style={style}>
@@ -43,14 +47,26 @@ const InputRow = forwardRef(
               {title}
             </Title>
           ) : null}
-          <Input
-            {...props}
-            ref={ref}
-            style={inputStyle}
-            placeholderTextColor={colors.placeholder}
-            hasError={hasError}
-            type={maskType}
-          />
+          <InputComponent>
+            <Input
+              {...props}
+              ref={ref}
+              style={inputStyle}
+              placeholderTextColor={colors.placeholder}
+              hasError={hasError}
+              type={maskType}
+              secureTextEntry={!textVisible}
+              block={secureTextEntry}
+            />
+            {secureTextEntry && (
+              <Icon
+                type="feather"
+                onPress={() => setTextVisible(!textVisible)}
+                icon={textVisible ? 'eye-off' : 'eye'}
+                size={16}
+              />
+            )}
+          </InputComponent>
         </Column>
         {hasMessage && (
           <MessageContainer>
@@ -63,6 +79,11 @@ const InputRow = forwardRef(
 )
 
 const Container = styled.View``
+
+const InputContainer = styled.View`
+  flex: 1;
+  flex-direction: row;
+`
 
 const Column = styled(Row)`
   flex-direction: column;
@@ -95,6 +116,11 @@ const TextInput = styled.TextInput<any>`
   ${Platform.OS === 'android' &&
     css`
       margin-bottom: -10px;
+    `}
+  ${({block}) =>
+    block &&
+    css`
+      flex: 1;
     `}
 `
 

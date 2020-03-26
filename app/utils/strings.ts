@@ -110,3 +110,7 @@ export function parsePatterns(
     },
   ]
 }
+
+export function padLeft(string: string | number, pad: string, length: number) {
+  return (new Array(length + 1).join(pad) + string).slice(-length)
+}

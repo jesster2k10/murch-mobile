@@ -14,16 +14,20 @@ interface CategoryRowProps {
   }
 }
 
-const MAX_CATEGORIES = 6
 const CategoryRow = ({category}: CategoryRowProps) => {
   const dispatch = useDispatch()
   // @ts-ignore
-  const {params: {destination = 'sell'} = {}} = useRoute()
+  const {params: {destination = '', maxCategories = 6} = {}} = useRoute()
   const value = useSelector(selectors.isSelected(category, destination))
-  const selected = useSelector(selectors.selected)
+  const selected = useSelector(selectors.selected(destination))
   const selectCategory = useCallback(
     checked => {
-      const hasReachedMax = selected.length + 1 > MAX_CATEGORIES
+      const hasReachedMax = selected.length + 1 > maxCategories
+      const singleSelect = maxCategories === 1
+      if (checked && singleSelect && selected.length + 1 > 1) {
+        return null
+      }
+
       if (checked && hasReachedMax) {
         Whisper.whistle("You've added the maximum categories", {
           theme: 'error',
@@ -38,14 +42,16 @@ const CategoryRow = ({category}: CategoryRowProps) => {
         dispatch(actions.remove({category, destination}))
       }
     },
-    [category, dispatch, selected.length, destination],
+    [category, dispatch, selected, destination, maxCategories],
   )
 
   if (category.hasSubcategories) {
     return (
       <TextRow
         title={category.name}
-        onPress={() => CategoriesActions.goToCategory(category, destination)}
+        onPress={() =>
+          CategoriesActions.goToCategory(category, destination, maxCategories)
+        }
       />
     )
   }

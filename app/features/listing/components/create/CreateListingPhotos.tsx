@@ -45,8 +45,6 @@ const CreateListingPhotos = () => {
     }
   }, [data])
 
-  console.log(values)
-
   return (
     <Section
       title="Photos"

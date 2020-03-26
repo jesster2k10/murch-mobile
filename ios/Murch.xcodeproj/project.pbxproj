@@ -37,6 +37,7 @@
 		953A7CA82403F78E00F8BEE3 /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 732933DC08804552A4E8805D /* Octicons.ttf */; };
 		953A7CA92403F78E00F8BEE3 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BE2AD6B98DFC445BBC236643 /* SimpleLineIcons.ttf */; };
 		953A7CAA2403F78E00F8BEE3 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6D2576CFA7214CBB8EC96740 /* Zocial.ttf */; };
+		95A9917A242D5B5100679A34 /* PhotoPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95A99179242D5B5100679A34 /* PhotoPickerView.swift */; };
 		9C5FC7F553D6610001420ABF /* Pods_Murch_tvOSTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D02300FBF5C948F2C863603C /* Pods_Murch_tvOSTests.framework */; };
 		9FF937BCD8ED4FA889F507AC /* Apercu Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 10F69E250C45490BB05E0DBA /* Apercu Bold.otf */; };
 		A714EF94D3B246419BFE2786 /* Apercu Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = C5EBA0CF430A4756B3F9B054 /* Apercu Light.otf */; };
@@ -93,6 +94,7 @@
 		953A7C912403F28400F8BEE3 /* Murch-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Murch-Bridging-Header.h"; sourceTree = "<group>"; };
 		953A7C942403F29900F8BEE3 /* ProgressHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressHUD.swift; sourceTree = "<group>"; };
 		953A7C992403F36700F8BEE3 /* ProgressHUD.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ProgressHUD.m; sourceTree = "<group>"; };
+		95A99179242D5B5100679A34 /* PhotoPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerView.swift; sourceTree = "<group>"; };
 		A781E2FD1922D053B457A30B /* Pods-Murch-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Murch-tvOSTests.debug.xcconfig"; path = "Target Support Files/Pods-Murch-tvOSTests/Pods-Murch-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
 		B331AA608FB24B00864CCB65 /* Apercu Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Apercu Regular.otf"; path = "../app/assets/fonts/Apercu Regular.otf"; sourceTree = "<group>"; };
 		BE2AD6B98DFC445BBC236643 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SimpleLineIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; };
@@ -235,6 +237,7 @@
 		953A7C8F2403F26900F8BEE3 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				95A99178242D5B3300679A34 /* PhotoPicker */,
 				953A7C942403F29900F8BEE3 /* ProgressHUD.swift */,
 				953A7C992403F36700F8BEE3 /* ProgressHUD.m */,
 			);
@@ -268,6 +271,14 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 			);
 			name = Resources;
+			sourceTree = "<group>";
+		};
+		95A99178242D5B3300679A34 /* PhotoPicker */ = {
+			isa = PBXGroup;
+			children = (
+				95A99179242D5B5100679A34 /* PhotoPickerView.swift */,
+			);
+			path = PhotoPicker;
 			sourceTree = "<group>";
 		};
 		9FBFD6EF6ADA47F3992B3A3D /* Resources */ = {
@@ -560,6 +571,7 @@
 				"${BUILT_PRODUCTS_DIR}/glog/glog.framework",
 				"${BUILT_PRODUCTS_DIR}/jesster2k10-react-native-range-slider/jesster2k10_react_native_range_slider.framework",
 				"${BUILT_PRODUCTS_DIR}/libwebp/libwebp.framework",
+				"${BUILT_PRODUCTS_DIR}/react-native-cameraroll/react_native_cameraroll.framework",
 				"${BUILT_PRODUCTS_DIR}/react-native-image-picker/react_native_image_picker.framework",
 				"${BUILT_PRODUCTS_DIR}/react-native-netinfo/react_native_netinfo.framework",
 				"${BUILT_PRODUCTS_DIR}/react-native-safe-area-context/react_native_safe_area_context.framework",
@@ -611,6 +623,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/glog.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/jesster2k10_react_native_range_slider.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/libwebp.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/react_native_cameraroll.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/react_native_image_picker.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/react_native_netinfo.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/react_native_safe_area_context.framework",
@@ -768,6 +781,7 @@
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				953A7C9A2403F36700F8BEE3 /* ProgressHUD.m in Sources */,
+				95A9917A242D5B5100679A34 /* PhotoPickerView.swift in Sources */,
 				953A7C952403F29900F8BEE3 /* ProgressHUD.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

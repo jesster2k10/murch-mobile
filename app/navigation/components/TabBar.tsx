@@ -211,7 +211,7 @@ const TabBar = ({
                 if (!focused && route.name === navigationRoutes.tabs.create) {
                   console.log(navigation)
                   // TODO:
-                  navigation.navigate(navigationRoutes.modals.onboarding)
+                  navigation.navigate(navigationRoutes.pickers.photo)
                   return
                 }
 

@@ -1,28 +1,83 @@
-import axios from 'axios'
-import {getAuthHeaders} from './auth'
+import axios, {AxiosResponse} from 'axios'
+import {Alert} from 'react-native'
+import {navigate} from '../navigation/service'
+import {routes} from '../navigation/routes'
+import {getTokens, getRefreshToken, storeTokens, destroyTokens} from './auth'
 
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'http://172.20.10.4:3000/api',
 })
 
 api.interceptors.request.use(async config => {
   const configuration = config
-  const authHeaders = await getAuthHeaders()
+  const tokens = await getTokens()
 
-  if (authHeaders) {
+  if (tokens) {
     configuration.headers = {
       ...configuration.headers,
-      'access-token': authHeaders.accessToken,
-      client: authHeaders.client,
-      expiry: authHeaders.expiry,
-      uid: authHeaders.uid,
-      'token-type': authHeaders.tokenType,
+      Authorization: `Bearer ${tokens.accessToken}`,
     }
   }
 
-  console.log(configuration.headers)
-
   return configuration
 })
+
+const createRefreshInterceptor = () => {
+  const refresh = async (response: AxiosResponse) => {
+    api.interceptors.response.eject(interceptor)
+
+    try {
+      const existingRefreshToken = await getRefreshToken()
+      const {
+        data: {
+          token: {refresh_token, access_token},
+        },
+      } = await api.post('/tokens', {
+        data: {refresh_token: existingRefreshToken},
+      })
+      await storeTokens(access_token, refresh_token)
+      const config = {
+        ...response.config,
+        headers: {
+          ...response.config.headers,
+          Authorization: `Bearer ${access_token}`,
+        },
+      }
+      return api(config)
+    } catch (err) {
+      await destroyTokens()
+      Alert.alert('You have been logged out', undefined, [
+        {text: 'Ok', onPress: () => navigate(routes.main.auth, {})},
+      ])
+      return Promise.reject(err)
+    } finally {
+      createRefreshInterceptor()
+    }
+  }
+
+  const interceptor = api.interceptors.response.use(
+    async response => {
+      if (response.data?.errors && response.headers['graphql-client']) {
+        const authenticationError = response.data?.errors.find(
+          (error: any) => error.message === 'authentication required',
+        )
+        if (authenticationError) {
+          return refresh(response)
+        }
+      }
+
+      return response
+    },
+    async error => {
+      if (error.status !== 401) {
+        return Promise.reject(error)
+      }
+
+      return refresh(error.response)
+    },
+  )
+}
+
+createRefreshInterceptor()
 
 export default api

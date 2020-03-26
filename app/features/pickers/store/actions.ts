@@ -1,5 +1,8 @@
 import {createAction} from '@reduxjs/toolkit'
+import {PhotoIdentifier} from '@react-native-community/cameraroll'
 import {CountryWithFlag} from '../static/countries'
+
+type Photo = PhotoIdentifier['node']
 
 export default {
   countryPicker: {
@@ -15,5 +18,14 @@ export default {
     selectCountries: createAction<{key: string; countries: CountryWithFlag[]}>(
       'pickers/country/multipleSelection',
     ),
+  },
+  photoPicker: {
+    selectPhoto: createAction<{key: string; photo: Photo}>(
+      'pickers/photo/select',
+    ),
+    removePhoto: createAction<{key: string; photo: Photo}>(
+      'pickers/photo/remove',
+    ),
+    clearSelection: createAction<{key: string}>('pickers/photo/clearSelection'),
   },
 }

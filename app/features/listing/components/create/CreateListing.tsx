@@ -1,35 +1,32 @@
-import React from 'react'
-import {Form, AddImageGrid} from 'components'
+import React, {memo} from 'react'
+import {Form} from 'components'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import {Formik} from 'formik'
 import {StyleSheet, Platform} from 'react-native'
-import {themeStyles, fonts} from 'theme'
-import {CategoriesActions} from 'navigation/actions'
+import {themeStyles} from 'theme'
 import {initialValues} from '../../forms/create'
 import CreateListingTitle from './CreateListingTitle'
 import ListingFormTitle from '../misc/ListingFormTitle'
 import CreateListingPhotos from './CreateListingPhotos'
 import CreateListingVariations from './CreateListingVariations'
 import CreateListingShipping from './CreateListingShipping'
-import RangeSlider from '@jesster2k10/react-native-range-slider'
-import {View} from 'react-native-animatable'
+import CreateListingCategory from './CreateListingCategory'
 
 interface CreateListingProps {
   viewer?: CreateListing_viewer
 }
 
-const {Group, InputRow, MoneyRow, TextRow, SubmitHeader} = Form
-
-const CreateListing = ({viewer}: CreateListingProps) => {
+const CreateListing = memo(({viewer}: CreateListingProps) => {
   return (
     <Formik initialValues={initialValues} onSubmit={console.log}>
-      <Form style={{flex: 1}}>
-        <Group
+      <Form>
+        <Form.SubmitHeader leftType="close" />
+        <Form.Group
           title="Details"
           message="Let the world all about your item and why they're going to love it.">
           <CreateListingTitle />
-          <InputRow
+          <Form.InputRow
             name="description"
             title="Description"
             placeholder="Some fancy description"
@@ -37,27 +34,30 @@ const CreateListing = ({viewer}: CreateListingProps) => {
             numberOfLines={Platform.OS === 'ios' ? 999 : undefined}
             multiline
           />
-          <TextRow
-            title="Category"
-            onPress={CategoriesActions.goToCategories}
-          />
-        </Group>
+          <CreateListingCategory />
+        </Form.Group>
         <CreateListingPhotos />
-        <Group title="Pricing and Inventory" style={styles.section}>
-          <MoneyRow
+        <Form.Group title="Pricing and Inventory" style={styles.section}>
+          <Form.MoneyRow
             name="price"
             title="Selling Price"
             currency={viewer?.shop?.currency}
           />
+          <Form.InputRow
+            name="inventory"
+            title="Inventory"
+            placeholder="Inventory"
+            keyboardType="number-pad"
+            message="The number of this item you have available for sale."
+          />
           <CreateListingVariations />
-        </Group>
+        </Form.Group>
         <CreateListingShipping viewer={viewer} />
-        <SubmitHeader />
         <ListingFormTitle defaultTitle="Sell" />
       </Form>
     </Formik>
   )
-}
+})
 
 const styles = StyleSheet.create({
   section: {

@@ -35,6 +35,7 @@ interface Props {
   loadingTextStyle?: StyleProp<TextStyle>
   loadingContainerStyle?: StyleProp<ViewStyle>
   loadingStyle?: StyleProp<ViewStyle>
+  Loader?: any
   error?: Error | Error[] | string
   errorMessage?: string
   retry?: (() => void) | null
@@ -81,6 +82,7 @@ export function List<T>({
   loadIfNotEmpty = false,
   animated = false,
   showRefreshControl = true,
+  Loader,
   type = 'list',
   keyExtractor = (item: any, index: number) => get(item, 'id', String(index)),
   ...props
@@ -155,6 +157,10 @@ export function List<T>({
   }
 
   if ((!hasData && loading) || (loadIfNotEmpty && loading)) {
+    if (Loader) {
+      return <Loader />
+    }
+
     return (
       <View style={[styles.centered, loadingContainerStyle]}>
         <View style={[loadingStyle]}>

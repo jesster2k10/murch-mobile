@@ -5,7 +5,7 @@ import {useFormikContext, FieldArray} from 'formik'
 import styled from 'styled-components/native'
 import countries from 'features/pickers/static/countries'
 import {fonts} from 'theme'
-import {CreateListingForm} from '../../forms/create'
+import {CreateListingForm, initialValues} from '../../forms/create'
 import Section from '../misc/Section'
 import isEmpty from 'lodash/isEmpty'
 

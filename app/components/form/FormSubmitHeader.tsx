@@ -12,9 +12,10 @@ import {goBack} from 'navigation/service'
 
 interface FormSubmitHeaderProps {
   loading?: boolean
+  leftType?: 'close' | 'back'
 }
 
-const FormSubmitHeader = ({loading}: FormSubmitHeaderProps) => {
+const FormSubmitHeader = ({loading, leftType}: FormSubmitHeaderProps) => {
   const {setOptions} = useNavigation()
   const {handleSubmit, values, initialValues} = useFormikContext()
   const checkRight = (
@@ -46,7 +47,7 @@ const FormSubmitHeader = ({loading}: FormSubmitHeaderProps) => {
         headerRight: () => checkRight,
         headerLeft: () => (
           <NavigationButtons>
-            <NavigationButton type="back" onPress={confirmGoingBack} />
+            <NavigationButton type={leftType} onPress={confirmGoingBack} />
           </NavigationButtons>
         ),
       })
@@ -55,7 +56,7 @@ const FormSubmitHeader = ({loading}: FormSubmitHeaderProps) => {
         headerRight: () => <></>,
       })
     }
-  }, [values, initialValues])
+  }, [values, initialValues, leftType])
 
   useEffect(() => {
     if (loading) {
@@ -72,12 +73,12 @@ const FormSubmitHeader = ({loading}: FormSubmitHeaderProps) => {
         headerRight: () => checkRight,
         headerLeft: () => (
           <NavigationButtons>
-            <NavigationButton type="back" />
+            <NavigationButton type={leftType} />
           </NavigationButtons>
         ),
       })
     }
-  }, [loading])
+  }, [loading, leftType])
 
   return null
 }

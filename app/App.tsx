@@ -1,7 +1,7 @@
 import 'lib/register'
 import React from 'react'
 import {NavigationContainer} from '@react-navigation/native'
-import {RootNavigator} from 'navigation/Root'
+import AppNavigator from 'navigation/App'
 import {lightTheme} from 'theme/application'
 import {RelayEnvironmentProvider} from 'relay-hooks'
 import {Provider} from 'react-redux'
@@ -23,7 +23,7 @@ const App = () => {
             <ZoomImageProvider>
               <NavigationContainer ref={navigationRef}>
                 <WhisperProvider>
-                  <RootNavigator />
+                  <AppNavigator />
                 </WhisperProvider>
               </NavigationContainer>
             </ZoomImageProvider>

@@ -1,11 +1,11 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 46df0c20ed029467006b4c93d70e589a */
+/* @relayHash 45d78b89a6c589780a62594974f5c42b */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type Currency = "%future added value" | "%future added value" | "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
-export type ShopFilterEnum = "%future added value" | "ALL" | "FOLLOWING" | "PURCHASED_FROM" | "%future added value";
+export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
+export type ShopFilterEnum = "ALL" | "FOLLOWING" | "PURCHASED_FROM" | "%future added value";
 export type ListingSearchInput = {
     acceptsOffers?: boolean | null;
     acceptsPickup?: boolean | null;

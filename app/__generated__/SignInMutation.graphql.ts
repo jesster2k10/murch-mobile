@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash d0579dfc2ec43cc1eeb1ee037ea25ff3 */
+/* @relayHash 50b90d12b0d81896cd41183c75fda31e */
 
 import { ConcreteRequest } from "relay-runtime";
 export type SignInMutationVariables = {
@@ -17,11 +17,8 @@ export type SignInMutationResponse = {
             readonly avatar: string | null;
         } | null;
         readonly authToken: {
-            readonly tokenType: string | null;
-            readonly client: string;
-            readonly uid: string;
-            readonly expiry: number;
             readonly accessToken: string;
+            readonly refreshToken: string;
         } | null;
         readonly error: string | null;
     } | null;
@@ -47,11 +44,8 @@ mutation SignInMutation(
       avatar
     }
     authToken {
-      tokenType
-      client
-      uid
-      expiry
       accessToken
+      refreshToken
     }
     error
   }
@@ -158,35 +152,14 @@ v1 = [
           {
             "kind": "ScalarField",
             "alias": null,
-            "name": "tokenType",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "client",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "uid",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "expiry",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
             "name": "accessToken",
+            "args": null,
+            "storageKey": null
+          },
+          {
+            "kind": "ScalarField",
+            "alias": null,
+            "name": "refreshToken",
             "args": null,
             "storageKey": null
           }
@@ -222,10 +195,10 @@ return {
     "operationKind": "mutation",
     "name": "SignInMutation",
     "id": null,
-    "text": "mutation SignInMutation(\n  $email: String!\n  $password: String!\n) {\n  signIn(input: {email: $email, password: $password}) {\n    user {\n      id\n      name\n      username\n      bio\n      avatar\n    }\n    authToken {\n      tokenType\n      client\n      uid\n      expiry\n      accessToken\n    }\n    error\n  }\n}\n",
+    "text": "mutation SignInMutation(\n  $email: String!\n  $password: String!\n) {\n  signIn(input: {email: $email, password: $password}) {\n    user {\n      id\n      name\n      username\n      bio\n      avatar\n    }\n    authToken {\n      accessToken\n      refreshToken\n    }\n    error\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = 'b57d2c779a48d6127818892899ba93f9';
+(node as any).hash = 'b1ebeb90381450967505e5c273332a32';
 export default node;

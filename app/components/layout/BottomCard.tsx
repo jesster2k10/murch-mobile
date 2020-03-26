@@ -1,19 +1,22 @@
 import React from 'react'
-import {Platform, View} from 'react-native'
+import {Platform, View, TouchableOpacity} from 'react-native'
 import {NavigationButton} from 'components/buttons'
 import styled, {css} from 'styled-components/native'
 import {Text} from 'components/typography'
+import isEmpty from 'lodash/isEmpty'
 
 interface BottomCardProps {
   children: React.ReactNode
   title?: string
   borderedHeader?: boolean
+  onTitlePress?: () => void
 }
 
 const BottomCard = ({
   children,
   title,
   borderedHeader = true,
+  onTitlePress,
 }: BottomCardProps) => {
   return (
     <Panel>
@@ -26,7 +29,13 @@ const BottomCard = ({
         <>
           <Header bordered={borderedHeader}>
             {Platform.OS === 'android' && <NavigationButton type="close" />}
-            {title && <Title>{title}</Title>}
+            {title && (
+              <Touchable
+                onPress={onTitlePress}
+                activeOpacity={onTitlePress ? 0.8 : 1}>
+                <Title>{title}</Title>
+              </Touchable>
+            )}
             {Platform.OS === 'android' && <View style={{width: 20}}></View>}
           </Header>
         </>
@@ -45,6 +54,7 @@ const Panel = styled.View`
   padding-right: ${({theme}) => theme.containerPadding}px;
   padding-top: ${({theme}) => theme.containerPadding}px;
   min-height: ${({theme}) => theme.screenHeight * 0.3};
+  flex: 1;
 `
 
 const IndicatorContainer = styled.View`
@@ -54,12 +64,11 @@ const IndicatorContainer = styled.View`
 `
 
 const Indicator = styled.View`
-  width: 50px;
+  width: 35px;
   height: 4px;
   background-color: ${({theme}) => theme.extraLightGray};
   border-radius: 100px;
-  margin-top: -5px;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
 `
 
 const Header = styled.View<any>`
@@ -81,15 +90,20 @@ const Header = styled.View<any>`
 `
 
 const Content = styled.View`
+  flex: 1;
   margin-left: -${({theme}) => theme.containerPadding}px;
   margin-right: -${({theme}) => theme.containerPadding}px;
 `
 
-const Title = styled(Text)`
+const Title = styled(Text)<any>`
   font-size: 15px;
-  flex: 1;
   align-items: center;
   text-align: center;
+  font-family: ${({theme}) => theme.fonts.medium};
+`
+
+const Touchable = styled.TouchableOpacity`
+  flex: 1;
 `
 
 export default BottomCard
