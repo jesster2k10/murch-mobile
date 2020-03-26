@@ -1,15 +1,15 @@
 import React from 'react'
-import {Platform, View, TouchableOpacity} from 'react-native'
+import {Platform, View} from 'react-native'
 import {NavigationButton} from 'components/buttons'
 import styled, {css} from 'styled-components/native'
 import {Text} from 'components/typography'
-import isEmpty from 'lodash/isEmpty'
 
 interface BottomCardProps {
   children: React.ReactNode
   title?: string
   borderedHeader?: boolean
   onTitlePress?: () => void
+  style?: any
 }
 
 const BottomCard = ({
@@ -17,9 +17,10 @@ const BottomCard = ({
   title,
   borderedHeader = true,
   onTitlePress,
+  style,
 }: BottomCardProps) => {
   return (
-    <Panel>
+    <Panel style={style}>
       {Platform.OS === 'ios' && (
         <IndicatorContainer>
           <Indicator />
@@ -54,7 +55,6 @@ const Panel = styled.View`
   padding-right: ${({theme}) => theme.containerPadding}px;
   padding-top: ${({theme}) => theme.containerPadding}px;
   min-height: ${({theme}) => theme.screenHeight * 0.3};
-  flex: 1;
 `
 
 const IndicatorContainer = styled.View`

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useState} from 'react'
 import styled from 'styled-components/native'
 import {BottomCard} from 'components'
@@ -18,11 +17,14 @@ const PhotoPickerScreen = () => {
     fetchMorePhotos,
     fetchMoreLoading,
   } = useGallery()
-  console.log(loading, error, photos)
+  const cardStyle = {
+    flex: 1,
+  }
   return (
     <Container>
       <BottomCard
         title="Recent Photos"
+        style={cardStyle}
         onTitlePress={() => setAlbumListVisible(!albumListVisible)}>
         <AlbumList albums={albums} visible={albumListVisible} />
         <PhotoList

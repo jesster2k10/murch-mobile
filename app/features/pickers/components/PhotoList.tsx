@@ -49,11 +49,10 @@ const PhotoList = ({
         fetchMore={fetchMore}
         fetchMoreLoading={fetchMoreLoading}
         Loader={PhotoListLoader}
+        emptyStateMessage="No photos"
       />
       <Overlay pointerEvents="box-none" visible={!isEmpty(selectedPhotos)}>
-        <Button theme="ios-blue" size="default">
-          Select
-        </Button>
+        <Button theme="ios-blue">Select</Button>
       </Overlay>
     </>
   )
@@ -61,9 +60,9 @@ const PhotoList = ({
 
 const Overlay = styled(Fade)`
   ${StyleSheet.flatten(StyleSheet.absoluteFillObject) as any};
-  margin-left: 15px;
-  margin-right: 15px;
   justify-content: flex-end;
+  margin-left: ${({theme}) => theme.containerPadding}px;
+  margin-right: ${({theme}) => theme.containerPadding}px;
 `
 
 const styles = StyleSheet.create({
