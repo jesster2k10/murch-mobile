@@ -121,6 +121,7 @@ const Details = styled.View`
 `
 
 const Title = styled(Small)``
+
 const Inventory = styled(Small)``
 
 const PriceContainer = styled.View`
@@ -130,7 +131,6 @@ const PriceContainer = styled.View`
 
 const Price = styled(Small)<{strike?: boolean}>`
   font-family: ${({theme}) => theme.fonts.medium};
-  font-size: ${rfs(11)}px;
 `
 
 const Quantity = styled(Price)`

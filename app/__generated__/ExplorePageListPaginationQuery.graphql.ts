@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash cd070759743cf8ec19115f56c0b5ba57 */
+/* @relayHash 0fdb2abd928e63599cb7da1eb03000c9 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -72,6 +72,8 @@ fragment ListingCard_listing on Listing {
   compareAtPrice
   priceVaries
   currency
+  updatedAt
+  liked
 }
 */
 
@@ -291,6 +293,20 @@ return {
                             "args": null,
                             "storageKey": null
                           },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "updatedAt",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "liked",
+                            "args": null,
+                            "storageKey": null
+                          },
                           (v2/*: any*/)
                         ]
                       },
@@ -385,7 +401,7 @@ return {
     "operationKind": "query",
     "name": "ExplorePageListPaginationQuery",
     "id": null,
-    "text": "query ExplorePageListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $categoryId: ID!\n) {\n  node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...ExplorePageList_category_1G22uz\n    }\n    id\n  }\n}\n\nfragment ExplorePageList_category_1G22uz on Category {\n  listings(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  subcategories(first: 100) {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n}\n",
+    "text": "query ExplorePageListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $categoryId: ID!\n) {\n  node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...ExplorePageList_category_1G22uz\n    }\n    id\n  }\n}\n\nfragment ExplorePageList_category_1G22uz on Category {\n  listings(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  subcategories(first: 100) {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n}\n",
     "metadata": {}
   }
 };

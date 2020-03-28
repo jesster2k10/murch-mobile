@@ -87,6 +87,8 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
       case 'drawer':
         // @ts-ignore
         return navigation.openDrawer()
+      case 'done':
+        return navigation.goBack()
       default:
         return onPress ? onPress() : null
     }

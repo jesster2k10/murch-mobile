@@ -3,6 +3,7 @@ import {ScrollView} from 'react-native'
 import {NavigationButtons, NavigationButton, TextRow} from 'components'
 import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
+import {OfferActions} from 'navigation/actions'
 import {Container, Section} from '../components/Common'
 
 const SettingsScreen = () => {
@@ -34,7 +35,7 @@ const SettingsScreen = () => {
             onPress={() => navigate(routes.main.bookmarks)}
           />
           <TextRow title="Orders" />
-          <TextRow title="Offers" />
+          <TextRow title="Offers" onPress={OfferActions.goToOffers} />
           <TextRow title="Addresses" />
           <TextRow title="Payment Methods" />
         </Section>

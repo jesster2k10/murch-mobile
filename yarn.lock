@@ -6997,6 +6997,11 @@ react-native-gifted-chat@^0.13.0:
     react-native-parsed-text "https://github.com/EvanBacon/react-native-parsed-text.git"
     uuid "3.3.3"
 
+react-native-giphy-ui@^0.1.2:
+  version "0.1.2"
+  resolved "https://registry.yarnpkg.com/react-native-giphy-ui/-/react-native-giphy-ui-0.1.2.tgz#4fcbdef056c077e7cd51dd5b9d7981fa09b6dfa7"
+  integrity sha512-DWurBx6QOqKvOisEBRJbrT5kQ3aG3nFp+7qSWhPB9nFeJ2E8SvKez+pNtdNSKbtJ0bQ/o17ktwWHJJmupUKLLw==
+
 react-native-image-picker@^2.3.1:
   version "2.3.1"
   resolved "https://registry.yarnpkg.com/react-native-image-picker/-/react-native-image-picker-2.3.1.tgz#1977b65e07793d2c0b2d1976fb675c5f75ad7f11"

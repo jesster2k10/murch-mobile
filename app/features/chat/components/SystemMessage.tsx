@@ -13,7 +13,7 @@ export const renderSystemMessage: React.FC<SystemMessageProps<IMessage>> = (
 ) => (
   <SystemMessage
     {...props}
-    textStyle={omit(fonts.caption, 'color')}
+    textStyle={styles.text}
     containerStyle={styles.container}
   />
 )
@@ -22,5 +22,8 @@ const styles = StyleSheet.create({
   container: {
     marginTop: 15,
     marginBottom: 25,
+  },
+  text: {
+    ...omit(fonts.small, 'color'),
   },
 })

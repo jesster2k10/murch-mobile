@@ -32,6 +32,7 @@ const routes = {
     modals: 'Modals',
     addresses: 'Address',
     settings: 'Settings',
+    offers: 'Main/Offers',
   },
   listing: {
     detail: 'Listing/Detail',
@@ -67,6 +68,7 @@ const routes = {
     onboarding: 'On Boarding',
     createVariation: 'Create Variation',
     createListing: 'Create Listing',
+    createOffer: 'Create Offer',
   },
   categories: {
     page: 'Category',
@@ -91,6 +93,7 @@ const routes = {
   pickers: {
     country: 'Pick A Country',
     photo: 'Photo Picker',
+    category: 'Category Picker',
   },
   settings: {
     page: 'Settings',
@@ -99,6 +102,10 @@ const routes = {
     changePassword: 'Change Password',
     changeEmail: 'Change Email',
     policies: 'Policies',
+  },
+  offers: {
+    list: 'Offers',
+    detail: 'Offer',
   },
 }
 

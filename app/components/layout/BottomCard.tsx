@@ -50,7 +50,7 @@ const Panel = styled.View`
   background-color: white;
   flex-direction: column;
   border-radius: 10px;
-  padding-bottom: ${({theme}) => theme.ifIphoneX(90, 66)};
+  padding-bottom: ${({theme}) => theme.ifIphoneX(90, 90)};
   padding-left: ${({theme}) => theme.containerPadding}px;
   padding-right: ${({theme}) => theme.containerPadding}px;
   padding-top: ${({theme}) => theme.containerPadding}px;

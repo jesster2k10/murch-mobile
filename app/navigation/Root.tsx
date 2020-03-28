@@ -1,8 +1,13 @@
 import React from 'react'
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
 import {CheckoutScreen} from 'features/checkout'
-import {CountryPickerScreen, PhotoPickerScreen} from 'features/pickers'
+import {
+  CountryPickerScreen,
+  PhotoPickerScreen,
+  CategoryPickerScreen,
+} from 'features/pickers'
 import {CreateVariationScreen, CreateListingScreen} from 'features/listing'
+import {CreateOfferScreen} from 'features/offers'
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
@@ -70,9 +75,17 @@ const RootNavigator = () => {
         options={cardModal}
       />
       <Stack.Screen
+        name={routes.pickers.category}
+        component={CategoryPickerScreen}
+      />
+      <Stack.Screen
         name={routes.modals.createVariation}
         component={CreateVariationScreen}
         options={cardModal}
+      />
+      <Stack.Screen
+        name={routes.modals.createOffer}
+        component={CreateOfferScreen}
       />
     </Stack.Navigator>
   )

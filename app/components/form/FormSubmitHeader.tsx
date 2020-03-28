@@ -15,7 +15,10 @@ interface FormSubmitHeaderProps {
   leftType?: 'close' | 'back'
 }
 
-const FormSubmitHeader = ({loading, leftType}: FormSubmitHeaderProps) => {
+const FormSubmitHeader = ({
+  loading,
+  leftType = 'back',
+}: FormSubmitHeaderProps) => {
   const {setOptions} = useNavigation()
   const {handleSubmit, values, initialValues} = useFormikContext()
   const checkRight = (

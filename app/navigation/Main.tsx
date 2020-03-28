@@ -4,6 +4,7 @@ import {ChatScreen} from 'features/chat'
 import {CartScreen} from 'features/cart'
 import {BookmarksScreen} from 'features/bookmarks'
 import {CategoriesScreen} from 'features/category'
+import {OffersScreen} from 'features/offers'
 import {headerStyle, headerTitleStyle} from 'theme'
 import {UserNavigator} from './navigators/UserNavigator'
 import {ListingNavigator} from './navigators/ListingNavigator'
@@ -72,6 +73,7 @@ const MainNavigator = () => {
         name={routes.main.categories}
         component={CategoriesScreen}
       />
+      <Stack.Screen name={routes.main.offers} component={OffersScreen} />
     </Stack.Navigator>
   )
 }

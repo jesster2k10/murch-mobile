@@ -17,6 +17,8 @@ export type ListingCard_listing = {
     readonly compareAtPrice: number | null;
     readonly priceVaries: boolean;
     readonly currency: Currency;
+    readonly updatedAt: unknown | null;
+    readonly liked: boolean;
     readonly " $refType": "ListingCard_listing";
 };
 export type ListingCard_listing$data = ListingCard_listing;
@@ -111,9 +113,23 @@ return {
       "name": "currency",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "updatedAt",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "liked",
+      "args": null,
+      "storageKey": null
     }
   ]
 };
 })();
-(node as any).hash = '540e35b2de64ff5ef23900f4bbac3211';
+(node as any).hash = '4f62a5a62d1c6ee742cc378d92f62b6f';
 export default node;

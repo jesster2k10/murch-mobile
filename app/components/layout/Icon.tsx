@@ -36,6 +36,10 @@ export interface IconProps {
     | 'feather'
     | 'entypo'
     | 'fa5'
+    | 'fontawesome'
+    | 'material'
+    | 'ant'
+    | 'simple_line_icons'
   onPress?: () => void
 }
 
@@ -62,12 +66,16 @@ export const Icon: React.FunctionComponent<IconProps> = ({
       case 'evil-icons':
         return Evil
       case 'fa':
+      case 'fontawesome':
         return FA
       case 'simple-line-icons':
+      case 'simple_line_icons':
         return SimpleLineIcons
       case 'md':
+      case 'material':
         return MD
       case 'antd':
+      case 'ant':
         return Antd
       case 'feather':
         return Feather

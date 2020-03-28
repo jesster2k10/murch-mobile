@@ -18,6 +18,8 @@ module.exports = {
     'react/state-in-constructor': 'off',
     'react/jsx-closing-bracket-location': 'off',
     'class-methods-use-this': 'off',
+    'react/jsx-one-expression-per-line': 'off',
+    'react-hooks/exhaustive-deps': 'off',
     'import/no-unresolved': [
       2,
       {

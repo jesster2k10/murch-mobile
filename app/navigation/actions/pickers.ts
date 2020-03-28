@@ -3,6 +3,8 @@ import {routes} from '../routes'
 
 const defaultCountryPickerConfig = {}
 
+const defaultPhotoPickerConfig = {}
+
 const openCountryPicker = (
   key: string,
   config = defaultCountryPickerConfig,
@@ -13,4 +15,13 @@ const openCountryPicker = (
   })
 }
 
-export default {openCountryPicker}
+const openPhotoPicker = (
+  key: 'inbox' | 'createListing',
+  config = defaultPhotoPickerConfig,
+) =>
+  navigate(routes.pickers.photo, {
+    key,
+    ...config,
+  })
+
+export default {openCountryPicker, openPhotoPicker}

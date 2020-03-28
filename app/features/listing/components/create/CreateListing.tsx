@@ -14,7 +14,7 @@ import CreateListingShipping from './CreateListingShipping'
 import CreateListingCategory from './CreateListingCategory'
 
 interface CreateListingProps {
-  viewer?: CreateListing_viewer
+  viewer?: CreateListing_viewer | null
 }
 
 const CreateListing = memo(({viewer}: CreateListingProps) => {
@@ -35,6 +35,16 @@ const CreateListing = memo(({viewer}: CreateListingProps) => {
             multiline
           />
           <CreateListingCategory />
+          <Form.PickerRow
+            name="condition"
+            title="Item Condition"
+            items={[
+              {value: 'NEW', label: 'New/Never Worn'},
+              {value: 'LIKE_NEW', label: 'Like New'},
+              {value: 'USED', label: 'Used'},
+              {value: 'HEAVILY_USED', label: 'Heavily Used'},
+            ]}
+          />
         </Form.Group>
         <CreateListingPhotos />
         <Form.Group title="Pricing and Inventory" style={styles.section}>
@@ -53,6 +63,9 @@ const CreateListing = memo(({viewer}: CreateListingProps) => {
           <CreateListingVariations />
         </Form.Group>
         <CreateListingShipping viewer={viewer} />
+        <Form.Group title="Settings" style={styles.section}>
+          <Form.SwitchRow name="acceptsOffers" title="Accepts Offers" small />
+        </Form.Group>
         <ListingFormTitle defaultTitle="Sell" />
       </Form>
     </Formik>

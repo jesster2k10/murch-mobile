@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Wed Mar 25 2020 19:40:55 GMT+0000 (Greenwich Mean Time)
+# timestamp: Sat Mar 28 2020 17:36:47 GMT+0000 (Greenwich Mean Time)
 
 type Activity implements Node {
   actor: User!
@@ -203,6 +203,8 @@ type Category implements Node {
   createdAt: Date
   handle: String!
   hasSubcategories: Boolean
+  iconName: String
+  iconType: String
   id: ID!
   listings(
     """Returns the elements in the list that come after the specified cursor."""
@@ -2605,6 +2607,12 @@ type OfferEdge {
   node: Offer
 }
 
+enum OfferFilter {
+  SENT
+  RECEIVED
+  ALL
+}
+
 enum OfferStatus {
   SUBMITTED
   REJECTED
@@ -2763,7 +2771,7 @@ interface PrivateUser {
     last: Int
     unread: Boolean
   ): NotificationConnection
-  receivedOffers(
+  offers(
     """Returns the elements in the list that come after the specified cursor."""
     after: String
 
@@ -2777,21 +2785,7 @@ interface PrivateUser {
 
     """Returns the last _n_ elements from the list."""
     last: Int
-  ): OfferConnection
-  sentOffers(
-    """Returns the elements in the list that come after the specified cursor."""
-    after: String
-
-    """
-    Returns the elements in the list that come before the specified cursor.
-    """
-    before: String
-
-    """Returns the first _n_ elements from the list."""
-    first: Int
-
-    """Returns the last _n_ elements from the list."""
-    last: Int
+    filter: OfferFilter
   ): OfferConnection
 }
 
@@ -3366,37 +3360,23 @@ type User implements PrivateUser & Node {
     last: Int
     unread: Boolean
   ): NotificationConnection
+  offers(
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+    filter: OfferFilter
+  ): OfferConnection
   publicId: ID!
-  receivedOffers(
-    """Returns the elements in the list that come after the specified cursor."""
-    after: String
-
-    """
-    Returns the elements in the list that come before the specified cursor.
-    """
-    before: String
-
-    """Returns the first _n_ elements from the list."""
-    first: Int
-
-    """Returns the last _n_ elements from the list."""
-    last: Int
-  ): OfferConnection
-  sentOffers(
-    """Returns the elements in the list that come after the specified cursor."""
-    after: String
-
-    """
-    Returns the elements in the list that come before the specified cursor.
-    """
-    before: String
-
-    """Returns the first _n_ elements from the list."""
-    first: Int
-
-    """Returns the last _n_ elements from the list."""
-    last: Int
-  ): OfferConnection
   shop: Shop
   updatedAt: Date
   username: String

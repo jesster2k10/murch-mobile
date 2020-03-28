@@ -49,7 +49,7 @@ const Footer = styled.View`
   bottom: 0;
   left: 0;
   right: 0;
-  padding-bottom: ${ifIphoneX(24, 0)};
+  padding-bottom: ${ifIphoneX(24, 15)};
 `
 
 export default DetailListingFooter

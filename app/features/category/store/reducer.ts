@@ -1,18 +1,30 @@
 /* eslint-disable no-param-reassign */
 import {createReducer} from '@reduxjs/toolkit'
-import actions, {Category} from './actions'
-import {REHYDRATE} from 'redux-persist'
+import actions from './actions'
 
-interface CategoriesReducerState {
-  selected: Record<string, Category[]>
+export interface ApiCategory {
+  id: string
+  handle: string
+  name: string
+  subcategories?: ApiCategory[]
+  icon_name?: string
+  icon_type?: any
+  parent_category_id?: string
+  nested_name?: string
 }
 
-const {select, remove, clearSelection} = actions
+interface CategoriesReducerState {
+  selected: Record<string, Category | undefined>
+  categories: ApiCategory[]
+}
+
+const {select, remove, clearSelection, fetch} = actions
 const initialState: CategoriesReducerState = {
   selected: {
-    sell: [],
-    createListing: [],
+    sell: undefined,
+    createListing: undefined,
   },
+  categories: [],
 }
 
 const CategoriesReducer = createReducer(initialState, {
@@ -20,15 +32,16 @@ const CategoriesReducer = createReducer(initialState, {
     state.selected = initialState.selected
   },
   [select.type]: (state, {payload: {category, destination}}) => {
-    state.selected[destination]?.push(category)
+    state.selected[destination] = category
   },
-  [remove.type]: (state, {payload: {category, destination}}) => {
-    state.selected[destination] = state.selected[destination]?.filter(
-      item => item.id !== category.id,
-    )
+  [remove.type]: (state, {payload: {destination}}) => {
+    state.selected[destination] = undefined
   },
   [clearSelection.type]: (state, {payload: {destination}}) => {
-    state.selected[destination] = []
+    state.selected[destination] = undefined
+  },
+  [fetch.success.type]: (state, {payload}) => {
+    state.categories = payload
   },
 })
 

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash d0eeaaf00f22c4690dcbfb22a9af6d65 */
+/* @relayHash e468e00c38f1cc2f6fadde0e0e32c25a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -68,6 +68,8 @@ fragment ListingCard_listing on Listing {
   compareAtPrice
   priceVaries
   currency
+  updatedAt
+  liked
 }
 */
 
@@ -259,6 +261,20 @@ return {
                             "args": null,
                             "storageKey": null
                           },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "updatedAt",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "liked",
+                            "args": null,
+                            "storageKey": null
+                          },
                           (v2/*: any*/)
                         ]
                       },
@@ -353,7 +369,7 @@ return {
     "operationKind": "query",
     "name": "ExplorePageScreenQuery",
     "id": null,
-    "text": "query ExplorePageScreenQuery(\n  $categoryId: ID!\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...ExplorePageList_category\n    }\n    id\n  }\n}\n\nfragment ExplorePageList_category on Category {\n  listings(first: 20) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  subcategories(first: 100) {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n}\n",
+    "text": "query ExplorePageScreenQuery(\n  $categoryId: ID!\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...ExplorePageList_category\n    }\n    id\n  }\n}\n\nfragment ExplorePageList_category on Category {\n  listings(first: 20) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  subcategories(first: 100) {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n}\n",
     "metadata": {}
   }
 };

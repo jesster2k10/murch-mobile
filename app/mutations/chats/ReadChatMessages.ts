@@ -6,7 +6,11 @@ const mutation = graphql`
   mutation ReadChatMessagesMutation($chatId: ID!) {
     readChatMessages(input: {chatId: $chatId}) {
       chat {
-        ...InboxListItem_chat
+        id
+        lastMessage {
+          id
+          read
+        }
       }
     }
   }

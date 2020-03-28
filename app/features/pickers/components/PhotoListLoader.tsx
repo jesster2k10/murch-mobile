@@ -21,7 +21,7 @@ const PhotoListLoader = ({
 
   let height
 
-  for (let i = 1; i <= row; i++) {
+  for (let i = 1; i <= 12; i++) {
     for (let j = 0; j < column; j++) {
       const itemWidth = (width - padding * (column + 1)) / column
       const x = padding + j * (itemWidth + padding)
@@ -34,7 +34,7 @@ const PhotoListLoader = ({
 
       list.push(
         <Rect
-          key={`item--${i}`}
+          key={`item--row:${i}column:${j}`}
           x={x}
           y={y1}
           width={itemWidth}

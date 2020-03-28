@@ -42,7 +42,7 @@ function connectedControl<T>(
   return withFormikControl(component) as any
 }
 
-export class Form extends Component<ViewProps> {
+export class Form extends Component<ViewProps & {scrollable: boolean}> {
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)
   public static MoneyRow = withFormik(MoneyRow)
@@ -64,7 +64,8 @@ export class Form extends Component<ViewProps> {
   public static ErrorMessages = FormErrorMessages
 
   render() {
-    const contentStyle = {
+    const {scrollable = true, style} = this.props
+    const contentStyle = scrollable && {
       ...ifIphoneX(
         {
           paddingBottom: 25,
@@ -72,10 +73,11 @@ export class Form extends Component<ViewProps> {
         {},
       ),
     }
+    const Container = scrollable ? KeyboardAwareScrollView : View
     return (
-      <KeyboardAwareScrollView contentContainerStyle={contentStyle}>
+      <Container contentContainerStyle={contentStyle} style={style}>
         <FormComponent {...this.props} />
-      </KeyboardAwareScrollView>
+      </Container>
     )
   }
 }

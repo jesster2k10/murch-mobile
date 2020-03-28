@@ -1,19 +1,25 @@
-import React from 'react'
-import {graphql} from 'react-relay'
-import {Container, Query, NavigationButtons, NavigationButton} from 'components'
-import {useNavigation} from '@react-navigation/native'
-import CategoriesList from '../components/CategoriesList'
-
-const CATEGORIES_QUERY = graphql`
-  query CategoriesScreenQuery {
-    categories(first: 100, parentCategoriesOnly: true) {
-      ...CategoriesList_categories
-    }
-  }
-`
+import React, {useEffect, useCallback} from 'react'
+import {Container, NavigationButtons, NavigationButton} from 'components'
+import {useNavigation, useRoute} from '@react-navigation/native'
+import {useDispatch, useSelector} from 'react-redux'
+import isEmpty from 'lodash/isEmpty'
+import selectors from '../store/selectors'
+import actions from '../store/actions'
+import Categories from '../components/Categories'
+import CategoriesLoader from '../components/CategoriesLoader'
 
 const CategoriesScreen = () => {
   const {setOptions} = useNavigation()
+  const dispatch = useDispatch()
+  const {params: {destination = ''} = {}} = useRoute<any>()
+  const categories = useSelector(selectors.categories)
+  const loading = useSelector(selectors.fetch.loading)
+  const selection = useSelector(selectors.selected(destination))
+
+  const fetchCategories = useCallback(
+    () => dispatch(actions.fetch.request({level: 3})),
+    [dispatch],
+  )
 
   setOptions({
     headerLeft: () => (
@@ -23,18 +29,30 @@ const CategoriesScreen = () => {
     ),
   })
 
+  useEffect(() => {
+    fetchCategories()
+  }, [])
+
+  useEffect(() => {
+    setOptions({
+      headerRight: () =>
+        !isEmpty(selection) ? (
+          <NavigationButtons>
+            <NavigationButton type="done" />
+          </NavigationButtons>
+        ) : (
+          <></>
+        ),
+    })
+  }, [selection])
+
   return (
     <Container>
-      <Query query={CATEGORIES_QUERY}>
-        {({props, error, retry}) => (
-          <CategoriesList
-            loading={!error && !props}
-            categories={props && props.categories}
-            error={error}
-            retry={retry}
-          />
-        )}
-      </Query>
+      {loading && isEmpty(categories) ? (
+        <CategoriesLoader />
+      ) : (
+        <Categories categories={categories} />
+      )}
     </Container>
   )
 }

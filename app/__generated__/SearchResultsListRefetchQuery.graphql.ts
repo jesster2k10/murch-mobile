@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 6966298d1870a9991d523a1bc58ea49d */
+/* @relayHash 682cfe95d548eeb7e5181c3c8957a57a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -79,6 +79,8 @@ fragment ListingCard_listing on Listing {
   compareAtPrice
   priceVaries
   currency
+  updatedAt
+  liked
 }
 
 fragment SearchResultsList_listings_2gHc4r on Query {
@@ -258,6 +260,20 @@ return {
                 "name": "currency",
                 "args": null,
                 "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "updatedAt",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "liked",
+                "args": null,
+                "storageKey": null
               }
             ]
           },
@@ -290,7 +306,7 @@ return {
     "operationKind": "query",
     "name": "SearchResultsListRefetchQuery",
     "id": null,
-    "text": "query SearchResultsListRefetchQuery(\n  $limit: Int\n  $offset: Int\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_2gHc4r\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n}\n\nfragment SearchResultsList_listings_2gHc4r on Query {\n  listings(limit: $limit, offset: $offset, where: $where, query: $query) {\n    results {\n      ...ListingCard_listing\n      id\n    }\n    futureOffset\n    hasNextPage\n    totalCount\n  }\n}\n",
+    "text": "query SearchResultsListRefetchQuery(\n  $limit: Int\n  $offset: Int\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_2gHc4r\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n}\n\nfragment SearchResultsList_listings_2gHc4r on Query {\n  listings(limit: $limit, offset: $offset, where: $where, query: $query) {\n    results {\n      ...ListingCard_listing\n      id\n    }\n    futureOffset\n    hasNextPage\n    totalCount\n  }\n}\n",
     "metadata": {}
   }
 };

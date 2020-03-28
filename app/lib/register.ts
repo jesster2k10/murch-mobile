@@ -4,6 +4,7 @@ import './screen'
 import './stripe'
 import {YellowBox} from 'react-native'
 import {fonts} from 'theme'
+import {GiphyUi} from 'react-native-giphy-ui'
 import ProgressHUD from './native/ProgressHUD'
 
 console.disableYellowBox = false
@@ -17,8 +18,12 @@ YellowBox.ignoreWarnings([
   'Warning: AsyncStorage',
   'Warning: Slider',
   'Require cycle: node_modules',
+  'Module RNGiphyCache requires',
+  'Module GiphyMediaView',
 ])
 
 ProgressHUD.setFont(fonts.small.fontFamily, fonts.small.fontSize)
 ProgressHUD.setMaskType('black')
 ProgressHUD.setMinimumDismissTimeInterval(2)
+
+GiphyUi.configure('3J3p8JTS5bRnjcPpwckCowhe5BC5PHom')

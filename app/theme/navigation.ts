@@ -1,5 +1,6 @@
 import {StyleProp, ViewStyle, Platform} from 'react-native'
-import {fonts} from './fonts'
+import {BottomTabBarOptions} from '@react-navigation/bottom-tabs'
+import {fonts, fontFamilies} from './fonts'
 import {themeStyles} from './styles'
 import {colors} from './colors'
 
@@ -21,9 +22,12 @@ export const headerTitleStyle: any = {
   ...fonts.navigation,
 }
 
-export const tabBarOptions = {
+export const tabBarOptions: BottomTabBarOptions = {
   style: {
     ...themeStyles.borderTop,
+  },
+  labelStyle: {
+    fontFamily: fontFamilies.regular,
   },
   showIcon: true,
   showLabel: false,

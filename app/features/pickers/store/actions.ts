@@ -28,4 +28,11 @@ export default {
     ),
     clearSelection: createAction<{key: string}>('pickers/photo/clearSelection'),
   },
+  categories: {
+    fetch: {
+      request: createAction('fetchCategoriesRequest'),
+      success: createAction<any[]>('fetchCategoriesSuccess'),
+      failure: createAction<any>('fetchCategoriesFailure'),
+    },
+  },
 }

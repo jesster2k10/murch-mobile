@@ -1,13 +1,6 @@
 import {createAction} from '@reduxjs/toolkit'
 
 export type Destination = 'createListing'
-export type Category = {
-  name: string
-  id: string
-  parentCategory?: {
-    name: string
-  }
-}
 
 const clearSelection = createAction<{destination: Destination}>(
   'categories/clear',
@@ -15,16 +8,21 @@ const clearSelection = createAction<{destination: Destination}>(
 
 const select = createAction<{
   destination: Destination
-  category: Category
+  category: any
 }>('categories/select')
 
 const remove = createAction<{
   destination: Destination
-  category: Category
+  category: any
 }>('categories/remove')
 
 export default {
   clearSelection,
   select,
   remove,
+  fetch: {
+    request: createAction<{level?: number}>('fetchCategoriesRequest'),
+    success: createAction<any[]>('fetchCategoriesSuccess'),
+    failure: createAction<any>('fetchCategoriesFailure'),
+  },
 }

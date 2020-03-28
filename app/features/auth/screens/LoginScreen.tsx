@@ -1,6 +1,5 @@
 import React, {Component} from 'react'
 import {
-  Container,
   NavigationButtons,
   NavigationButton,
   Form,
@@ -84,51 +83,64 @@ class LoginScreen extends Component<LoginScreenProps> {
           validationSchema={loginValidationSchema}
           onSubmit={this.onSubmit}
           initialValues={this.initialValues}>
-          {() => (
-            <Form>
-              <InputRow
-                name="email"
-                title="Email"
-                keyboardType="email-address"
-                autoFocus
-              />
-              <InputRow name="password" title="Password" secureTextEntry />
-              <Submit title="Sign In" />
-            </Form>
-          )}
+          <Form scrollable={false}>
+            <InputRow name="email" title="Email" keyboardType="email-address" />
+            <InputRow
+              name="password"
+              title="Password"
+              placeholder="*****"
+              secureTextEntry
+              autoFocus
+            />
+            <Submit title="Sign In" />
+          </Form>
         </Formik>
-        <Other>
-          <OtherAction>Create An Account</OtherAction>
-          <OtherAction>Forgot Password?</OtherAction>
-        </Other>
-        <ExtraLoginContainer>
-          <ExtraLoginBanner>
-            <Dash />
-            <ExtraLogin>Or sign in with</ExtraLogin>
-            <Dash />
-          </ExtraLoginBanner>
-          <Socials>
-            <IconButton
-              type="fa"
-              icon="facebook-f"
-              containerStyle={socialButtonStyle}
-            />
-            <IconButton
-              type="fa"
-              icon="instagram"
-              containerStyle={socialButtonStyle}
-            />
-            <IconButton
-              type="fa"
-              icon="google"
-              containerStyle={socialButtonStyle}
-            />
-          </Socials>
-        </ExtraLoginContainer>
+        <Content>
+          <Other>
+            <OtherAction>Create An Account</OtherAction>
+            <OtherAction>Forgot Password?</OtherAction>
+          </Other>
+          <ExtraLoginContainer>
+            <ExtraLoginBanner>
+              <Dash />
+              <ExtraLogin>Or sign in with</ExtraLogin>
+              <Dash />
+            </ExtraLoginBanner>
+            <Socials>
+              <IconButton
+                type="fa"
+                icon="facebook-f"
+                containerStyle={socialButtonStyle}
+              />
+              <IconButton
+                type="fa"
+                icon="instagram"
+                containerStyle={socialButtonStyle}
+              />
+              <IconButton
+                type="fa"
+                icon="google"
+                containerStyle={socialButtonStyle}
+              />
+            </Socials>
+          </ExtraLoginContainer>
+        </Content>
       </Container>
     )
   }
 }
+
+const Container = styled.View`
+  flex: 1;
+  background-color: ${({theme}) => theme.background};
+  flex-direction: column;
+`
+
+const SignInForm = styled(Form)`
+  flex: 1;
+`
+
+const Content = styled.View``
 
 const Other = styled.View`
   flex-direction: row;
@@ -143,7 +155,9 @@ const OtherAction = styled(Small)`
   font-family: ${({theme}) => theme.fonts.regular};
 `
 
-const ExtraLoginContainer = styled.View``
+const ExtraLoginContainer = styled.View`
+  flex: 1;
+`
 
 const ExtraLoginBanner = styled.View`
   flex-direction: row;
@@ -165,7 +179,6 @@ const ExtraLogin = styled(Uppercase)`
 
 const Socials = styled.View`
   flex-direction: row;
-  flex: 1;
   align-items: flex-start;
   justify-content: center;
   padding-left: ${({theme}) => theme.containerPadding}px;

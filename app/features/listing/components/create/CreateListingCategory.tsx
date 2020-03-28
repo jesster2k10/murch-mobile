@@ -9,17 +9,16 @@ import selectors from '../../store/selectors'
 const MAX_CATEGORIES = 1
 const CreateListingCategory = () => {
   const {setFieldValue} = useFormikContext()
-  const selection = useSelector(selectors.create.selectedCategories)
-  const selectedCategory = selection && selection[0]
+  const selectedCategory = useSelector(selectors.create.selectedCategories)
   const handlePress = () => {
     CategoriesActions.goToCategories('createListing', MAX_CATEGORIES)
   }
 
   useEffect(() => {
     if (!selectedCategory) {
-      setFieldValue('categoryIds', [])
+      setFieldValue('categoryId', [])
     } else {
-      setFieldValue('categoryIds', [selectedCategory.id])
+      setFieldValue('categoryId', [selectedCategory.relay_id])
     }
   }, [selectedCategory])
 
@@ -27,8 +26,9 @@ const CreateListingCategory = () => {
     <Form.TextRow
       title="Category"
       onPress={handlePress}
-      message={selectedCategory?.name}
+      message={selectedCategory?.nested_name}
       messageStyle={fonts.small}
+      titleStyle={fonts.small}
     />
   )
 }

@@ -9,6 +9,7 @@ import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons'
 import Feather from 'react-native-vector-icons/Feather'
 import Antd from 'react-native-vector-icons/AntDesign'
 import Entypo from 'react-native-vector-icons/Entypo'
+import Foundation from 'react-native-vector-icons/Foundation'
 import {StyleProp, ViewStyle, View, TouchableOpacity} from 'react-native'
 import colors from 'theme/colors'
 
@@ -29,6 +30,7 @@ export interface IconButtonProps {
     | 'feather'
     | 'entypo'
     | 'fa5'
+    | 'foundation'
   onPress?: () => void
 }
 
@@ -71,6 +73,8 @@ export const IconButton: React.FunctionComponent<IconButtonProps> = ({
         return FA5
       case 'md-community':
         return MDCommunity
+      case 'foundation':
+        return Foundation
       default:
         return IO
     }

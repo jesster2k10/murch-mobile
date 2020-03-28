@@ -3,7 +3,7 @@ import {useFormikContext} from 'formik'
 import styled from 'styled-components/native'
 import {ButtonProps, Button} from '../buttons'
 
-type FormSubmitProps = {title: String; bottomSpacing: number} & Omit<
+type FormSubmitProps = {title: String; bottomSpacing?: number} & Omit<
   ButtonProps,
   'onPress'
 >
