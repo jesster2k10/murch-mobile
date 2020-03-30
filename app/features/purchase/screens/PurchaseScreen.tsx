@@ -15,14 +15,7 @@ const PURCHASE_QUERY = graphql`
 `
 
 const PurchaseScreen = () => {
-  // @ts-ignore
-  const {params: {listingId, listing} = {}} = useRoute()
-  const renderLoading = () => (
-    <LoadingContainer>
-      <ActivityIndicator size="large" />
-      <LoadingMessage>Fetching {listing?.title || 'product'}</LoadingMessage>
-    </LoadingContainer>
-  )
+  const {params: {listingId = '', listing = {}} = {}} = useRoute<any>()
 
   return (
     <Container>
@@ -30,15 +23,20 @@ const PurchaseScreen = () => {
         <Content>
           <Query query={PURCHASE_QUERY} variables={{listingId}}>
             {({props, error}) => {
-              if (!props && !error) {
-                return renderLoading()
-              }
-
               if (props && props.listing) {
                 return <Purchase listing={props.listing} />
+              } else if (!props && error) {
+                return <Text>{error.message}</Text>
               }
 
-              return <Text>{error.message}</Text>
+              return (
+                <LoadingContainer>
+                  <ActivityIndicator size="large" />
+                  <LoadingMessage>
+                    Fetching {listing?.title || 'product'}
+                  </LoadingMessage>
+                </LoadingContainer>
+              )
             }}
           </Query>
         </Content>
@@ -54,7 +52,7 @@ const Container = styled.View`
 `
 
 const LoadingContainer = styled.View`
-  height: ${({theme}) => theme.screenHeight * 0.3}px;
+  height: 100%;
   justify-content: center;
   align-items: center;
 `

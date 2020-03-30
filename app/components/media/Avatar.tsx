@@ -18,6 +18,7 @@ import {rfs} from 'utils/rfs'
 import get from 'lodash/get'
 import FastImage from 'react-native-fast-image'
 import styled from 'styled-components/native'
+import {createFragmentContainer, graphql} from 'react-relay'
 
 type AvatarSize = 'tiny' | 'small' | 'default' | 'medium' | 'large' | number
 
@@ -49,12 +50,12 @@ const avatarWidthHeight = (size: AvatarSize) => {
   }
 }
 
-export const Avatar: React.FunctionComponent<AvatarProps> = ({
+const Avatar: React.FunctionComponent<AvatarProps> = ({
   size: _size = 'default',
   style: _style,
   onPress,
   background = false,
-  user,
+  user = null,
   children,
   ...props
 }: AvatarProps): JSX.Element => {
@@ -107,3 +108,11 @@ const BlankAvatar = styled.View`
 const BlankTitle = styled<any>(Bold)`
   font-size: ${props => (props.size === 'tiny' ? rfs(8) : rfs(11))}px;
 `
+
+export default createFragmentContainer(Avatar, {
+  user: graphql`
+    fragment Avatar_user on User {
+      avatar
+    }
+  `,
+})

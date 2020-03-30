@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 5810ec2fa037b9e102f459049d16069e */
+/* @relayHash e7bff5491462522d66e51a3a01acb292 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -19,7 +19,7 @@ export type CategoryPickerContainerQuery = {
 
 /*
 query CategoryPickerContainerQuery {
-  categories(first: 100, parentCategoriesOnly: true) {
+  categories(first: 100, where: {parentsOnly: true}) {
     ...CategoriesList_categories
   }
 }
@@ -43,8 +43,10 @@ var v0 = [
   },
   {
     "kind": "Literal",
-    "name": "parentCategoriesOnly",
-    "value": true
+    "name": "where",
+    "value": {
+      "parentsOnly": true
+    }
   }
 ];
 return {
@@ -60,7 +62,7 @@ return {
         "kind": "LinkedField",
         "alias": null,
         "name": "categories",
-        "storageKey": "categories(first:100,parentCategoriesOnly:true)",
+        "storageKey": "categories(first:100,where:{\"parentsOnly\":true})",
         "args": (v0/*: any*/),
         "concreteType": "CategoryConnection",
         "plural": false,
@@ -83,7 +85,7 @@ return {
         "kind": "LinkedField",
         "alias": null,
         "name": "categories",
-        "storageKey": "categories(first:100,parentCategoriesOnly:true)",
+        "storageKey": "categories(first:100,where:{\"parentsOnly\":true})",
         "args": (v0/*: any*/),
         "concreteType": "CategoryConnection",
         "plural": false,
@@ -135,10 +137,10 @@ return {
     "operationKind": "query",
     "name": "CategoryPickerContainerQuery",
     "id": null,
-    "text": "query CategoryPickerContainerQuery {\n  categories(first: 100, parentCategoriesOnly: true) {\n    ...CategoriesList_categories\n  }\n}\n\nfragment CategoriesList_categories on CategoryConnection {\n  nodes {\n    id\n    name\n    hasSubcategories\n    nestedName\n  }\n}\n",
+    "text": "query CategoryPickerContainerQuery {\n  categories(first: 100, where: {parentsOnly: true}) {\n    ...CategoriesList_categories\n  }\n}\n\nfragment CategoriesList_categories on CategoryConnection {\n  nodes {\n    id\n    name\n    hasSubcategories\n    nestedName\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '08fbdc02d145f27fe89384f1e11dd74b';
+(node as any).hash = '500ae8048d56df2fcdf859257fa5fca5';
 export default node;

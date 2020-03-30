@@ -26,7 +26,7 @@ const CreateListingTitle = () => {
       {({props, error}) => (
         <SuggestionsInput
           name="title"
-          title="Title"
+          title="Title *"
           placeholder="Start typing to get suggestions"
           loading={!props && !error}
           listings={props && props.listings}

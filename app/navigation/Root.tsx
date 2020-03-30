@@ -8,10 +8,11 @@ import {
 } from 'features/pickers'
 import {CreateVariationScreen, CreateListingScreen} from 'features/listing'
 import {CreateOfferScreen} from 'features/offers'
+import {PurchaseScreen} from 'features/purchase'
+
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
-import {PurchaseNavigator} from './navigators/PurchaseNavigator'
 import MainNavigator from './Main'
 import {OnBoardingNavigator} from './navigators/OnBoardingNavigator'
 
@@ -57,7 +58,7 @@ const RootNavigator = () => {
       />
       <Stack.Screen
         name={routes.modals.purchase}
-        component={PurchaseNavigator}
+        component={PurchaseScreen}
         options={cardModal}
       />
       <Stack.Screen

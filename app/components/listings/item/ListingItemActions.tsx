@@ -1,14 +1,15 @@
 import React from 'react'
-import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
+import {ListingItemActions_listing} from 'generated/ListingItemActions_listing.graphql'
 import styled from 'styled-components/native'
 import {IconButton, Button} from 'components/buttons'
 import {LikeButton} from 'components/buttons/LikeButton'
 import {View} from 'react-native'
 import {ListingActions} from 'navigation/actions'
 import {CreateChat} from 'mutations'
+import {graphql, createFragmentContainer} from 'react-relay'
 
 interface ListingItemActionsProps {
-  listing: ListingItem_listing
+  listing: ListingItemActions_listing
   children: React.ReactNode
   onLike: (liked: boolean) => void
   viewerId?: string
@@ -89,4 +90,15 @@ const Action = styled(IconButton)`
   align-items: flex-end;
 `
 
-export default ListingItemActions
+export default createFragmentContainer(ListingItemActions, {
+  listing: graphql`
+    fragment ListingItemActions_listing on Listing {
+      id
+      user {
+        id
+      }
+      liked
+      soldOut
+    }
+  `,
+})

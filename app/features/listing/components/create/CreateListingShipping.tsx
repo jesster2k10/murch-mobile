@@ -10,7 +10,7 @@ import Section from '../misc/Section'
 import isEmpty from 'lodash/isEmpty'
 
 interface CreateListingShippingProps {
-  viewer?: CreateListing_viewer
+  viewer?: CreateListing_viewer | null
 }
 
 const {Group, PickerRow, SliderRow, MoneyRow} = Form

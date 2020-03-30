@@ -49,32 +49,15 @@ export default createFragmentContainer(User, {
     fragment User_user on User {
       id
       username
-      name
-      followingCount
-      followersCount
-      listingsCount
-      isFollowing
-      isFollower
-      bio
-      thumbAvatar: avatar(variant: thumb)
-      avatar(variant: medium)
       shop {
-        id
-        vacationUntill
-        vacationEnabled
-        vacationMessage
-        announcement
-        policyRefunds
-        policyWelcome
-        policyRefunds
-        policyShipping
-        policyAdditional
-        listings(first: 10) {
+        listings {
           nodes {
             ...ListingGridItem_listing
           }
         }
       }
+      ...UserHeader_user
+      ...Avatar_user
     }
   `,
   viewer: graphql`

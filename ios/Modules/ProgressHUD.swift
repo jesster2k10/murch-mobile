@@ -11,15 +11,17 @@ import Foundation
 @objc(ProgressHUD)
 class ProgressHUD: NSObject {
   @objc func show(_ status: String?, style: String?) {
-    switch style {
-    case "info":
-      SVProgressHUD.showInfo(withStatus: status)
-    case "success":
-      SVProgressHUD.showSuccess(withStatus: status)
-    case "error":
-      SVProgressHUD.showError(withStatus: status)
-    default:
-      SVProgressHUD.show(withStatus: status)
+    DispatchQueue.main.async {
+      switch style {
+      case "info":
+        SVProgressHUD.showInfo(withStatus: status)
+      case "success":
+        SVProgressHUD.showSuccess(withStatus: status)
+      case "error":
+        SVProgressHUD.showError(withStatus: status)
+      default:
+        SVProgressHUD.show(withStatus: status)
+      }
     }
   }
   
@@ -31,65 +33,89 @@ class ProgressHUD: NSObject {
   
   @objc func setFont(_ fontName: String, fontSize: CGFloat) {
     guard let font = UIFont(name: fontName, size: fontSize) else {return}
-    SVProgressHUD.setFont(font)
+    DispatchQueue.main.async {
+      SVProgressHUD.setFont(font)
+    }
   }
   
   @objc func setBackgroundColor(_ color: UIColor) {
-    SVProgressHUD.setBackgroundColor(color)
+    DispatchQueue.main.async {
+      SVProgressHUD.setBackgroundColor(color)
+    }
   }
   
   @objc func setBackgroundLayerColor(_ color: UIColor) {
-    SVProgressHUD.setBackgroundLayerColor(color)
+    DispatchQueue.main.async {
+      SVProgressHUD.setBackgroundLayerColor(color)
+    }
   }
   
   @objc func setForegroundColor(_ color: UIColor) {
-    SVProgressHUD.setForegroundColor(color)
+    DispatchQueue.main.async {
+      SVProgressHUD.setForegroundColor(color)
+    }
   }
   
   @objc func setRingRadius(_ radius: CGFloat) {
-    SVProgressHUD.setRingRadius(radius)
+    DispatchQueue.main.async {
+      SVProgressHUD.setRingRadius(radius)
+    }
   }
   
   @objc func setHapticsEnabled(_ hapticsEnabled: Bool) {
-    SVProgressHUD.setHapticsEnabled(hapticsEnabled)
+    DispatchQueue.main.async {
+      SVProgressHUD.setHapticsEnabled(hapticsEnabled)
+    }
   }
   
   @objc func setCornerRadius(_ cornerRadius: CGFloat) {
-    SVProgressHUD.setCornerRadius(cornerRadius)
+    DispatchQueue.main.async {
+      SVProgressHUD.setCornerRadius(cornerRadius)
+    }
   }
   
   @objc func setMaskType(_ maskTypeString: String) {
-    var maskType = SVProgressHUDMaskType.none
-    switch (maskTypeString) {
-    case "black":
-      maskType = SVProgressHUDMaskType.black
-    case "gradient":
-      maskType = SVProgressHUDMaskType.gradient
-    case "clear":
-      maskType = SVProgressHUDMaskType.clear
-    case "custom":
-        maskType = SVProgressHUDMaskType.custom
-    default:
-      break
+    DispatchQueue.main.async {
+      var maskType = SVProgressHUDMaskType.none
+      switch (maskTypeString) {
+      case "black":
+        maskType = SVProgressHUDMaskType.black
+      case "gradient":
+        maskType = SVProgressHUDMaskType.gradient
+      case "clear":
+        maskType = SVProgressHUDMaskType.clear
+      case "custom":
+          maskType = SVProgressHUDMaskType.custom
+      default:
+        break
+      }
+      
+      SVProgressHUD.setDefaultMaskType(maskType)
     }
-    
-    SVProgressHUD.setDefaultMaskType(maskType)
   }
   
   @objc func setFadeInDuration(_ duration: Double) {
-    SVProgressHUD.setFadeInAnimationDuration(TimeInterval(duration))
+    DispatchQueue.main.async {
+      SVProgressHUD.setFadeInAnimationDuration(TimeInterval(duration))
+    }
   }
   
   @objc func setFadeOutDuration(_ duration: Double) {
-    SVProgressHUD.setFadeOutAnimationDuration(TimeInterval(duration))
+    DispatchQueue.main.async {
+      SVProgressHUD.setFadeOutAnimationDuration(TimeInterval(duration))
+    }
   }
   
   @objc func setMinimumDismissTimeInterval(_ interval: Double) {
-    SVProgressHUD.setMinimumDismissTimeInterval(TimeInterval(interval))
+    DispatchQueue.main.async {
+      SVProgressHUD.setMinimumDismissTimeInterval(TimeInterval(interval))
+    }
   }
   
   @objc func setMaximumDismissTimeInterval(_ interval: Double) {
-    SVProgressHUD.setMaximumDismissTimeInterval(TimeInterval(interval))
+    DispatchQueue.main.async {
+      SVProgressHUD.setMaximumDismissTimeInterval(TimeInterval(interval))
+    }
   }
   
   @objc

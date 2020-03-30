@@ -1,5 +1,5 @@
 import React, {useState} from 'react'
-import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
+import {ListingItemDescription_listing} from 'generated/ListingItemDescription_listing.graphql'
 import styled from 'styled-components/native'
 import {TouchableOpacity} from 'react-native'
 import {Body} from 'components/typography'
@@ -9,9 +9,10 @@ import {rfs} from 'utils/rfs'
 import ParsedText from 'react-native-parsed-text'
 import {fonts} from 'theme'
 import {ListingActions} from 'navigation/actions'
+import {createFragmentContainer, graphql} from 'react-relay'
 
 interface ListingItemDescriptionProps {
-  listing: ListingItem_listing
+  listing: ListingItemDescription_listing
 }
 
 const TRUNCATE_LENGTH = 100
@@ -89,4 +90,20 @@ const ReadMore = styled(Body)`
   font-family: ${({theme}) => theme.fonts.bold};
 `
 
-export default ListingItemDescription
+export default createFragmentContainer(ListingItemDescription, {
+  listing: graphql`
+    fragment ListingItemDescription_listing on Listing {
+      id
+      title
+      price
+      compareAtPrice
+      priceVaries
+      currency
+      description
+      user {
+        id
+        username
+      }
+    }
+  `,
+})

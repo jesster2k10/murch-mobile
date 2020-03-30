@@ -1,6 +1,7 @@
 import React from 'react'
 import {Bold} from 'components/typography'
-import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
+import {ListingItemTopBar_listing} from 'generated/ListingItemTopBar_listing.graphql'
+import {graphql, createFragmentContainer} from 'react-relay'
 import styled from 'styled-components/native'
 import {fontFamilies} from 'theme'
 import {Avatar} from 'components/media'
@@ -9,7 +10,7 @@ import {BookmarkButton} from 'components/buttons'
 import {UserActions} from 'navigation/actions'
 
 interface ListingItemTopBarProps {
-  listing: ListingItem_listing
+  listing: ListingItemTopBar_listing
   onBookmark: (bookmarked: boolean) => void
 }
 
@@ -53,4 +54,16 @@ const Username = styled(Bold)`
   margin-bottom: 5;
 `
 
-export default ListingItemTopBar
+export default createFragmentContainer(ListingItemTopBar, {
+  listing: graphql`
+    fragment ListingItemTopBar_listing on Listing {
+      id
+      user {
+        id
+        username
+        ...Avatar_user
+      }
+      bookmarked
+    }
+  `,
+})

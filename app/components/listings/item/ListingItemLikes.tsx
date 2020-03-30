@@ -1,15 +1,16 @@
 import React from 'react'
 import {View, Text, TouchableOpacity} from 'react-native'
-import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
+import {ListingItemLikes_listing} from 'generated/ListingItemLikes_listing.graphql'
 import isEmpty from 'lodash/isEmpty'
 import styled, {css} from 'styled-components/native'
 import {Avatar} from 'components/media'
 import {Body} from 'components/typography'
 import {rfs} from 'utils/rfs'
 import {ListingActions} from 'navigation/actions'
+import {createFragmentContainer, graphql} from 'react-relay'
 
 interface ListingItemLikesProps {
-  listing: ListingItem_listing
+  listing: ListingItemLikes_listing
 }
 
 const ListingItemLikes = ({listing}: ListingItemLikesProps) => {
@@ -87,4 +88,18 @@ const LikedByUsernames = styled(Body)`
   font-family: ${({theme}) => theme.fonts.medium};
 `
 
-export default ListingItemLikes
+export default createFragmentContainer(ListingItemLikes, {
+  listing: graphql`
+    fragment ListingItemLikes_listing on Listing {
+      id
+      likesCount
+      likes(first: 2) {
+        nodes {
+          id
+          username
+          ...Avatar_user
+        }
+      }
+    }
+  `,
+})

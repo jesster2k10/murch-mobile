@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 88553e8377b41d037ebffa4d15c500e9 */
+/* @relayHash 90fc779d0d28d7747d4b69cd314d5d1c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -25,6 +25,10 @@ query InboxScreenQuery {
   }
 }
 
+fragment Avatar_user on User {
+  avatar
+}
+
 fragment InboxListItem_chat on Chat {
   id
   typing
@@ -39,7 +43,7 @@ fragment InboxListItem_chat on Chat {
     id
     name
     username
-    avatar
+    ...Avatar_user
   }
   lastMessage {
     content
@@ -330,7 +334,7 @@ return {
     "operationKind": "query",
     "name": "InboxScreenQuery",
     "id": null,
-    "text": "query InboxScreenQuery {\n  viewer {\n    ...InboxList_viewer\n    id\n  }\n}\n\nfragment InboxListItem_chat on Chat {\n  id\n  typing\n  listing {\n    title\n    thumbnails: media(variant: thumb) {\n      url\n    }\n    id\n  }\n  receiver {\n    id\n    name\n    username\n    avatar\n  }\n  lastMessage {\n    content\n    read\n    id\n  }\n  lastActive: updatedAt\n}\n\nfragment InboxList_viewer on User {\n  chats(first: 10) {\n    edges {\n      node {\n        ...InboxListItem_chat\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
+    "text": "query InboxScreenQuery {\n  viewer {\n    ...InboxList_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment InboxListItem_chat on Chat {\n  id\n  typing\n  listing {\n    title\n    thumbnails: media(variant: thumb) {\n      url\n    }\n    id\n  }\n  receiver {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lastMessage {\n    content\n    read\n    id\n  }\n  lastActive: updatedAt\n}\n\nfragment InboxList_viewer on User {\n  chats(first: 10) {\n    edges {\n      node {\n        ...InboxListItem_chat\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

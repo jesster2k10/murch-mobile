@@ -11,6 +11,8 @@ import {LikeListingMutation, BookmarkListingMutation} from 'mutations'
 import DetailListingDescription from './DetailListingDescription'
 import DetailListingActions from './DetailListingActions'
 import DetailListingFooter from './DetailListingFooter'
+import DetailListingRelatedItems from './DetailListingRelatedItems'
+import DetailListingShop from './DetailListingShop'
 
 interface DetailListingProps {
   listing: DetailListing_listing
@@ -47,8 +49,11 @@ const DetailListing = ({listing, retry, viewer = null}: DetailListingProps) => {
           activeMediaIndex={activeMediaIndex}
           onLike={onLike}
           onBookmark={onBookmark}
+          viewerId={viewer?.id}
         />
         <DetailListingDescription listing={listing} />
+        <DetailListingShop listing={listing} viewerId={viewer?.id} />
+        <DetailListingRelatedItems listing={listing} />
       </Scroll>
       <DetailListingFooter listing={listing} viewerId={viewer?.id} />
     </>
@@ -62,33 +67,12 @@ export default createFragmentContainer(DetailListing, {
     fragment DetailListing_listing on Listing {
       id
       title
-      description
-      price
-      compareAtPrice
-      priceVaries
-      currency
-      bookmarked
-      liked
-      soldOut
-      acceptsOffers
-      categories {
-        id
-        name
-      }
-      thumbs: media(variant: small) {
-        url
-        type
-        position
-      }
-      media(variant: large) {
-        url
-        type
-        position
-      }
-      user {
-        id
-        username
-      }
+      ...DetailListingActions_listing
+      ...DetailListingDescription_listing
+      ...DetailListingRelatedItems_listing
+      ...DetailListingShop_listing
+      ...DetailListingFooter_listing
+      ...ListingItemMedia_listing
     }
   `,
   viewer: graphql`

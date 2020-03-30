@@ -13,7 +13,7 @@ import {rfs} from 'utils'
 import {LikeListingMutation} from 'mutations'
 
 interface ListingCardProps {
-  onPress?: () => void
+  onPress?: (listing: ListingCard_listing) => void
   listing: ListingCard_listing
   style?: any
   imageHeight?: number
@@ -32,7 +32,7 @@ const ListingCard = ({
   const likeListing = LikeListingMutation.useCommit(listing)
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity onPress={() => onPress(listing)} activeOpacity={0.8}>
       <Card style={style}>
         <ImageContainer height={imageHeight}>
           <Image resizeMode="cover" uri={uri} thumbnailUri={thumbnailUri} />

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 2a445471ed967baa824884ae108a8c40 */
+/* @relayHash 40650b5887546428be375032897bc8f8 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -72,6 +72,10 @@ mutation UpdateProfileMutation(
   }
 }
 
+fragment Avatar_user on User {
+  avatar
+}
+
 fragment ListingGridItem_listing on Listing {
   id
   media(variant: large) {
@@ -82,35 +86,38 @@ fragment ListingGridItem_listing on Listing {
   }
 }
 
-fragment User_user on User {
+fragment UserHeader_user on User {
   id
-  username
-  name
-  followingCount
-  followersCount
-  listingsCount
-  isFollowing
-  isFollower
   bio
-  thumbAvatar: avatar(variant: thumb)
-  avatar(variant: medium)
+  name
+  username
+  isFollowing
   shop {
     id
     vacationUntill
     vacationEnabled
     vacationMessage
-    announcement
-    policyRefunds
-    policyWelcome
-    policyShipping
-    policyAdditional
-    listings(first: 10) {
+  }
+  followingCount
+  followersCount
+  listingsCount
+  ...Avatar_user
+}
+
+fragment User_user on User {
+  id
+  username
+  shop {
+    listings {
       nodes {
         ...ListingGridItem_listing
         id
       }
     }
+    id
   }
+  ...UserHeader_user
+  ...Avatar_user
 }
 */
 
@@ -318,81 +325,6 @@ return {
                 "storageKey": null
               },
               {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "name",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "followingCount",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "followersCount",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "listingsCount",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "isFollowing",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "isFollower",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "bio",
-                "args": null,
-                "storageKey": null
-              },
-              {
-                "kind": "ScalarField",
-                "alias": "thumbAvatar",
-                "name": "avatar",
-                "args": [
-                  {
-                    "kind": "Literal",
-                    "name": "variant",
-                    "value": "thumb"
-                  }
-                ],
-                "storageKey": "avatar(variant:\"thumb\")"
-              },
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "avatar",
-                "args": [
-                  {
-                    "kind": "Literal",
-                    "name": "variant",
-                    "value": "medium"
-                  }
-                ],
-                "storageKey": "avatar(variant:\"medium\")"
-              },
-              {
                 "kind": "LinkedField",
                 "alias": null,
                 "name": "shop",
@@ -401,75 +333,12 @@ return {
                 "concreteType": "Shop",
                 "plural": false,
                 "selections": [
-                  (v3/*: any*/),
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "vacationUntill",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "vacationEnabled",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "vacationMessage",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "announcement",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "policyRefunds",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "policyWelcome",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "policyShipping",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "policyAdditional",
-                    "args": null,
-                    "storageKey": null
-                  },
                   {
                     "kind": "LinkedField",
                     "alias": null,
                     "name": "listings",
-                    "storageKey": "listings(first:10)",
-                    "args": [
-                      {
-                        "kind": "Literal",
-                        "name": "first",
-                        "value": 10
-                      }
-                    ],
+                    "storageKey": null,
+                    "args": null,
                     "concreteType": "ListingConnection",
                     "plural": false,
                     "selections": [
@@ -518,8 +387,79 @@ return {
                         ]
                       }
                     ]
+                  },
+                  (v3/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationUntill",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationEnabled",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationMessage",
+                    "args": null,
+                    "storageKey": null
                   }
                 ]
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "bio",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "name",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "isFollowing",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "followingCount",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "followersCount",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "listingsCount",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "avatar",
+                "args": null,
+                "storageKey": null
               }
             ]
           },
@@ -532,7 +472,7 @@ return {
     "operationKind": "mutation",
     "name": "UpdateProfileMutation",
     "id": null,
-    "text": "mutation UpdateProfileMutation(\n  $name: String\n  $username: String\n  $firstName: String\n  $lastName: String\n  $dateOfBirth: Date\n  $avatarBlobId: String\n  $shopAttributes: ShopAttributes\n  $bio: String\n) {\n  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {\n    viewer {\n      ...User_user\n      id\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  name\n  followingCount\n  followersCount\n  listingsCount\n  isFollowing\n  isFollower\n  bio\n  thumbAvatar: avatar(variant: thumb)\n  avatar(variant: medium)\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n    announcement\n    policyRefunds\n    policyWelcome\n    policyShipping\n    policyAdditional\n    listings(first: 10) {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n  }\n}\n",
+    "text": "mutation UpdateProfileMutation(\n  $name: String\n  $username: String\n  $firstName: String\n  $lastName: String\n  $dateOfBirth: Date\n  $avatarBlobId: String\n  $shopAttributes: ShopAttributes\n  $bio: String\n) {\n  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {\n    viewer {\n      ...User_user\n      id\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  isFollowing\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  followingCount\n  followersCount\n  listingsCount\n  ...Avatar_user\n}\n\nfragment User_user on User {\n  id\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n    id\n  }\n  ...UserHeader_user\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };

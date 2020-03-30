@@ -1,53 +1,67 @@
-import React, {memo} from 'react'
-import {Form} from 'components'
+import React, {memo, useEffect} from 'react'
+import {Form, Whisper} from 'components'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import {Formik} from 'formik'
-import {StyleSheet, Platform} from 'react-native'
-import {themeStyles} from 'theme'
+import {CreateListingMutation} from 'mutations'
+import {ListingActions} from 'navigation/actions'
+import ProgressHUD from 'lib/native/ProgressHUD'
+import isEmpty from 'lodash/isEmpty'
 import {initialValues} from '../../forms/create'
-import CreateListingTitle from './CreateListingTitle'
 import ListingFormTitle from '../misc/ListingFormTitle'
+import Section from '../misc/Section'
 import CreateListingPhotos from './CreateListingPhotos'
 import CreateListingVariations from './CreateListingVariations'
 import CreateListingShipping from './CreateListingShipping'
-import CreateListingCategory from './CreateListingCategory'
+import CreateListingDetails from './CreateListingDetails'
+import CreateListingSettings from './CreateListingSettings'
 
 interface CreateListingProps {
   viewer?: CreateListing_viewer | null
 }
 
 const CreateListing = memo(({viewer}: CreateListingProps) => {
+  const [
+    createListing,
+    {loading, error, response},
+  ] = CreateListingMutation.useCommit()
+
+  useEffect(() => {
+    if (loading) {
+      ProgressHUD.show()
+    }
+  }, [loading])
+
+  useEffect(() => {
+    if (error) {
+      ProgressHUD.show(null, 'error')
+      Whisper.whistle(error.message, {theme: 'error', duration: 'short'})
+    }
+  }, [error])
+
+  useEffect(() => {
+    if (!isEmpty(response?.createListing?.errors)) {
+      ProgressHUD.show(null, 'error')
+    } else if (
+      response &&
+      response.createListing &&
+      response.createListing.listing
+    ) {
+      ProgressHUD.show(null, 'success')
+      ListingActions.goToListing(response.createListing.listing)
+    }
+  }, [response])
+
   return (
-    <Formik initialValues={initialValues} onSubmit={console.log}>
+    <Formik initialValues={initialValues} onSubmit={createListing}>
       <Form>
         <Form.SubmitHeader leftType="close" />
-        <Form.Group
-          title="Details"
-          message="Let the world all about your item and why they're going to love it.">
-          <CreateListingTitle />
-          <Form.InputRow
-            name="description"
-            title="Description"
-            placeholder="Some fancy description"
-            message="Keep your descriptions short and sweet"
-            numberOfLines={Platform.OS === 'ios' ? 999 : undefined}
-            multiline
-          />
-          <CreateListingCategory />
-          <Form.PickerRow
-            name="condition"
-            title="Item Condition"
-            items={[
-              {value: 'NEW', label: 'New/Never Worn'},
-              {value: 'LIKE_NEW', label: 'Like New'},
-              {value: 'USED', label: 'Used'},
-              {value: 'HEAVILY_USED', label: 'Heavily Used'},
-            ]}
-          />
-        </Form.Group>
+        <Form.ErrorMessages
+          messages={response?.createListing?.errors?.fullMessages}
+        />
+        <CreateListingDetails />
         <CreateListingPhotos />
-        <Form.Group title="Pricing and Inventory" style={styles.section}>
+        <Section title="Pricing and Inventory">
           <Form.MoneyRow
             name="price"
             title="Selling Price"
@@ -61,23 +75,13 @@ const CreateListing = memo(({viewer}: CreateListingProps) => {
             message="The number of this item you have available for sale."
           />
           <CreateListingVariations />
-        </Form.Group>
+        </Section>
         <CreateListingShipping viewer={viewer} />
-        <Form.Group title="Settings" style={styles.section}>
-          <Form.SwitchRow name="acceptsOffers" title="Accepts Offers" small />
-        </Form.Group>
+        <CreateListingSettings viewer={viewer} />
         <ListingFormTitle defaultTitle="Sell" />
       </Form>
     </Formik>
   )
-})
-
-const styles = StyleSheet.create({
-  section: {
-    marginTop: 15,
-    ...themeStyles.borderTop,
-    ...themeStyles.borderBottom,
-  },
 })
 
 export default createFragmentContainer(CreateListing, {

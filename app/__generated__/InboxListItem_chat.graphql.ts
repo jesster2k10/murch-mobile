@@ -16,7 +16,7 @@ export type InboxListItem_chat = {
         readonly id: string;
         readonly name: string | null;
         readonly username: string | null;
-        readonly avatar: string | null;
+        readonly " $fragmentRefs": FragmentRefs<"Avatar_user">;
     };
     readonly lastMessage: {
         readonly content: string;
@@ -123,11 +123,9 @@ return {
           "storageKey": null
         },
         {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "avatar",
-          "args": null,
-          "storageKey": null
+          "kind": "FragmentSpread",
+          "name": "Avatar_user",
+          "args": null
         }
       ]
     },
@@ -166,5 +164,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'a0917dd450deffb5b2398778dc27c9f6';
+(node as any).hash = 'd69a79e16569b5f7d5a6dc89b91ffdd2';
 export default node;

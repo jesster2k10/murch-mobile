@@ -1,11 +1,8 @@
 import React from 'react'
-import {TouchableOpacity} from 'react-native'
-import {Chat_chat} from 'generated/Chat_chat.graphql'
 import styled from 'styled-components/native'
 import {
   NavigationButton,
   Avatar,
-  AutoUpdatingDate,
   Bold,
   Caption,
   IconButton,
@@ -14,9 +11,11 @@ import {
 import {rfs} from 'utils/rfs'
 import {UserActions} from 'navigation/actions'
 import moment from 'moment'
+import {graphql, createFragmentContainer} from 'react-relay'
+import {ChatHeader_chat} from 'generated/ChatHeader_chat.graphql'
 
 interface ChatHeaderProps {
-  chat?: Chat_chat
+  chat?: ChatHeader_chat
 }
 
 const ChatHeader = ({chat}: ChatHeaderProps) => {
@@ -24,7 +23,7 @@ const ChatHeader = ({chat}: ChatHeaderProps) => {
     if (!chat || !chat.receiver) return
     UserActions.goToUser(chat.receiver)
   }
-  const lastActiveString: string = chat?.receiver.lastActive
+  const lastActiveString: string = chat?.receiver.lastActive as any
   const lastActive = moment(lastActiveString).fromNow()
   return (
     <SafeArea>
@@ -91,4 +90,20 @@ const LastActive = styled(Caption)`
 `
 const Actions = styled.View``
 
-export default ChatHeader
+export default createFragmentContainer(ChatHeader, {
+  chat: graphql`
+    fragment ChatHeader_chat on Chat {
+      id
+      receiver {
+        id
+        username
+        name
+        lastActive
+        ...Avatar_user
+      }
+      listing {
+        ...ListingRow_listing
+      }
+    }
+  `,
+})

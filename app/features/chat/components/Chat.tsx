@@ -88,19 +88,6 @@ export default createPaginationContainer(
           cursor: {type: "String"}
         ) {
         id
-
-        receiver {
-          id
-          avatar
-          username
-          name
-          lastActive
-        }
-
-        listing {
-          ...ListingRow_listing
-        }
-
         messages(first: $count, after: $cursor)
           @connection(key: "Chat_messages") {
           edges {
@@ -117,6 +104,7 @@ export default createPaginationContainer(
             }
           }
         }
+        ...ChatHeader_chat
       }
     `,
     viewer: graphql`

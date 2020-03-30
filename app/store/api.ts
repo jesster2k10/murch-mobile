@@ -8,6 +8,11 @@ const api = axios.create({
   baseURL: 'http://172.20.10.4:3000/api',
 })
 
+if (__DEV__) {
+  const {errorLogger} = require('axios-logger')
+  api.interceptors.response.use(response => response, errorLogger)
+}
+
 api.interceptors.request.use(async config => {
   const configuration = config
   const tokens = await getTokens()

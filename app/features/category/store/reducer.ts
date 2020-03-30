@@ -14,7 +14,7 @@ export interface ApiCategory {
 }
 
 interface CategoriesReducerState {
-  selected: Record<string, Category | undefined>
+  selected: Record<string, ApiCategory | undefined>
   categories: ApiCategory[]
 }
 
@@ -28,8 +28,9 @@ const initialState: CategoriesReducerState = {
 }
 
 const CategoriesReducer = createReducer(initialState, {
-  'persist/REHYDRATE': state => {
+  'persist/REHYDRATE': (state, {payload}) => {
     state.selected = initialState.selected
+    state.categories = payload?.categories?.categories || []
   },
   [select.type]: (state, {payload: {category, destination}}) => {
     state.selected[destination] = category

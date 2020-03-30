@@ -1,12 +1,13 @@
 import React from 'react'
 import styled from 'styled-components/native'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
-import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
+import {DetailListingFooter_listing} from 'generated/DetailListingFooter_listing.graphql'
 import {Button} from 'components'
 import {ListingActions} from 'navigation/actions'
+import {graphql, createFragmentContainer} from 'react-relay'
 
 interface DetailListingFooterProps {
-  listing: DetailListing_listing
+  listing: DetailListingFooter_listing
   viewerId?: string
 }
 
@@ -52,4 +53,13 @@ const Footer = styled.View`
   padding-bottom: ${ifIphoneX(24, 15)};
 `
 
-export default DetailListingFooter
+export default createFragmentContainer(DetailListingFooter, {
+  listing: graphql`
+    fragment DetailListingFooter_listing on Listing {
+      user {
+        id
+      }
+      soldOut
+    }
+  `,
+})

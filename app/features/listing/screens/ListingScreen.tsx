@@ -1,10 +1,9 @@
 import React, {useEffect} from 'react'
-import {ActivityIndicator} from 'react-native'
 import {graphql} from 'react-relay'
-import {Container, Query, Fade, ErrorState} from 'components'
+import {Container, Query, ErrorState} from 'components'
 import {useRoute, useNavigation} from '@react-navigation/native'
-import styled from 'styled-components/native'
 import DetailListing from '../components/detail/DetailListing'
+import DetailListingLoader from '../components/detail/DetailListingLoader'
 
 const LISTING_QUERY = graphql`
   query ListingScreenQuery($listingId: ID!) {
@@ -15,7 +14,7 @@ const LISTING_QUERY = graphql`
     }
 
     viewer {
-      id
+      ...DetailListing_viewer
     }
   }
 `
@@ -26,45 +25,30 @@ const ListingScreen = () => {
   const {setOptions} = useNavigation()
 
   useEffect(() => {
-    setOptions({title: listing?.title})
+    setOptions({title: listing?.title || ''})
   }, [])
 
   return (
     <Container>
       <Query query={LISTING_QUERY} variables={{listingId}}>
         {({props, error, retry}) => {
-          const loading = !error && !props
-          return (
-            <>
-              <LoadingContainer visible={loading} direction="cross">
-                <ActivityIndicator />
-              </LoadingContainer>
-              {!loading && props && props.node && (
-                <DetailListing
-                  retry={retry}
-                  listing={props.node}
-                  viewer={props.viewer}
-                />
-              )}
-              {error && !props && (
-                <ErrorState message={error.message} retry={retry} />
-              )}
-            </>
-          )
+          if (props && props.node) {
+            return (
+              <DetailListing
+                retry={retry}
+                listing={props.node}
+                viewer={props.viewer}
+              />
+            )
+          } else if (!props && error) {
+            return <ErrorState message={error.message} retry={retry} />
+          } else {
+            return <DetailListingLoader />
+          }
         }}
       </Query>
     </Container>
   )
 }
-
-const LoadingContainer = styled(Fade)`
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  justify-content: center;
-  align-items: center;
-`
 
 export default ListingScreen

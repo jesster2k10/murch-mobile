@@ -42,7 +42,7 @@ function connectedControl<T>(
   return withFormikControl(component) as any
 }
 
-export class Form extends Component<ViewProps & {scrollable: boolean}> {
+export class Form extends Component<ViewProps & {scrollable?: boolean}> {
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)
   public static MoneyRow = withFormik(MoneyRow)

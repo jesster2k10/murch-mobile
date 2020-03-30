@@ -7,7 +7,7 @@ import CategoryPicker from './CategoryPicker'
 
 const CATEGORIES_QUERY = graphql`
   query CategoryPickerContainerQuery {
-    categories(first: 100, parentCategoriesOnly: true) {
+    categories(first: 100, where: {parentsOnly: true}) {
       ...CategoriesList_categories
     }
   }

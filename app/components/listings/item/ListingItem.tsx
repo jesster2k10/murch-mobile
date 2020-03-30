@@ -55,38 +55,16 @@ export default createFragmentContainer(ListingItem, {
   listing: graphql`
     fragment ListingItem_listing on Listing {
       id
-      title
-      description
-      liked
-      soldOut
-      price
-      compareAtPrice
-      priceVaries
-      currency
-      bookmarked
-      thumbs: media(variant: small) {
-        url
-        type
-        position
-      }
       media(variant: large) {
         url
         type
         position
       }
-      user {
-        id
-        username
-        avatar
-      }
-      likesCount
-      likes(first: 2) {
-        nodes {
-          id
-          username
-          avatar
-        }
-      }
+      ...ListingItemTopBar_listing
+      ...ListingItemLikes_listing
+      ...ListingItemMedia_listing
+      ...ListingItemActions_listing
+      ...ListingItemDescription_listing
     }
   `,
 })

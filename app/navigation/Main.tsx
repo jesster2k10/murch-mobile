@@ -14,6 +14,7 @@ import {SearchNavigator} from './navigators/SearchNavigator'
 import {AddressNavigator} from './navigators/AddressNavigator'
 import {TabNavigator} from './navigators/TabNavigator'
 import {SettingsNavigator} from './navigators/SettingsNavigator'
+import {PersonalizeNavigator} from './navigators/PersonalizeNavigator'
 
 const Stack = createStackNavigator()
 
@@ -22,7 +23,7 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.tabs}>
+      initialRouteName={routes.main.personalize}>
       <Stack.Screen
         name={routes.main.tabs}
         component={TabNavigator}
@@ -41,6 +42,11 @@ const MainNavigator = () => {
       <Stack.Screen
         name={routes.main.user}
         component={UserNavigator}
+        options={nullHeader}
+      />
+      <Stack.Screen
+        name={routes.main.personalize}
+        component={PersonalizeNavigator}
         options={nullHeader}
       />
       <Stack.Screen

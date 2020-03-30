@@ -14,7 +14,7 @@ interface ExploreHeaderProps {
 
 const CATEGORIES_QUERY = graphql`
   query ExploreHeaderCategoriesQuery {
-    categories(first: 100, parentCategoriesOnly: true) {
+    categories(first: 100, where: {parentsOnly: true}) {
       ...ExploreCategories_categories
     }
   }

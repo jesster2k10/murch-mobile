@@ -1,0 +1,6 @@
+export {default as PersonalizeBrandsScreen} from './screens/BrandsScreen'
+// export {default as PersonalizeCategoriesScreen} from './screens/CategoriesScreen'
+// export {default as PersonalizeSubCategoriesScreen} from './screens/SubCategoriesScreene'
+// export {default as PersonalizeSizesScreen} from './screens/SizesScreen'
+// export {default as PersonalizeListingsScreen} from './screens/ListingsScreen'
+// export {default as PersonalizeUsersScreen} from './screens/UsersScreen'

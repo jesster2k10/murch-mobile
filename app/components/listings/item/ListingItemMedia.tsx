@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react'
-import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
+import {ListingItemMedia_listing} from 'generated/ListingItemMedia_listing.graphql'
 import {
   FlatList,
   ListRenderItemInfo,
@@ -14,15 +14,16 @@ import {ProgressiveImage} from 'components/media'
 import {ZoomImage} from 'components/zoom'
 import {metrics} from 'theme'
 import {DoubleTapLike} from 'components/animation'
+import {graphql, createFragmentContainer} from 'react-relay'
 
 interface ListingItemMediaProps {
-  listing: Omit<ListingItem_listing, ' $refType'>
+  listing: ListingItemMedia_listing
   activeIndex: number
   setActiveIndex: (activeIndex: number) => void
   onLike: (liked: boolean) => void
 }
 
-type Attachment = ListingItem_listing['media'][0]
+type Attachment = ListingItemMedia_listing['media'][0]
 export const LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER = 0.4
 
 class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
@@ -32,7 +33,7 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   private panResponder: PanResponderInstance
   private photos: View[] = []
 
-  public constructor(props: ListingItemImagesProps) {
+  public constructor(props: ListingItemMediaProps) {
     super(props)
     this.panResponder = this.createPanResponder()
   }
@@ -163,4 +164,21 @@ const Image = styled(ProgressiveImage)`
   height: 100%;
 `
 
-export default ListingItemMedia
+export default createFragmentContainer(ListingItemMedia, {
+  listing: graphql`
+    fragment ListingItemMedia_listing on Listing {
+      id
+      thumbs: media(variant: small) {
+        url
+        type
+        position
+      }
+      media(variant: large) {
+        url
+        type
+        position
+      }
+      liked
+    }
+  `,
+})

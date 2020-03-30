@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 2f79255ccbcaa547b337cfd21f799fd5 */
+/* @relayHash 207c476c1f8be10ab84159a6a2d08c6f */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -36,19 +36,27 @@ query ChatPaginationQuery(
   }
 }
 
-fragment Chat_chat_1G22uz on Chat {
+fragment Avatar_user on User {
+  avatar
+}
+
+fragment ChatHeader_chat on Chat {
   id
   receiver {
     id
-    avatar
     username
     name
     lastActive
+    ...Avatar_user
   }
   listing {
     ...ListingRow_listing
     id
   }
+}
+
+fragment Chat_chat_1G22uz on Chat {
+  id
   messages(first: $count, after: $cursor) {
     edges {
       node {
@@ -72,6 +80,7 @@ fragment Chat_chat_1G22uz on Chat {
       hasNextPage
     }
   }
+  ...ChatHeader_chat
 }
 
 fragment ListingRow_listing on Listing {
@@ -130,21 +139,7 @@ v3 = {
   "args": null,
   "storageKey": null
 },
-v4 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "avatar",
-  "args": null,
-  "storageKey": null
-},
-v5 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "username",
-  "args": null,
-  "storageKey": null
-},
-v6 = [
+v4 = [
   {
     "kind": "Variable",
     "name": "after",
@@ -155,7 +150,21 @@ v6 = [
     "name": "first",
     "variableName": "count"
   }
-];
+],
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "username",
+  "args": null,
+  "storageKey": null
+},
+v6 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "avatar",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Request",
   "fragment": {
@@ -223,6 +232,131 @@ return {
               {
                 "kind": "LinkedField",
                 "alias": null,
+                "name": "messages",
+                "storageKey": null,
+                "args": (v4/*: any*/),
+                "concreteType": "ChatMessageConnection",
+                "plural": false,
+                "selections": [
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "edges",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "ChatMessageEdge",
+                    "plural": true,
+                    "selections": [
+                      {
+                        "kind": "LinkedField",
+                        "alias": null,
+                        "name": "node",
+                        "storageKey": null,
+                        "args": null,
+                        "concreteType": "ChatMessage",
+                        "plural": false,
+                        "selections": [
+                          {
+                            "kind": "ScalarField",
+                            "alias": "_id",
+                            "name": "uuid",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": "text",
+                            "name": "content",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": "user",
+                            "name": "sender",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "User",
+                            "plural": false,
+                            "selections": [
+                              {
+                                "kind": "ScalarField",
+                                "alias": "_id",
+                                "name": "id",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              (v5/*: any*/),
+                              (v6/*: any*/),
+                              (v3/*: any*/)
+                            ]
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": "system",
+                            "name": "systemMessage",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "createdAt",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          (v3/*: any*/),
+                          (v2/*: any*/)
+                        ]
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "cursor",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "pageInfo",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "PageInfo",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "endCursor",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "hasNextPage",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "LinkedHandle",
+                "alias": null,
+                "name": "messages",
+                "args": (v4/*: any*/),
+                "handle": "connection",
+                "key": "Chat_messages",
+                "filters": null
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
                 "name": "receiver",
                 "storageKey": null,
                 "args": null,
@@ -230,7 +364,6 @@ return {
                 "plural": false,
                 "selections": [
                   (v3/*: any*/),
-                  (v4/*: any*/),
                   (v5/*: any*/),
                   {
                     "kind": "ScalarField",
@@ -245,7 +378,8 @@ return {
                     "name": "lastActive",
                     "args": null,
                     "storageKey": null
-                  }
+                  },
+                  (v6/*: any*/)
                 ]
               },
               {
@@ -325,131 +459,6 @@ return {
                     "storageKey": null
                   }
                 ]
-              },
-              {
-                "kind": "LinkedField",
-                "alias": null,
-                "name": "messages",
-                "storageKey": null,
-                "args": (v6/*: any*/),
-                "concreteType": "ChatMessageConnection",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "LinkedField",
-                    "alias": null,
-                    "name": "edges",
-                    "storageKey": null,
-                    "args": null,
-                    "concreteType": "ChatMessageEdge",
-                    "plural": true,
-                    "selections": [
-                      {
-                        "kind": "LinkedField",
-                        "alias": null,
-                        "name": "node",
-                        "storageKey": null,
-                        "args": null,
-                        "concreteType": "ChatMessage",
-                        "plural": false,
-                        "selections": [
-                          {
-                            "kind": "ScalarField",
-                            "alias": "_id",
-                            "name": "uuid",
-                            "args": null,
-                            "storageKey": null
-                          },
-                          {
-                            "kind": "ScalarField",
-                            "alias": "text",
-                            "name": "content",
-                            "args": null,
-                            "storageKey": null
-                          },
-                          {
-                            "kind": "LinkedField",
-                            "alias": "user",
-                            "name": "sender",
-                            "storageKey": null,
-                            "args": null,
-                            "concreteType": "User",
-                            "plural": false,
-                            "selections": [
-                              {
-                                "kind": "ScalarField",
-                                "alias": "_id",
-                                "name": "id",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              (v5/*: any*/),
-                              (v4/*: any*/),
-                              (v3/*: any*/)
-                            ]
-                          },
-                          {
-                            "kind": "ScalarField",
-                            "alias": "system",
-                            "name": "systemMessage",
-                            "args": null,
-                            "storageKey": null
-                          },
-                          {
-                            "kind": "ScalarField",
-                            "alias": null,
-                            "name": "createdAt",
-                            "args": null,
-                            "storageKey": null
-                          },
-                          (v3/*: any*/),
-                          (v2/*: any*/)
-                        ]
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "cursor",
-                        "args": null,
-                        "storageKey": null
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "LinkedField",
-                    "alias": null,
-                    "name": "pageInfo",
-                    "storageKey": null,
-                    "args": null,
-                    "concreteType": "PageInfo",
-                    "plural": false,
-                    "selections": [
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "endCursor",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "hasNextPage",
-                        "args": null,
-                        "storageKey": null
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "kind": "LinkedHandle",
-                "alias": null,
-                "name": "messages",
-                "args": (v6/*: any*/),
-                "handle": "connection",
-                "key": "Chat_messages",
-                "filters": null
               }
             ]
           }
@@ -461,7 +470,7 @@ return {
     "operationKind": "query",
     "name": "ChatPaginationQuery",
     "id": null,
-    "text": "query ChatPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat_1G22uz\n    }\n    id\n  }\n}\n\nfragment Chat_chat_1G22uz on Chat {\n  id\n  receiver {\n    id\n    avatar\n    username\n    name\n    lastActive\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n  messages(first: $count, after: $cursor) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar\n          id\n        }\n        system: systemMessage\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
+    "text": "query ChatPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat_1G22uz\n    }\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat_1G22uz on Chat {\n  id\n  messages(first: $count, after: $cursor) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar\n          id\n        }\n        system: systemMessage\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ChatHeader_chat\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
     "metadata": {}
   }
 };

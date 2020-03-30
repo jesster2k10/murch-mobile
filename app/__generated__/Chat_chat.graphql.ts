@@ -5,16 +5,6 @@ import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type Chat_chat = {
     readonly id: string;
-    readonly receiver: {
-        readonly id: string;
-        readonly avatar: string | null;
-        readonly username: string | null;
-        readonly name: string | null;
-        readonly lastActive: unknown;
-    };
-    readonly listing: {
-        readonly " $fragmentRefs": FragmentRefs<"ListingRow_listing">;
-    };
     readonly messages: {
         readonly edges: ReadonlyArray<{
             readonly node: {
@@ -30,6 +20,7 @@ export type Chat_chat = {
             } | null;
         } | null> | null;
     } | null;
+    readonly " $fragmentRefs": FragmentRefs<"ChatHeader_chat">;
     readonly " $refType": "Chat_chat";
 };
 export type Chat_chat$data = Chat_chat;
@@ -40,29 +31,7 @@ export type Chat_chat$key = {
 
 
 
-const node: ReaderFragment = (function(){
-var v0 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "id",
-  "args": null,
-  "storageKey": null
-},
-v1 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "avatar",
-  "args": null,
-  "storageKey": null
-},
-v2 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "username",
-  "args": null,
-  "storageKey": null
-};
-return {
+const node: ReaderFragment = {
   "kind": "Fragment",
   "name": "Chat_chat",
   "type": "Chat",
@@ -93,50 +62,12 @@ return {
     }
   ],
   "selections": [
-    (v0/*: any*/),
     {
-      "kind": "LinkedField",
+      "kind": "ScalarField",
       "alias": null,
-      "name": "receiver",
-      "storageKey": null,
+      "name": "id",
       "args": null,
-      "concreteType": "User",
-      "plural": false,
-      "selections": [
-        (v0/*: any*/),
-        (v1/*: any*/),
-        (v2/*: any*/),
-        {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "name",
-          "args": null,
-          "storageKey": null
-        },
-        {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "lastActive",
-          "args": null,
-          "storageKey": null
-        }
-      ]
-    },
-    {
-      "kind": "LinkedField",
-      "alias": null,
-      "name": "listing",
-      "storageKey": null,
-      "args": null,
-      "concreteType": "Listing",
-      "plural": false,
-      "selections": [
-        {
-          "kind": "FragmentSpread",
-          "name": "ListingRow_listing",
-          "args": null
-        }
-      ]
+      "storageKey": null
     },
     {
       "kind": "LinkedField",
@@ -195,8 +126,20 @@ return {
                       "args": null,
                       "storageKey": null
                     },
-                    (v2/*: any*/),
-                    (v1/*: any*/)
+                    {
+                      "kind": "ScalarField",
+                      "alias": null,
+                      "name": "username",
+                      "args": null,
+                      "storageKey": null
+                    },
+                    {
+                      "kind": "ScalarField",
+                      "alias": null,
+                      "name": "avatar",
+                      "args": null,
+                      "storageKey": null
+                    }
                   ]
                 },
                 {
@@ -257,9 +200,13 @@ return {
           ]
         }
       ]
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "ChatHeader_chat",
+      "args": null
     }
   ]
 };
-})();
-(node as any).hash = '04b64400704c1e4433f53d83bf880f15';
+(node as any).hash = '29c4a0ba7ca4e3fdb466139d9d227d1c';
 export default node;

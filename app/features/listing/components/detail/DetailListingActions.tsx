@@ -1,15 +1,18 @@
 import React from 'react'
-import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
+import {DetailListingActions_listing} from 'generated/DetailListingActions_listing.graphql'
 import {Pagination, IconButton, BookmarkButton, HStack} from 'components'
 import styled from 'styled-components/native'
 import {LikeButton} from 'components/buttons/LikeButton'
 import {ListingActions} from 'navigation/actions'
+import {graphql, createFragmentContainer} from 'react-relay'
+import {CreateChat as CreateChatMutation} from 'mutations'
 
 interface DetailListingActionsProps {
-  listing: DetailListing_listing
+  listing: DetailListingActions_listing
   activeMediaIndex: number
   onLike: (liked: boolean) => void
   onBookmark: (bookmarked: boolean) => void
+  viewerId?: string
 }
 
 const DetailListingActions = ({
@@ -17,7 +20,10 @@ const DetailListingActions = ({
   activeMediaIndex,
   onLike,
   onBookmark,
+  viewerId,
 }: DetailListingActionsProps) => {
+  const createChat = CreateChatMutation.useCommit(listing)
+  const isCurrentUser = listing.user.id === viewerId
   return (
     <ActionBar>
       <Actions>
@@ -29,7 +35,9 @@ const DetailListingActions = ({
             size={30}
             onPress={() => ListingActions.goToListingComments(listing)}
           />
-          <Action icon="mail" type="feather" size={30} />
+          {!isCurrentUser && (
+            <Action icon="mail" type="feather" size={30} onPress={createChat} />
+          )}
         </HStack>
         <PaginationContainer>
           <Pagination
@@ -74,4 +82,20 @@ const Action = styled(IconButton)`
   align-items: flex-end;
 `
 
-export default DetailListingActions
+export default createFragmentContainer(DetailListingActions, {
+  listing: graphql`
+    fragment DetailListingActions_listing on Listing {
+      id
+      bookmarked
+      liked
+      media(variant: large) {
+        url
+        type
+        position
+      }
+      user {
+        id
+      }
+    }
+  `,
+})

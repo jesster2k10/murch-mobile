@@ -118,7 +118,7 @@ export default createFragmentContainer(InboxListItem, {
         id
         name
         username
-        avatar
+        ...Avatar_user
       }
       lastMessage {
         content

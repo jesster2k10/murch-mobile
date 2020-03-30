@@ -4,41 +4,14 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
-export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingItem_listing = {
     readonly id: string;
-    readonly title: string;
-    readonly description: string;
-    readonly liked: boolean;
-    readonly soldOut: boolean;
-    readonly price: number;
-    readonly compareAtPrice: number | null;
-    readonly priceVaries: boolean;
-    readonly currency: Currency;
-    readonly bookmarked: boolean;
-    readonly thumbs: ReadonlyArray<{
-        readonly url: string;
-        readonly type: AttachmentContentTypeEnum;
-        readonly position: number;
-    }>;
     readonly media: ReadonlyArray<{
         readonly url: string;
         readonly type: AttachmentContentTypeEnum;
         readonly position: number;
     }>;
-    readonly user: {
-        readonly id: string;
-        readonly username: string | null;
-        readonly avatar: string | null;
-    };
-    readonly likesCount: number | null;
-    readonly likes: {
-        readonly nodes: ReadonlyArray<{
-            readonly id: string;
-            readonly username: string | null;
-            readonly avatar: string | null;
-        } | null> | null;
-    } | null;
+    readonly " $fragmentRefs": FragmentRefs<"ListingItemTopBar_listing" | "ListingItemLikes_listing" | "ListingItemMedia_listing" | "ListingItemActions_listing" | "ListingItemDescription_listing">;
     readonly " $refType": "ListingItem_listing";
 };
 export type ListingItem_listing$data = ListingItem_listing;
@@ -49,140 +22,19 @@ export type ListingItem_listing$key = {
 
 
 
-const node: ReaderFragment = (function(){
-var v0 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "id",
-  "args": null,
-  "storageKey": null
-},
-v1 = [
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "url",
-    "args": null,
-    "storageKey": null
-  },
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "type",
-    "args": null,
-    "storageKey": null
-  },
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "position",
-    "args": null,
-    "storageKey": null
-  }
-],
-v2 = [
-  (v0/*: any*/),
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "username",
-    "args": null,
-    "storageKey": null
-  },
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "avatar",
-    "args": null,
-    "storageKey": null
-  }
-];
-return {
+const node: ReaderFragment = {
   "kind": "Fragment",
   "name": "ListingItem_listing",
   "type": "Listing",
   "metadata": null,
   "argumentDefinitions": [],
   "selections": [
-    (v0/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "title",
+      "name": "id",
       "args": null,
       "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "description",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "liked",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "soldOut",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "price",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "compareAtPrice",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "priceVaries",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "currency",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "bookmarked",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "LinkedField",
-      "alias": "thumbs",
-      "name": "media",
-      "storageKey": "media(variant:\"small\")",
-      "args": [
-        {
-          "kind": "Literal",
-          "name": "variant",
-          "value": "small"
-        }
-      ],
-      "concreteType": "Attachment",
-      "plural": true,
-      "selections": (v1/*: any*/)
     },
     {
       "kind": "LinkedField",
@@ -198,54 +50,56 @@ return {
       ],
       "concreteType": "Attachment",
       "plural": true,
-      "selections": (v1/*: any*/)
-    },
-    {
-      "kind": "LinkedField",
-      "alias": null,
-      "name": "user",
-      "storageKey": null,
-      "args": null,
-      "concreteType": "User",
-      "plural": false,
-      "selections": (v2/*: any*/)
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "likesCount",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "LinkedField",
-      "alias": null,
-      "name": "likes",
-      "storageKey": "likes(first:2)",
-      "args": [
-        {
-          "kind": "Literal",
-          "name": "first",
-          "value": 2
-        }
-      ],
-      "concreteType": "UserConnection",
-      "plural": false,
       "selections": [
         {
-          "kind": "LinkedField",
+          "kind": "ScalarField",
           "alias": null,
-          "name": "nodes",
-          "storageKey": null,
+          "name": "url",
           "args": null,
-          "concreteType": "User",
-          "plural": true,
-          "selections": (v2/*: any*/)
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "type",
+          "args": null,
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "position",
+          "args": null,
+          "storageKey": null
         }
       ]
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "ListingItemTopBar_listing",
+      "args": null
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "ListingItemLikes_listing",
+      "args": null
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "ListingItemMedia_listing",
+      "args": null
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "ListingItemActions_listing",
+      "args": null
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "ListingItemDescription_listing",
+      "args": null
     }
   ]
 };
-})();
-(node as any).hash = '693f70e2fbc272e4e191a9ce15a95e12';
+(node as any).hash = 'bf260a33e4761a1d8c8c07cf9c80d619';
 export default node;

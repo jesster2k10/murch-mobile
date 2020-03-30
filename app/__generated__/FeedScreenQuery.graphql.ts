@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 025f2b73818079bfc40e41c300d33058 */
+/* @relayHash 185769b926d579238a0b33c499948af7 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -23,6 +23,10 @@ query FeedScreenQuery {
     ...FeedList_viewer
     id
   }
+}
+
+fragment Avatar_user on User {
+  avatar
 }
 
 fragment FeedList_viewer on User {
@@ -52,17 +56,43 @@ fragment FeedList_viewer on User {
   }
 }
 
-fragment ListingItem_listing on Listing {
+fragment ListingItemActions_listing on Listing {
   id
-  title
-  description
+  user {
+    id
+  }
   liked
   soldOut
+}
+
+fragment ListingItemDescription_listing on Listing {
+  id
+  title
   price
   compareAtPrice
   priceVaries
   currency
-  bookmarked
+  description
+  user {
+    id
+    username
+  }
+}
+
+fragment ListingItemLikes_listing on Listing {
+  id
+  likesCount
+  likes(first: 2) {
+    nodes {
+      id
+      username
+      ...Avatar_user
+    }
+  }
+}
+
+fragment ListingItemMedia_listing on Listing {
+  id
   thumbs: media(variant: small) {
     url
     type
@@ -73,19 +103,31 @@ fragment ListingItem_listing on Listing {
     type
     position
   }
+  liked
+}
+
+fragment ListingItemTopBar_listing on Listing {
+  id
   user {
     id
     username
-    avatar
+    ...Avatar_user
   }
-  likesCount
-  likes(first: 2) {
-    nodes {
-      id
-      username
-      avatar
-    }
+  bookmarked
+}
+
+fragment ListingItem_listing on Listing {
+  id
+  media(variant: large) {
+    url
+    type
+    position
   }
+  ...ListingItemTopBar_listing
+  ...ListingItemLikes_listing
+  ...ListingItemMedia_listing
+  ...ListingItemActions_listing
+  ...ListingItemDescription_listing
 }
 */
 
@@ -244,85 +286,6 @@ return {
                             "type": "Listing",
                             "selections": [
                               {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "title",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "description",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "liked",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "soldOut",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "price",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "compareAtPrice",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "priceVaries",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "currency",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "bookmarked",
-                                "args": null,
-                                "storageKey": null
-                              },
-                              {
-                                "kind": "LinkedField",
-                                "alias": "thumbs",
-                                "name": "media",
-                                "storageKey": "media(variant:\"small\")",
-                                "args": [
-                                  {
-                                    "kind": "Literal",
-                                    "name": "variant",
-                                    "value": "small"
-                                  }
-                                ],
-                                "concreteType": "Attachment",
-                                "plural": true,
-                                "selections": (v3/*: any*/)
-                              },
-                              {
                                 "kind": "LinkedField",
                                 "alias": null,
                                 "name": "media",
@@ -347,6 +310,13 @@ return {
                                 "concreteType": "User",
                                 "plural": false,
                                 "selections": (v4/*: any*/)
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "bookmarked",
+                                "args": null,
+                                "storageKey": null
                               },
                               {
                                 "kind": "ScalarField",
@@ -381,6 +351,78 @@ return {
                                     "selections": (v4/*: any*/)
                                   }
                                 ]
+                              },
+                              {
+                                "kind": "LinkedField",
+                                "alias": "thumbs",
+                                "name": "media",
+                                "storageKey": "media(variant:\"small\")",
+                                "args": [
+                                  {
+                                    "kind": "Literal",
+                                    "name": "variant",
+                                    "value": "small"
+                                  }
+                                ],
+                                "concreteType": "Attachment",
+                                "plural": true,
+                                "selections": (v3/*: any*/)
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "liked",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "soldOut",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "title",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "price",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "compareAtPrice",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "priceVaries",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "currency",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "description",
+                                "args": null,
+                                "storageKey": null
                               }
                             ]
                           }
@@ -442,7 +484,7 @@ return {
     "operationKind": "query",
     "name": "FeedScreenQuery",
     "id": null,
-    "text": "query FeedScreenQuery {\n  viewer {\n    ...FeedList_viewer\n    id\n  }\n}\n\nfragment FeedList_viewer on User {\n  id\n  feed(first: 10) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  title\n  description\n  liked\n  soldOut\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  bookmarked\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n    username\n    avatar\n  }\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      avatar\n    }\n  }\n}\n",
+    "text": "query FeedScreenQuery {\n  viewer {\n    ...FeedList_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment FeedList_viewer on User {\n  id\n  feed(first: 10) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItemActions_listing on Listing {\n  id\n  user {\n    id\n  }\n  liked\n  soldOut\n}\n\nfragment ListingItemDescription_listing on Listing {\n  id\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  description\n  user {\n    id\n    username\n  }\n}\n\nfragment ListingItemLikes_listing on Listing {\n  id\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      ...Avatar_user\n    }\n  }\n}\n\nfragment ListingItemMedia_listing on Listing {\n  id\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  liked\n}\n\nfragment ListingItemTopBar_listing on Listing {\n  id\n  user {\n    id\n    username\n    ...Avatar_user\n  }\n  bookmarked\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  ...ListingItemTopBar_listing\n  ...ListingItemLikes_listing\n  ...ListingItemMedia_listing\n  ...ListingItemActions_listing\n  ...ListingItemDescription_listing\n}\n",
     "metadata": {}
   }
 };

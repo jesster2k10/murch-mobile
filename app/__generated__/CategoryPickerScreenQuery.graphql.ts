@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 179c127a69849e50b579bcbd99784ea3 */
+/* @relayHash d4baf33f3da5a144d0abbb5681bc934f */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -19,7 +19,7 @@ export type CategoryPickerScreenQuery = {
 
 /*
 query CategoryPickerScreenQuery {
-  categories(parentCategoriesOnly: true) {
+  categories(where: {parentsOnly: true}) {
     ...Categories_categories
   }
 }
@@ -53,8 +53,10 @@ const node: ConcreteRequest = (function(){
 var v0 = [
   {
     "kind": "Literal",
-    "name": "parentCategoriesOnly",
-    "value": true
+    "name": "where",
+    "value": {
+      "parentsOnly": true
+    }
   }
 ],
 v1 = {
@@ -105,7 +107,7 @@ return {
         "kind": "LinkedField",
         "alias": null,
         "name": "categories",
-        "storageKey": "categories(parentCategoriesOnly:true)",
+        "storageKey": "categories(where:{\"parentsOnly\":true})",
         "args": (v0/*: any*/),
         "concreteType": "CategoryConnection",
         "plural": false,
@@ -128,7 +130,7 @@ return {
         "kind": "LinkedField",
         "alias": null,
         "name": "categories",
-        "storageKey": "categories(parentCategoriesOnly:true)",
+        "storageKey": "categories(where:{\"parentsOnly\":true})",
         "args": (v0/*: any*/),
         "concreteType": "CategoryConnection",
         "plural": false,
@@ -184,10 +186,10 @@ return {
     "operationKind": "query",
     "name": "CategoryPickerScreenQuery",
     "id": null,
-    "text": "query CategoryPickerScreenQuery {\n  categories(parentCategoriesOnly: true) {\n    ...Categories_categories\n  }\n}\n\nfragment Categories_categories on CategoryConnection {\n  nodes {\n    ...CategoryTag_category\n    id\n  }\n}\n\nfragment CategoryTag_category on Category {\n  id\n  name\n  hasSubcategories\n  iconName\n  iconType\n  subcategories {\n    nodes {\n      id\n      name\n      hasSubcategories\n      iconName\n      iconType\n    }\n  }\n}\n",
+    "text": "query CategoryPickerScreenQuery {\n  categories(where: {parentsOnly: true}) {\n    ...Categories_categories\n  }\n}\n\nfragment Categories_categories on CategoryConnection {\n  nodes {\n    ...CategoryTag_category\n    id\n  }\n}\n\nfragment CategoryTag_category on Category {\n  id\n  name\n  hasSubcategories\n  iconName\n  iconType\n  subcategories {\n    nodes {\n      id\n      name\n      hasSubcategories\n      iconName\n      iconType\n    }\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '8965cd66a4e95b5a174b32694aca85e8';
+(node as any).hash = 'd411c3491ffda51cfc273629cc2d6395';
 export default node;

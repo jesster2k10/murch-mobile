@@ -6,7 +6,7 @@ import Categories from '../components/Categories'
 
 const CATEGORIES_QUERY = graphql`
   query CategoryPickerScreenQuery {
-    categories(parentCategoriesOnly: true) {
+    categories(where: {parentsOnly: true}) {
       ...Categories_categories
     }
   }

@@ -10,6 +10,7 @@ import {View, ListRenderItemInfo, ViewToken} from 'react-native'
 import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
 import ListingItem from 'components/listings/item/ListingItem'
 import {useFetchMore} from 'store/relay'
+import FeedListLoader from './FeedListLoader'
 
 interface FeedListProps {
   viewer?: FeedList_viewer | null
@@ -70,6 +71,7 @@ const FeedList = ({
       fetchMoreLoading={fetchMoreLoading}
       viewabilityConfig={viewabilityConfig}
       onViewableItemsChanged={onViewableItemsChanged}
+      Loader={FeedListLoader}
     />
   )
 }

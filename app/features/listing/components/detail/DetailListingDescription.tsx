@@ -1,22 +1,21 @@
 import React from 'react'
-import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
-import {Uppercase, Body, TagCollection} from 'components'
+import {DetailListingDescription_listing} from 'generated/DetailListingDescription_listing.graphql'
+import {Body, TagCollection} from 'components'
 import {titleCase} from 'utils/strings'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
 import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
+import {createFragmentContainer, graphql} from 'react-relay'
 
 interface DetailListingDescription {
-  listing: DetailListing_listing
+  listing: DetailListingDescription_listing
 }
 
 const DetailListingDescription = ({listing}: DetailListingDescription) => {
-  const primaryCategory = listing.categories && listing.categories[0]
   const format = (amount: number) => formatMoney(amount, listing.currency)
   return (
     <Details>
-      {primaryCategory && <Uppercase>{primaryCategory.name}</Uppercase>}
       <Title>{titleCase(listing.title)}</Title>
       {listing.categories && (
         <TagCollection
@@ -50,8 +49,7 @@ const Title = styled(Body)`
   font-size: 24;
   font-weight: 600;
   line-height: ${rfs(23)};
-  margin-top: 10px;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
 `
 const Description = styled(Body)`
   margin-top: 5px;
@@ -62,7 +60,7 @@ const Description = styled(Body)`
 const PriceContainer = styled.View`
   flex-direction: row;
   margin-bottom: 5px;
-  margin-top: 5px;
+  margin-top: 15px;
 `
 const PriceVaries = styled(Body)`
   margin-right: 5px;
@@ -83,4 +81,21 @@ const CompareAtPrice = styled(Price)`
   margin-left: 5px;
 `
 
-export default DetailListingDescription
+export default createFragmentContainer(DetailListingDescription, {
+  listing: graphql`
+    fragment DetailListingDescription_listing on Listing {
+      id
+      title
+      categories {
+        id
+        name
+      }
+      price
+      currency
+      compareAtPrice
+      priceVaries
+      description
+      createdAt
+    }
+  `,
+})

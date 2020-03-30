@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React, {useCallback} from 'react'
-import {User_user} from 'generated/User_user.graphql'
+import {UserHeader_user} from 'generated/UserHeader_user.graphql'
 import {User_viewer} from 'generated/User_viewer.graphql'
 import {VStack, HStack, Avatar, Bold, Small, Button} from 'components'
 import styled from 'styled-components/native'
@@ -12,10 +12,11 @@ import moment from 'moment'
 import {FollowUserMutation} from 'mutations'
 import UserStat from './UserStat'
 import {UserActions} from 'navigation/actions'
+import {graphql, createFragmentContainer} from 'react-relay'
 
 interface UserHeaderProps {
-  user: User_user
-  viewer: User_viewer
+  user: UserHeader_user
+  viewer: any
 }
 
 const UserHeader = ({user, viewer}: UserHeaderProps) => {
@@ -138,4 +139,24 @@ const VacationAction = styled(Button)`
   margin-bottom: 2px;
 `
 
-export default UserHeader
+export default createFragmentContainer(UserHeader, {
+  user: graphql`
+    fragment UserHeader_user on User {
+      id
+      bio
+      name
+      username
+      isFollowing
+      shop {
+        id
+        vacationUntill
+        vacationEnabled
+        vacationMessage
+      }
+      followingCount
+      followersCount
+      listingsCount
+      ...Avatar_user
+    }
+  `,
+})

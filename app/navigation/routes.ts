@@ -33,6 +33,7 @@ const routes = {
     addresses: 'Address',
     settings: 'Settings',
     offers: 'Main/Offers',
+    personalize: 'Personalize',
   },
   listing: {
     detail: 'Listing/Detail',
@@ -106,6 +107,9 @@ const routes = {
   offers: {
     list: 'Offers',
     detail: 'Offer',
+  },
+  personalize: {
+    brands: 'Brands',
   },
 }
 
