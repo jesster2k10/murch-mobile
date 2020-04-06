@@ -11,16 +11,18 @@ interface DetailListingRelatedItemsProps {
 
 const DetailListingRelatedItems = ({
   listing,
+  viewer,
 }: DetailListingRelatedItemsProps) => {
   const {shop} = listing
   const relatedItems: any = listing.similarListings?.nodes || []
   const otherItems: any = shop.listings.nodes?.filter(
     item => get(item, '__id') != listing?.id,
   )
+  const recommendedItems: any = viewer?.recommendedListings?.nodes || []
 
   return (
     <Container>
-      <SimilarItems listings={relatedItems} title="Similar Listings" />
+      <SimilarItems listings={relatedItems} title="Similar listings" />
       <OtherItems
         listings={otherItems}
         title={`Other items by ${listing.user.name || listing.user.username}`}
@@ -38,6 +40,11 @@ const SimilarItems = styled(ListingCarousel)`
   ${({theme}) => theme.borderTop}
 `
 
+const RecommendedItems = styled(ListingCarousel)`
+  margin-top: -25px;
+  ${({theme}) => theme.borderTop}
+`
+
 const OtherItems = styled(ListingCarousel)`
   margin-top: -25px;
   ${({theme}) => theme.borderTop}
@@ -52,7 +59,7 @@ export default createFragmentContainer(DetailListingRelatedItems, {
         username
       }
       shop {
-        listings(first: 10) {
+        listings(first: 25) {
           nodes {
             ...ListingCard_listing
           }

@@ -7,6 +7,10 @@ export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future 
 export type DetailListingDescription_listing = {
     readonly id: string;
     readonly title: string;
+    readonly brand: {
+        readonly id: string;
+        readonly name: string;
+    } | null;
     readonly categories: ReadonlyArray<{
         readonly id: string;
         readonly name: string;
@@ -17,6 +21,7 @@ export type DetailListingDescription_listing = {
     readonly priceVaries: boolean;
     readonly description: string;
     readonly createdAt: unknown | null;
+    readonly tags: ReadonlyArray<string> | null;
     readonly " $refType": "DetailListingDescription_listing";
 };
 export type DetailListingDescription_listing$data = DetailListingDescription_listing;
@@ -34,7 +39,17 @@ var v0 = {
   "name": "id",
   "args": null,
   "storageKey": null
-};
+},
+v1 = [
+  (v0/*: any*/),
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "name",
+    "args": null,
+    "storageKey": null
+  }
+];
 return {
   "kind": "Fragment",
   "name": "DetailListingDescription_listing",
@@ -53,21 +68,22 @@ return {
     {
       "kind": "LinkedField",
       "alias": null,
+      "name": "brand",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "Brand",
+      "plural": false,
+      "selections": (v1/*: any*/)
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
       "name": "categories",
       "storageKey": null,
       "args": null,
       "concreteType": "Category",
       "plural": true,
-      "selections": [
-        (v0/*: any*/),
-        {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "name",
-          "args": null,
-          "storageKey": null
-        }
-      ]
+      "selections": (v1/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -110,9 +126,16 @@ return {
       "name": "createdAt",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "tags",
+      "args": null,
+      "storageKey": null
     }
   ]
 };
 })();
-(node as any).hash = '59755e86d4a4f10995612327b8a5e1b1';
+(node as any).hash = '985e372c91bb90b6a065b8a5ea7090f9';
 export default node;

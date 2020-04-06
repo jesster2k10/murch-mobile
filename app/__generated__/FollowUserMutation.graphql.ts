@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash a2fac5e42b82773bc56405cb1cf6b6c2 */
+/* @relayHash ff7ff7d4b36c4c55ee3f8c65e229a87b */
 
 import { ConcreteRequest } from "relay-runtime";
 export type FollowUserMutationVariables = {
@@ -11,7 +11,7 @@ export type FollowUserMutationResponse = {
     readonly followUser: {
         readonly user: {
             readonly id: string;
-            readonly isFollowing: boolean | null;
+            readonly follows: boolean | null;
         };
     } | null;
 };
@@ -30,7 +30,7 @@ mutation FollowUserMutation(
   followUser(input: {userId: $userId, followed: $followed}) {
     user {
       id
-      isFollowing
+      follows
     }
   }
 }
@@ -97,7 +97,7 @@ v1 = [
           {
             "kind": "ScalarField",
             "alias": null,
-            "name": "isFollowing",
+            "name": "follows",
             "args": null,
             "storageKey": null
           }
@@ -126,10 +126,10 @@ return {
     "operationKind": "mutation",
     "name": "FollowUserMutation",
     "id": null,
-    "text": "mutation FollowUserMutation(\n  $userId: ID!\n  $followed: Boolean!\n) {\n  followUser(input: {userId: $userId, followed: $followed}) {\n    user {\n      id\n      isFollowing\n    }\n  }\n}\n",
+    "text": "mutation FollowUserMutation(\n  $userId: ID!\n  $followed: Boolean!\n) {\n  followUser(input: {userId: $userId, followed: $followed}) {\n    user {\n      id\n      follows\n    }\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '8f84341d0ada2df670c20262f435e415';
+(node as any).hash = '2993dc282d7a665876c95c7bdfbd4c23';
 export default node;

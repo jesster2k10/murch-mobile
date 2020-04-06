@@ -19,7 +19,7 @@ function commit(variables: BookmarkListingMutationVariables) {
     mutation,
     variables,
     optimisticResponse: {
-      likeListing: {
+      bookmarkListing: {
         listing: {
           id: variables.listingId,
           bookmarked: variables.bookmarked,

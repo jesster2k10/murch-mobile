@@ -1,2 +1,1 @@
-export * from './screens/ExploreScreen'
-export * from './screens/ExplorePageScreen'
+export {default as ExploreScreen} from './screens/ExploreScreen'

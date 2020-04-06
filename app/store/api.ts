@@ -5,7 +5,7 @@ import {routes} from '../navigation/routes'
 import {getTokens, getRefreshToken, storeTokens, destroyTokens} from './auth'
 
 const api = axios.create({
-  baseURL: 'http://172.20.10.4:3000/api',
+  baseURL: 'http://localhost:3000/api',
 })
 
 if (__DEV__) {

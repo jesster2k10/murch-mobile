@@ -1,6 +1,6 @@
 import {push} from 'navigation/service'
 import {routes} from 'navigation/routes'
-import {Destination} from 'features/category/store/actions'
+import {Destination} from 'actions'
 
 const goToCategory = (
   category: any,

@@ -1,15 +1,19 @@
+/* eslint-disable react/destructuring-assignment */
 import React, {useState} from 'react'
-import {useNavigation} from '@react-navigation/native'
-import {Container, Query} from 'components'
+import {Container, SmallTitle, Small, ErrorState, Query} from 'components'
 import {graphql} from 'react-relay'
+import {useNavigation} from '@react-navigation/native'
+import styled from 'styled-components/native'
 import ExploreHeader from '../components/ExploreHeader'
-import ExploreGrid from '../components/ExploreGrid'
-import SearchModal from '../components/SearchModal'
+import ExploreLoader from '../components/ExploreLoader'
+import RecommendedUsers from '../components/RecommendedUsers'
+
+interface ExploreScreenProps {}
 
 const EXPLORE_QUERY = graphql`
   query ExploreScreenQuery {
     viewer {
-      ...ExploreGrid_viewer
+      ...RecommendedUsers_viewer
     }
   }
 `
@@ -17,6 +21,7 @@ const EXPLORE_QUERY = graphql`
 const ExploreScreen = () => {
   const {setOptions} = useNavigation()
   const [searchVisible, setSearchVisible] = useState(false)
+
   setOptions({
     header: () => <ExploreHeader setSearchVisible={setSearchVisible} />,
   })
@@ -24,18 +29,31 @@ const ExploreScreen = () => {
   return (
     <Container>
       <Query query={EXPLORE_QUERY}>
-        {({props, error, retry}) => (
-          <ExploreGrid
-            loading={!props && !error}
-            viewer={props && props.viewer}
-            error={error}
-            retry={retry}
-          />
-        )}
+        {({props, error}) => {
+          if (props && props.viewer) {
+            return (
+              <Container padding="container">
+                <Title>For You</Title>
+                <Small>
+                  Curated recommendations based your likes, preferences and
+                  purchase history
+                </Small>
+                <RecommendedUsers viewer={props.viewer} />
+              </Container>
+            )
+          } else if (!props && error) {
+            return <ErrorState />
+          } else {
+            return <ExploreLoader />
+          }
+        }}
       </Query>
-      <SearchModal visible={searchVisible} />
     </Container>
   )
 }
 
-export {ExploreScreen}
+const Title = styled(SmallTitle)`
+  margin-bottom: 5px;
+`
+
+export default ExploreScreen

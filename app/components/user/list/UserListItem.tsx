@@ -78,7 +78,7 @@ export default createFragmentContainer(UserListItem, {
       username
       name
       avatar
-      isFollowing
+      follows
     }
   `,
 })

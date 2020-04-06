@@ -14,7 +14,7 @@ const Tab = createBottomTabNavigator()
 export const TabNavigator = () => {
   return (
     <Tab.Navigator
-      initialRouteName={routes.tabs.home}
+      initialRouteName={routes.tabs.explore}
       tabBarOptions={tabBarOptions}
       tabBar={props => <TabBar {...props} />}
       screenOptions={({route}) => ({

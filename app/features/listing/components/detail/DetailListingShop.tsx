@@ -19,14 +19,14 @@ const DetailListingShop = ({listing, viewerId}: DetailListingShopProps) => {
   const handleFollow = () =>
     followUser({
       userId: user.id,
-      followed: !user.isFollowing,
+      followed: !user.follows,
     })
 
   return (
     <Section>
       <SectionTitle>Seller</SectionTitle>
-      <Container>
-        <Avatar user={user} />
+      <Container onPress={() => UserActions.goToUser(user)}>
+        <Avatar user={user} size={45} />
         <Details>
           <Name>{user.name || user.username}</Name>
           <Count>{user.listingsCount} items for sale</Count>
@@ -34,9 +34,9 @@ const DetailListingShop = ({listing, viewerId}: DetailListingShopProps) => {
         {!isCurrentUser ? (
           <Actions>
             <Action
-              theme={!user.isFollowing ? 'dark' : 'monochrome-bordered'}
+              buttonTheme={!user.follows ? 'dark' : 'monochrome-bordered'}
               onPress={handleFollow}>
-              {user.isFollowing ? 'Unfollow' : 'Follow'}
+              {user.follows ? 'Unfollow' : 'Follow'}
             </Action>
             <Action onPress={createChat}>Message</Action>
           </Actions>
@@ -83,7 +83,6 @@ const Name = styled(Small)`
 
 const Count = styled(Small)`
   font-size: ${({theme}) => theme.rfs(10)};
-  margin-top: 5px;
   color: grey;
 `
 
@@ -104,7 +103,7 @@ export default createFragmentContainer(DetailListingShop, {
         name
         username
         listingsCount
-        isFollowing
+        follows
         ...Avatar_user
       }
     }

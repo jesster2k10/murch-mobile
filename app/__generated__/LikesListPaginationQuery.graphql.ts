@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 854a5c99cf426a60d98f2911eef0f0f2 */
+/* @relayHash cba3e1b3a9a51847d78cb0e84a59494c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -59,7 +59,7 @@ fragment UserListItem_user on User {
   username
   name
   avatar
-  isFollowing
+  follows
 }
 */
 
@@ -233,7 +233,7 @@ return {
                           {
                             "kind": "ScalarField",
                             "alias": null,
-                            "name": "isFollowing",
+                            "name": "follows",
                             "args": null,
                             "storageKey": null
                           },
@@ -295,7 +295,7 @@ return {
     "operationKind": "query",
     "name": "LikesListPaginationQuery",
     "id": null,
-    "text": "query LikesListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...LikesList_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment LikesList_listing_1G22uz on Listing {\n  id\n  likes(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  isFollowing\n}\n",
+    "text": "query LikesListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...LikesList_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment LikesList_listing_1G22uz on Listing {\n  id\n  likes(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
     "metadata": {}
   }
 };

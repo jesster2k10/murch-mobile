@@ -37,7 +37,6 @@ PODS:
   - libwebp/mux (1.0.3):
     - libwebp/demux
   - libwebp/webp (1.0.3)
-  - Magnetic (3.1.2)
   - PINCache (2.3)
   - RCTRequired (0.61.5)
   - RCTTypeSafety (0.61.5):
@@ -210,8 +209,7 @@ PODS:
     - React-cxxreact (= 0.61.5)
     - React-jsi (= 0.61.5)
   - React-jsinspector (0.61.5)
-  - react-native-bubble-select (0.4.1):
-    - Magnetic
+  - react-native-bubble-select (0.5.0):
     - React
   - react-native-cameraroll (1.5.2):
     - React
@@ -365,7 +363,6 @@ SPEC REPOS:
     - DeepDiff
     - Giphy
     - libwebp
-    - Magnetic
     - PINCache
     - SDWebImage
     - SDWebImageWebPCoder
@@ -484,7 +481,6 @@ SPEC CHECKSUMS:
   glog: 1f3da668190260b06b429bb211bfbee5cd790c28
   jesster2k10-react-native-range-slider: d154a7f137bef9e45dfc5ab80766ad5de095034d
   libwebp: 057912d6d0abfb6357d8bb05c0ea470301f5d61e
-  Magnetic: dc24bdaa891c55d7d5edcc8b5b3d8cd64465aed1
   PINCache: ce36ed282031b92fc7733ffe831f474ff80fddc2
   RCTRequired: b153add4da6e7dbc44aebf93f3cf4fcae392ddf1
   RCTTypeSafety: 9aa1b91d7f9310fc6eadc3cf95126ffe818af320
@@ -495,7 +491,7 @@ SPEC CHECKSUMS:
   React-jsi: cb2cd74d7ccf4cffb071a46833613edc79cdf8f7
   React-jsiexecutor: d5525f9ed5f782fdbacb64b9b01a43a9323d2386
   React-jsinspector: fa0ecc501688c3c4c34f28834a76302233e29dc0
-  react-native-bubble-select: dac0dd75937c6676630edd86e3a0b24c51bc8a9a
+  react-native-bubble-select: 1fcef4b5a74a27d34ba7bb46c3054c3e16f58124
   react-native-cameraroll: 4360c9faab50dc6844f56d222c2d0c7ef5f1fe92
   react-native-giphy-ui: e65a177618f22ce713f580159d5f4cab9d59ce87
   react-native-image-picker: 6a850c41f57f0848d918c2a77aedd7aa272ffa30

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 9a2723ed8b0e9d98b94d0042efd9033f */
+/* @relayHash f393414df0ecc0997c213c6c89c87065 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -53,7 +53,7 @@ fragment UserListItem_user on User {
   username
   name
   avatar
-  isFollowing
+  follows
 }
 */
 
@@ -195,7 +195,7 @@ return {
                       {
                         "kind": "ScalarField",
                         "alias": null,
-                        "name": "isFollowing",
+                        "name": "follows",
                         "args": null,
                         "storageKey": null
                       },
@@ -262,7 +262,7 @@ return {
     "operationKind": "query",
     "name": "UserFollowingListPaginationQuery",
     "id": null,
-    "text": "query UserFollowingListPaginationQuery(\n  $count: Int!\n  $cursor: String!\n) {\n  viewer {\n    ...UserFollowingList_viewer_1G22uz\n    id\n  }\n}\n\nfragment UserFollowingList_viewer_1G22uz on User {\n  following(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  isFollowing\n}\n",
+    "text": "query UserFollowingListPaginationQuery(\n  $count: Int!\n  $cursor: String!\n) {\n  viewer {\n    ...UserFollowingList_viewer_1G22uz\n    id\n  }\n}\n\nfragment UserFollowingList_viewer_1G22uz on User {\n  following(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
     "metadata": {}
   }
 };

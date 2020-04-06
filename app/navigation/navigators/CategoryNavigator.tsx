@@ -1,6 +1,6 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
-import {CategoriesScreen, CategoryScreen} from 'features/category'
+import {CategoriesScreen} from 'screens'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {routes} from '../routes'
 
@@ -18,7 +18,6 @@ const CategoryNavigator = () => {
         name={routes.categories.list}
         component={CategoriesScreen}
       />
-      <Stack.Screen name={routes.categories.page} component={CategoryScreen} />
     </Stack.Navigator>
   )
 }

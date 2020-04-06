@@ -1,18 +1,17 @@
 /* eslint-disable react/jsx-one-expression-per-line */
-import React, {useCallback} from 'react'
+import React, {useCallback, useState} from 'react'
 import {UserHeader_user} from 'generated/UserHeader_user.graphql'
-import {User_viewer} from 'generated/User_viewer.graphql'
-import {VStack, HStack, Avatar, Bold, Small, Button} from 'components'
+import {VStack, HStack, Avatar, Bold, Small, Button, Icon, Query} from 'components'
 import styled from 'styled-components/native'
 import {routes} from 'navigation/routes'
 import {useNavigation} from '@react-navigation/native'
 import {rfs} from 'utils/rfs'
-import {fonts} from 'theme'
 import moment from 'moment'
 import {FollowUserMutation} from 'mutations'
 import UserStat from './UserStat'
 import {UserActions} from 'navigation/actions'
 import {graphql, createFragmentContainer} from 'react-relay'
+import SuggestedUsers from './SuggestedUsers'
 
 interface UserHeaderProps {
   user: UserHeader_user
@@ -21,10 +20,16 @@ interface UserHeaderProps {
 
 const UserHeader = ({user, viewer}: UserHeaderProps) => {
   const {navigate} = useNavigation()
+  const [suggestedUsersVisible, setSuggestedUsersVisible] = useState(true)
   const isCurrentUser = viewer?.id === user?.id
   const followUser = useCallback(() => {
-    FollowUserMutation.commit({userId: user.id, followed: !user.isFollowing})
+    FollowUserMutation.commit({userId: user.id, followed: !user.follows})
   }, [user])
+  const vacationUntil = user.shop?.vacationUntil as string
+  const toggleSuggestedUsers = () => {
+    setSuggestedUsersVisible(visible => !visible)
+  }
+
   return (
     <Container>
       <VStack>
@@ -34,14 +39,12 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
               {isCurrentUser ? 'You are on' : 'This store is on'} vacation mode,
               {isCurrentUser ? ' customers' : ' you'} will not be able to
               purchase items from {isCurrentUser ? 'you' : 'them'} until{' '}
-              <Small>
-                {moment(user.shop.vacationUntill).format('MMM Do YYYY')}
-              </Small>
+              <Small>{moment(vacationUntil).format('MMM Do YYYY')}</Small>
             </VacationMessage>
             {user.shop.vacationMessage && (
               <VacationMessage>"{user.shop.vacationMessage}"</VacationMessage>
             )}
-            <VacationAction size="small" theme="error">
+            <VacationAction size="small" buttonTheme="error">
               {isCurrentUser ? 'Edit Profile' : 'Learn more'}
             </VacationAction>
           </VacationNotice>
@@ -68,18 +71,25 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
       <Actions>
         {isCurrentUser ? (
           <FollowButton
+          block
             size="small"
             theme="monochrome-bordered"
             onPress={UserActions.goToEditProfile}>
             Edit Profile
           </FollowButton>
         ) : (
-          <FollowButton
-            size="small"
-            theme={!user.isFollowing ? 'dark' : 'monochrome-bordered'}
-            onPress={followUser}>
-            {user.isFollowing ? 'Unfollow' : 'Follow'}
-          </FollowButton>
+          <>
+            <FollowButton
+              block
+              size="small"
+              theme={!user.follows ? 'dark' : 'monochrome-bordered'}
+              onPress={followUser}>
+              {user.follows ? 'Unfollow' : 'Follow'}
+            </FollowButton>
+            <CaretButton onPress={toggleSuggestedUsers}>
+              <Icon type="antd" icon={suggestedUsersVisible ? 'caretup' : 'caretdown'}  size={10} />
+            </CaretButton>
+          </>
         )}
       </Actions>
     </Container>
@@ -112,12 +122,20 @@ const Bio = styled(Small)`
 
 const Actions = styled.View`
   margin-top: 10px;
+  flex-direction: row;
+  width: 100%;
 `
 
 const FollowButton = styled(Button)`
   height: 32px;
   padding: 0;
 ` as any
+
+const CaretButton = styled(Button)`
+  height: 32px;
+  width: 32px;
+  margin-left: 5px;
+`
 
 const VacationNotice = styled.View`
   padding: ${({theme}) => theme.containerPadding}px;
@@ -135,7 +153,7 @@ const VacationMessage = styled(Small)`
   text-align: center;
 `
 
-const VacationAction = styled(Button)`
+const VacationAction = styled(Button)<any>`
   margin-bottom: 2px;
 `
 
@@ -146,10 +164,17 @@ export default createFragmentContainer(UserHeader, {
       bio
       name
       username
-      isFollowing
+      follows
+      follower
+      mutualFollowers {
+        nodes {
+          id
+          name
+        }
+      }
       shop {
         id
-        vacationUntill
+        vacationUntil: vacationUntill
         vacationEnabled
         vacationMessage
       }

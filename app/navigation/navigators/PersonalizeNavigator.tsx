@@ -1,10 +1,12 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
 import {createStackNavigator} from '@react-navigation/stack'
-import {PersonalizeBrandsScreen} from 'features/personalize'
+import {
+  PersonalizeBrandsScreen,
+  PersonalizeCategoriesScreen,
+} from 'features/personalize'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
-import {NavigationButtons} from 'components'
-import {NavigationButton} from 'components'
+import {NavigationButtons, NavigationButton} from 'components'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
@@ -12,6 +14,7 @@ const Stack = createStackNavigator()
 const PersonalizeNavigator = () => {
   return (
     <Stack.Navigator
+      initialRouteName={routes.personalize.categories}
       screenOptions={{
         headerStyle: {
           ...StyleSheet.flatten(headerStyle),
@@ -23,11 +26,15 @@ const PersonalizeNavigator = () => {
             <NavigationButton type="back" />
           </NavigationButtons>
         ),
-        title: null,
+        title: '',
       }}>
       <Stack.Screen
         name={routes.personalize.brands}
         component={PersonalizeBrandsScreen}
+      />
+      <Stack.Screen
+        name={routes.personalize.categories}
+        component={PersonalizeCategoriesScreen}
       />
     </Stack.Navigator>
   )

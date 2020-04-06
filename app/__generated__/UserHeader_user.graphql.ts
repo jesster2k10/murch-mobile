@@ -8,10 +8,17 @@ export type UserHeader_user = {
     readonly bio: string | null;
     readonly name: string | null;
     readonly username: string | null;
-    readonly isFollowing: boolean | null;
+    readonly follows: boolean | null;
+    readonly follower: boolean | null;
+    readonly mutualFollowers: {
+        readonly nodes: ReadonlyArray<{
+            readonly id: string;
+            readonly name: string | null;
+        } | null> | null;
+    } | null;
     readonly shop: {
         readonly id: string;
-        readonly vacationUntill: unknown | null;
+        readonly vacationUntil: unknown | null;
         readonly vacationEnabled: boolean | null;
         readonly vacationMessage: string | null;
     } | null;
@@ -36,6 +43,13 @@ var v0 = {
   "name": "id",
   "args": null,
   "storageKey": null
+},
+v1 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "name",
+  "args": null,
+  "storageKey": null
 };
 return {
   "kind": "Fragment",
@@ -52,13 +66,7 @@ return {
       "args": null,
       "storageKey": null
     },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "name",
-      "args": null,
-      "storageKey": null
-    },
+    (v1/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
@@ -69,9 +77,40 @@ return {
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "isFollowing",
+      "name": "follows",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "follower",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "mutualFollowers",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "UserConnection",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "LinkedField",
+          "alias": null,
+          "name": "nodes",
+          "storageKey": null,
+          "args": null,
+          "concreteType": "User",
+          "plural": true,
+          "selections": [
+            (v0/*: any*/),
+            (v1/*: any*/)
+          ]
+        }
+      ]
     },
     {
       "kind": "LinkedField",
@@ -85,7 +124,7 @@ return {
         (v0/*: any*/),
         {
           "kind": "ScalarField",
-          "alias": null,
+          "alias": "vacationUntil",
           "name": "vacationUntill",
           "args": null,
           "storageKey": null
@@ -135,5 +174,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '611a81fff687dc408763b79f97f53fdc';
+(node as any).hash = '26276a71722e654f02a0e71d40be33b7';
 export default node;

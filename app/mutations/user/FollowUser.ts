@@ -7,7 +7,7 @@ const mutation = graphql`
     followUser(input: {userId: $userId, followed: $followed}) {
       user {
         id
-        isFollowing
+        follows
       }
     }
   }
@@ -29,7 +29,7 @@ function commit(variables: FollowUserMutationVariables) {
 }
 
 function useCommit() {
-  return useMutationCommit<FollowUserMutationVariables>(vars => commit(vars))
+  return useMutationCommit<FollowUserMutationVariables>((vars) => commit(vars))
 }
 
 export default {commit, useCommit}

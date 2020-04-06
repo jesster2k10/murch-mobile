@@ -8,7 +8,7 @@ export type UserListItem_user = {
     readonly username: string | null;
     readonly name: string | null;
     readonly avatar: string | null;
-    readonly isFollowing: boolean | null;
+    readonly follows: boolean | null;
     readonly " $refType": "UserListItem_user";
 };
 export type UserListItem_user$data = UserListItem_user;
@@ -57,11 +57,11 @@ const node: ReaderFragment = {
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "isFollowing",
+      "name": "follows",
       "args": null,
       "storageKey": null
     }
   ]
 };
-(node as any).hash = 'e05876ed4b9c842b5f79505f38ad9041';
+(node as any).hash = 'ffba871afdcb9ebf36c8bee4eda12c74';
 export default node;

@@ -1,4 +1,4 @@
-import {Category} from 'features/category/store/actions'
+import {ApiCategory} from 'actions'
 
 export interface SellForm {
   title: string
@@ -6,7 +6,7 @@ export interface SellForm {
   price?: number
   compareAtPrice?: number
   tags: string[]
-  categories?: Category[]
+  categories?: ApiCategory[]
 }
 
 export const initialValues: SellForm = {

@@ -34,6 +34,13 @@ export type DetailListingRelatedItems_listing$key = {
 const node: ReaderFragment = (function(){
 var v0 = [
   {
+    "kind": "Literal",
+    "name": "first",
+    "value": 25
+  }
+],
+v1 = [
+  {
     "kind": "LinkedField",
     "alias": null,
     "name": "nodes",
@@ -102,17 +109,11 @@ return {
           "kind": "LinkedField",
           "alias": null,
           "name": "listings",
-          "storageKey": "listings(first:10)",
-          "args": [
-            {
-              "kind": "Literal",
-              "name": "first",
-              "value": 10
-            }
-          ],
+          "storageKey": "listings(first:25)",
+          "args": (v0/*: any*/),
           "concreteType": "ListingConnection",
           "plural": false,
-          "selections": (v0/*: any*/)
+          "selections": (v1/*: any*/)
         }
       ]
     },
@@ -121,19 +122,13 @@ return {
       "alias": null,
       "name": "similarListings",
       "storageKey": "similarListings(first:25)",
-      "args": [
-        {
-          "kind": "Literal",
-          "name": "first",
-          "value": 25
-        }
-      ],
+      "args": (v0/*: any*/),
       "concreteType": "ListingConnection",
       "plural": false,
-      "selections": (v0/*: any*/)
+      "selections": (v1/*: any*/)
     }
   ]
 };
 })();
-(node as any).hash = '9939935f404e6db5ed905411e75712ad';
+(node as any).hash = '32068855caf9998236a354cfc6b3a890';
 export default node;

@@ -4,7 +4,7 @@ import storage from '@react-native-community/async-storage'
 import {persistReducer, persistStore} from 'redux-persist'
 import createSagaMiddleware from 'redux-saga'
 import reducers from '../reducers'
-import rootSaga from './sagas'
+import rootSaga from '../sagas/root'
 
 const persistConfig = {
   key: 'root',

@@ -11,13 +11,13 @@ import {
 } from 'react-native'
 import {fonts} from 'theme/fonts'
 import {rfs} from 'utils/rfs'
-import {colors} from 'theme/colors'
 import {buttonThemes, ButtonTheme} from 'theme'
 
 type ButtonSize = 'small' | 'default'
 
 export interface ButtonProps {
   theme?: ButtonTheme
+  buttonTheme?: ButtonTheme
   disabled?: boolean
   onPress?: (event: any) => void
   style?: StyleProp<ViewStyle>
@@ -34,13 +34,15 @@ const Button: React.FC<ButtonProps> = ({
   onPress,
   style,
   touchableStyle,
-  theme = 'monochrome-bordered',
+  theme: _theme = 'monochrome-bordered',
   children,
   loading = false,
   block = false,
   size = 'small',
   titleStyle,
+  buttonTheme,
 }: ButtonProps) => {
+  const theme = _theme || buttonTheme
   const {background, color, style: extraStyles = {}} =
     buttonThemes[disabled ? 'disabled' : theme] || (buttonThemes as any)[0]
   return (
@@ -57,6 +59,8 @@ const Button: React.FC<ButtonProps> = ({
         ]}>
         {loading ? (
           <ActivityIndicator color={color} />
+        ) : React.isValidElement(children) && typeof children !== 'string' ? (
+          children
         ) : (
           <Text
             style={[

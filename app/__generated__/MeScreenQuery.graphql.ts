@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 966b11f7cdc5e59cef368ea7f47b2c3e */
+/* @relayHash 2cac04ff452d666bd36265f57e752783 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -51,10 +51,17 @@ fragment UserHeader_user on User {
   bio
   name
   username
-  isFollowing
+  follows
+  follower
+  mutualFollowers {
+    nodes {
+      id
+      name
+    }
+  }
   shop {
     id
-    vacationUntill
+    vacationUntil: vacationUntill
     vacationEnabled
     vacationMessage
   }
@@ -101,7 +108,14 @@ v1 = [
     "args": null,
     "storageKey": null
   }
-];
+],
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "name",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Request",
   "fragment": {
@@ -234,7 +248,7 @@ return {
               (v0/*: any*/),
               {
                 "kind": "ScalarField",
-                "alias": null,
+                "alias": "vacationUntil",
                 "name": "vacationUntill",
                 "args": null,
                 "storageKey": null
@@ -262,19 +276,44 @@ return {
             "args": null,
             "storageKey": null
           },
+          (v2/*: any*/),
           {
             "kind": "ScalarField",
             "alias": null,
-            "name": "name",
+            "name": "follows",
             "args": null,
             "storageKey": null
           },
           {
             "kind": "ScalarField",
             "alias": null,
-            "name": "isFollowing",
+            "name": "follower",
             "args": null,
             "storageKey": null
+          },
+          {
+            "kind": "LinkedField",
+            "alias": null,
+            "name": "mutualFollowers",
+            "storageKey": null,
+            "args": null,
+            "concreteType": "UserConnection",
+            "plural": false,
+            "selections": [
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "nodes",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "User",
+                "plural": true,
+                "selections": [
+                  (v0/*: any*/),
+                  (v2/*: any*/)
+                ]
+              }
+            ]
           },
           {
             "kind": "ScalarField",
@@ -324,7 +363,7 @@ return {
     "operationKind": "query",
     "name": "MeScreenQuery",
     "id": null,
-    "text": "query MeScreenQuery {\n  user: viewer {\n    ...User_user\n    id\n  }\n  viewer {\n    ...User_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  isFollowing\n  shop {\n    id\n    vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  followingCount\n  followersCount\n  listingsCount\n  ...Avatar_user\n}\n\nfragment User_user on User {\n  id\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n    id\n  }\n  ...UserHeader_user\n  ...Avatar_user\n}\n\nfragment User_viewer on User {\n  id\n}\n",
+    "text": "query MeScreenQuery {\n  user: viewer {\n    ...User_user\n    id\n  }\n  viewer {\n    ...User_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      name\n    }\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  followingCount\n  followersCount\n  listingsCount\n  ...Avatar_user\n}\n\nfragment User_user on User {\n  id\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n    id\n  }\n  ...UserHeader_user\n  ...Avatar_user\n}\n\nfragment User_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };

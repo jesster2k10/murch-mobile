@@ -9,7 +9,6 @@ import {
   EditMediaScreen,
   CreateListingScreen,
 } from 'features/listing'
-import {ExplorePageScreen} from 'features/explore'
 import {NavigationButton, NavigationButtons} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {routes} from '../routes'
@@ -56,10 +55,6 @@ const ListingNavigator = () => {
         name={routes.listing.likes}
         component={LikesScreen}
         options={{title: 'Likes'}}
-      />
-      <Stack.Screen
-        name={routes.listing.explorePage}
-        component={ExplorePageScreen}
       />
     </Stack.Navigator>
   )

@@ -3,7 +3,6 @@ import {createStackNavigator} from '@react-navigation/stack'
 import {ChatScreen} from 'features/chat'
 import {CartScreen} from 'features/cart'
 import {BookmarksScreen} from 'features/bookmarks'
-import {CategoriesScreen} from 'features/category'
 import {OffersScreen} from 'features/offers'
 import {headerStyle, headerTitleStyle} from 'theme'
 import {UserNavigator} from './navigators/UserNavigator'
@@ -15,6 +14,7 @@ import {AddressNavigator} from './navigators/AddressNavigator'
 import {TabNavigator} from './navigators/TabNavigator'
 import {SettingsNavigator} from './navigators/SettingsNavigator'
 import {PersonalizeNavigator} from './navigators/PersonalizeNavigator'
+import {CategoryNavigator} from './navigators/CategoryNavigator'
 
 const Stack = createStackNavigator()
 
@@ -23,7 +23,7 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.personalize}>
+      initialRouteName={routes.main.tabs}>
       <Stack.Screen
         name={routes.main.tabs}
         component={TabNavigator}
@@ -74,11 +74,12 @@ const MainNavigator = () => {
         component={WebViewScreen}
         options={{}}
       />
-      <Stack.Screen name={routes.main.bookmarks} component={BookmarksScreen} />
       <Stack.Screen
         name={routes.main.categories}
-        component={CategoriesScreen}
+        component={CategoryNavigator}
+        options={nullHeader}
       />
+      <Stack.Screen name={routes.main.bookmarks} component={BookmarksScreen} />
       <Stack.Screen name={routes.main.offers} component={OffersScreen} />
     </Stack.Navigator>
   )

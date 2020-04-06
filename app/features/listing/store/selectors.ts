@@ -1,7 +1,7 @@
-import {CategoriesSelector} from 'features/category'
+import {CategorySelectors} from 'selectors'
 
 export default {
   create: {
-    selectedCategories: CategoriesSelector.selected('createListing'),
+    selectedCategories: CategorySelectors.selected('createListing'),
   },
 }

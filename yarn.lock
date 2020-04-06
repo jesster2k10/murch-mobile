@@ -6234,6 +6234,11 @@ normalize-path@^2.1.1:
   dependencies:
     remove-trailing-separator "^1.0.1"
 
+normalizr@^3.6.0:
+  version "3.6.0"
+  resolved "https://registry.yarnpkg.com/normalizr/-/normalizr-3.6.0.tgz#b8bbc4546ffe43c1c2200503041642915fcd3e1c"
+  integrity sha512-25cd8DiDu+pL46KIaxtVVvvEPjGacJgv0yUg950evr62dQ/ks2JO1kf7+Vi5/rMFjaSTSTls7aCnmRlUSljtiA==
+
 npm-registry@0.1.x, npm-registry@^0.1.13:
   version "0.1.13"
   resolved "https://registry.yarnpkg.com/npm-registry/-/npm-registry-0.1.13.tgz#9e5d8b2fdfc1ab5990d47f7debbe231d79a9e822"
@@ -6957,10 +6962,10 @@ react-native-animatable@1.3.3:
   dependencies:
     prop-types "^15.5.10"
 
-react-native-bubble-select@^0.4.1:
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/react-native-bubble-select/-/react-native-bubble-select-0.4.1.tgz#a441ab70787c7359e4e83e90f41fcd5fef73b097"
-  integrity sha512-21cXhKu9HHhTy+nNXm4yRR/DQTDUgCaoMSCZ4feuYPBk1KUXXEOx/tCYeTbt0jvAiNkTSM8+3J3Fmy4QBpShmg==
+react-native-bubble-select@^0.5.0:
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/react-native-bubble-select/-/react-native-bubble-select-0.5.0.tgz#227dfafb94b69a62ad1a770477152a55c3855464"
+  integrity sha512-6hmxt1PUOZJw67KgPx35OEHz+5UbWk6hfeHtU3jbWrgMBHwEr5UwP3RNWWE/qzUXQil9rZ1i956JYIyrs8m2ug==
 
 react-native-communications@2.2.1:
   version "2.2.1"

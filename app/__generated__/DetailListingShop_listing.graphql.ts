@@ -10,7 +10,7 @@ export type DetailListingShop_listing = {
         readonly name: string | null;
         readonly username: string | null;
         readonly listingsCount: number | null;
-        readonly isFollowing: boolean | null;
+        readonly follows: boolean | null;
         readonly " $fragmentRefs": FragmentRefs<"Avatar_user">;
     };
     readonly " $refType": "DetailListingShop_listing";
@@ -73,7 +73,7 @@ return {
         {
           "kind": "ScalarField",
           "alias": null,
-          "name": "isFollowing",
+          "name": "follows",
           "args": null,
           "storageKey": null
         },
@@ -87,5 +87,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '507f603ff8ad01dc7524233ac43a5c50';
+(node as any).hash = '8718dbd65a5ddf97b7f77102a1e64a86';
 export default node;

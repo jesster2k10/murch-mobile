@@ -10,6 +10,7 @@ const routes = {
     me: 'Me',
     create: 'Create',
     dashboard: 'Dashboard',
+    forYou: 'Tabs/For You',
   },
   user: {
     following: 'User/Following',
@@ -109,7 +110,11 @@ const routes = {
     detail: 'Offer',
   },
   personalize: {
-    brands: 'Brands',
+    brands: 'Personalize/Brands',
+    categories: 'Personalize/Categories',
+  },
+  forYou: {
+    page: 'For You',
   },
 }
 

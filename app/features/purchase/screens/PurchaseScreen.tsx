@@ -23,6 +23,7 @@ const PurchaseScreen = () => {
         <Content>
           <Query query={PURCHASE_QUERY} variables={{listingId}}>
             {({props, error}) => {
+              console.log(props)
               if (props && props.listing) {
                 return <Purchase listing={props.listing} />
               } else if (!props && error) {

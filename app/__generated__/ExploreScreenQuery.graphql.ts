@@ -1,13 +1,13 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 74b2eb11206a4702a414fef523c3b96e */
+/* @relayHash 63b7e030bf2744c64c966216a6914e5d */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type ExploreScreenQueryVariables = {};
 export type ExploreScreenQueryResponse = {
     readonly viewer: {
-        readonly " $fragmentRefs": FragmentRefs<"ExploreGrid_viewer">;
+        readonly " $fragmentRefs": FragmentRefs<"RecommendedUsers_viewer">;
     } | null;
 };
 export type ExploreScreenQuery = {
@@ -20,26 +20,13 @@ export type ExploreScreenQuery = {
 /*
 query ExploreScreenQuery {
   viewer {
-    ...ExploreGrid_viewer
+    ...RecommendedUsers_viewer
     id
   }
 }
 
-fragment ExploreGrid_viewer on User {
-  feed: exploreFeed(first: 20) {
-    edges {
-      node {
-        ...ListingGridItem_listing
-        id
-        __typename
-      }
-      cursor
-    }
-    pageInfo {
-      endCursor
-      hasNextPage
-    }
-  }
+fragment Avatar_user on User {
+  avatar
 }
 
 fragment ListingGridItem_listing on Listing {
@@ -51,24 +38,40 @@ fragment ListingGridItem_listing on Listing {
     url
   }
 }
+
+fragment RecommendedUsers_viewer on User {
+  id
+  recommendedUsers(first: 5) {
+    nodes {
+      id
+      ...UserCard_user
+    }
+  }
+}
+
+fragment UserCard_user on User {
+  id
+  name
+  username
+  listings {
+    nodes {
+      ...ListingGridItem_listing
+      id
+    }
+  }
+  ...Avatar_user
+}
 */
 
 const node: ConcreteRequest = (function(){
-var v0 = [
-  {
-    "kind": "Literal",
-    "name": "first",
-    "value": 20
-  }
-],
-v1 = {
+var v0 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
   "args": null,
   "storageKey": null
 },
-v2 = [
+v1 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -97,7 +100,7 @@ return {
         "selections": [
           {
             "kind": "FragmentSpread",
-            "name": "ExploreGrid_viewer",
+            "name": "RecommendedUsers_viewer",
             "args": null
           }
         ]
@@ -118,121 +121,112 @@ return {
         "concreteType": "User",
         "plural": false,
         "selections": [
+          (v0/*: any*/),
           {
             "kind": "LinkedField",
-            "alias": "feed",
-            "name": "exploreFeed",
-            "storageKey": "exploreFeed(first:20)",
-            "args": (v0/*: any*/),
-            "concreteType": "ListingConnection",
+            "alias": null,
+            "name": "recommendedUsers",
+            "storageKey": "recommendedUsers(first:5)",
+            "args": [
+              {
+                "kind": "Literal",
+                "name": "first",
+                "value": 5
+              }
+            ],
+            "concreteType": "UserConnection",
             "plural": false,
             "selections": [
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "edges",
+                "name": "nodes",
                 "storageKey": null,
                 "args": null,
-                "concreteType": "ListingEdge",
+                "concreteType": "User",
                 "plural": true,
                 "selections": [
+                  (v0/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "name",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "username",
+                    "args": null,
+                    "storageKey": null
+                  },
                   {
                     "kind": "LinkedField",
                     "alias": null,
-                    "name": "node",
+                    "name": "listings",
                     "storageKey": null,
                     "args": null,
-                    "concreteType": "Listing",
+                    "concreteType": "ListingConnection",
                     "plural": false,
                     "selections": [
-                      (v1/*: any*/),
                       {
                         "kind": "LinkedField",
                         "alias": null,
-                        "name": "media",
-                        "storageKey": "media(variant:\"large\")",
-                        "args": [
-                          {
-                            "kind": "Literal",
-                            "name": "variant",
-                            "value": "large"
-                          }
-                        ],
-                        "concreteType": "Attachment",
-                        "plural": true,
-                        "selections": (v2/*: any*/)
-                      },
-                      {
-                        "kind": "LinkedField",
-                        "alias": "thumbnails",
-                        "name": "media",
-                        "storageKey": "media(variant:\"small\")",
-                        "args": [
-                          {
-                            "kind": "Literal",
-                            "name": "variant",
-                            "value": "small"
-                          }
-                        ],
-                        "concreteType": "Attachment",
-                        "plural": true,
-                        "selections": (v2/*: any*/)
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "__typename",
+                        "name": "nodes",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "Listing",
+                        "plural": true,
+                        "selections": [
+                          (v0/*: any*/),
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "media",
+                            "storageKey": "media(variant:\"large\")",
+                            "args": [
+                              {
+                                "kind": "Literal",
+                                "name": "variant",
+                                "value": "large"
+                              }
+                            ],
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": (v1/*: any*/)
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": "thumbnails",
+                            "name": "media",
+                            "storageKey": "media(variant:\"small\")",
+                            "args": [
+                              {
+                                "kind": "Literal",
+                                "name": "variant",
+                                "value": "small"
+                              }
+                            ],
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": (v1/*: any*/)
+                          }
+                        ]
                       }
                     ]
                   },
                   {
                     "kind": "ScalarField",
                     "alias": null,
-                    "name": "cursor",
-                    "args": null,
-                    "storageKey": null
-                  }
-                ]
-              },
-              {
-                "kind": "LinkedField",
-                "alias": null,
-                "name": "pageInfo",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "PageInfo",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "endCursor",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "hasNextPage",
+                    "name": "avatar",
                     "args": null,
                     "storageKey": null
                   }
                 ]
               }
             ]
-          },
-          {
-            "kind": "LinkedHandle",
-            "alias": "feed",
-            "name": "exploreFeed",
-            "args": (v0/*: any*/),
-            "handle": "connection",
-            "key": "ExploreGrid_feed",
-            "filters": null
-          },
-          (v1/*: any*/)
+          }
         ]
       }
     ]
@@ -241,10 +235,10 @@ return {
     "operationKind": "query",
     "name": "ExploreScreenQuery",
     "id": null,
-    "text": "query ExploreScreenQuery {\n  viewer {\n    ...ExploreGrid_viewer\n    id\n  }\n}\n\nfragment ExploreGrid_viewer on User {\n  feed: exploreFeed(first: 20) {\n    edges {\n      node {\n        ...ListingGridItem_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n",
+    "text": "query ExploreScreenQuery {\n  viewer {\n    ...RecommendedUsers_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers(first: 5) {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings {\n    nodes {\n      ...ListingGridItem_listing\n      id\n    }\n  }\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = 'fe14b1a87d6e0b29f2f05fa19c21a382';
+(node as any).hash = '50d145b4c7c96e979b4a23dedd7121ff';
 export default node;

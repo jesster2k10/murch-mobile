@@ -86,6 +86,10 @@ export default createFragmentContainer(DetailListingDescription, {
     fragment DetailListingDescription_listing on Listing {
       id
       title
+      brand {
+        id
+        name
+      }
       categories {
         id
         name
@@ -96,6 +100,7 @@ export default createFragmentContainer(DetailListingDescription, {
       priceVaries
       description
       createdAt
+      tags
     }
   `,
 })
