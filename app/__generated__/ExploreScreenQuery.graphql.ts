@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 63b7e030bf2744c64c966216a6914e5d */
+/* @relayHash 82057d58fa34e62301bd1f898da797d6 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -41,7 +41,7 @@ fragment ListingGridItem_listing on Listing {
 
 fragment RecommendedUsers_viewer on User {
   id
-  recommendedUsers(first: 5) {
+  recommendedUsers {
     nodes {
       id
       ...UserCard_user
@@ -53,10 +53,10 @@ fragment UserCard_user on User {
   id
   name
   username
-  listings {
+  listings(first: 6) {
     nodes {
-      ...ListingGridItem_listing
       id
+      ...ListingGridItem_listing
     }
   }
   ...Avatar_user
@@ -126,14 +126,8 @@ return {
             "kind": "LinkedField",
             "alias": null,
             "name": "recommendedUsers",
-            "storageKey": "recommendedUsers(first:5)",
-            "args": [
-              {
-                "kind": "Literal",
-                "name": "first",
-                "value": 5
-              }
-            ],
+            "storageKey": null,
+            "args": null,
             "concreteType": "UserConnection",
             "plural": false,
             "selections": [
@@ -165,8 +159,14 @@ return {
                     "kind": "LinkedField",
                     "alias": null,
                     "name": "listings",
-                    "storageKey": null,
-                    "args": null,
+                    "storageKey": "listings(first:6)",
+                    "args": [
+                      {
+                        "kind": "Literal",
+                        "name": "first",
+                        "value": 6
+                      }
+                    ],
                     "concreteType": "ListingConnection",
                     "plural": false,
                     "selections": [
@@ -235,7 +235,7 @@ return {
     "operationKind": "query",
     "name": "ExploreScreenQuery",
     "id": null,
-    "text": "query ExploreScreenQuery {\n  viewer {\n    ...RecommendedUsers_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers(first: 5) {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings {\n    nodes {\n      ...ListingGridItem_listing\n      id\n    }\n  }\n  ...Avatar_user\n}\n",
+    "text": "query ExploreScreenQuery {\n  viewer {\n    ...RecommendedUsers_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings(first: 6) {\n    nodes {\n      id\n      ...ListingGridItem_listing\n    }\n  }\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };

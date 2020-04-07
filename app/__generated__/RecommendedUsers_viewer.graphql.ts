@@ -41,14 +41,8 @@ return {
       "kind": "LinkedField",
       "alias": null,
       "name": "recommendedUsers",
-      "storageKey": "recommendedUsers(first:5)",
-      "args": [
-        {
-          "kind": "Literal",
-          "name": "first",
-          "value": 5
-        }
-      ],
+      "storageKey": null,
+      "args": null,
       "concreteType": "UserConnection",
       "plural": false,
       "selections": [
@@ -74,5 +68,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'c2713c63384b4f24e02b53bc64dfa4c1';
+(node as any).hash = '17047f6126a414002cc95d926ec3a097';
 export default node;

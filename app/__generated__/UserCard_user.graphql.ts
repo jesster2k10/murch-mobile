@@ -9,6 +9,7 @@ export type UserCard_user = {
     readonly username: string | null;
     readonly listings: {
         readonly nodes: ReadonlyArray<{
+            readonly id: string;
             readonly " $fragmentRefs": FragmentRefs<"ListingGridItem_listing">;
         } | null> | null;
     } | null;
@@ -23,20 +24,22 @@ export type UserCard_user$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+};
+return {
   "kind": "Fragment",
   "name": "UserCard_user",
   "type": "User",
   "metadata": null,
   "argumentDefinitions": [],
   "selections": [
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "id",
-      "args": null,
-      "storageKey": null
-    },
+    (v0/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
@@ -55,8 +58,14 @@ const node: ReaderFragment = {
       "kind": "LinkedField",
       "alias": null,
       "name": "listings",
-      "storageKey": null,
-      "args": null,
+      "storageKey": "listings(first:6)",
+      "args": [
+        {
+          "kind": "Literal",
+          "name": "first",
+          "value": 6
+        }
+      ],
       "concreteType": "ListingConnection",
       "plural": false,
       "selections": [
@@ -69,6 +78,7 @@ const node: ReaderFragment = {
           "concreteType": "Listing",
           "plural": true,
           "selections": [
+            (v0/*: any*/),
             {
               "kind": "FragmentSpread",
               "name": "ListingGridItem_listing",
@@ -85,5 +95,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '20e584a1728037059afce4e989f0d1c6';
+})();
+(node as any).hash = '1aff413dc5c5e1f9316e603d2fb47f60';
 export default node;

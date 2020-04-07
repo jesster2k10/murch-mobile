@@ -1,9 +1,8 @@
 import React from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {RecommendedUsers_viewer} from 'generated/RecommendedUsers_viewer.graphql'
-import { UserCard } from 'components/user'
 import isEmpty from 'lodash/isEmpty'
-import get from 'lodash/get'
+import {List, UserCard} from 'components'
 
 interface RecommendedUsersProps {
   viewer: RecommendedUsers_viewer
@@ -12,9 +11,12 @@ interface RecommendedUsersProps {
 const RecommendedUsers = ({viewer}: RecommendedUsersProps) => {
   const users = viewer.recommendedUsers?.nodes?.filter(node => !isEmpty(node)) || []
   return (
-    <>
-      {users.map(user => (<UserCard user={user} key={get(user, 'id')} />))}
-    </>
+    <List
+      data={users}
+      renderItem={({item}) => <UserCard user={item} />}
+      horizontal
+      pagingEnabled
+    />
   )
 }
 
@@ -22,7 +24,7 @@ export default createFragmentContainer(RecommendedUsers, {
   viewer: graphql`
     fragment RecommendedUsers_viewer on User {
       id
-      recommendedUsers(first: 5) {
+      recommendedUsers {
         nodes {
           id
           ...UserCard_user

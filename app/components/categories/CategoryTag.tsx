@@ -1,8 +1,9 @@
 import React, {useState} from 'react'
 import {TouchableOpacity} from 'react-native'
-import {Small, Icon} from 'components'
+import {Icon} from 'components/layout'
+import {Small} from 'components/typography' 
 import styled, {css} from 'styled-components/native'
-import {ApiCategory} from '../reducers/categories'
+import {ApiCategory} from 'reducers/categories'
 
 interface CategoryTagProps {
   category: ApiCategory

@@ -32,14 +32,14 @@ const ExploreScreen = () => {
         {({props, error}) => {
           if (props && props.viewer) {
             return (
-              <Container padding="container">
-                <Title>For You</Title>
+              <>
+                {/* <Title>For You</Title>
                 <Small>
                   Curated recommendations based your likes, preferences and
                   purchase history
-                </Small>
+                </Small> */}
                 <RecommendedUsers viewer={props.viewer} />
-              </Container>
+              </>
             )
           } else if (!props && error) {
             return <ErrorState />

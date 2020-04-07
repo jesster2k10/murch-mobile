@@ -35,7 +35,7 @@ const ListingItemTopBar = ({listing, onBookmark}: ListingItemTopBarProps) => {
 }
 
 const TopBar = styled.View`
-  height: 55;
+  height: 55px;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
@@ -45,13 +45,13 @@ const TopBar = styled.View`
 
 const TopBarTitle = styled.TouchableOpacity`
   flex: 1;
-  margin-left: 10;
+  margin-left: 10px;
 `
 
 const Username = styled(Bold)`
   font-family: ${fontFamilies.medium};
   font-size: ${rfs(12)}px;
-  margin-bottom: 5;
+  margin-bottom: 5px;
 `
 
 export default createFragmentContainer(ListingItemTopBar, {

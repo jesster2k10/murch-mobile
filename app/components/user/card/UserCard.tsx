@@ -1,26 +1,75 @@
 import React from 'react'
-import {View, Text} from 'react-native'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {UserCard_user} from 'generated/UserCard_user.graphql'
 import styled from 'styled-components/native'
+import {Small} from 'components/typography'
+import {Avatar} from 'components/media'
+import {ListingGridItem} from 'components/listings'
 
 interface UserCardProps {
   user?: UserCard_user | null
 }
 
 const UserCard = ({user}: UserCardProps) => {
-  if (!user) return null
+  if (!user || !user.listings) return null
 
   return (
-    <View>
-      <Text>{user.name}</Text>
-    </View>
+    <Container>
+      <Header>
+        <Avatar user={user} size="small" />
+        <Details>
+          {user.name ? (
+            <>
+              <Name>{user.name}</Name>
+              <Username>{user.username}</Username>
+            </>
+          ) : (
+            <Name>{user.name}</Name>
+          )}
+        </Details>
+      </Header>
+      <Grid>
+        {user.listings.nodes?.map(node => <ListingGridItem key={node.id} listing={node} />)}
+      </Grid>
+    </Container>
   )
 }
 
-const Container = styled.View``
+const Container = styled.View`
+  flex-direction: column;
+  margin-bottom: 15px;
+  max-width: ${({theme}) => theme.screenWidth}px;
+`
 
-const Header = styled.View``
+const Header = styled.View`
+  flex-direction: row;
+  height: 40px;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 10px;
+  margin-left: ${({theme}) => theme.containerPadding}px;
+  margin-right: ${({theme}) => theme.containerPadding}px;
+`
+
+const Details = styled.View`
+  margin-left: 10px;
+`
+
+const Username = styled(Small)`
+  text-align: left;
+  color: grey;
+  margin-top: -3px;
+`
+
+const Name = styled(Small)`
+  font-family: ${({theme}) => theme.fonts.medium};
+`
+
+const Grid = styled.View`
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+`
 
 export default createFragmentContainer(UserCard, {
   user: graphql`
@@ -28,8 +77,9 @@ export default createFragmentContainer(UserCard, {
       id
       name
       username
-      listings {
+      listings(first: 6) {
         nodes {
+          id
           ...ListingGridItem_listing
         }
       }
