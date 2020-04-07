@@ -87,7 +87,7 @@ class Uploader {
             this.progressHandler(progress)
           }
         })
-        .then(response => {
+        .then((response) => {
           const {status} = response.info()
           if (status >= 200 && status < 400) {
             return resolve()
