@@ -1,10 +1,10 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, {useState, useEffect} from 'react'
-import {RefreshControl} from 'react-native'
+import {RefreshControl, Animated} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
 import {truncate} from 'utils/strings'
 import {DetailListing_viewer} from 'generated/DetailListing_viewer.graphql'
-import styled from 'styled-components/native'
 import {useNavigation} from '@react-navigation/native'
 import ListingItemMedia from 'components/listings/item/ListingItemMedia'
 import {LikeListingMutation, BookmarkListingMutation} from 'mutations'
@@ -13,6 +13,7 @@ import DetailListingActions from './DetailListingActions'
 import DetailListingFooter from './DetailListingFooter'
 import DetailListingRelatedItems from './DetailListingRelatedItems'
 import DetailListingShop from './DetailListingShop'
+import DetailListingHeader from './DetailListingHeader'
 
 interface DetailListingProps {
   listing: DetailListing_listing
@@ -21,23 +22,26 @@ interface DetailListingProps {
 }
 
 const DetailListing = ({listing, retry, viewer = null}: DetailListingProps) => {
+  const {setOptions} = useNavigation()
   const [activeMediaIndex, setActiveMediaIndex] = useState(0)
+  const [scrollY] = useState(new Animated.Value(0))
   const refreshControl = <RefreshControl onRefresh={retry} refreshing={false} />
   const onLike = LikeListingMutation.useCommit(listing)
   const onBookmark = BookmarkListingMutation.useCommit(listing)
-  const {setOptions} = useNavigation()
+
   useEffect(() => {
     setOptions({title: truncate(listing.title, 35)})
   }, [listing, setOptions])
-  const scrollContentStyle = {
-    paddingBottom: 100,
-  }
   return (
     <>
-      <Scroll
+      <DetailListingHeader scrollY={scrollY} />
+      <Animated.ScrollView
         refreshControl={refreshControl}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={scrollContentStyle}>
+        onScroll={Animated.event([
+          {nativeEvent: {contentOffset: {y: scrollY}}},
+        ])}
+        contentContainerStyle={{paddingBottom: 10}}>
         <ListingItemMedia
           listing={listing}
           activeIndex={activeMediaIndex}
@@ -54,13 +58,11 @@ const DetailListing = ({listing, retry, viewer = null}: DetailListingProps) => {
         <DetailListingDescription listing={listing} />
         <DetailListingShop listing={listing} viewerId={viewer?.id} />
         <DetailListingRelatedItems listing={listing} />
-      </Scroll>
+      </Animated.ScrollView>
       <DetailListingFooter listing={listing} viewerId={viewer?.id} />
     </>
   )
 }
-
-const Scroll = styled.ScrollView``
 
 export default createFragmentContainer(DetailListing, {
   listing: graphql`

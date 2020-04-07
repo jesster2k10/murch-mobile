@@ -21,11 +21,11 @@ const LISTING_QUERY = graphql`
 
 const ListingScreen = () => {
   // @ts-ignore
-  const {params: {listing, listingId} = {}} = useRoute()
+  const {params: {listingId} = {}} = useRoute()
   const {setOptions} = useNavigation()
 
   useEffect(() => {
-    setOptions({title: listing?.title || ''})
+    setOptions({headerTransparent: true})
   }, [])
 
   return (

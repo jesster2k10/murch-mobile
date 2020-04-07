@@ -24,12 +24,16 @@ interface ListingItemMediaProps {
 }
 
 type Attachment = ListingItemMedia_listing['media'][0]
+
 export const LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER = 0.4
+export const HEIGHT =
+  metrics.screenHeight * LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER
 
 class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   public state = {
     focused: false,
   }
+
   private panResponder: PanResponderInstance
   private photos: View[] = []
 
@@ -41,7 +45,7 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   private keyExtractor = (attachment: Attachment) => String(attachment.position)
 
   private measureSelectedPhoto = async (forIndex: number) => {
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       this.photos[forIndex].measureInWindow((x, y, w, h) =>
         resolve({
           x,
@@ -145,8 +149,8 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
 }
 
 const ImageContainer = styled.View`
-  width: ${props => props.theme.screenWidth};
-  height: ${props =>
+  width: ${(props) => props.theme.screenWidth};
+  height: ${(props) =>
     props.theme.screenHeight * LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER};
   flex: 1;
 `
@@ -154,8 +158,8 @@ const ImageContainer = styled.View`
 const BlankImage = styled.View`
   width: 100%;
   height: 100%;
-  background-color: ${props => props.theme.backgroundAlt};
-  border-bottom-color: ${props => props.theme.backgroundContrast};
+  background-color: ${(props) => props.theme.backgroundAlt};
+  border-bottom-color: ${(props) => props.theme.backgroundContrast};
   border-bottom-width: 0.25px;
 `
 
