@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 682cfe95d548eeb7e5181c3c8957a57a */
+/* @relayHash f6443132b41bc0cdc3ad8453b726e34a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -81,6 +81,9 @@ fragment ListingCard_listing on Listing {
   currency
   updatedAt
   liked
+  user {
+    id
+  }
 }
 
 fragment SearchResultsList_listings_2gHc4r on Query {
@@ -145,7 +148,14 @@ v1 = [
     "variableName": "where"
   }
 ],
-v2 = [
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v3 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -193,13 +203,7 @@ return {
             "concreteType": "Listing",
             "plural": true,
             "selections": [
-              {
-                "kind": "ScalarField",
-                "alias": null,
-                "name": "id",
-                "args": null,
-                "storageKey": null
-              },
+              (v2/*: any*/),
               {
                 "kind": "LinkedField",
                 "alias": null,
@@ -208,7 +212,7 @@ return {
                 "args": null,
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v2/*: any*/)
+                "selections": (v3/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -224,7 +228,7 @@ return {
                 ],
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v2/*: any*/)
+                "selections": (v3/*: any*/)
               },
               {
                 "kind": "ScalarField",
@@ -274,6 +278,18 @@ return {
                 "name": "liked",
                 "args": null,
                 "storageKey": null
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "user",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "User",
+                "plural": false,
+                "selections": [
+                  (v2/*: any*/)
+                ]
               }
             ]
           },
@@ -306,7 +322,7 @@ return {
     "operationKind": "query",
     "name": "SearchResultsListRefetchQuery",
     "id": null,
-    "text": "query SearchResultsListRefetchQuery(\n  $limit: Int\n  $offset: Int\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_2gHc4r\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n}\n\nfragment SearchResultsList_listings_2gHc4r on Query {\n  listings(limit: $limit, offset: $offset, where: $where, query: $query) {\n    results {\n      ...ListingCard_listing\n      id\n    }\n    futureOffset\n    hasNextPage\n    totalCount\n  }\n}\n",
+    "text": "query SearchResultsListRefetchQuery(\n  $limit: Int\n  $offset: Int\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_2gHc4r\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SearchResultsList_listings_2gHc4r on Query {\n  listings(limit: $limit, offset: $offset, where: $where, query: $query) {\n    results {\n      ...ListingCard_listing\n      id\n    }\n    futureOffset\n    hasNextPage\n    totalCount\n  }\n}\n",
     "metadata": {}
   }
 };

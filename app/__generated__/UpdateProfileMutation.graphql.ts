@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 1d082149041fb5644ff62e7ba090e8f8 */
+/* @relayHash 32f22a66b76e8dc3d46b12c896b1b29c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -76,14 +76,28 @@ fragment Avatar_user on User {
   avatar
 }
 
-fragment ListingGridItem_listing on Listing {
+fragment ListingCard_listing on Listing {
   id
-  media(variant: large) {
+  media {
     url
   }
   thumbnails: media(variant: small) {
     url
   }
+  title
+  price
+  compareAtPrice
+  priceVaries
+  currency
+  updatedAt
+  liked
+  user {
+    id
+  }
+}
+
+fragment UserFeedback_user on User {
+  id
 }
 
 fragment UserHeader_user on User {
@@ -111,20 +125,30 @@ fragment UserHeader_user on User {
   ...Avatar_user
 }
 
-fragment User_user on User {
+fragment UserInfo_user on User {
   id
+}
+
+fragment UserListings_user on User {
   username
   shop {
     listings {
       nodes {
-        ...ListingGridItem_listing
+        ...ListingCard_listing
         id
       }
     }
     id
   }
+}
+
+fragment User_user on User {
+  id
+  username
   ...UserHeader_user
-  ...Avatar_user
+  ...UserListings_user
+  ...UserInfo_user
+  ...UserFeedback_user
 }
 */
 
@@ -252,7 +276,14 @@ v3 = {
   "args": null,
   "storageKey": null
 },
-v4 = [
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "name",
+  "args": null,
+  "storageKey": null
+},
+v5 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -260,14 +291,7 @@ v4 = [
     "args": null,
     "storageKey": null
   }
-],
-v5 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "name",
-  "args": null,
-  "storageKey": null
-};
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -339,101 +363,13 @@ return {
                 "storageKey": null
               },
               {
-                "kind": "LinkedField",
-                "alias": null,
-                "name": "shop",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "Shop",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "LinkedField",
-                    "alias": null,
-                    "name": "listings",
-                    "storageKey": null,
-                    "args": null,
-                    "concreteType": "ListingConnection",
-                    "plural": false,
-                    "selections": [
-                      {
-                        "kind": "LinkedField",
-                        "alias": null,
-                        "name": "nodes",
-                        "storageKey": null,
-                        "args": null,
-                        "concreteType": "Listing",
-                        "plural": true,
-                        "selections": [
-                          (v3/*: any*/),
-                          {
-                            "kind": "LinkedField",
-                            "alias": null,
-                            "name": "media",
-                            "storageKey": "media(variant:\"large\")",
-                            "args": [
-                              {
-                                "kind": "Literal",
-                                "name": "variant",
-                                "value": "large"
-                              }
-                            ],
-                            "concreteType": "Attachment",
-                            "plural": true,
-                            "selections": (v4/*: any*/)
-                          },
-                          {
-                            "kind": "LinkedField",
-                            "alias": "thumbnails",
-                            "name": "media",
-                            "storageKey": "media(variant:\"small\")",
-                            "args": [
-                              {
-                                "kind": "Literal",
-                                "name": "variant",
-                                "value": "small"
-                              }
-                            ],
-                            "concreteType": "Attachment",
-                            "plural": true,
-                            "selections": (v4/*: any*/)
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  (v3/*: any*/),
-                  {
-                    "kind": "ScalarField",
-                    "alias": "vacationUntil",
-                    "name": "vacationUntill",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "vacationEnabled",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "vacationMessage",
-                    "args": null,
-                    "storageKey": null
-                  }
-                ]
-              },
-              {
                 "kind": "ScalarField",
                 "alias": null,
                 "name": "bio",
                 "args": null,
                 "storageKey": null
               },
-              (v5/*: any*/),
+              (v4/*: any*/),
               {
                 "kind": "ScalarField",
                 "alias": null,
@@ -467,7 +403,150 @@ return {
                     "plural": true,
                     "selections": [
                       (v3/*: any*/),
-                      (v5/*: any*/)
+                      (v4/*: any*/)
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "shop",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Shop",
+                "plural": false,
+                "selections": [
+                  (v3/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": "vacationUntil",
+                    "name": "vacationUntill",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationEnabled",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationMessage",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "listings",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "ListingConnection",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "LinkedField",
+                        "alias": null,
+                        "name": "nodes",
+                        "storageKey": null,
+                        "args": null,
+                        "concreteType": "Listing",
+                        "plural": true,
+                        "selections": [
+                          (v3/*: any*/),
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "media",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": (v5/*: any*/)
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": "thumbnails",
+                            "name": "media",
+                            "storageKey": "media(variant:\"small\")",
+                            "args": [
+                              {
+                                "kind": "Literal",
+                                "name": "variant",
+                                "value": "small"
+                              }
+                            ],
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": (v5/*: any*/)
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "title",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "price",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "compareAtPrice",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "priceVaries",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "currency",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "updatedAt",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "liked",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "user",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "User",
+                            "plural": false,
+                            "selections": [
+                              (v3/*: any*/)
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -511,7 +590,7 @@ return {
     "operationKind": "mutation",
     "name": "UpdateProfileMutation",
     "id": null,
-    "text": "mutation UpdateProfileMutation(\n  $name: String\n  $username: String\n  $firstName: String\n  $lastName: String\n  $dateOfBirth: Date\n  $avatarBlobId: String\n  $shopAttributes: ShopAttributes\n  $bio: String\n) {\n  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {\n    viewer {\n      ...User_user\n      id\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      name\n    }\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  followingCount\n  followersCount\n  listingsCount\n  ...Avatar_user\n}\n\nfragment User_user on User {\n  id\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingGridItem_listing\n        id\n      }\n    }\n    id\n  }\n  ...UserHeader_user\n  ...Avatar_user\n}\n",
+    "text": "mutation UpdateProfileMutation(\n  $name: String\n  $username: String\n  $firstName: String\n  $lastName: String\n  $dateOfBirth: Date\n  $avatarBlobId: String\n  $shopAttributes: ShopAttributes\n  $bio: String\n) {\n  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {\n    viewer {\n      ...User_user\n      id\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      name\n    }\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  followingCount\n  followersCount\n  listingsCount\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
     "metadata": {}
   }
 };

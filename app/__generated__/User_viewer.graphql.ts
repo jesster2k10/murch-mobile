@@ -5,6 +5,7 @@ import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type User_viewer = {
     readonly id: string;
+    readonly " $fragmentRefs": FragmentRefs<"UserListings_viewer">;
     readonly " $refType": "User_viewer";
 };
 export type User_viewer$data = User_viewer;
@@ -28,8 +29,13 @@ const node: ReaderFragment = {
       "name": "id",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "FragmentSpread",
+      "name": "UserListings_viewer",
+      "args": null
     }
   ]
 };
-(node as any).hash = '36ff842f70b520a9a170e1edc6422d70';
+(node as any).hash = 'adfccf9e9bbf68dd8d91ded03e608cce';
 export default node;

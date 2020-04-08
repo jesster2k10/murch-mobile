@@ -19,6 +19,9 @@ export type ListingCard_listing = {
     readonly currency: Currency;
     readonly updatedAt: unknown | null;
     readonly liked: boolean;
+    readonly user: {
+        readonly id: string;
+    };
     readonly " $refType": "ListingCard_listing";
 };
 export type ListingCard_listing$data = ListingCard_listing;
@@ -30,7 +33,14 @@ export type ListingCard_listing$key = {
 
 
 const node: ReaderFragment = (function(){
-var v0 = [
+var v0 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v1 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -46,13 +56,7 @@ return {
   "metadata": null,
   "argumentDefinitions": [],
   "selections": [
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "id",
-      "args": null,
-      "storageKey": null
-    },
+    (v0/*: any*/),
     {
       "kind": "LinkedField",
       "alias": null,
@@ -61,7 +65,7 @@ return {
       "args": null,
       "concreteType": "Attachment",
       "plural": true,
-      "selections": (v0/*: any*/)
+      "selections": (v1/*: any*/)
     },
     {
       "kind": "LinkedField",
@@ -77,7 +81,7 @@ return {
       ],
       "concreteType": "Attachment",
       "plural": true,
-      "selections": (v0/*: any*/)
+      "selections": (v1/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -127,9 +131,21 @@ return {
       "name": "liked",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "user",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "User",
+      "plural": false,
+      "selections": [
+        (v0/*: any*/)
+      ]
     }
   ]
 };
 })();
-(node as any).hash = '4f62a5a62d1c6ee742cc378d92f62b6f';
+(node as any).hash = 'e0209310709ea58222f624f4017f9fc5';
 export default node;

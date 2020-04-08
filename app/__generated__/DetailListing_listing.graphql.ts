@@ -6,7 +6,7 @@ import { FragmentRefs } from "relay-runtime";
 export type DetailListing_listing = {
     readonly id: string;
     readonly title: string;
-    readonly " $fragmentRefs": FragmentRefs<"DetailListingActions_listing" | "DetailListingDescription_listing" | "DetailListingRelatedItems_listing" | "DetailListingShop_listing" | "DetailListingFooter_listing" | "ListingItemMedia_listing">;
+    readonly " $fragmentRefs": FragmentRefs<"DetailListingActions_listing" | "DetailListingDescription_listing" | "DetailListingShop_listing" | "DetailListingFooter_listing" | "ListingItemMedia_listing">;
     readonly " $refType": "DetailListing_listing";
 };
 export type DetailListing_listing$data = DetailListing_listing;
@@ -50,11 +50,6 @@ const node: ReaderFragment = {
     },
     {
       "kind": "FragmentSpread",
-      "name": "DetailListingRelatedItems_listing",
-      "args": null
-    },
-    {
-      "kind": "FragmentSpread",
       "name": "DetailListingShop_listing",
       "args": null
     },
@@ -70,5 +65,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '8b5a14ea9cb66afd4beba3572d46086e';
+(node as any).hash = '02a13969a19d5ccd97594d32e3e9ff2c';
 export default node;

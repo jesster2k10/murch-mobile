@@ -8,6 +8,7 @@ export type DetailListingFooter_listing = {
         readonly id: string;
     };
     readonly soldOut: boolean;
+    readonly acceptsOffers: boolean | null;
     readonly " $refType": "DetailListingFooter_listing";
 };
 export type DetailListingFooter_listing$data = DetailListingFooter_listing;
@@ -49,8 +50,15 @@ const node: ReaderFragment = {
       "name": "soldOut",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "acceptsOffers",
+      "args": null,
+      "storageKey": null
     }
   ]
 };
-(node as any).hash = '0e2e88c9d6ffb384a97bd96febb36f59';
+(node as any).hash = 'f2e4d9ac5221b9e6034d83fca953b32f';
 export default node;

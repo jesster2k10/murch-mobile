@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 03b1eab96f13564766166ba0367622b9 */
+/* @relayHash 3d472ce8fe4f89d020875781127eb367 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -82,30 +82,7 @@ fragment DetailListingFooter_listing on Listing {
     id
   }
   soldOut
-}
-
-fragment DetailListingRelatedItems_listing on Listing {
-  id
-  user {
-    name
-    username
-    id
-  }
-  shop {
-    listings(first: 25) {
-      nodes {
-        ...ListingCard_listing
-        id
-      }
-    }
-    id
-  }
-  similarListings(first: 25) {
-    nodes {
-      ...ListingCard_listing
-      id
-    }
-  }
+  acceptsOffers
 }
 
 fragment DetailListingShop_listing on Listing {
@@ -125,7 +102,6 @@ fragment DetailListing_listing on Listing {
   title
   ...DetailListingActions_listing
   ...DetailListingDescription_listing
-  ...DetailListingRelatedItems_listing
   ...DetailListingShop_listing
   ...DetailListingFooter_listing
   ...ListingItemMedia_listing
@@ -133,23 +109,11 @@ fragment DetailListing_listing on Listing {
 
 fragment DetailListing_viewer on User {
   id
+  ...ListingCard_viewer
 }
 
-fragment ListingCard_listing on Listing {
+fragment ListingCard_viewer on User {
   id
-  media {
-    url
-  }
-  thumbnails: media(variant: small) {
-    url
-  }
-  title
-  price
-  compareAtPrice
-  priceVaries
-  currency
-  updatedAt
-  liked
 }
 
 fragment ListingItemMedia_listing on Listing {
@@ -191,29 +155,14 @@ v2 = {
   "args": null,
   "storageKey": null
 },
-v3 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "title",
-  "args": null,
-  "storageKey": null
-},
-v4 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "liked",
-  "args": null,
-  "storageKey": null
-},
-v5 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "url",
-  "args": null,
-  "storageKey": null
-},
-v6 = [
-  (v5/*: any*/),
+v3 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "url",
+    "args": null,
+    "storageKey": null
+  },
   {
     "kind": "ScalarField",
     "alias": null,
@@ -229,108 +178,16 @@ v6 = [
     "storageKey": null
   }
 ],
-v7 = {
+v4 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "name",
   "args": null,
   "storageKey": null
 },
-v8 = [
+v5 = [
   (v2/*: any*/),
-  (v7/*: any*/)
-],
-v9 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "price",
-  "args": null,
-  "storageKey": null
-},
-v10 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "currency",
-  "args": null,
-  "storageKey": null
-},
-v11 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "compareAtPrice",
-  "args": null,
-  "storageKey": null
-},
-v12 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "priceVaries",
-  "args": null,
-  "storageKey": null
-},
-v13 = [
-  {
-    "kind": "Literal",
-    "name": "first",
-    "value": 25
-  }
-],
-v14 = [
-  (v5/*: any*/)
-],
-v15 = [
-  {
-    "kind": "Literal",
-    "name": "variant",
-    "value": "small"
-  }
-],
-v16 = [
-  {
-    "kind": "LinkedField",
-    "alias": null,
-    "name": "nodes",
-    "storageKey": null,
-    "args": null,
-    "concreteType": "Listing",
-    "plural": true,
-    "selections": [
-      (v2/*: any*/),
-      {
-        "kind": "LinkedField",
-        "alias": null,
-        "name": "media",
-        "storageKey": null,
-        "args": null,
-        "concreteType": "Attachment",
-        "plural": true,
-        "selections": (v14/*: any*/)
-      },
-      {
-        "kind": "LinkedField",
-        "alias": "thumbnails",
-        "name": "media",
-        "storageKey": "media(variant:\"small\")",
-        "args": (v15/*: any*/),
-        "concreteType": "Attachment",
-        "plural": true,
-        "selections": (v14/*: any*/)
-      },
-      (v3/*: any*/),
-      (v9/*: any*/),
-      (v11/*: any*/),
-      (v12/*: any*/),
-      (v10/*: any*/),
-      {
-        "kind": "ScalarField",
-        "alias": null,
-        "name": "updatedAt",
-        "args": null,
-        "storageKey": null
-      },
-      (v4/*: any*/)
-    ]
-  }
+  (v4/*: any*/)
 ];
 return {
   "kind": "Request",
@@ -407,7 +264,13 @@ return {
             "kind": "InlineFragment",
             "type": "Listing",
             "selections": [
-              (v3/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "title",
+                "args": null,
+                "storageKey": null
+              },
               {
                 "kind": "ScalarField",
                 "alias": null,
@@ -415,7 +278,13 @@ return {
                 "args": null,
                 "storageKey": null
               },
-              (v4/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "liked",
+                "args": null,
+                "storageKey": null
+              },
               {
                 "kind": "LinkedField",
                 "alias": null,
@@ -430,7 +299,7 @@ return {
                 ],
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v6/*: any*/)
+                "selections": (v3/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -442,7 +311,7 @@ return {
                 "plural": false,
                 "selections": [
                   (v2/*: any*/),
-                  (v7/*: any*/),
+                  (v4/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -481,7 +350,7 @@ return {
                 "args": null,
                 "concreteType": "Brand",
                 "plural": false,
-                "selections": (v8/*: any*/)
+                "selections": (v5/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -491,12 +360,36 @@ return {
                 "args": null,
                 "concreteType": "Category",
                 "plural": true,
-                "selections": (v8/*: any*/)
+                "selections": (v5/*: any*/)
               },
-              (v9/*: any*/),
-              (v10/*: any*/),
-              (v11/*: any*/),
-              (v12/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "price",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "currency",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "compareAtPrice",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "priceVaries",
+                "args": null,
+                "storageKey": null
+              },
               {
                 "kind": "ScalarField",
                 "alias": null,
@@ -519,41 +412,16 @@ return {
                 "storageKey": null
               },
               {
-                "kind": "LinkedField",
+                "kind": "ScalarField",
                 "alias": null,
-                "name": "shop",
-                "storageKey": null,
+                "name": "soldOut",
                 "args": null,
-                "concreteType": "Shop",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "LinkedField",
-                    "alias": null,
-                    "name": "listings",
-                    "storageKey": "listings(first:25)",
-                    "args": (v13/*: any*/),
-                    "concreteType": "ListingConnection",
-                    "plural": false,
-                    "selections": (v16/*: any*/)
-                  },
-                  (v2/*: any*/)
-                ]
-              },
-              {
-                "kind": "LinkedField",
-                "alias": null,
-                "name": "similarListings",
-                "storageKey": "similarListings(first:25)",
-                "args": (v13/*: any*/),
-                "concreteType": "ListingConnection",
-                "plural": false,
-                "selections": (v16/*: any*/)
+                "storageKey": null
               },
               {
                 "kind": "ScalarField",
                 "alias": null,
-                "name": "soldOut",
+                "name": "acceptsOffers",
                 "args": null,
                 "storageKey": null
               },
@@ -562,10 +430,16 @@ return {
                 "alias": "thumbs",
                 "name": "media",
                 "storageKey": "media(variant:\"small\")",
-                "args": (v15/*: any*/),
+                "args": [
+                  {
+                    "kind": "Literal",
+                    "name": "variant",
+                    "value": "small"
+                  }
+                ],
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v6/*: any*/)
+                "selections": (v3/*: any*/)
               }
             ]
           }
@@ -589,7 +463,7 @@ return {
     "operationKind": "query",
     "name": "ListingScreenQuery",
     "id": null,
-    "text": "query ListingScreenQuery(\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListing_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListing_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment DetailListingActions_listing on Listing {\n  id\n  bookmarked\n  liked\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n  }\n}\n\nfragment DetailListingDescription_listing on Listing {\n  id\n  title\n  brand {\n    id\n    name\n  }\n  categories {\n    id\n    name\n  }\n  price\n  currency\n  compareAtPrice\n  priceVaries\n  description\n  createdAt\n  tags\n}\n\nfragment DetailListingFooter_listing on Listing {\n  user {\n    id\n  }\n  soldOut\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    listings(first: 25) {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n  similarListings(first: 25) {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingShop_listing on Listing {\n  id\n  user {\n    id\n    name\n    username\n    listingsCount\n    follows\n    ...Avatar_user\n  }\n}\n\nfragment DetailListing_listing on Listing {\n  id\n  title\n  ...DetailListingActions_listing\n  ...DetailListingDescription_listing\n  ...DetailListingRelatedItems_listing\n  ...DetailListingShop_listing\n  ...DetailListingFooter_listing\n  ...ListingItemMedia_listing\n}\n\nfragment DetailListing_viewer on User {\n  id\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n}\n\nfragment ListingItemMedia_listing on Listing {\n  id\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  liked\n}\n",
+    "text": "query ListingScreenQuery(\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListing_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListing_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment DetailListingActions_listing on Listing {\n  id\n  bookmarked\n  liked\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  user {\n    id\n  }\n}\n\nfragment DetailListingDescription_listing on Listing {\n  id\n  title\n  brand {\n    id\n    name\n  }\n  categories {\n    id\n    name\n  }\n  price\n  currency\n  compareAtPrice\n  priceVaries\n  description\n  createdAt\n  tags\n}\n\nfragment DetailListingFooter_listing on Listing {\n  user {\n    id\n  }\n  soldOut\n  acceptsOffers\n}\n\nfragment DetailListingShop_listing on Listing {\n  id\n  user {\n    id\n    name\n    username\n    listingsCount\n    follows\n    ...Avatar_user\n  }\n}\n\nfragment DetailListing_listing on Listing {\n  id\n  title\n  ...DetailListingActions_listing\n  ...DetailListingDescription_listing\n  ...DetailListingShop_listing\n  ...DetailListingFooter_listing\n  ...ListingItemMedia_listing\n}\n\nfragment DetailListing_viewer on User {\n  id\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n\nfragment ListingItemMedia_listing on Listing {\n  id\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  liked\n}\n",
     "metadata": {}
   }
 };
