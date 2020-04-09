@@ -1,23 +1,9 @@
 import React from 'react'
-import {useNavigation} from '@react-navigation/native'
-import {NavigationButtons, NavigationButton, Form} from 'components'
+import {Form} from 'components'
 import styled from 'styled-components/native'
 import {Formik} from 'formik'
 
 const RegisterScreen = () => {
-  const {setOptions} = useNavigation()
-  setOptions({
-    headerLeft: () => (
-      <NavigationButtons>
-        <NavigationButton type="back" />
-      </NavigationButtons>
-    ),
-    headerStyle: {
-      borderBottomWidth: 0,
-      shadowColor: 'transparent',
-    },
-  })
-
   const initialValues = {
     email: '',
     password: '',
@@ -29,8 +15,9 @@ const RegisterScreen = () => {
 
   return (
     <Container>
-      <Formik initialValues={initialValues}>
+      <Formik onSubmit={console.log} initialValues={initialValues}>
         <Form>
+          <Form.SubmitHeader leftType="close" />
           <Form.Group bordered>
             <Form.InputRow
               name="username"

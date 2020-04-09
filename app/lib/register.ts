@@ -20,6 +20,8 @@ YellowBox.ignoreWarnings([
   'Require cycle: node_modules',
   'Module RNGiphyCache requires',
   'Module GiphyMediaView',
+  'Module RNBubble',
+  'Warning: React.createFactory()',
 ])
 
 ProgressHUD.setFont(fonts.small.fontFamily, fonts.small.fontSize)

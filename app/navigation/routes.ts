@@ -1,7 +1,7 @@
 const routes = {
   auth: {
     login: 'Login',
-    register: 'Register',
+    register: 'Sign Up',
     landing: 'Landing',
     registerOptions: 'Register Options',
   },

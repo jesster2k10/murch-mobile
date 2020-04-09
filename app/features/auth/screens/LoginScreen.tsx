@@ -1,7 +1,7 @@
 import React from 'react'
 import {Container, Form, Button} from 'components'
 import {Formik} from 'formik'
-import {useAuth} from 'hooks'
+import useAuth from 'hooks/useAuth'
 import styled from 'styled-components/native'
 import loginValidationSchema from '../validation/login'
 

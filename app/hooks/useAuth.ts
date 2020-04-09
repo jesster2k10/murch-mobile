@@ -1,6 +1,7 @@
 import {useSelector, useDispatch} from 'react-redux'
 import {useCallback} from 'react'
-import {AuthActions, AuthSelectors} from 'features/auth'
+import AuthActions from 'features/auth/store/actions'
+import AuthSelectors from 'features/auth/store/selectors'
 
 function useAuth() {
   const dispatch = useDispatch()
