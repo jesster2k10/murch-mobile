@@ -1,18 +1,12 @@
-import React, {useEffect} from 'react'
-import {Container, Form, Button, Whisper} from 'components'
+import React from 'react'
+import {Container, Form, Button} from 'components'
 import {Formik} from 'formik'
 import {useAuth} from 'hooks'
 import styled from 'styled-components/native'
-import isEmpty from 'lodash/isEmpty'
 import loginValidationSchema from '../validation/login'
 
 const LoginScreen = () => {
-  const {
-    signIn,
-    signInLoading: loading,
-    signInError: error,
-    authHeaders,
-  } = useAuth()
+  const {signIn, signInLoading: loading} = useAuth()
   const initialValues = {
     email: '',
     password: '',
@@ -20,13 +14,6 @@ const LoginScreen = () => {
   const handleSubmit = (values: typeof initialValues) => {
     signIn(values.email, values.password)
   }
-
-  // useEffect(() => {
-  //   if (!isEmpty(error) && isEmpty(authHeaders)) {
-  //     console.log(error)
-  //     Whisper.whistle('Failed to login', {theme: 'error'})
-  //   }
-  // }, [error])
 
   return (
     <Container>

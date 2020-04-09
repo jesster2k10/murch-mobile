@@ -1,8 +1,11 @@
-import axios, {AxiosResponse} from 'axios'
+/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable global-require */
+import axios from 'axios'
 import {Alert} from 'react-native'
+import isEmpty from 'lodash/isEmpty'
 import {navigate} from '../navigation/service'
 import {routes} from '../navigation/routes'
-import {getTokens, getRefreshToken, storeTokens, destroyTokens} from './auth'
+import {getAuthHeaders, clearAuthHeaders} from './auth'
 
 const api = axios.create({
   baseURL: 'http://172.20.10.2:3000/api',
@@ -13,76 +16,32 @@ if (__DEV__) {
   api.interceptors.response.use(response => response, errorLogger)
 }
 
-api.interceptors.request.use(async config => {
-  const configuration = config
-  const tokens = await getTokens()
+api.interceptors.request.use(async oldConfig => {
+  const config = oldConfig
+  const authHeaders = await getAuthHeaders()
 
-  if (tokens) {
-    configuration.headers = {
-      ...configuration.headers,
-      Authorization: `Bearer ${tokens.accessToken}`,
+  if (!isEmpty(authHeaders)) {
+    config.headers = {
+      ...config.headers,
+      ...authHeaders,
     }
   }
 
-  return configuration
+  return config
 })
 
-const createRefreshInterceptor = () => {
-  const refresh = async (response: AxiosResponse) => {
-    api.interceptors.response.eject(interceptor)
-
-    try {
-      const existingRefreshToken = await getRefreshToken()
-      const {
-        data: {
-          token: {refresh_token, access_token},
-        },
-      } = await api.post('/tokens', {
-        data: {refresh_token: existingRefreshToken},
-      })
-      await storeTokens(access_token, refresh_token)
-      const config = {
-        ...response.config,
-        headers: {
-          ...response.config.headers,
-          Authorization: `Bearer ${access_token}`,
-        },
-      }
-      return api(config)
-    } catch (err) {
-      await destroyTokens()
+api.interceptors.response.use(
+  response => response,
+  async error => {
+    if (error.status === 401) {
       Alert.alert('You have been logged out', undefined, [
         {text: 'Ok', onPress: () => navigate(routes.main.auth, {})},
       ])
-      return Promise.reject(err)
-    } finally {
-      createRefreshInterceptor()
+      await clearAuthHeaders()
     }
-  }
 
-  const interceptor = api.interceptors.response.use(
-    async response => {
-      if (response.data?.errors && response.headers['graphql-client']) {
-        const authenticationError = response.data?.errors.find(
-          (error: any) => error.message === 'authentication required',
-        )
-        if (authenticationError) {
-          return refresh(response)
-        }
-      }
-
-      return response
-    },
-    async error => {
-      if (error.status !== 401) {
-        return Promise.reject(error)
-      }
-
-      return refresh(error.response)
-    },
-  )
-}
-
-createRefreshInterceptor()
+    return Promise.reject(error)
+  },
+)
 
 export default api

@@ -129,12 +129,12 @@ class Whisper extends Component {
       config: {duration},
     } = this.state
     switch (duration) {
-      case 'short':
+      case 'medium':
         return 3000
       case 'long':
         return 12500
       default:
-        return 6000
+        return 3000
     }
   }
 

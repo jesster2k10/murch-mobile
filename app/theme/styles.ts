@@ -19,6 +19,7 @@ export type ButtonTheme =
   | 'ios-blue'
   | 'clear'
   | 'clear-dark'
+  | 'success'
 
 export const themeStyles = {
   borderBottom: {
@@ -81,6 +82,10 @@ export const buttonThemes: Record<
   error: {
     color: 'rgb(252,97,86)',
     background: 'rgb(255,234,238)',
+  },
+  success: {
+    color: 'white',
+    background: colors.success,
   },
   primary: {
     color: 'white',

@@ -1,72 +1,51 @@
 import AsyncStorage from '@react-native-community/async-storage'
-import {SignInMutationResponse} from 'generated/SignInMutation.graphql'
+import pick from 'lodash/pick'
+import isEmpty from 'lodash/isEmpty'
+import equal from 'shallowequal'
 
 enum Keys {
   AUTH_HEADERS = 'AUTH_HEADERS',
   CURRENT_USER = 'CURRENT_USER',
-  ACCESS_TOKEN = 'ACCESS_TOKEN',
-  REFRESH_TOKEN = 'REFRESH_TOKEN',
 }
 
-export function storeTokens(accessToken: string, refreshToken: string) {
-  return AsyncStorage.multiSet([
-    [Keys.ACCESS_TOKEN, accessToken],
-    [Keys.REFRESH_TOKEN, refreshToken],
+export function storeAuthHeaders(authHeaders: object) {
+  return AsyncStorage.setItem(Keys.AUTH_HEADERS, JSON.stringify(authHeaders))
+}
+
+export function storeAuthResponse(authToken: any, user: any) {
+  return Promise.all([
+    AsyncStorage.setItem(Keys.AUTH_HEADERS, JSON.stringify(authToken)),
+    AsyncStorage.setItem(Keys.CURRENT_USER, JSON.stringify(user)),
   ])
 }
 
-export function storeSignInMutationResponse(response: SignInMutationResponse) {
-  if (!response.signIn?.authToken) return null
-  const {
-    signIn: {
-      authToken: {accessToken, refreshToken},
-      user,
-    },
-  } = response
-  return AsyncStorage.multiSet([
-    [Keys.ACCESS_TOKEN, accessToken],
-    [Keys.REFRESH_TOKEN, refreshToken],
-    [Keys.CURRENT_USER, JSON.stringify(user)],
-  ])
-}
-
-export async function getTokens() {
+export async function getAuthHeaders(): Promise<AuthToken | null> {
   try {
-    const accessToken = await AsyncStorage.getItem(Keys.ACCESS_TOKEN)
-    const refreshToken = await AsyncStorage.getItem(Keys.REFRESH_TOKEN)
-    return {accessToken, refreshToken}
+    const item = await AsyncStorage.getItem(Keys.AUTH_HEADERS)
+    if (!item) return null
+    return JSON.parse(item)
   } catch (error) {
     return null
   }
 }
 
-export async function getAccessToken() {
-  try {
-    const token = await AsyncStorage.getItem(Keys.ACCESS_TOKEN)
-    return token
-  } catch (error) {
-    return null
-  }
+export async function clearAuthHeaders() {
+  return AsyncStorage.removeItem(Keys.AUTH_HEADERS)
 }
 
-export async function destroyTokens() {
-  return AsyncStorage.multiRemove([
-    Keys.REFRESH_TOKEN,
-    Keys.ACCESS_TOKEN,
-    Keys.CURRENT_USER,
+export const setHeadersFromResponse = (
+  originalAuthHeaders?: AuthToken | null,
+) => async (response: Response) => {
+  const {headers} = response
+  const authHeaders = pick(headers, [
+    'access-token',
+    'token-type',
+    'expiry',
+    'client',
+    'uid',
   ])
-}
-
-export async function getRefreshToken() {
-  try {
-    const token = await AsyncStorage.getItem(Keys.REFRESH_TOKEN)
-    return token
-  } catch (error) {
-    return null
+  if (!isEmpty(authHeaders) && !equal(originalAuthHeaders, authHeaders)) {
+    await storeAuthHeaders(authHeaders)
   }
-}
-
-export async function setAuthHeadersFromResponse(response: Response) {
-  const {} = response.headers
   return response
 }

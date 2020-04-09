@@ -1,6 +1,7 @@
 import {Network, FetchFunction, QueryResponseCache} from 'relay-runtime'
+import isEmpty from 'lodash/isEmpty'
 import createSubscriptionHandler from './subscriptions'
-import api from './api'
+import {getAuthHeaders, setHeadersFromResponse} from './auth'
 
 const oneMinute = 60 * 1000
 const cache = new QueryResponseCache({size: 250, ttl: oneMinute})
@@ -16,22 +17,37 @@ const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
     return fromCache
   }
 
-  return api('http://172.20.10.2:3000/graphql', {
+  let headers = {}
+  const authHeaders = await getAuthHeaders()
+  if (!isEmpty(authHeaders)) {
+    headers = {
+      ...headers,
+      ...authHeaders,
+    }
+  }
+
+  // Otherwise, fetch data from server
+  return fetch('http://localhost:3000/graphql', {
     method: 'POST',
-    data: {
+    headers: {
+      'Content-Type': 'application/json',
+      ...headers,
+    },
+    body: JSON.stringify({
       query: operation.text,
       variables,
-    },
+    }),
   })
-    .then(({data}) => data)
+    .then(setHeadersFromResponse(authHeaders))
+    .then(response => response.json())
     .then(json => {
       if (isQuery && json) {
         cache.set(queryID!, variables, json)
       }
+
       if (isMutation) {
         cache.clear()
       }
-
       return json
     })
 }
