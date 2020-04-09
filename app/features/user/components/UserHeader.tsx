@@ -1,17 +1,16 @@
-/* eslint-disable react/jsx-one-expression-per-line */
-import React, {useCallback, useState} from 'react'
+import React, {useCallback, useState, useEffect} from 'react'
 import {UserHeader_user} from 'generated/UserHeader_user.graphql'
-import {VStack, HStack, Avatar, Bold, Small, Button, Icon, Query} from 'components'
+import {VStack, HStack, Avatar, Bold, Small, Button, Icon} from 'components'
 import styled from 'styled-components/native'
 import {routes} from 'navigation/routes'
 import {useNavigation} from '@react-navigation/native'
 import {rfs} from 'utils/rfs'
 import moment from 'moment'
 import {FollowUserMutation} from 'mutations'
-import UserStat from './UserStat'
 import {UserActions} from 'navigation/actions'
 import {graphql, createFragmentContainer} from 'react-relay'
-import SuggestedUsers from './SuggestedUsers'
+import UserStat from './UserStat'
+// import SuggestedUsers from './SuggestedUsers'
 
 interface UserHeaderProps {
   user: UserHeader_user
@@ -19,7 +18,7 @@ interface UserHeaderProps {
 }
 
 const UserHeader = ({user, viewer}: UserHeaderProps) => {
-  const {navigate} = useNavigation()
+  const {navigate, setOptions} = useNavigation()
   const [suggestedUsersVisible, setSuggestedUsersVisible] = useState(true)
   const isCurrentUser = viewer?.id === user?.id
   const followUser = useCallback(() => {
@@ -27,8 +26,14 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
   }, [user])
   const vacationUntil = user.shop?.vacationUntil as string
   const toggleSuggestedUsers = () => {
-    setSuggestedUsersVisible(visible => !visible)
+    setSuggestedUsersVisible((visible) => !visible)
   }
+
+  useEffect(() => {
+    setOptions({
+      title: user.username,
+    })
+  }, [user])
 
   return (
     <Container>
@@ -42,14 +47,16 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
               <Small>{moment(vacationUntil).format('MMM Do YYYY')}</Small>
             </VacationMessage>
             {user.shop.vacationMessage && (
-              <VacationMessage>"{user.shop.vacationMessage}"</VacationMessage>
+              <VacationMessage>
+                &quot;{user.shop.vacationMessage}&quot;
+              </VacationMessage>
             )}
             <VacationAction size="small" buttonTheme="error">
               {isCurrentUser ? 'Edit Profile' : 'Learn more'}
             </VacationAction>
           </VacationNotice>
         )}
-        <HStack>
+        <AvatarContainer>
           <Avatar user={user} size="medium" />
           <Stats>
             {user.shop ? (
@@ -62,7 +69,7 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
               onPress={() => navigate(routes.user.following)}
             />
           </Stats>
-        </HStack>
+        </AvatarContainer>
       </VStack>
       <Title>
         <Username>{user.name || user.username}</Username>
@@ -71,7 +78,7 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
       <Actions>
         {isCurrentUser ? (
           <FollowButton
-          block
+            block
             size="small"
             theme="monochrome-bordered"
             onPress={UserActions.goToEditProfile}>
@@ -87,7 +94,11 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
               {user.follows ? 'Unfollow' : 'Follow'}
             </FollowButton>
             <CaretButton onPress={toggleSuggestedUsers}>
-              <Icon type="antd" icon={suggestedUsersVisible ? 'caretup' : 'caretdown'}  size={10} />
+              <Icon
+                type="antd"
+                icon={suggestedUsersVisible ? 'caretup' : 'caretdown'}
+                size={10}
+              />
             </CaretButton>
           </>
         )}
@@ -112,7 +123,14 @@ const Title = styled.View`
   margin-top: 10px;
 `
 
-const Username = styled(Bold)``
+const AvatarContainer = styled.View`
+  justify-content: center;
+  flex-direction: row;
+`
+
+const Username = styled(Bold)`
+  font-family: ${({theme}) => theme.fonts.medium}
+`
 
 const Bio = styled(Small)`
   margin-top: 5;

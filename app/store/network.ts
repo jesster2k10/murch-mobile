@@ -16,7 +16,7 @@ const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
     return fromCache
   }
 
-  return api('http://localhost:3000/graphql', {
+  return api('http://172.20.10.2:3000/graphql', {
     method: 'POST',
     data: {
       query: operation.text,
@@ -24,7 +24,7 @@ const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
     },
   })
     .then(({data}) => data)
-    .then((json) => {
+    .then(json => {
       if (isQuery && json) {
         cache.set(queryID!, variables, json)
       }

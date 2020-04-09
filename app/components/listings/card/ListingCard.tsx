@@ -1,7 +1,8 @@
 import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
+import {TouchableOpacity} from 'react-native'
 import {ListingCard_listing} from 'generated/ListingCard_listing.graphql'
-import {TouchableOpacity} from 'react-native-gesture-handler'
+import {ListingCard_viewer} from 'generated/ListingCard_viewer.graphql'
 import {LikeButton} from 'components/buttons/LikeButton'
 import styled from 'styled-components/native'
 import {ProgressiveImage} from 'components/media'
@@ -9,12 +10,15 @@ import {Body, Small} from 'components/typography'
 import {formatMoney} from 'utils/money'
 import {HStack} from 'components/layout'
 import moment from 'moment'
-import {rfs} from 'utils'
+import {rfs} from 'utils/rfs'
 import {LikeListingMutation} from 'mutations'
+import {IconButton} from 'components/buttons'
+import { ListingActions } from 'navigation/actions'
 
 interface ListingCardProps {
   onPress?: (listing: ListingCard_listing) => void
   listing: ListingCard_listing
+  viewer?: ListingCard_viewer | null
   style?: any
   imageHeight?: number
 }
@@ -24,15 +28,21 @@ const ListingCard = ({
   onPress,
   style,
   imageHeight,
+  viewer = null,
 }: ListingCardProps) => {
   const uri = listing.media && listing.media[0] && listing.media[0].url
   const thumbnailUri =
     listing.thumbnails && listing.thumbnails[0] && listing.thumbnails[0].url
   const updatedAt = listing.updatedAt as string
   const likeListing = LikeListingMutation.useCommit(listing)
+  const isCurrentUser = listing.user.id === viewer?.id
+  const handlePress = () => {
+    if (!onPress) return
+    onPress(listing)
+  }
 
   return (
-    <TouchableOpacity onPress={() => onPress(listing)} activeOpacity={0.8}>
+    <TouchableOpacity onPress={handlePress} activeOpacity={0.9}>
       <Card style={style}>
         <ImageContainer height={imageHeight}>
           <Image resizeMode="cover" uri={uri} thumbnailUri={thumbnailUri} />
@@ -52,11 +62,15 @@ const ListingCard = ({
                 </Price>
               ) : null}
             </HStack>
-            <LikeButton
-              liked={listing.liked}
-              onLike={likeListing}
-              size={rfs(10)}
-            />
+            {!isCurrentUser ? (
+              <LikeButton
+                liked={listing.liked}
+                onLike={likeListing}
+                size={rfs(10)}
+              />
+            ) : (
+              <IconButton icon="edit-2" type="feather" size={rfs(10)} onPress={() => ListingActions.goToEdit(listing)} />
+            )}
           </PriceContainer>
         </Details>
       </Card>
@@ -142,6 +156,14 @@ export default createFragmentContainer(ListingCard, {
       currency
       updatedAt
       liked
+      user {
+        id
+      }
+    }
+  `,
+  viewer: graphql`
+    fragment ListingCard_viewer on User {
+      id
     }
   `,
 })

@@ -10,6 +10,7 @@ interface BottomCardProps {
   borderedHeader?: boolean
   onTitlePress?: () => void
   style?: any
+  height?: number
 }
 
 const BottomCard = ({
@@ -18,9 +19,10 @@ const BottomCard = ({
   borderedHeader = true,
   onTitlePress,
   style,
+  height,
 }: BottomCardProps) => {
   return (
-    <Panel style={style}>
+    <Panel height={height} style={style}>
       {Platform.OS === 'ios' && (
         <IndicatorContainer>
           <Indicator />
@@ -37,7 +39,7 @@ const BottomCard = ({
                 <Title>{title}</Title>
               </Touchable>
             )}
-            {Platform.OS === 'android' && <View style={{width: 20}}></View>}
+            {Platform.OS === 'android' && <View style={{width: 20}} />}
           </Header>
         </>
       )}
@@ -45,6 +47,12 @@ const BottomCard = ({
     </Panel>
   )
 }
+
+export const BottomCardContainer = styled.View`
+  height: ${({theme}) => theme.screenHeight}px;
+  justify-content: flex-end;
+  background-color: transparent;
+`
 
 const Panel = styled.View`
   background-color: white;
@@ -55,6 +63,7 @@ const Panel = styled.View`
   padding-right: ${({theme}) => theme.containerPadding}px;
   padding-top: ${({theme}) => theme.containerPadding}px;
   min-height: ${({theme}) => theme.screenHeight * 0.3};
+  ${({height}) => height && `height: ${height}px`}
 `
 
 const IndicatorContainer = styled.View`

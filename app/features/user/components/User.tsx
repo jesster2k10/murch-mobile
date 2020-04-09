@@ -1,13 +1,16 @@
-import React, {useEffect} from 'react'
+import React, {Component} from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {User_user} from 'generated/User_user.graphql'
 import {User_viewer} from 'generated/User_viewer.graphql'
-import {Container} from 'components'
-import {useNavigation} from '@react-navigation/native'
-import {ListingGrid} from 'components/listings'
-import {ListingActions} from 'navigation/actions'
-import isEmpty from 'lodash/isEmpty'
+import {Animated, StyleSheet, LayoutChangeEvent} from 'react-native'
+import Reanimated, {Value, call, onChange} from 'react-native-reanimated'
+import {renderIconTabBar as tabBarRenderer} from 'components'
+import {TabView} from 'react-native-tab-view'
+import {metrics} from 'theme'
+import UserListings from './UserListings'
 import UserHeader from './UserHeader'
+import UserFeedback from './UserFeedback'
+import UserInfo from './UserInfo'
 
 interface UserProps {
   user: User_user
@@ -15,54 +18,153 @@ interface UserProps {
   retry?: any
 }
 
-const User = ({user, retry, viewer}: UserProps) => {
-  const {setOptions} = useNavigation()
-  useEffect(() => {
-    setOptions({
-      title: user.username,
-    })
-  }, [user, setOptions])
-  const isShop = Boolean(user.shop)
-  const listings =
-    (user.shop && user.shop.listings && user.shop.listings.nodes) || []
-  const emptyStateMessage = isShop
-    ? `@${user.username} has not published any listings yet.`
-    : ''
+const DEFAULT_HEADER_HEIGHT = 200
 
-  return (
-    <Container>
-      {isEmpty(listings) && <UserHeader user={user} viewer={viewer} />}
-      <ListingGrid
-        ListHeaderComponent={<UserHeader user={user} viewer={viewer} />}
-        listings={listings}
-        onPress={ListingActions.pushToListing}
-        emptyStateMessage={emptyStateMessage}
-        emptyStateTitle="Nothing for sale"
-        retry={retry}
-      />
-    </Container>
-  )
+class User extends Component<UserProps> {
+  state = {
+    index: 0,
+    scrollY: new Animated.Value(0),
+    position: new Value(0),
+    routes: [
+      {key: 'feed', icon: 'grid'},
+      {key: 'feedback', icon: 'star'},
+      {key: 'info', icon: 'info'},
+    ],
+    headerHeight: DEFAULT_HEADER_HEIGHT,
+  }
+
+  private position = 0
+
+  private get sceneProps() {
+    const {user, retry, viewer = null} = this.props
+    const {scrollY, headerHeight} = this.state
+    return {
+      user,
+      retry,
+      viewer,
+      listProps: {
+        onScroll: Animated.event(
+          [{nativeEvent: {contentOffset: {y: scrollY}}}],
+          {
+            useNativeDriver: true,
+          },
+        ),
+        contentContainerStyle: {
+          paddingTop: headerHeight,
+        },
+        scrollEventThrottle: 6,
+        animated: true,
+        showsVerticalScrollIndicator: false,
+      },
+    }
+  }
+
+  private onIndexChange = (index: number) => {
+    this.setState({index})
+  }
+
+  private onHeaderLayout = (event: LayoutChangeEvent) => {
+    const {headerHeight} = this.state
+    if (headerHeight === DEFAULT_HEADER_HEIGHT) {
+      this.setState({
+        headerHeight: event.nativeEvent.layout.height,
+      })
+    }
+  }
+
+  private renderScene = ({route: {key}, position}: any) => {
+    this.position = position
+
+    switch (key) {
+      case 'feed':
+        return <UserListings {...this.sceneProps} />
+      case 'feedback':
+        return <UserFeedback {...this.sceneProps} />
+      case 'info':
+        return <UserInfo {...this.sceneProps} />
+      default:
+        return null
+    }
+  }
+
+  private renderTabBar = (props: any) => {
+    const {user, viewer} = this.props
+    const {scrollY, headerHeight} = this.state
+    const headerTransalteY = scrollY.interpolate({
+      inputRange: [0, headerHeight + 4],
+      outputRange: [0, -(headerHeight - metrics.tabBarHeight)],
+      extrapolateRight: 'clamp',
+    })
+
+    return (
+      <Animated.View
+        style={[styles.header, {transform: [{translateY: headerTransalteY}]}]}
+        onLayout={this.onHeaderLayout}>
+        <UserHeader user={user} viewer={viewer} />
+        {tabBarRenderer(props)}
+      </Animated.View>
+    )
+  }
+
+  render() {
+    const {routes, index, position} = this.state
+    return (
+      <>
+        <TabView
+          renderTabBar={this.renderTabBar}
+          renderScene={this.renderScene}
+          navigationState={{routes, index}}
+          onIndexChange={this.onIndexChange}
+          style={styles.tabView}
+          position={position}
+        />
+        <Reanimated.Code
+          exec={onChange(
+            position,
+            call([position], ([value]) => {
+              const page = Math.round(value)
+              if (this.position !== page) {
+                // console.log('set scroll', page)
+              }
+            }),
+          )}
+        />
+      </>
+    )
+  }
 }
+
+const styles = StyleSheet.create({
+  scrollViewContent: {},
+  header: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 100,
+  },
+  tabView: {
+    flex: 1,
+    position: 'relative',
+    backgroundColor: 'white', // TODO: use theme
+  },
+})
 
 export default createFragmentContainer(User, {
   user: graphql`
     fragment User_user on User {
       id
       username
-      shop {
-        listings {
-          nodes {
-            ...ListingGridItem_listing
-          }
-        }
-      }
       ...UserHeader_user
-      ...Avatar_user
+      ...UserListings_user
+      ...UserInfo_user
+      ...UserFeedback_user
     }
   `,
   viewer: graphql`
     fragment User_viewer on User {
       id
+      ...UserListings_viewer
     }
   `,
 })

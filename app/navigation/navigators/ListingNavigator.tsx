@@ -8,6 +8,9 @@ import {
   EditVariantScreen,
   EditMediaScreen,
   CreateListingScreen,
+  ListingCategoryScreen,
+  SimilarListingsScreen,
+  ShopListingsScreen,
 } from 'features/listing'
 import {NavigationButton, NavigationButtons} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
@@ -55,6 +58,21 @@ const ListingNavigator = () => {
         name={routes.listing.likes}
         component={LikesScreen}
         options={{title: 'Likes'}}
+      />
+      <Stack.Screen
+        name={routes.listing.category}
+        component={ListingCategoryScreen}
+        options={{title: ''}}
+      />
+      <Stack.Screen
+        name={routes.listing.similar}
+        component={SimilarListingsScreen}
+        options={{title: ''}}
+      />
+      <Stack.Screen
+        name={routes.listing.shop}
+        component={ShopListingsScreen}
+        options={{title: ''}}
       />
     </Stack.Navigator>
   )

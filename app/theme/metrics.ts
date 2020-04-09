@@ -9,4 +9,5 @@ export const metrics = {
   screenHeight: height,
   ifIphoneX,
   getStatusBarHeight,
+  tabBarHeight: 48,
 }

@@ -2,6 +2,7 @@
 import React, {useState} from 'react'
 import {Container, SmallTitle, Small, ErrorState, Query} from 'components'
 import {graphql} from 'react-relay'
+import {ScrollView} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import styled from 'styled-components/native'
 import ExploreHeader from '../components/ExploreHeader'
@@ -32,14 +33,14 @@ const ExploreScreen = () => {
         {({props, error}) => {
           if (props && props.viewer) {
             return (
-              <>
-                {/* <Title>For You</Title>
+              <ScrollView>
+                <RecommendedUsers viewer={props.viewer} />
+                <Title>For You</Title>
                 <Small>
                   Curated recommendations based your likes, preferences and
                   purchase history
-                </Small> */}
-                <RecommendedUsers viewer={props.viewer} />
-              </>
+                </Small>
+              </ScrollView>
             )
           } else if (!props && error) {
             return <ErrorState />

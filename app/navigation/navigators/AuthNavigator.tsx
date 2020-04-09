@@ -1,6 +1,12 @@
 import React from 'react'
-import {createStackNavigator} from '@react-navigation/stack'
-import {LoginScreen, RegisterScreen} from 'features/auth'
+import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
+import {
+  LoginScreen,
+  RegisterScreen,
+  LandingScreen,
+  RegisterOptionsScreen,
+} from 'features/auth'
+import {NavigationButtons, NavigationButton} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {routes} from '../routes'
 
@@ -9,12 +15,40 @@ const Stack = createStackNavigator()
 const AuthNavigator = () => {
   return (
     <Stack.Navigator
-      initialRouteName={routes.auth.login}
+      mode="modal"
+      initialRouteName={routes.auth.landing}
       screenOptions={{
+        ...TransitionPresets.ModalPresentationIOS,
+        headerStatusBarHeight: 15,
+        gestureResponseDistance: {vertical: 1000},
         headerStyle,
         headerTitleStyle,
       }}>
-      <Stack.Screen name={routes.auth.login} component={LoginScreen} />
+      <Stack.Screen
+        name={routes.auth.landing}
+        component={LandingScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={routes.auth.registerOptions}
+        component={RegisterOptionsScreen}
+        options={{
+          headerShown: false,
+          cardStyle: {backgroundColor: 'transparent'},
+        }}
+      />
+      <Stack.Screen
+        name={routes.auth.login}
+        component={LoginScreen}
+        options={{
+          cardOverlayEnabled: true,
+          headerLeft: () => (
+            <NavigationButtons>
+              <NavigationButton type="close" />
+            </NavigationButtons>
+          ),
+        }}
+      />
       <Stack.Screen name={routes.auth.register} component={RegisterScreen} />
     </Stack.Navigator>
   )

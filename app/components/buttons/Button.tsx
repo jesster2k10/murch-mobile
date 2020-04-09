@@ -27,6 +27,10 @@ export interface ButtonProps {
   size?: ButtonSize
   loading?: boolean
   block?: boolean
+  icon?: any
+  iconPosition?: 'right' | 'left'
+  iconLayout?: 'block' | 'default'
+  width?: number | string
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -41,36 +45,59 @@ const Button: React.FC<ButtonProps> = ({
   size = 'small',
   titleStyle,
   buttonTheme,
+  icon,
+  iconPosition = 'left',
+  iconLayout = 'block',
+  width,
 }: ButtonProps) => {
-  const theme = _theme || buttonTheme
+  const theme = buttonTheme || _theme
   const {background, color, style: extraStyles = {}} =
     buttonThemes[disabled ? 'disabled' : theme] || (buttonThemes as any)[0]
+  const padding = size === 'small' ? 8 : 15
+  const renderIcon = () => {
+    return React.cloneElement(icon, {
+      size: size === 'small' ? rfs(12) : rfs(14),
+      color,
+    })
+  }
   return (
     <TouchableOpacity
       activeOpacity={disabled ? 1 : 0.8}
       onPress={onPress}
-      style={[touchableStyle, block ? {flex: 1} : {}]}>
+      style={[touchableStyle, block ? styles.block : {}]}>
       <View
         style={[
-          {backgroundColor: background, padding: size === 'small' ? 8 : 15},
+          {
+            backgroundColor: background,
+            padding,
+            width,
+          },
           styles.container,
           extraStyles,
           style,
+          icon && styles.containerWithIcon,
         ]}>
         {loading ? (
           <ActivityIndicator color={color} />
         ) : React.isValidElement(children) && typeof children !== 'string' ? (
           children
         ) : (
-          <Text
-            style={[
-              fonts.medium,
-              {color},
-              size === 'small' ? {fontSize: rfs(10)} : {fontSize: rfs(12)},
-              titleStyle,
-            ]}>
-            {children}
-          </Text>
+          <>
+            {icon && iconPosition === 'left' ? renderIcon() : null}
+            <Text
+              style={[
+                fonts.medium,
+                {color},
+                size === 'small' ? {fontSize: rfs(10)} : {fontSize: rfs(12)},
+                titleStyle,
+                icon && iconPosition === 'left' && styles.titleWithLeftIcon,
+                icon && iconPosition === 'right' && styles.titleWithRightIcon,
+                icon && iconLayout === 'block' && styles.block,
+              ]}>
+              {children}
+            </Text>
+            {icon && iconPosition === 'right' ? renderIcon() : null}
+          </>
         )}
       </View>
     </TouchableOpacity>
@@ -83,6 +110,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'column',
+  },
+  containerWithIcon: {
+    flexDirection: 'row',
+  },
+  titleWithLeftIcon: {
+    marginLeft: 2.5,
+    textAlign: 'center',
+  },
+  titleWithRightIcon: {
+    marginRight: 2.5,
+  },
+  block: {
+    flex: 1,
   },
 })
 

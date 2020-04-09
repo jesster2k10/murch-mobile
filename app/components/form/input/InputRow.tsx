@@ -81,7 +81,6 @@ const InputRow = forwardRef(
 const Container = styled.View``
 
 const InputContainer = styled.View`
-  flex: 1;
   flex-direction: row;
 `
 

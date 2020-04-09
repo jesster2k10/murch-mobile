@@ -5,6 +5,7 @@ import styled from 'styled-components/native'
 import {Small} from 'components/typography'
 import {Avatar} from 'components/media'
 import {ListingGridItem} from 'components/listings'
+import {ListingActions} from 'navigation/actions'
 
 interface UserCardProps {
   user?: UserCard_user | null
@@ -29,7 +30,15 @@ const UserCard = ({user}: UserCardProps) => {
         </Details>
       </Header>
       <Grid>
-        {user.listings.nodes?.map(node => <ListingGridItem key={node.id} listing={node} />)}
+        {user.listings.nodes?.map((node) =>
+          node ? (
+            <ListingGridItem
+              key={node.id}
+              listing={node}
+              onPress={ListingActions.goToListing}
+            />
+          ) : null,
+        )}
       </Grid>
     </Container>
   )

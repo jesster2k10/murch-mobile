@@ -16,7 +16,7 @@ export type ParsePatternHandler = (
   matchIndex: number,
 ) => void
 
-export const defaultParseHandler = (type: ParsePatternType, text: string) => {
+export const defaultParseHandler = (type: ParsePatternType) => {
   switch (type) {
     case ParsePatternType.HASHTAG:
       break

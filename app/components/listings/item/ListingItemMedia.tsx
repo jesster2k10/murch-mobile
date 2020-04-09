@@ -21,6 +21,7 @@ interface ListingItemMediaProps {
   activeIndex: number
   setActiveIndex: (activeIndex: number) => void
   onLike: (liked: boolean) => void
+  extraHeight?: number
 }
 
 type Attachment = ListingItemMedia_listing['media'][0]
@@ -40,6 +41,11 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   public constructor(props: ListingItemMediaProps) {
     super(props)
     this.panResponder = this.createPanResponder()
+  }
+
+  private get height() {
+    const {extraHeight = 0} = this.props
+    return HEIGHT + extraHeight
   }
 
   private keyExtractor = (attachment: Attachment) => String(attachment.position)
@@ -118,6 +124,7 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
     const itemFocused = focused && activeIndex === index
     return (
       <ImageContainer
+        height={this.height}
         ref={(image: any) => {
           this.photos[index] = image
         }}>
@@ -148,10 +155,9 @@ class ListingItemMedia extends PureComponent<ListingItemMediaProps> {
   }
 }
 
-const ImageContainer = styled.View`
+const ImageContainer = styled.View<{height: number}>`
   width: ${(props) => props.theme.screenWidth};
-  height: ${(props) =>
-    props.theme.screenHeight * LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER};
+  height: ${(props) => props.height};
   flex: 1;
 `
 

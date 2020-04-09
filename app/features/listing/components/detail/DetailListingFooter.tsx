@@ -24,14 +24,24 @@ const DetailListingFooter = ({listing, viewerId}: DetailListingFooterProps) => {
           Edit Listing
         </Button>
       ) : (
-        <Button
-          theme="monochrome-bordered"
-          block
-          size="small"
-          disabled={listing.soldOut}
-          onPress={() => ListingActions.goToPurchase(listing)}>
-          {listing.soldOut ? 'Sold Out' : 'Purchase'}
-        </Button>
+        <>
+          <Button
+            theme="monochrome-bordered"
+            block
+            size="small"
+            disabled={listing.soldOut}
+            onPress={() => ListingActions.goToPurchase(listing)}>
+            {listing.soldOut ? 'Sold Out' : 'Purchase'}
+          </Button>
+          {listing.acceptsOffers && (
+            <OfferButton
+              size="small"
+              buttonTheme="monochrome-bordered"
+              onPress={() => ListingActions.goToCreateOffer(listing)}>
+              Offer
+            </OfferButton>
+          )}
+        </>
       )}
     </Footer>
   )
@@ -53,6 +63,12 @@ const Footer = styled.View`
   padding-bottom: ${ifIphoneX(24, 15)};
 `
 
+const OfferButton = styled(Button)`
+  margin-left: 5px;
+  padding-left: 30px;
+  padding-right: 30px;
+`
+
 export default createFragmentContainer(DetailListingFooter, {
   listing: graphql`
     fragment DetailListingFooter_listing on Listing {
@@ -60,6 +76,7 @@ export default createFragmentContainer(DetailListingFooter, {
         id
       }
       soldOut
+      acceptsOffers
     }
   `,
 })

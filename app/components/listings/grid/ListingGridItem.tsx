@@ -10,7 +10,7 @@ import {metrics} from 'theme'
 interface ListingGridItemProps {
   listing: ListingGridItem_listing
   size?: number
-  onPress?: () => void
+  onPress?: (listing: ListingGridItem_listing) => void
 }
 
 const ONE_THIRD = metrics.screenWidth / 3
@@ -22,8 +22,12 @@ const ListingGridItem = ({
 }: ListingGridItemProps) => {
   const media = listing?.media[0]
   const thumbnails = listing?.thumbnails[0]
+  const handlePress = () => {
+    if (!onPress) return
+    onPress(listing)
+  }
   return (
-    <TouchableOpacity activeOpacity={0.8} onPress={onPress}>
+    <TouchableOpacity activeOpacity={0.8} onPress={handlePress}>
       <Brick
         resizeMode={FastImage.resizeMode.cover}
         uri={media?.url}

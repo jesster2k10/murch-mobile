@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash f7e8163f96f2bf374023d3c8d3c7e269 */
+/* @relayHash d24009476cf47f19f119738dd41da459 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -41,21 +41,27 @@ query DetailListingQuery(
 
 fragment DetailListingRelatedItems_listing on Listing {
   id
+  title
   user {
     name
     username
     id
   }
   shop {
-    listings(first: 25) {
+    id
+    user {
+      name
+      username
+      id
+    }
+    listings {
       nodes {
         ...ListingCard_listing
         id
       }
     }
-    id
   }
-  similarListings(first: 25) {
+  similarListings {
     nodes {
       ...ListingCard_listing
       id
@@ -115,14 +121,40 @@ v2 = {
   "args": null,
   "storageKey": null
 },
-v3 = [
-  {
-    "kind": "Literal",
-    "name": "first",
-    "value": 25
-  }
-],
-v4 = [
+v3 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "title",
+  "args": null,
+  "storageKey": null
+},
+v4 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "user",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "User",
+  "plural": false,
+  "selections": [
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "name",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "username",
+      "args": null,
+      "storageKey": null
+    },
+    (v2/*: any*/)
+  ]
+},
+v5 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -131,10 +163,10 @@ v4 = [
     "storageKey": null
   }
 ],
-v5 = [
+v6 = [
   (v2/*: any*/)
 ],
-v6 = [
+v7 = [
   {
     "kind": "LinkedField",
     "alias": null,
@@ -153,7 +185,7 @@ v6 = [
         "args": null,
         "concreteType": "Attachment",
         "plural": true,
-        "selections": (v4/*: any*/)
+        "selections": (v5/*: any*/)
       },
       {
         "kind": "LinkedField",
@@ -169,15 +201,9 @@ v6 = [
         ],
         "concreteType": "Attachment",
         "plural": true,
-        "selections": (v4/*: any*/)
+        "selections": (v5/*: any*/)
       },
-      {
-        "kind": "ScalarField",
-        "alias": null,
-        "name": "title",
-        "args": null,
-        "storageKey": null
-      },
+      (v3/*: any*/),
       {
         "kind": "ScalarField",
         "alias": null,
@@ -228,7 +254,7 @@ v6 = [
         "args": null,
         "concreteType": "User",
         "plural": false,
-        "selections": (v5/*: any*/)
+        "selections": (v6/*: any*/)
       }
     ]
   }
@@ -308,32 +334,8 @@ return {
             "kind": "InlineFragment",
             "type": "Listing",
             "selections": [
-              {
-                "kind": "LinkedField",
-                "alias": null,
-                "name": "user",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "User",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "name",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "username",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  (v2/*: any*/)
-                ]
-              },
+              (v3/*: any*/),
+              (v4/*: any*/),
               {
                 "kind": "LinkedField",
                 "alias": null,
@@ -343,28 +345,29 @@ return {
                 "concreteType": "Shop",
                 "plural": false,
                 "selections": [
+                  (v2/*: any*/),
+                  (v4/*: any*/),
                   {
                     "kind": "LinkedField",
                     "alias": null,
                     "name": "listings",
-                    "storageKey": "listings(first:25)",
-                    "args": (v3/*: any*/),
+                    "storageKey": null,
+                    "args": null,
                     "concreteType": "ListingConnection",
                     "plural": false,
-                    "selections": (v6/*: any*/)
-                  },
-                  (v2/*: any*/)
+                    "selections": (v7/*: any*/)
+                  }
                 ]
               },
               {
                 "kind": "LinkedField",
                 "alias": null,
                 "name": "similarListings",
-                "storageKey": "similarListings(first:25)",
-                "args": (v3/*: any*/),
+                "storageKey": null,
+                "args": null,
                 "concreteType": "ListingConnection",
                 "plural": false,
-                "selections": (v6/*: any*/)
+                "selections": (v7/*: any*/)
               }
             ]
           }
@@ -378,7 +381,7 @@ return {
         "args": null,
         "concreteType": "User",
         "plural": false,
-        "selections": (v5/*: any*/)
+        "selections": (v6/*: any*/)
       }
     ]
   },
@@ -386,7 +389,7 @@ return {
     "operationKind": "query",
     "name": "DetailListingQuery",
     "id": null,
-    "text": "query DetailListingQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListingRelatedItems_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListingRelatedItems_viewer\n    id\n  }\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    listings(first: 25) {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n  similarListings(first: 25) {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingRelatedItems_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
+    "text": "query DetailListingQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListingRelatedItems_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListingRelatedItems_viewer\n    id\n  }\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  title\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    id\n    user {\n      name\n      username\n      id\n    }\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n  }\n  similarListings {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingRelatedItems_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };

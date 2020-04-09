@@ -94,6 +94,55 @@ const goToCreateVariation = () => {
   navigate(routes.modals.createVariation, {})
 }
 
+const goToCreateOffer = (listing: any) => {
+  navigate(routes.modals.createOffer, {
+    params: {
+      listing,
+      listingId: listing?.id || listing?.__id
+    }
+  })
+}
+
+const goToCategory = (category: any) => {
+  navigate(routes.main.listing, {
+    screen: routes.listing.category,
+    params: {
+      category,
+      categoryId: category?.id || category?.__id
+    }
+  })
+}
+
+const pushToCategory = (category: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.category,
+    params: {
+      category,
+      categoryId: category?.id || category?.__id
+    }
+  })
+}
+
+const pushToSimilarListings = (listing: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.similar,
+    params: {
+      listing,
+      listingId: listing?.id || listing?.__id
+    }
+  })
+}
+
+const pushToShopListings = (shop: any) => {
+  push(routes.main.listing, {
+    screen: routes.listing.shop,
+    params: {
+      shop,
+      shopId: shop?.id || shop?.__id
+    }
+  })
+}
+
 export default {
   goToListing,
   goToListingComments,
@@ -105,4 +154,9 @@ export default {
   goToEditVariant,
   goToEditMedia,
   goToCreateVariation,
+  goToCreateOffer,
+  goToCategory,
+  pushToCategory,
+  pushToSimilarListings,
+  pushToShopListings
 }

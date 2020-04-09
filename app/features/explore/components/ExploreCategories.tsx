@@ -2,7 +2,7 @@ import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {ExploreCategories_categories} from 'generated/ExploreCategories_categories.graphql'
 import {TagCollection} from 'components'
-import {ExploreActions} from 'navigation/actions'
+import {ListingActions} from 'navigation/actions'
 
 interface ExploreCategoriesProps {
   categories?: ExploreCategories_categories
@@ -21,7 +21,7 @@ const ExploreCategories = ({categories}: ExploreCategoriesProps) => {
       showsHorizontalScrollIndicator={false}
       selectedTheme="dark"
       listStyle={styles.list}
-      onTagPress={ExploreActions.goToExplorePage}
+      onTagPress={ListingActions.goToCategory}
       scrollable
       small
     />

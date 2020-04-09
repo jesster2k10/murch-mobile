@@ -16,6 +16,7 @@ const PURCHASE_QUERY = graphql`
 
 const PurchaseScreen = () => {
   const {params: {listingId = '', listing = {}} = {}} = useRoute<any>()
+  console.log(listingId)
 
   return (
     <Container>

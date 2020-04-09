@@ -3,6 +3,7 @@ import {ListRenderItemInfo} from 'react-native'
 import {List, ListProps} from 'components/lists'
 import ListingGridItem from './ListingGridItem'
 import ListingCard from '../card/ListingCard'
+import ListingGridLoader from './ListingGridLoader'
 
 type ListingGridProps = {
   listings?: any
@@ -13,6 +14,7 @@ type ListingGridProps = {
   retry?: () => void
   emptyStateMessage?: string
   emptyStateIcon?: string
+  viewer?: any | null
 } & ListProps<any>
 
 const ListingGrid = ({
@@ -24,6 +26,7 @@ const ListingGrid = ({
   emptyStateMessage = 'No listings yet',
   emptyStateIcon = 'user',
   onPress,
+  viewer = null,
   ...props
 }: ListingGridProps) => {
   const renderItem = ({item}: ListRenderItemInfo<any>) => {
@@ -32,7 +35,12 @@ const ListingGrid = ({
     }
 
     return (
-      <ListingCard onPress={() => onPress(item)} key={item.id} listing={item} />
+      <ListingCard
+        onPress={() => onPress(item)}
+        key={item.id}
+        listing={item}
+        viewer={viewer}
+      />
     )
   }
 
@@ -47,6 +55,7 @@ const ListingGrid = ({
       retry={retry}
       emptyStateMessage={emptyStateMessage}
       emptyStateIcon={emptyStateIcon}
+      Loader={ListingGridLoader}
     />
   )
 }

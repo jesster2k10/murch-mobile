@@ -2,6 +2,8 @@ const routes = {
   auth: {
     login: 'Login',
     register: 'Register',
+    landing: 'Landing',
+    registerOptions: 'Register Options',
   },
   tabs: {
     home: 'Home',
@@ -45,6 +47,9 @@ const routes = {
     editVariant: 'Edit Variant',
     editMedia: 'Edit Media',
     create: 'Create Listing',
+    category: 'Listing/Category',
+    similar: 'Similar Items',
+    shop: 'Shop Items',
   },
   explore: {
     page: 'Explore/Page',
@@ -71,6 +76,7 @@ const routes = {
     createVariation: 'Create Variation',
     createListing: 'Create Listing',
     createOffer: 'Create Offer',
+    registerOptions: 'Register Options',
   },
   categories: {
     page: 'Category',

@@ -1,6 +1,6 @@
-import colors from './colors'
-import {fontFamilies} from './fonts'
 import {rfs} from 'utils/rfs'
+import {colors} from './colors'
+import {fontFamilies} from './fonts'
 import {metrics} from './metrics'
 
 export type ButtonTheme =
@@ -17,6 +17,8 @@ export type ButtonTheme =
   | 'monochrome-light'
   | 'monochrome-bordered'
   | 'ios-blue'
+  | 'clear'
+  | 'clear-dark'
 
 export const themeStyles = {
   borderBottom: {
@@ -41,6 +43,7 @@ export const themeStyles = {
   },
   tabBar: {
     backgroundColor: 'white',
+    height: metrics.tabBarHeight,
   },
   tabBarIndicator: {
     backgroundColor: colors.headings,
@@ -126,5 +129,13 @@ export const buttonThemes: Record<
   'ios-blue': {
     background: colors.iosblue,
     color: 'white',
+  },
+  clear: {
+    background: 'transparent',
+    color: 'white',
+  },
+  'clear-dark': {
+    background: 'transparent',
+    color: 'black',
   },
 }

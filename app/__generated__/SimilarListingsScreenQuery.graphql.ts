@@ -1,32 +1,32 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash f45672ff42985414e40f061301ebbdbf */
+/* @relayHash be07a6b9d9521690c1930efa9843c3f6 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type ListingsScreenQueryVariables = {
-    categoryId: string;
+export type SimilarListingsScreenQueryVariables = {
+    listingId: string;
 };
-export type ListingsScreenQueryResponse = {
-    readonly category: {
-        readonly " $fragmentRefs": FragmentRefs<"Listings_category">;
+export type SimilarListingsScreenQueryResponse = {
+    readonly listing: {
+        readonly " $fragmentRefs": FragmentRefs<"SimilarListings_listing">;
     } | null;
 };
-export type ListingsScreenQuery = {
-    readonly response: ListingsScreenQueryResponse;
-    readonly variables: ListingsScreenQueryVariables;
+export type SimilarListingsScreenQuery = {
+    readonly response: SimilarListingsScreenQueryResponse;
+    readonly variables: SimilarListingsScreenQueryVariables;
 };
 
 
 
 /*
-query ListingsScreenQuery(
-  $categoryId: ID!
+query SimilarListingsScreenQuery(
+  $listingId: ID!
 ) {
-  category: node(id: $categoryId) {
+  listing: node(id: $listingId) {
     __typename
-    ... on Category {
-      ...Listings_category
+    ... on Listing {
+      ...SimilarListings_listing
     }
     id
   }
@@ -52,19 +52,8 @@ fragment ListingCard_listing on Listing {
   }
 }
 
-fragment ListingsHeader_category on Category {
-  id
-  subcategories {
-    nodes {
-      id
-      name
-    }
-  }
-}
-
-fragment Listings_category on Category {
-  id
-  listings(first: 10) {
+fragment SimilarListings_listing on Listing {
+  similarListings(first: 25) {
     edges {
       node {
         ...ListingCard_listing
@@ -78,7 +67,6 @@ fragment Listings_category on Category {
       hasNextPage
     }
   }
-  ...ListingsHeader_category
 }
 */
 
@@ -86,7 +74,7 @@ const node: ConcreteRequest = (function(){
 var v0 = [
   {
     "kind": "LocalArgument",
-    "name": "categoryId",
+    "name": "listingId",
     "type": "ID!",
     "defaultValue": null
   }
@@ -95,7 +83,7 @@ v1 = [
   {
     "kind": "Variable",
     "name": "id",
-    "variableName": "categoryId"
+    "variableName": "listingId"
   }
 ],
 v2 = {
@@ -116,7 +104,7 @@ v4 = [
   {
     "kind": "Literal",
     "name": "first",
-    "value": 10
+    "value": 25
   }
 ],
 v5 = [
@@ -132,14 +120,14 @@ return {
   "kind": "Request",
   "fragment": {
     "kind": "Fragment",
-    "name": "ListingsScreenQuery",
+    "name": "SimilarListingsScreenQuery",
     "type": "Query",
     "metadata": null,
     "argumentDefinitions": (v0/*: any*/),
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": "category",
+        "alias": "listing",
         "name": "node",
         "storageKey": null,
         "args": (v1/*: any*/),
@@ -148,11 +136,11 @@ return {
         "selections": [
           {
             "kind": "InlineFragment",
-            "type": "Category",
+            "type": "Listing",
             "selections": [
               {
                 "kind": "FragmentSpread",
-                "name": "Listings_category",
+                "name": "SimilarListings_listing",
                 "args": null
               }
             ]
@@ -163,12 +151,12 @@ return {
   },
   "operation": {
     "kind": "Operation",
-    "name": "ListingsScreenQuery",
+    "name": "SimilarListingsScreenQuery",
     "argumentDefinitions": (v0/*: any*/),
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": "category",
+        "alias": "listing",
         "name": "node",
         "storageKey": null,
         "args": (v1/*: any*/),
@@ -179,13 +167,13 @@ return {
           (v3/*: any*/),
           {
             "kind": "InlineFragment",
-            "type": "Category",
+            "type": "Listing",
             "selections": [
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "listings",
-                "storageKey": "listings(first:10)",
+                "name": "similarListings",
+                "storageKey": "similarListings(first:25)",
                 "args": (v4/*: any*/),
                 "concreteType": "ListingConnection",
                 "plural": false,
@@ -338,41 +326,11 @@ return {
               {
                 "kind": "LinkedHandle",
                 "alias": null,
-                "name": "listings",
+                "name": "similarListings",
                 "args": (v4/*: any*/),
                 "handle": "connection",
-                "key": "Listings_listings",
+                "key": "SimilarListings_similarListings",
                 "filters": null
-              },
-              {
-                "kind": "LinkedField",
-                "alias": null,
-                "name": "subcategories",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "CategoryConnection",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "LinkedField",
-                    "alias": null,
-                    "name": "nodes",
-                    "storageKey": null,
-                    "args": null,
-                    "concreteType": "Category",
-                    "plural": true,
-                    "selections": [
-                      (v3/*: any*/),
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "name",
-                        "args": null,
-                        "storageKey": null
-                      }
-                    ]
-                  }
-                ]
               }
             ]
           }
@@ -382,12 +340,12 @@ return {
   },
   "params": {
     "operationKind": "query",
-    "name": "ListingsScreenQuery",
+    "name": "SimilarListingsScreenQuery",
     "id": null,
-    "text": "query ListingsScreenQuery(\n  $categoryId: ID!\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...Listings_category\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingsHeader_category on Category {\n  id\n  subcategories {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment Listings_category on Category {\n  id\n  listings(first: 10) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ListingsHeader_category\n}\n",
+    "text": "query SimilarListingsScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...SimilarListings_listing\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SimilarListings_listing on Listing {\n  similarListings(first: 25) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = 'dca38383cc10943e7494ff8cb07ed3ac';
+(node as any).hash = '4beb85c0256ac181eb4067200711c4e7';
 export default node;

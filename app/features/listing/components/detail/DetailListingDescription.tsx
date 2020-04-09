@@ -1,6 +1,7 @@
 import React from 'react'
+import {TouchableOpacity} from 'react-native'
 import {DetailListingDescription_listing} from 'generated/DetailListingDescription_listing.graphql'
-import {Body, TagCollection} from 'components'
+import {Body, TagCollection, Uppercase} from 'components'
 import {titleCase} from 'utils/strings'
 import {rfs} from 'utils/rfs'
 import {formatMoney} from 'utils/money'
@@ -16,13 +17,18 @@ const DetailListingDescription = ({listing}: DetailListingDescription) => {
   const format = (amount: number) => formatMoney(amount, listing.currency)
   return (
     <Details>
+      {listing.brand && (
+        <TouchableOpacity activeOpacity={0.8}>
+          <Brand>{listing.brand.name}</Brand>
+        </TouchableOpacity>
+      )}
       <Title>{titleCase(listing.title)}</Title>
       {listing.categories && (
         <TagCollection
           tags={listing.categories}
           titleExtractor={category => category.name}
           keyExtractor={category => category.id}
-          onTagPress={ListingActions.pushToExplorePage}
+          onTagPress={ListingActions.goToCategory}
           theme="monochrome"
         />
       )}
@@ -79,6 +85,10 @@ const Price = styled(Body)`
 const CompareAtPrice = styled(Price)`
   text-decoration: line-through;
   margin-left: 5px;
+`
+
+const Brand = styled(Uppercase)`
+  margin-bottom: 5px;
 `
 
 export default createFragmentContainer(DetailListingDescription, {

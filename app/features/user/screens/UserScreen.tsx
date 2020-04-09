@@ -26,11 +26,12 @@ export const UserScreen = () => {
     // @ts-ignore
     params: {userId, user},
   } = useRoute()
-  const {setOptions} = useNavigation()
+  const navigation = useNavigation()
 
   useEffect(() => {
-    setOptions({title: get(user, 'username')})
-  }, [user, setOptions])
+    navigation.setOptions({title: get(user, 'username')})
+  }, [user, navigation.setOptions])
+
   return (
     <Query query={USER_QUERY} variables={{userId}}>
       {({error, props, retry}) => {

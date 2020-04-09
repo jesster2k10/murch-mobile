@@ -7,16 +7,33 @@ import {List} from '../../lists/List'
 import {Text} from '../../typography'
 import {Button} from '../../buttons'
 import ListingCard from './ListingCard'
+import ListingCarouselLoader from './ListingCarouselLoader'
 
 interface ListingCarouselProps {
   listings: any[]
   title?: string
   style?: object
+  viewer?: any
+  loading?: boolean
+  hasMore?: boolean
+  onMore?: () => void
 }
 
-const ListingCarousel = ({listings, title, style}: ListingCarouselProps) => {
+const ListingCarousel = ({
+  listings,
+  title,
+  style,
+  viewer = null,
+  loading,
+  hasMore = true,
+  onMore,
+}: ListingCarouselProps) => {
   const renderItem = ({item}: ListRenderItemInfo<any>) => (
-    <ListingCard listing={item} onPress={ListingActions.pushToListing} />
+    <ListingCard
+      listing={item}
+      onPress={ListingActions.pushToListing}
+      viewer={viewer}
+    />
   )
 
   return (
@@ -24,15 +41,19 @@ const ListingCarousel = ({listings, title, style}: ListingCarouselProps) => {
       {title ? (
         <Header>
           <Title>{title}</Title>
-          <Button>View More</Button>
+          {hasMore && !loading && <Button onPress={onMore}>View More</Button>}
         </Header>
       ) : null}
-      <Carousel
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        data={listings}
-        renderItem={renderItem}
-      />
+      {loading ? (
+        <ListingCarouselLoader />
+      ) : (
+        <Carousel
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          data={listings}
+          renderItem={renderItem}
+        />
+      )}
     </Container>
   )
 }

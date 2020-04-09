@@ -2,19 +2,20 @@ import React from 'react'
 import ContentLoader, {Rect} from 'react-content-loader/native'
 import {metrics} from 'theme'
 import {LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER} from 'components/listings/item/ListingItemMedia'
-
-interface DetailListingLoaderProps {}
+import {useHeaderHeight} from '@react-navigation/stack'
 
 const DetailListingLoader = () => {
+  const headerHeight = useHeaderHeight()
   const width = metrics.screenWidth
   const height = metrics.screenHeight
-  const imageHeight = height * LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER
+  const imageHeight =
+    height * LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER + headerHeight
 
   return (
     <ContentLoader
       width={metrics.screenWidth}
       height={metrics.screenHeight}
-      speed={2}>
+      speed={4}>
       <Rect x={0} y={0} width={width} height={imageHeight} />
       <Rect
         x={15}

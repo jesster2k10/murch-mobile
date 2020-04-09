@@ -8,6 +8,7 @@ const mutation = graphql`
       user {
         id
         follows
+        followersCount
       }
     }
   }
@@ -21,7 +22,7 @@ function commit(variables: FollowUserMutationVariables) {
       followUser: {
         user: {
           id: variables.userId,
-          isFollowing: variables.followed,
+          follows: variables.followed,
         },
       },
     },

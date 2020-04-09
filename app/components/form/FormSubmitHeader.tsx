@@ -13,11 +13,13 @@ import {goBack} from 'navigation/service'
 interface FormSubmitHeaderProps {
   loading?: boolean
   leftType?: 'close' | 'back'
+  confirmation?: boolean
 }
 
 const FormSubmitHeader = ({
   loading,
   leftType = 'back',
+  confirmation,
 }: FormSubmitHeaderProps) => {
   const {setOptions} = useNavigation()
   const {handleSubmit, values, initialValues} = useFormikContext()
@@ -27,6 +29,10 @@ const FormSubmitHeader = ({
     </NavigationButtons>
   )
   const confirmGoingBack = () => {
+    if (!confirmation) {
+      return goBack()
+    }
+
     Alert.alert(
       'Unsaved Changes',
       'Are you sure you want to leave? All your changes will be lost',

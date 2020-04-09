@@ -31,7 +31,7 @@ const AppNavigator = () => {
     <Stack.Navigator
       screenOptions={{header: () => null}}
       headerMode="none"
-      initialRouteName={isEmpty(accessToken) ? 'Auth' : 'Root'}>
+      initialRouteName={isEmpty(accessToken) ? 'Auth' : 'Auth'}>
       <Stack.Screen name="Auth" component={AuthNavigator} />
       <Stack.Screen name="Root" component={RootNavigator} />
     </Stack.Navigator>
