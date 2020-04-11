@@ -106,7 +106,7 @@ const Main = styled.View`
 const Footer = styled.View`
   align-items: center;
   flex-direction: column;
-  padding-bottom: 15px;
+  padding-bottom: ${({theme}) => theme.ifIphoneX(15, 0)};
   padding-left: 15px;
   padding-right: 15px;
   width: 100%;

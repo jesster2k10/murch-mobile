@@ -12,7 +12,7 @@ import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
 
 const RegisterOptionsScreen = () => {
-  const {screenHeight} = useTheme()
+  const {screenWidth} = useTheme()
   const {navigate} = useNavigation()
 
   const goToLogin = () => {
@@ -25,7 +25,7 @@ const RegisterOptionsScreen = () => {
 
   return (
     <BottomCardContainer>
-      <BottomCard height={screenHeight * 0.6} borderedHeader={false}>
+      <BottomCard height={screenWidth * 1.3} borderedHeader={false}>
         <Content>
           <Title>Sign up for MURCH</Title>
           <Message>
@@ -61,7 +61,8 @@ const RegisterOptionsScreen = () => {
             <FooterButton
               buttonTheme="clear-dark"
               icon={<Icon type="feather" icon="arrow-right" />}
-              iconPosition="right">
+              iconPosition="right"
+              onPress={() => navigate(routes.auth.forgotPassword)}>
               Forgot Your Password?
             </FooterButton>
           </Footer>

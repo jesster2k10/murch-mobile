@@ -3,16 +3,19 @@ import {Container, Form, Button} from 'components'
 import {Formik} from 'formik'
 import useAuth from 'hooks/useAuth'
 import styled from 'styled-components/native'
+import routes from 'navigation/routes'
+import {useNavigation} from '@react-navigation/native'
 import loginValidationSchema from '../validation/login'
 
 const LoginScreen = () => {
   const {signIn, signInLoading: loading} = useAuth()
+  const {navigate} = useNavigation()
   const initialValues = {
-    email: '',
+    login: '',
     password: '',
   }
   const handleSubmit = (values: typeof initialValues) => {
-    signIn(values.email, values.password)
+    signIn(values.login, values.password)
   }
 
   return (
@@ -24,15 +27,13 @@ const LoginScreen = () => {
         onSubmit={handleSubmit}>
         <Form scrollable={false}>
           <Form.InputRow
-            name="email"
-            title="Email"
-            placeholder="example@mail.com"
+            name="login"
+            placeholder="Email or Username"
             keyboardType="email-address"
           />
           <Form.InputRow
             name="password"
-            title="Password"
-            placeholder="********"
+            placeholder="Password"
             secureTextEntry
           />
           <Form.Submit title="Sign In" loading={loading} />
@@ -40,7 +41,11 @@ const LoginScreen = () => {
       </Formik>
       <Other>
         <Button theme="clear-dark">Don&apos;t have an account?</Button>
-        <Button theme="clear-dark">Forgot Your Password?</Button>
+        <Button
+          theme="clear-dark"
+          onPress={() => navigate(routes.auth.forgotPassword)}>
+          Forgot Your Password?
+        </Button>
       </Other>
     </Container>
   )
