@@ -7,6 +7,7 @@ import {navigate} from 'navigation/service'
 import pick from 'lodash/pick'
 import {Whisper} from 'components'
 import actions from './actions'
+import { getDeepLink } from 'utils/links'
 
 function* signIn({payload}: AnyAction) {
   try {
@@ -32,10 +33,29 @@ function* signIn({payload}: AnyAction) {
   }
 }
 
+function* resetPassword({payload}: AnyAction) {
+  try {
+    yield call(api.post, '/auth/passwords', {
+      login: payload.login,
+      redirect_url: getDeepLink('auth/password/edit'),
+    })
+    yield put(actions.resetPassword.success())
+  } catch (error) {
+    yield put(actions.resetPassword.failure({error}))
+  } finally {
+    Whisper.whistle('An email has been sent to your account if it exists', { theme: 'success' })
+  }
+}
+
+function* watchResetPassword() {
+  yield takeLatest(actions.resetPassword.request.type, resetPassword)
+}
+
 function* watchSignIn() {
   yield takeLatest(actions.signIn.request.type, signIn)
 }
 
 export default function* authSagas() {
   yield fork(watchSignIn)
+  yield fork(watchResetPassword)
 }

@@ -7,5 +7,8 @@ export default {
     loading: UiSelectors.loading('auth/signIn'),
     error: UiSelectors.error('auth/signIn'),
   },
+  resetPassword: {
+    loading: UiSelectors.loading('auth/resetPassword'),
+  },
   signedIn: (state: State) => state.auth.token && state.auth.user,
 }

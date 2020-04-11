@@ -5,6 +5,7 @@ import {
   RegisterScreen,
   LandingScreen,
   RegisterOptionsScreen,
+  ForgotPasswordScreen,
 } from 'features/auth'
 import {NavigationButtons, NavigationButton} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
@@ -50,6 +51,18 @@ const AuthNavigator = () => {
         }}
       />
       <Stack.Screen name={routes.auth.register} component={RegisterScreen} />
+      <Stack.Screen
+        name={routes.auth.forgotPassword}
+        component={ForgotPasswordScreen}
+        options={{
+          cardOverlayEnabled: true,
+          headerLeft: () => (
+            <NavigationButtons>
+              <NavigationButton type="close" />
+            </NavigationButtons>
+          ),
+        }}
+      />
     </Stack.Navigator>
   )
 }

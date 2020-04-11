@@ -1,7 +1,7 @@
 import {createAction} from '@reduxjs/toolkit'
 
 export type SignInRequestPayload = {
-  email: string
+  login: string
   password: string
 }
 
@@ -10,7 +10,7 @@ type SignInSuccessPayload = {
   user: ApiUser
 }
 
-type SignInFailurePayload = {
+type FailurePayload = {
   error?: any
 }
 
@@ -18,6 +18,11 @@ export default {
   signIn: {
     request: createAction<SignInRequestPayload>('auth/signInRequest'),
     success: createAction<SignInSuccessPayload>('auth/signInSuccess'),
-    failure: createAction<SignInFailurePayload>('auth/signInFailure'),
+    failure: createAction<FailurePayload>('auth/signInFailure'),
+  },
+  resetPassword: {
+    request: createAction<{login: string}>('auth/resetPasswordRequest'),
+    success: createAction('auth/resetPasswordSuccess'),
+    failure: createAction<FailurePayload>('auth/resetPasswordFailure'),
   },
 }
