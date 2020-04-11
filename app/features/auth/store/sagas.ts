@@ -43,7 +43,7 @@ function* resetPassword({payload}: AnyAction) {
   } catch (error) {
     yield put(actions.resetPassword.failure({error}))
   } finally {
-    Whisper.whistle('An email has been sent to your account if it exists', { theme: 'success' })
+    Whisper.whistle('An email has been sent to your account if it exists', { theme: 'success', duration: 'medium' })
   }
 }
 
