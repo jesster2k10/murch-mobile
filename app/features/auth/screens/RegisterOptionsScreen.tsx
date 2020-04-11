@@ -10,6 +10,7 @@ import {
 import styled, {useTheme} from 'styled-components/native'
 import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
+import {Platform} from 'react-native'
 
 const RegisterOptionsScreen = () => {
   const {screenWidth} = useTheme()
@@ -33,11 +34,13 @@ const RegisterOptionsScreen = () => {
             fashion
           </Message>
           <Buttons>
-            <SocialButton
-              buttonTheme="dark"
-              icon={<Icon type="fa" icon="apple" />}>
-              Continue with Apple
-            </SocialButton>
+            {Platform.OS === 'ios' && (
+              <SocialButton
+                buttonTheme="dark"
+                icon={<Icon type="fa" icon="apple" />}>
+                Continue with Apple
+              </SocialButton>
+            )}
             <SocialButton icon={<Icon type="fa" icon="google" />}>
               Continue with Google
             </SocialButton>
