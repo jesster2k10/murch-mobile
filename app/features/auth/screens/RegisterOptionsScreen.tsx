@@ -23,6 +23,8 @@ const RegisterOptionsScreen = () => {
   const goToRegister = () => {
     navigate(routes.auth.register)
   }
+  const majorVersionIOS = parseInt(String(Platform.Version), 10)
+  const hasAppleSignIn = majorVersionIOS >= 13 && Platform.OS === 'ios'
 
   return (
     <BottomCardContainer>
@@ -34,7 +36,7 @@ const RegisterOptionsScreen = () => {
             fashion
           </Message>
           <Buttons>
-            {Platform.OS === 'ios' && (
+            {hasAppleSignIn && (
               <SocialButton
                 buttonTheme="dark"
                 icon={<Icon type="fa" icon="apple" />}>
