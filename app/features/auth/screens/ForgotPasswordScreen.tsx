@@ -5,7 +5,7 @@ import {useAuth} from 'hooks'
 import * as yup from 'yup'
 
 const ForgotPasswordScreen = () => {
-  const {resetPassword} = useAuth()
+  const {resetPassword, resetPasswordLoading} = useAuth()
   const initialValues = {
     login: '',
   }
@@ -29,7 +29,7 @@ const ForgotPasswordScreen = () => {
               name="login"
               placeholder="Enter your email or Username"
             />
-            <Form.Submit title="Submit" />
+            <Form.Submit title="Submit" loading={resetPasswordLoading} />
           </Form.Group>
         </Form>
       </Formik>
