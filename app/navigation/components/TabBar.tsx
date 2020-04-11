@@ -1,298 +1,98 @@
-/* eslint-disable react-native/no-inline-styles */
-// Taken from @react-navigation/tabs source code
+/* eslint-disable import/no-unresolved */
 import React from 'react'
-import {
-  View,
-  Animated,
-  StyleSheet,
-  Keyboard,
-  Platform,
-  LayoutChangeEvent,
-  ScaledSize,
-  Dimensions,
-} from 'react-native'
-import {
-  NavigationContext,
-  NavigationRouteContext,
-  CommonActions,
-  useTheme,
-} from '@react-navigation/native'
-import {BottomTabBarProps} from '@react-navigation/bottom-tabs'
-import {SafeAreaConsumer} from 'react-native-safe-area-context'
-import {themeStyles} from 'theme'
-import TabBarItem from './TabBarItem'
-import {routes as navigationRoutes} from '../routes'
+// @ts-ignore
+import AnimatedTabBar, {TabsConfigsType} from '@gorhom/animated-tabbar'
+import {ifIphoneX} from 'react-native-iphone-x-helper'
+import HomeIcon from './icons/Home'
+import ProfileIcon from './icons/Profile'
+import SearchIcon from './icons/Search'
+import InboxIcon from './icons/Inbox'
+import SellIcon from './icons/Sell'
+import {routes} from '../routes'
+import {fontFamilies} from '../../theme'
 
-type Props = BottomTabBarProps & {
-  activeTintColor?: string
-  inactiveTintColor?: string
+const tabs: TabsConfigsType = {
+  [routes.tabs.home]: {
+    labelStyle: {
+      color: '#1194AA',
+      fontFamily: fontFamilies.regular,
+    },
+    icon: {
+      component: HomeIcon,
+      activeColor: 'rgba(17,148,170,1)',
+      inactiveColor: 'rgba(0,0,0,1)',
+    },
+    background: {
+      activeColor: 'rgba(207,235,239,1)',
+      inactiveColor: 'rgba(207,235,239,0)',
+    },
+  },
+  [routes.tabs.explore]: {
+    labelStyle: {
+      color: '#1194AA',
+      fontFamily: fontFamilies.regular,
+    },
+    icon: {
+      component: SearchIcon,
+      activeColor: 'rgba(17,148,170,1)',
+      inactiveColor: 'rgba(0,0,0,1)',
+    },
+    background: {
+      activeColor: 'rgba(207,235,239,1)',
+      inactiveColor: 'rgba(207,235,239,0)',
+    },
+  },
+  [routes.tabs.create]: {
+    labelStyle: {
+      color: '#1194AA',
+      fontFamily: fontFamilies.regular,
+    },
+    icon: {
+      component: SellIcon,
+      activeColor: 'rgba(17,148,170,1)',
+      inactiveColor: 'rgba(0,0,0,1)',
+    },
+    background: {
+      activeColor: 'rgba(207,235,239,1)',
+      inactiveColor: 'rgba(207,235,239,0)',
+    },
+  },
+  [routes.tabs.inbox]: {
+    labelStyle: {
+      color: '#1194AA',
+      fontFamily: fontFamilies.regular,
+    },
+    icon: {
+      component: InboxIcon,
+      activeColor: 'rgba(17,148,170,1)',
+      inactiveColor: 'rgba(0,0,0,1)',
+    },
+    background: {
+      activeColor: 'rgba(207,235,239,1)',
+      inactiveColor: 'rgba(207,235,239,0)',
+    },
+  },
+  [routes.tabs.me]: {
+    labelStyle: {
+      color: '#1194AA',
+      fontFamily: fontFamilies.regular,
+    },
+    icon: {
+      component: ProfileIcon,
+      activeColor: 'rgba(17,148,170,1)',
+      inactiveColor: 'rgba(0,0,0,1)',
+    },
+    background: {
+      activeColor: 'rgba(207,235,239,1)',
+      inactiveColor: 'rgba(207,235,239,0)',
+    },
+  },
 }
 
-const DEFAULT_TABBAR_HEIGHT = 50
-const DEFAULT_MAX_TAB_ITEM_WIDTH = 125
-
-const useNativeDriver = Platform.OS !== 'web'
-
-const TabBar = ({
-  state,
-  navigation,
-  descriptors,
-  activeBackgroundColor,
-  activeTintColor,
-  adaptive = true,
-  allowFontScaling,
-  inactiveBackgroundColor,
-  inactiveTintColor,
-  keyboardHidesTabBar = false,
-  labelPosition,
-  labelStyle,
-  showIcon,
-  showLabel,
-  style,
-  tabStyle,
-}: Props) => {
-  const {colors} = useTheme()
-
-  const [dimensions, setDimensions] = React.useState(Dimensions.get('window'))
-  const [layout, setLayout] = React.useState({
-    height: 0,
-    width: dimensions.width,
-  })
-  const [keyboardShown, setKeyboardShown] = React.useState(false)
-
-  const [visible] = React.useState(() => new Animated.Value(1))
-
-  const {routes} = state
-
-  React.useEffect(() => {
-    if (keyboardShown) {
-      Animated.timing(visible, {
-        toValue: 0,
-        duration: 200,
-        useNativeDriver,
-      }).start()
-    }
-  }, [keyboardShown, visible])
-
-  React.useEffect(() => {
-    const handleOrientationChange = ({window}: {window: ScaledSize}) => {
-      setDimensions(window)
-    }
-
-    const handleKeyboardShow = () => setKeyboardShown(true)
-
-    const handleKeyboardHide = () =>
-      Animated.timing(visible, {
-        toValue: 1,
-        duration: 250,
-        useNativeDriver,
-      }).start(({finished}) => {
-        if (finished) {
-          setKeyboardShown(false)
-        }
-      })
-
-    Dimensions.addEventListener('change', handleOrientationChange)
-
-    if (Platform.OS === 'ios') {
-      Keyboard.addListener('keyboardWillShow', handleKeyboardShow)
-      Keyboard.addListener('keyboardWillHide', handleKeyboardHide)
-    } else {
-      Keyboard.addListener('keyboardDidShow', handleKeyboardShow)
-      Keyboard.addListener('keyboardDidHide', handleKeyboardHide)
-    }
-
-    return () => {
-      Dimensions.removeEventListener('change', handleOrientationChange)
-
-      if (Platform.OS === 'ios') {
-        Keyboard.removeListener('keyboardWillShow', handleKeyboardShow)
-        Keyboard.removeListener('keyboardWillHide', handleKeyboardHide)
-      } else {
-        Keyboard.removeListener('keyboardDidShow', handleKeyboardShow)
-        Keyboard.removeListener('keyboardDidHide', handleKeyboardHide)
-      }
-    }
-  }, [visible])
-
-  const handleLayout = (e: LayoutChangeEvent) => {
-    const {height, width} = e.nativeEvent.layout
-
-    setLayout(layout => {
-      if (height === layout.height && width === layout.width) {
-        return layout
-      } else {
-        return {
-          height,
-          width,
-        }
-      }
-    })
-  }
-
-  const shouldUseHorizontalLabels = () => {
-    if (labelPosition) {
-      return labelPosition === 'beside-icon'
-    }
-
-    if (!adaptive) {
-      return false
-    }
-
-    if (layout.width >= 768) {
-      // Screen size matches a tablet
-      let maxTabItemWidth = DEFAULT_MAX_TAB_ITEM_WIDTH
-
-      const flattenedStyle = StyleSheet.flatten(tabStyle)
-
-      if (flattenedStyle) {
-        if (typeof flattenedStyle.width === 'number') {
-          maxTabItemWidth = flattenedStyle.width
-        } else if (typeof flattenedStyle.maxWidth === 'number') {
-          maxTabItemWidth = flattenedStyle.maxWidth
-        }
-      }
-
-      return routes.length * maxTabItemWidth <= layout.width
-    } else {
-      const isLandscape = dimensions.width > dimensions.height
-
-      return isLandscape
-    }
-  }
-
-  return (
-    <SafeAreaConsumer>
-      {insets => (
-        <Animated.View
-          style={[
-            styles.tabBar,
-            {
-              backgroundColor: colors.card,
-              borderTopColor: colors.border,
-            },
-            keyboardHidesTabBar
-              ? {
-                  // When the keyboard is shown, slide down the tab bar
-                  transform: [
-                    {
-                      translateY: visible.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [layout.height, 0],
-                      }),
-                    },
-                  ],
-                  // Absolutely position the tab bar so that the content is below it
-                  // This is needed to avoid gap at bottom when the tab bar is hidden
-                  position: keyboardShown ? 'absolute' : null,
-                }
-              : null,
-            {
-              height: DEFAULT_TABBAR_HEIGHT + (insets ? insets.bottom : 0),
-              paddingBottom: insets ? insets.bottom : 0,
-            },
-            style,
-          ]}
-          pointerEvents={
-            keyboardHidesTabBar && keyboardShown ? 'none' : 'auto'
-          }>
-          <View style={styles.content} onLayout={handleLayout}>
-            {routes.map((route, index) => {
-              const focused = index === state.index
-              const {options} = descriptors[route.key]
-
-              const onPress = () => {
-                const event = navigation.emit({
-                  type: 'tabPress',
-                  target: route.key,
-                  canPreventDefault: true,
-                })
-
-                if (!focused && route.name === navigationRoutes.tabs.create) {
-                  console.log(navigation)
-                  // TODO:
-                  navigation.navigate(navigationRoutes.listing.create)
-                  return
-                }
-
-                if (!focused && !event.defaultPrevented) {
-                  navigation.dispatch({
-                    ...CommonActions.navigate(route.name),
-                    target: state.key,
-                  })
-                }
-              }
-
-              const onLongPress = () => {
-                navigation.emit({
-                  type: 'tabLongPress',
-                  target: route.key,
-                })
-              }
-
-              const label =
-                options.tabBarLabel !== undefined
-                  ? options.tabBarLabel
-                  : options.title !== undefined
-                  ? options.title
-                  : route.name
-
-              const accessibilityLabel =
-                options.tabBarAccessibilityLabel !== undefined
-                  ? options.tabBarAccessibilityLabel
-                  : typeof label === 'string'
-                  ? `${label}, tab, ${index + 1} of ${routes.length}`
-                  : undefined
-
-              return (
-                <NavigationContext.Provider
-                  key={route.key}
-                  value={descriptors[route.key].navigation}>
-                  <NavigationRouteContext.Provider value={route}>
-                    <TabBarItem
-                      route={route}
-                      focused={focused}
-                      horizontal={shouldUseHorizontalLabels()}
-                      onPress={onPress}
-                      onLongPress={onLongPress}
-                      accessibilityLabel={accessibilityLabel}
-                      testID={options.tabBarTestID}
-                      allowFontScaling={allowFontScaling}
-                      activeTintColor={activeTintColor}
-                      inactiveTintColor={inactiveTintColor}
-                      activeBackgroundColor={activeBackgroundColor}
-                      inactiveBackgroundColor={inactiveBackgroundColor}
-                      button={options.tabBarButton}
-                      icon={options.tabBarIcon}
-                      label={label}
-                      showIcon={showIcon}
-                      showLabel={showLabel}
-                      labelStyle={labelStyle}
-                      style={tabStyle}
-                    />
-                  </NavigationRouteContext.Provider>
-                </NavigationContext.Provider>
-              )
-            })}
-          </View>
-        </Animated.View>
-      )}
-    </SafeAreaConsumer>
-  )
-}
-
-const styles = StyleSheet.create({
-  tabBar: {
-    left: 0,
-    right: 0,
-    bottom: 0,
-    ...themeStyles.borderTop,
-    elevation: 8,
-  },
-  content: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-})
-
-export default TabBar
+export const renderTabBar = (props: any) => (
+  <AnimatedTabBar
+    {...props}
+    tabs={tabs}
+    labelStyle={{fontFamily: fontFamilies.medium}}
+  />
+)

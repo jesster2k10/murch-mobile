@@ -2,7 +2,7 @@ import React from 'react'
 import {graphql, createPaginationContainer, RelayPaginationProp} from 'react-relay'
 import {ListingGrid} from 'components'
 import {SimilarListings_listing} from 'generated/SimilarListings_listing.graphql'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import {ListingActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
 

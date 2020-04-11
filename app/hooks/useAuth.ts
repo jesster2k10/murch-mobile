@@ -10,13 +10,27 @@ function useAuth() {
   const signInError = useSelector(AuthSelectors.signIn.error)
   const signedIn = useSelector(AuthSelectors.signedIn)
   const signIn = useCallback(
-    (email: string, password: string) => {
-      dispatch(AuthActions.signIn.request({email, password}))
+    (login: string, password: string) => {
+      dispatch(AuthActions.signIn.request({login, password}))
     },
     [dispatch],
   )
 
-  return {signIn, signInLoading, signInError, authHeaders, signedIn}
+  const resetPassword = useCallback(
+    (login: string) => dispatch(AuthActions.resetPassword.request({login})),
+    [dispatch],
+  )
+  const resetPasswordLoading = useSelector(AuthSelectors.resetPassword.loading)
+
+  return {
+    signIn,
+    signInLoading,
+    signInError,
+    authHeaders,
+    signedIn,
+    resetPassword,
+    resetPasswordLoading,
+  }
 }
 
 export default useAuth

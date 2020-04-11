@@ -748,6 +748,12 @@
     "@types/hoist-non-react-statics" "^3.3.1"
     hoist-non-react-statics "^3.3.0"
 
+"@gorhom/animated-tabbar@https://github.com/jesster2k10/react-native-animated-tabbar.git":
+  version "0.2.2"
+  resolved "https://github.com/jesster2k10/react-native-animated-tabbar.git#dae3dce50a88ab45c86d816a5a338a3e3eb748c0"
+  dependencies:
+    react-native-redash "^10.0.1"
+
 "@hapi/address@2.x.x":
   version "2.1.4"
   resolved "https://registry.yarnpkg.com/@hapi/address/-/address-2.1.4.tgz#5d67ed43f3fd41a69d4b9ff7b56e7c0d1d0a81e5"
@@ -1580,47 +1586,49 @@
   dependencies:
     idb "^4.0.0"
 
-"@wora/detect-network@^1.3.0":
-  version "1.3.0"
-  resolved "https://registry.yarnpkg.com/@wora/detect-network/-/detect-network-1.3.0.tgz#6663505fa27dc7ca05b65e1548a8f6e47bba46fb"
-  integrity sha512-gaBQvatvfzJ1oL2mVOs1oAr9XERglBc/2dzAsqGxn49hVnY2vaPMN+beABqjrv36ZGZJ8FGzQDHYgwv7N7VjoA==
+"@wora/detect-network@^1.3.1":
+  version "1.3.1"
+  resolved "https://registry.yarnpkg.com/@wora/detect-network/-/detect-network-1.3.1.tgz#3e5e0cfe40f977899348de23763f3e6fea4e6851"
+  integrity sha512-bYVMrT7HKSLhD1wNTti50pPLgJiWo40G+ICh3prMfZZIdE24mwIuBiHOQH+9ENGn48YhLOEvAQN8u2VT86Ju9w==
   dependencies:
-    "@wora/netinfo" "^1.1.0"
+    "@wora/netinfo" "^1.1.1"
 
-"@wora/netinfo@^1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@wora/netinfo/-/netinfo-1.1.0.tgz#225d9f8d1bd586b87fe4d0748caf559ad9f789c7"
-  integrity sha512-VVIlT1IM6Vs/MmHaD2UEjFH2A0UBsDd10LR36HEl3SjMO0y+H6uSj5pGNvkPC/nB589U9t4XnaEVmtn608/kyg==
+"@wora/netinfo@^1.1.1":
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/@wora/netinfo/-/netinfo-1.1.1.tgz#abe5b027755a3ef13ef141536ea0961e55482be9"
+  integrity sha512-PVzITUdW0xCnN4CyWvf3CN4IqWYePEcHZ/Nk920+UZvG+3kmvcXgZAODushcF4gv6A+oSehR22OfTl3hX3G7rg==
   dependencies:
     array-find-index "1.0.2"
     fbjs "^1.0.0"
 
-"@wora/offline-first@^2.0.4":
-  version "2.0.4"
-  resolved "https://registry.yarnpkg.com/@wora/offline-first/-/offline-first-2.0.4.tgz#56048ba083350199ae287da38860261ab9f04779"
-  integrity sha512-hUEbmBe1Zq++qNbYxJ+YPJugKSsXgnRZcy8nJ145BmGDRJvPc0YqsmgLEhnYbh7GaOfTO55Ppp5JWhPWk0iKPw==
+"@wora/offline-first@^2.0.5":
+  version "2.0.5"
+  resolved "https://registry.yarnpkg.com/@wora/offline-first/-/offline-first-2.0.5.tgz#d58d5ee18e58d4f8e1b497d7063bc6b27cd23715"
+  integrity sha512-tmlYi1mdcRTiGLETdiIUwq3igsX2bas7Qa07PEGNq4NFFkRzabJfos2YuKn6r0Pl/tWS0w0Jt7q+RXmxyeis4A==
   dependencies:
     "@wora/cache-persist" "^2.0.4"
-    "@wora/netinfo" "^1.1.0"
+    "@wora/netinfo" "^1.1.1"
     fbjs "^1.0.0"
 
-"@wora/relay-offline@^2.1.0":
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/@wora/relay-offline/-/relay-offline-2.1.0.tgz#e8670368d05a7483425e196c92b9a91f55292f64"
-  integrity sha512-5M/CwsU6sX/pGIpMfVHAnGMpomWMspSECsJHjmk15Nj7y+4k/gXJVceScVCeZE7mcjDy+3kljJJuzVWjZ5Ct0g==
+"@wora/relay-offline@^3.0.1":
+  version "3.0.1"
+  resolved "https://registry.yarnpkg.com/@wora/relay-offline/-/relay-offline-3.0.1.tgz#272509168ecd3ec2c4a4a141a153c16213e360e1"
+  integrity sha512-Th4kh+7PxAIqKzdVMn6lQ6cdkKKKGcxE4Sn1Tvpeueaa7cou4vUj5HtjivL6ujilV3uyWa61ljpILAEvdBBmRw==
   dependencies:
     "@wora/cache-persist" "^2.0.4"
-    "@wora/offline-first" "^2.0.4"
-    "@wora/relay-store" "^2.0.3"
+    "@wora/offline-first" "^2.0.5"
+    "@wora/relay-store" "^3.0.1"
     fbjs "^1.0.0"
+    tslib "^1.11.1"
     uuid "3.3.2"
 
-"@wora/relay-store@^2.0.3":
-  version "2.0.3"
-  resolved "https://registry.yarnpkg.com/@wora/relay-store/-/relay-store-2.0.3.tgz#9772f7105fab3ec66b7805eaf4b0b2437b0d3099"
-  integrity sha512-vSHozjEUKlCWM63LGQGUHwrZR7nD63fvxe2HiRMPgtnYx5GMCDDh/V8GF86xvZfvhzyfka9fP02xN7+QWAlnrg==
+"@wora/relay-store@^3.0.1":
+  version "3.0.1"
+  resolved "https://registry.yarnpkg.com/@wora/relay-store/-/relay-store-3.0.1.tgz#c6b7f54ac425a1496c3edcf7c7b1f41069e82300"
+  integrity sha512-EyAeRVDr1aA41jA1s0j7VX/0/pWW+01LrhdCbzmT+37sxOj0pVg9g1i/VmBZwy9m5v+TCuhArA4Tp2TkOdFczA==
   dependencies:
     "@wora/cache-persist" "^2.0.4"
+    tslib "^1.11.1"
 
 "@wry/equality@^0.1.2":
   version "0.1.9"
@@ -1640,6 +1648,11 @@ abort-controller@^3.0.0:
   integrity sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==
   dependencies:
     event-target-shim "^5.0.0"
+
+abs-svg-path@^0.1.1:
+  version "0.1.1"
+  resolved "https://registry.yarnpkg.com/abs-svg-path/-/abs-svg-path-0.1.1.tgz#df601c8e8d2ba10d4a76d625e236a9a39c2723bf"
+  integrity sha1-32Acjo0roQ1KdtYl4japo5wnI78=
 
 absolute-path@^0.0.0:
   version "0.0.0"
@@ -6234,6 +6247,13 @@ normalize-path@^2.1.1:
   dependencies:
     remove-trailing-separator "^1.0.1"
 
+normalize-svg-path@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.yarnpkg.com/normalize-svg-path/-/normalize-svg-path-1.0.1.tgz#6f729ad6b70bb4ca4eff2fe4b107489efe1d56fe"
+  integrity sha1-b3Ka1rcLtMpO/y/ksQdInv4dVv4=
+  dependencies:
+    svg-arc-to-cubic-bezier "^3.0.0"
+
 normalizr@^3.6.0:
   version "3.6.0"
   resolved "https://registry.yarnpkg.com/normalizr/-/normalizr-3.6.0.tgz#b8bbc4546ffe43c1c2200503041642915fcd3e1c"
@@ -6580,6 +6600,11 @@ parse-node-version@^1.0.0:
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/parse-node-version/-/parse-node-version-1.0.1.tgz#e2b5dbede00e7fa9bc363607f53327e8b073189b"
   integrity sha512-3YHlOa/JgH6Mnpr05jP9eDG254US9ek25LyIxZlDItp2iJtwyaXQb57lBYLdT3MowkUFYEV2XXNAYIPlESvJlA==
+
+parse-svg-path@^0.1.2:
+  version "0.1.2"
+  resolved "https://registry.yarnpkg.com/parse-svg-path/-/parse-svg-path-0.1.2.tgz#7a7ec0d1eb06fa5325c7d3e009b859a09b5d49eb"
+  integrity sha1-en7A0esG+lMlx9PgCbhZoJtdSes=
 
 parse5@4.0.0:
   version "4.0.0"
@@ -7154,6 +7179,16 @@ react-native-reanimated@^1.7.0:
   resolved "https://registry.yarnpkg.com/react-native-reanimated/-/react-native-reanimated-1.7.0.tgz#896db2576552ac59d288a1f6c7f00afc171f240c"
   integrity sha512-FQWSqP605eQVJumuK2HpR+7heF0ZI+qfy4jNguv3Xv8nPFHeIgZaRTXHCEQL2AcuSIj50zy8jGJf5l134QMQWQ==
 
+react-native-redash@^10.0.1:
+  version "10.1.1"
+  resolved "https://registry.yarnpkg.com/react-native-redash/-/react-native-redash-10.1.1.tgz#228564f2a9cee2406b8f87b1c90c2fdf7d81cdfb"
+  integrity sha512-VxyKygf//IzDgJfK5oFK0KYSaxxpuXwwVE2rldtINRByuCIZIUx8QVE3pmxG7XYc15T4OHC3l7wug+tLsLI44w==
+  dependencies:
+    abs-svg-path "^0.1.1"
+    normalize-svg-path "^1.0.1"
+    parse-svg-path "^0.1.2"
+    use-memo-one "^1.1.1"
+
 react-native-root-siblings@3.1.7:
   version "3.1.7"
   resolved "https://registry.yarnpkg.com/react-native-root-siblings/-/react-native-root-siblings-3.1.7.tgz#9af7cf7495311db9fbe929201a3234ed114cfe77"
@@ -7329,19 +7364,21 @@ react-relay-network-modern@^4.6.0:
   dependencies:
     extract-files "^5.0.1"
 
-"react-relay-offline@https://github.com/morrys/react-relay-offline.git#relay-v9":
-  version "1.1.0"
-  resolved "https://github.com/morrys/react-relay-offline.git#70b168b2fdc317fd6555a6e1108793c8780bcf6a"
+react-relay-offline@^2.0.0-rc.4:
+  version "2.0.0-rc.4"
+  resolved "https://registry.yarnpkg.com/react-relay-offline/-/react-relay-offline-2.0.0-rc.4.tgz#6f5413cba58e1c57a00b36d264ee997f71763e53"
+  integrity sha512-C6RExGdnpCyI5XOxCaSXki9Z+nwXrtFmz42oP0KvEPoVz2LDpgwsaAHfiFRdrzksijkbrkgwRUSeXygW84hrfw==
   dependencies:
     "@babel/runtime" "^7.0.0"
     "@wora/cache-persist" "^2.0.4"
-    "@wora/detect-network" "^1.3.0"
-    "@wora/offline-first" "^2.0.4"
-    "@wora/relay-offline" "^2.1.0"
-    "@wora/relay-store" "^2.0.3"
+    "@wora/detect-network" "^1.3.1"
+    "@wora/offline-first" "^2.0.5"
+    "@wora/relay-offline" "^3.0.1"
+    "@wora/relay-store" "^3.0.1"
     fbjs "^1.0.0"
     nullthrows "^1.1.0"
-    relay-hooks "^2.1.0"
+    relay-hooks "^3.3.0"
+    tslib "^1.11.1"
     uuid "3.3.2"
 
 react-relay@^9.0.0:
@@ -7624,18 +7661,18 @@ relay-config@^9.0.0:
   dependencies:
     cosmiconfig "^5.0.5"
 
-relay-hooks@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/relay-hooks/-/relay-hooks-2.1.0.tgz#8849f31edfab4984d7df549e83c12dd48db4b6b6"
-  integrity sha512-s+ut/4V8ethjQCE/dsJ0O9JpM1esawNRcgIimRbRSrL89gIwShDeIQOoFIj5Gb6p6VwU7z3pQb1Jx0TweSoEWg==
-  dependencies:
-    "@restart/hooks" "^0.3.1"
-    fbjs "^1.0.0"
-
 relay-hooks@^3.2.0:
   version "3.2.0"
   resolved "https://registry.yarnpkg.com/relay-hooks/-/relay-hooks-3.2.0.tgz#134a2505237030e99c588f4c20c29f788c7f97f6"
   integrity sha512-54lHuV5WG8UlDZv5B0U4Nr+3Hc+MaZhLUtqb94E9ij/I0ntH3j3+hSTAgfIx0nSDc39CMlIU6POPnXAUN5XHMA==
+  dependencies:
+    "@restart/hooks" "^0.3.1"
+    fbjs "^1.0.0"
+
+relay-hooks@^3.3.0:
+  version "3.3.0"
+  resolved "https://registry.yarnpkg.com/relay-hooks/-/relay-hooks-3.3.0.tgz#d77f75d7a8d2a611182bc2397d872b812871b353"
+  integrity sha512-An0tIPPhY/PaLkTLSMUsF65vjnOMWy33QhnSIZrz43LlJx+RiWioPphP38XdEy5QANGFPPqmH9p/K900uj56Sw==
   dependencies:
     "@restart/hooks" "^0.3.1"
     fbjs "^1.0.0"
@@ -8511,6 +8548,11 @@ supports-color@^6.1.0:
   dependencies:
     has-flag "^3.0.0"
 
+svg-arc-to-cubic-bezier@^3.0.0:
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/svg-arc-to-cubic-bezier/-/svg-arc-to-cubic-bezier-3.2.0.tgz#390c450035ae1c4a0104d90650304c3bc814abe6"
+  integrity sha512-djbJ/vZKZO+gPoSDThGNpKDO+o+bAeA4XQKovvkNCqnIS2t+S4qnLAGQhyyrulhCFRl1WWzAp0wUDV8PpTVU3g==
+
 symbol-observable@1.0.1:
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/symbol-observable/-/symbol-observable-1.0.1.tgz#8340fc4702c3122df5d22288f88283f513d3fdd4"
@@ -8749,6 +8791,11 @@ tslib@^1.10.0, tslib@^1.8.1, tslib@^1.9.0, tslib@^1.9.3:
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-1.10.0.tgz#c3c19f95973fb0a62973fb09d90d961ee43e5c8a"
   integrity sha512-qOebF53frne81cf0S9B41ByenJ3/IuH8yJKngAX35CmiZySA0khhkovshKK+jGCaMnVomla7gVlIcc3EvKPbTQ==
 
+tslib@^1.11.1:
+  version "1.11.1"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-1.11.1.tgz#eb15d128827fbee2841549e171f45ed338ac7e35"
+  integrity sha512-aZW88SY8kQbU7gpV19lN24LtXh/yD4ZZg6qieAJDDg+YBsJcSmLGK9QpnUjAKVG/xefmvJGd1WUmfpT/g6AJGA==
+
 tsutils@^3.17.1, tsutils@^3.7.0:
   version "3.17.1"
   resolved "https://registry.yarnpkg.com/tsutils/-/tsutils-3.17.1.tgz#ed719917f11ca0dee586272b2ac49e015a2dd759"
@@ -8904,6 +8951,11 @@ urix@^0.1.0:
   version "0.1.0"
   resolved "https://registry.yarnpkg.com/urix/-/urix-0.1.0.tgz#da937f7a62e21fec1fd18d49b35c2935067a6c72"
   integrity sha1-2pN/emLiH+wf0Y1Js1wpNQZ6bHI=
+
+use-memo-one@^1.1.1:
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/use-memo-one/-/use-memo-one-1.1.1.tgz#39e6f08fe27e422a7d7b234b5f9056af313bd22c"
+  integrity sha512-oFfsyun+bP7RX8X2AskHNTxu+R3QdE/RC5IefMbqptmACAA/gfol1KDD5KRzPsGMa62sWxGZw+Ui43u6x4ddoQ==
 
 use-subscription@^1.4.0:
   version "1.4.1"

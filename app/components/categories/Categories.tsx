@@ -4,9 +4,9 @@ import {useRoute} from '@react-navigation/native'
 import styled from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
 import get from 'lodash/get'
+import {ApiCategory} from 'reducers/categories'
+import actions from 'actions/categories'
 import CategoryTag from './CategoryTag'
-import {ApiCategory} from '../../reducers/categories'
-import actions from '../../actions/categories'
 
 interface CategoryListProps {
   categories?: ApiCategory[]

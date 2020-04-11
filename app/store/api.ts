@@ -1,14 +1,11 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable global-require */
 import axios from 'axios'
-import {Alert} from 'react-native'
 import isEmpty from 'lodash/isEmpty'
-import {navigate} from '../navigation/service'
-import {routes} from '../navigation/routes'
-import {getAuthHeaders, clearAuthHeaders} from './auth'
+import {getAuthHeaders} from './auth'
 
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'http://172.20.10.2:3000/api',
 })
 
 if (__DEV__) {

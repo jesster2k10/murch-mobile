@@ -1,8 +1,8 @@
 import {useRoute} from '@react-navigation/native'
 import {useDispatch, useSelector} from 'react-redux'
 import {useCallback, useEffect} from 'react'
-import actions, {Destination} from '../actions/categories'
-import selectors from '../selectors/categories'
+import actions, {Destination} from '../redux/actions/categories'
+import selectors from '../redux/selectors/categories'
 
 export default function useCategories({
   level = 2,

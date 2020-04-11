@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Text, ListRenderItemInfo} from 'react-native'
+import {ListRenderItemInfo} from 'react-native'
 import {
   createPaginationContainer,
   graphql,
@@ -7,7 +7,7 @@ import {
 } from 'react-relay'
 import {LikesList_listing} from 'generated/LikesList_listing.graphql'
 import {List} from 'components'
-import {useFetchMore} from 'store/relay'
+import {useFetchMore} from 'relay/hooks'
 import UserListItem from 'components/user/list/UserListItem'
 
 interface LikesListProps {

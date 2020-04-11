@@ -5,7 +5,7 @@ import {
   RelayPaginationProp,
 } from 'react-relay'
 import {InboxList_viewer} from 'generated/InboxList_viewer.graphql'
-import {useFetchMore} from 'store/relay'
+import {useFetchMore} from 'relay/hooks'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import {ListRenderItemInfo} from 'react-native'

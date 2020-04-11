@@ -5,7 +5,7 @@ import {SearchResultsList_listings} from 'generated/SearchResultsList_listings.g
 import isEmpty from 'lodash/isEmpty'
 import {ListingGrid} from 'components'
 import {ListingActions} from 'navigation/actions'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import FilterBar from './FilterBar'
 import styled from 'styled-components/native'
 

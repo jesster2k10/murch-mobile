@@ -7,7 +7,7 @@ import {
 import {ShopListings_shop} from 'generated/ShopListings_shop.graphql'
 import {ListingGrid} from 'components'
 import isEmpty from 'lodash/isEmpty'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import {ListingActions} from 'navigation/actions'
 
 interface ShopListingsProps {

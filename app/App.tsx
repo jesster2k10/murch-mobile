@@ -1,4 +1,4 @@
-import 'lib/register'
+import 'config/register'
 import React from 'react'
 import {NavigationContainer} from '@react-navigation/native'
 import AppNavigator from 'navigation/App'
@@ -10,9 +10,9 @@ import {ThemeProvider} from 'styled-components'
 import {ZoomImageProvider} from 'components/zoom'
 import {navigationRef} from 'navigation/service'
 import {WhisperProvider} from './components'
-import store, {persistor} from './store/redux'
+import store, {persistor} from './redux/store'
 import SplashScreen from './screens/SplashScreen'
-import {environment} from './store/relay'
+import environment from './relay/environment'
 
 const App = () => {
   return (

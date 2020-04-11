@@ -83,7 +83,7 @@ export class FormGroup extends PureComponent<FormGroupProps> {
     return (
       <VStack style={[bordered ? styles.bordered : {}, style]}>
         <View style={[styles.container]}>
-          {title && (
+          {title ? (
             <TouchableOpacity
               onPress={disabled ? undefined : onTitlePress}
               activeOpacity={disabled ? 1 : 0.8}>
@@ -104,7 +104,7 @@ export class FormGroup extends PureComponent<FormGroupProps> {
                 </View>
               </View>
             </TouchableOpacity>
-          )}
+          ) : null}
           {hasMessage ? (
             <View style={styles.messageContainer}>
               <Small style={[styles.message, messageStyle]}>{message}</Small>

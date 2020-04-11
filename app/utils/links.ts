@@ -13,8 +13,9 @@ export const serializeQuery = (
     const value = params[key]
 
     if (params.constructor === Array) key = `${prefix}[]`
-    else if (params.constructor === Object)
+    else if (params.constructor === Object) {
       key = prefix ? `${prefix}[${key}]` : key
+    }
 
     if (typeof value === 'object') return serializeQuery(value, key)
     else return `${key}=${encodeURIComponent(value)}`
@@ -31,6 +32,6 @@ export const uriEncode = (url: string, params: Record<string, any>): string => {
 export const getDeepLink = (path = '') => {
   const scheme = 'murch'
   const prefix =
-    Platform.OS == 'android' ? `${scheme}://my-host/` : `${scheme}://`
+    Platform.OS === 'android' ? `${scheme}://my-host/` : `${scheme}://`
   return prefix + path
 }

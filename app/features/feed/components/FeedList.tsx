@@ -9,7 +9,7 @@ import {Text, List} from 'components'
 import {View, ListRenderItemInfo, ViewToken} from 'react-native'
 import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
 import ListingItem from 'components/listings/item/ListingItem'
-import {useFetchMore} from 'store/relay'
+import {useFetchMore} from 'relay/hooks'
 import FeedListLoader from './FeedListLoader'
 
 interface FeedListProps {

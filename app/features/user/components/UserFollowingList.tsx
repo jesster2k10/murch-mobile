@@ -9,8 +9,7 @@ import {UserFollowingList_viewer} from 'generated/UserFollowingList_viewer.graph
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import UserListItem from 'components/user/list/UserListItem'
-import {UserListItem_user} from 'generated/UserListItem_user.graphql'
-import {useFetchMore} from 'store/relay'
+import {useFetchMore} from 'relay/hooks'
 
 interface UserFollowingListProps {
   viewer?: UserFollowingList_viewer

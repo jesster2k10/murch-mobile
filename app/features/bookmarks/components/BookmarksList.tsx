@@ -7,7 +7,7 @@ import {
 } from 'react-relay'
 import {BookmarksList_viewer} from 'generated/BookmarksList_viewer.graphql'
 import {ListingGrid} from 'components'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
 import {ListingActions} from 'navigation/actions'
 

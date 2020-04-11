@@ -1,5 +1,5 @@
 module.exports = {
   src: './app',
-  schema: './data/schema.graphql',
+  schema: './app/relay/schema.graphql',
   exclude: ['**/node_modules/**', '**/__mocks__/**', '**/generated/**'],
 }

@@ -7,7 +7,7 @@ import {
 } from 'react-relay'
 import {ListingGrid} from 'components'
 import {Listings_category} from 'generated/Listings_category.graphql'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import {ListingActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
 import ListingsHeader from './ListingsHeader'

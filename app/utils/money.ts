@@ -1,5 +1,5 @@
 import currencyjs from 'currency.js'
-import {currencies} from '../lib/currencies'
+import currencies from '../config/static/isoCurrencies'
 
 export function currencySymbol(code: String) {
   const {symbol} = currencies[code.toUpperCase()]

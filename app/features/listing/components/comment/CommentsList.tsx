@@ -6,7 +6,7 @@ import {
   RelayPaginationProp,
 } from 'react-relay'
 import {CommentsList_listing} from 'generated/CommentsList_listing.graphql'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
 import {List} from 'components'
 import {metrics} from 'theme'

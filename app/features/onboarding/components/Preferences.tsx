@@ -1,8 +1,8 @@
 import React from 'react'
 import {Form} from 'components'
 import countries from 'features/pickers/static/countries'
-import currencies from 'lib/static/currencies'
-import languages from 'lib/static/languages'
+import currencies from 'static/currencies'
+import languages from 'static/languages'
 
 const {PickerRow} = Form
 

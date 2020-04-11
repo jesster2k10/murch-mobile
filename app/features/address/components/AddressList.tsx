@@ -7,7 +7,7 @@ import {
 } from 'react-relay'
 import {AddressList_viewer} from 'generated/AddressList_viewer.graphql'
 import {List} from 'components'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
 import AddressRow from './AddressRow'
 

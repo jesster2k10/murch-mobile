@@ -6,7 +6,7 @@ import {
   RelayPaginationProp,
 } from 'react-relay'
 import {CartList_viewer} from 'generated/CartList_viewer.graphql'
-import {useFetchMore} from 'store/hooks'
+import {useFetchMore} from 'relay/hooks'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import CartListItem from './CartListItem'
