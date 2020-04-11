@@ -35,7 +35,7 @@ function* signIn({payload}: AnyAction) {
 
 function* resetPassword({payload}: AnyAction) {
   try {
-    yield call(api.post, '/auth/passwords', {
+    yield call(api.post, '/auth/password', {
       login: payload.login,
       redirect_url: getDeepLink('auth/password/edit'),
     })
