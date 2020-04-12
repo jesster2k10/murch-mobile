@@ -1,7 +1,7 @@
 import {createAction} from '@reduxjs/toolkit'
 
 type Destination = 'checkout'
-type PickerPayload = {destination: Destination; address: any}
+type PickerPayload = {destination: Destination; address?: any}
 
 export default {
   picker: {

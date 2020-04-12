@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 6732148bd2342206363f6f51841736d5 */
+/* @relayHash 706a737c83276a2269b7ba6bc827c9d1 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -29,8 +29,8 @@ fragment AddressPickerList_viewer on User {
   addresses(first: 10000) {
     edges {
       node {
-        ...AddressRow_address
         id
+        ...AddressRow_address
       }
     }
   }
@@ -234,7 +234,7 @@ return {
     "operationKind": "query",
     "name": "AddressPickerScreenQuery",
     "id": null,
-    "text": "query AddressPickerScreenQuery {\n  viewer {\n    ...AddressPickerList_viewer\n    id\n  }\n}\n\nfragment AddressPickerList_viewer on User {\n  addresses(first: 10000) {\n    edges {\n      node {\n        ...AddressRow_address\n        id\n      }\n    }\n  }\n}\n\nfragment AddressRow_address on Address {\n  id\n  line1\n  line2\n  firstName\n  lastName\n  company\n  city\n  postalCode\n  country {\n    code\n    name\n    id\n  }\n  state\n}\n",
+    "text": "query AddressPickerScreenQuery {\n  viewer {\n    ...AddressPickerList_viewer\n    id\n  }\n}\n\nfragment AddressPickerList_viewer on User {\n  addresses(first: 10000) {\n    edges {\n      node {\n        id\n        ...AddressRow_address\n      }\n    }\n  }\n}\n\nfragment AddressRow_address on Address {\n  id\n  line1\n  line2\n  firstName\n  lastName\n  company\n  city\n  postalCode\n  country {\n    code\n    name\n    id\n  }\n  state\n}\n",
     "metadata": {}
   }
 };

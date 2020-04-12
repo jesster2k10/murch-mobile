@@ -1,5 +1,5 @@
 import React from 'react'
-import {useNavigation} from '@react-navigation/native'
+import {useNavigation, useRoute} from '@react-navigation/native'
 import {NavigationButtons, NavigationButton, Container, Query} from 'components'
 import {graphql} from 'react-relay'
 import {routes} from 'navigation/routes'
@@ -15,6 +15,8 @@ const ADDRESS_QUERY = graphql`
 
 const AddressesScreen = () => {
   const {setOptions} = useNavigation()
+  // TODO: change default destination
+  const {params: {destination = 'checkout'}} = useRoute<any>()
   setOptions({
     title: 'Addresses',
     headerLeft: () => (
@@ -38,6 +40,7 @@ const AddressesScreen = () => {
             error={error}
             loading={loading}
             retry={retry}
+            destination={destination}
           />
         )}
       </Query>

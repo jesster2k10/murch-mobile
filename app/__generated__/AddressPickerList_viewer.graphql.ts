@@ -7,6 +7,7 @@ export type AddressPickerList_viewer = {
     readonly addresses: {
         readonly edges: ReadonlyArray<{
             readonly node: {
+                readonly id: string;
                 readonly " $fragmentRefs": FragmentRefs<"AddressRow_address">;
             } | null;
         } | null> | null;
@@ -62,6 +63,13 @@ const node: ReaderFragment = {
               "plural": false,
               "selections": [
                 {
+                  "kind": "ScalarField",
+                  "alias": null,
+                  "name": "id",
+                  "args": null,
+                  "storageKey": null
+                },
+                {
                   "kind": "FragmentSpread",
                   "name": "AddressRow_address",
                   "args": null
@@ -74,5 +82,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '19330ea621b5816e688985f3eaa0594e';
+(node as any).hash = '53d6ef411898389e78aaa2b64aefe19c';
 export default node;

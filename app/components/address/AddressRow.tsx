@@ -10,7 +10,7 @@ import formatAddress from 'utils/formatAddress'
 interface AddressRowProps {
   address: AddressRow_address
   selectable?: boolean
-  selected?: AddressRow_address
+  selected?: any | null
   onSelect?: (address: AddressRow_address, selected: boolean) => void
   showActions?: boolean
 }
@@ -28,14 +28,14 @@ const AddressRow = ({
     return <TagCollection tags={['Edit', 'Remove']} />
   }
 
-  if (selectable && selected && onSelect) {
+  if (selectable && onSelect) {
     return (
       <CheckRow
         title={title}
         message={message}
         titleStyle={fonts.medium}
         messageStyle={fonts.small}
-        value={selected.id === address.id}
+        value={selected?.id === address.id}
         onChange={value => onSelect(address, value)}
       />
     )
