@@ -24,7 +24,7 @@ const CartScreen = () => {
 
   return (
     <Container>
-      <Query query={CARTS_QUERY}>
+      <Query query={CARTS_QUERY} fetchPolicy="store-and-network">
         {({props, error, retry}) => (
           <CartList
             viewer={props && props.viewer}
