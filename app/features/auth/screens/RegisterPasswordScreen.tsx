@@ -2,14 +2,15 @@ import React from 'react'
 import {Container, Form, Whisper} from 'components'
 import {Formik} from 'formik'
 import * as yup from 'yup'
-import {useMutation} from 'relay-hooks'
 import {SignUpMutation} from 'mutations'
 import ProgressHUD from 'lib/native/ProgressHUD'
 import {Alert} from 'react-native'
+import {useNavigation} from '@react-navigation/native'
 import useSignUp from '../hooks/useSignUp'
 
 const RegisterPasswordScreenScreen = () => {
   const {values, onChangeValues} = useSignUp()
+  const {navigate} = useNavigation()
   const validationSchema = yup.object().shape({
     password: yup
       .string()
@@ -31,6 +32,7 @@ const RegisterPasswordScreenScreen = () => {
       variables: formValues,
       onCompleted: () => {
         ProgressHUD.show('success')
+        navigate('Root')
       },
       onError: error => {
         ProgressHUD.show(null, 'error')
