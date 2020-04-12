@@ -25,4 +25,13 @@ export default {
     success: createAction('auth/resetPasswordSuccess'),
     failure: createAction<FailurePayload>('auth/resetPasswordFailure'),
   },
+  socialSignIn: {
+    google: {
+      request: createAction('auth/socialSignIn/googleRequest'),
+      success: createAction<{userInfo: object}>(
+        'auth/socialSignIn/googleSuccess',
+      ),
+      failure: createAction<FailurePayload>('auth/socialSignIn/googleFailure'),
+    },
+  },
 }
