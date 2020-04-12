@@ -11,8 +11,7 @@ const routes = {
     inbox: 'Inbox',
     explore: 'Explore',
     me: 'Me',
-    create: 'Sell',
-    dashboard: 'Dashboard',
+    sell: 'Sell',
     forYou: 'Tabs/For You',
   },
   user: {
@@ -78,6 +77,7 @@ const routes = {
     createListing: 'Create Listing',
     createOffer: 'Create Offer',
     registerOptions: 'Register Options',
+    createAddress: 'Create Address',
   },
   categories: {
     page: 'Category',
@@ -103,6 +103,7 @@ const routes = {
     country: 'Pick A Country',
     photo: 'Photo Picker',
     category: 'Category Picker',
+    address: 'Address Picker',
   },
   settings: {
     page: 'Settings',
@@ -122,6 +123,9 @@ const routes = {
   },
   forYou: {
     page: 'For You',
+  },
+  dashboard: {
+    page: 'Dashboard',
   },
 }
 
