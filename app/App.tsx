@@ -14,8 +14,6 @@ import store, {persistor} from './redux/store'
 import SplashScreen from './screens/SplashScreen'
 import environment from './relay/environment'
 
-console.disableYellowBox = true
-persistor.purge()
 const App = () => {
   return (
     <Provider store={store}>

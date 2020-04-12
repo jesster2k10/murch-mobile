@@ -48,6 +48,7 @@ module.exports = {
           'generated',
           'subscriptions',
           'services',
+          'config',
         ],
       },
     ],
