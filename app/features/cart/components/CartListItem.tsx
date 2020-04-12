@@ -39,7 +39,7 @@ const CartListItem = ({cart}: CartListItemProps) => {
         </Total>
       </Header>
       <Body>
-        {cart.lineItems.map(lineItem => (
+        {cart?.lineItems.map(lineItem => (
           <ListingRow lineItem={lineItem} variant={null} listing={null} />
         ))}
       </Body>
@@ -47,7 +47,7 @@ const CartListItem = ({cart}: CartListItemProps) => {
         <Button
           size="small"
           theme="monochrome-bordered"
-          onPress={CheckoutActions.goToCheckout}>
+          onPress={() => CheckoutActions.goToCheckout(cart)}>
           Checkout
         </Button>
       </Footer>
