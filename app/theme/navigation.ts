@@ -26,7 +26,7 @@ export const headerTitleStyle: any = {
 export const tabBarOptions: BottomTabBarOptions = {
   style: {
     ...themeStyles.borderTop,
-    paddingBottom: ifIphoneX(12.5, 0),
+    paddingBottom: ifIphoneX(8, 0),
   },
   labelStyle: {
     fontFamily: fontFamilies.regular,
