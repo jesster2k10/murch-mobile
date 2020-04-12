@@ -24,4 +24,10 @@ const openPhotoPicker = (
     ...config,
   })
 
-export default {openCountryPicker, openPhotoPicker}
+const openAddressPicker = (key: 'checkout') => {
+  return navigate(routes.pickers.address, {
+    key,
+  })
+}
+
+export default {openCountryPicker, openPhotoPicker, openAddressPicker}
