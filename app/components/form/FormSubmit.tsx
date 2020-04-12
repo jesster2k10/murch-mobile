@@ -13,7 +13,7 @@ const FormSubmit = ({
   theme = 'monochrome-bordered',
   bottomSpacing = 0,
   onPress,
-  disabled,
+  disabled = false,
   ...props
 }: FormSubmitProps) => {
   const {handleSubmit, isValid} = useFormikContext()
@@ -21,7 +21,7 @@ const FormSubmit = ({
     <Footer bottomSpacing={bottomSpacing}>
       <Button
         {...props}
-        disabled={!isValid || disabled}
+        disabled={!isValid ?? disabled}
         size={size}
         theme={theme}
         onPress={onPress || handleSubmit}>
