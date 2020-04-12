@@ -1,0 +1,590 @@
+/* tslint:disable */
+/* eslint-disable */
+/* @relayHash 3be732a78d19293fa1aac767d1620c08 */
+
+import { ConcreteRequest } from "relay-runtime";
+import { FragmentRefs } from "relay-runtime";
+export type SignUpMutationVariables = {
+    email: string;
+    password: string;
+    username: string;
+    birthday: unknown;
+};
+export type SignUpMutationResponse = {
+    readonly signUp: {
+        readonly user: {
+            readonly " $fragmentRefs": FragmentRefs<"User_user">;
+        } | null;
+        readonly authToken: {
+            readonly uid: string;
+            readonly accessToken: string;
+            readonly client: string;
+            readonly expiry: number;
+            readonly tokenType: string | null;
+        } | null;
+        readonly errors: {
+            readonly fullMessages: ReadonlyArray<string>;
+        } | null;
+    } | null;
+};
+export type SignUpMutation = {
+    readonly response: SignUpMutationResponse;
+    readonly variables: SignUpMutationVariables;
+};
+
+
+
+/*
+mutation SignUpMutation(
+  $email: String!
+  $password: String!
+  $username: String!
+  $birthday: Date!
+) {
+  signUp(input: {email: $email, password: $password, username: $username, dateOfBirth: $birthday}) {
+    user {
+      ...User_user
+      id
+    }
+    authToken {
+      uid
+      accessToken
+      client
+      expiry
+      tokenType
+    }
+    errors {
+      fullMessages
+    }
+  }
+}
+
+fragment Avatar_user on User {
+  avatar
+}
+
+fragment ListingCard_listing on Listing {
+  id
+  media {
+    url
+  }
+  thumbnails: media(variant: small) {
+    url
+  }
+  title
+  price
+  compareAtPrice
+  priceVaries
+  currency
+  updatedAt
+  liked
+  user {
+    id
+  }
+}
+
+fragment UserFeedback_user on User {
+  id
+}
+
+fragment UserHeader_user on User {
+  id
+  bio
+  name
+  username
+  follows
+  follower
+  mutualFollowers {
+    nodes {
+      id
+      name
+    }
+  }
+  shop {
+    id
+    vacationUntil: vacationUntill
+    vacationEnabled
+    vacationMessage
+  }
+  followingCount
+  followersCount
+  listingsCount
+  ...Avatar_user
+}
+
+fragment UserInfo_user on User {
+  id
+}
+
+fragment UserListings_user on User {
+  username
+  shop {
+    listings {
+      nodes {
+        ...ListingCard_listing
+        id
+      }
+    }
+    id
+  }
+}
+
+fragment User_user on User {
+  id
+  username
+  ...UserHeader_user
+  ...UserListings_user
+  ...UserInfo_user
+  ...UserFeedback_user
+}
+*/
+
+const node: ConcreteRequest = (function(){
+var v0 = [
+  {
+    "kind": "LocalArgument",
+    "name": "email",
+    "type": "String!",
+    "defaultValue": null
+  },
+  {
+    "kind": "LocalArgument",
+    "name": "password",
+    "type": "String!",
+    "defaultValue": null
+  },
+  {
+    "kind": "LocalArgument",
+    "name": "username",
+    "type": "String!",
+    "defaultValue": null
+  },
+  {
+    "kind": "LocalArgument",
+    "name": "birthday",
+    "type": "Date!",
+    "defaultValue": null
+  }
+],
+v1 = [
+  {
+    "kind": "ObjectValue",
+    "name": "input",
+    "fields": [
+      {
+        "kind": "Variable",
+        "name": "dateOfBirth",
+        "variableName": "birthday"
+      },
+      {
+        "kind": "Variable",
+        "name": "email",
+        "variableName": "email"
+      },
+      {
+        "kind": "Variable",
+        "name": "password",
+        "variableName": "password"
+      },
+      {
+        "kind": "Variable",
+        "name": "username",
+        "variableName": "username"
+      }
+    ]
+  }
+],
+v2 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "authToken",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "AuthToken",
+  "plural": false,
+  "selections": [
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "uid",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "accessToken",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "client",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "expiry",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "tokenType",
+      "args": null,
+      "storageKey": null
+    }
+  ]
+},
+v3 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "errors",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "ValidationErrors",
+  "plural": false,
+  "selections": [
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "fullMessages",
+      "args": null,
+      "storageKey": null
+    }
+  ]
+},
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "name",
+  "args": null,
+  "storageKey": null
+},
+v6 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "url",
+    "args": null,
+    "storageKey": null
+  }
+];
+return {
+  "kind": "Request",
+  "fragment": {
+    "kind": "Fragment",
+    "name": "SignUpMutation",
+    "type": "Mutation",
+    "metadata": null,
+    "argumentDefinitions": (v0/*: any*/),
+    "selections": [
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "signUp",
+        "storageKey": null,
+        "args": (v1/*: any*/),
+        "concreteType": "SignUpPayload",
+        "plural": false,
+        "selections": [
+          {
+            "kind": "LinkedField",
+            "alias": null,
+            "name": "user",
+            "storageKey": null,
+            "args": null,
+            "concreteType": "User",
+            "plural": false,
+            "selections": [
+              {
+                "kind": "FragmentSpread",
+                "name": "User_user",
+                "args": null
+              }
+            ]
+          },
+          (v2/*: any*/),
+          (v3/*: any*/)
+        ]
+      }
+    ]
+  },
+  "operation": {
+    "kind": "Operation",
+    "name": "SignUpMutation",
+    "argumentDefinitions": (v0/*: any*/),
+    "selections": [
+      {
+        "kind": "LinkedField",
+        "alias": null,
+        "name": "signUp",
+        "storageKey": null,
+        "args": (v1/*: any*/),
+        "concreteType": "SignUpPayload",
+        "plural": false,
+        "selections": [
+          {
+            "kind": "LinkedField",
+            "alias": null,
+            "name": "user",
+            "storageKey": null,
+            "args": null,
+            "concreteType": "User",
+            "plural": false,
+            "selections": [
+              (v4/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "username",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "bio",
+                "args": null,
+                "storageKey": null
+              },
+              (v5/*: any*/),
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "follows",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "follower",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "mutualFollowers",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "UserConnection",
+                "plural": false,
+                "selections": [
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "nodes",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "User",
+                    "plural": true,
+                    "selections": [
+                      (v4/*: any*/),
+                      (v5/*: any*/)
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "shop",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Shop",
+                "plural": false,
+                "selections": [
+                  (v4/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": "vacationUntil",
+                    "name": "vacationUntill",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationEnabled",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "vacationMessage",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "listings",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "ListingConnection",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "LinkedField",
+                        "alias": null,
+                        "name": "nodes",
+                        "storageKey": null,
+                        "args": null,
+                        "concreteType": "Listing",
+                        "plural": true,
+                        "selections": [
+                          (v4/*: any*/),
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "media",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": (v6/*: any*/)
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": "thumbnails",
+                            "name": "media",
+                            "storageKey": "media(variant:\"small\")",
+                            "args": [
+                              {
+                                "kind": "Literal",
+                                "name": "variant",
+                                "value": "small"
+                              }
+                            ],
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": (v6/*: any*/)
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "title",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "price",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "compareAtPrice",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "priceVaries",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "currency",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "updatedAt",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "liked",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "user",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "User",
+                            "plural": false,
+                            "selections": [
+                              (v4/*: any*/)
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "followingCount",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "followersCount",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "listingsCount",
+                "args": null,
+                "storageKey": null
+              },
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "avatar",
+                "args": null,
+                "storageKey": null
+              }
+            ]
+          },
+          (v2/*: any*/),
+          (v3/*: any*/)
+        ]
+      }
+    ]
+  },
+  "params": {
+    "operationKind": "mutation",
+    "name": "SignUpMutation",
+    "id": null,
+    "text": "mutation SignUpMutation(\n  $email: String!\n  $password: String!\n  $username: String!\n  $birthday: Date!\n) {\n  signUp(input: {email: $email, password: $password, username: $username, dateOfBirth: $birthday}) {\n    user {\n      ...User_user\n      id\n    }\n    authToken {\n      uid\n      accessToken\n      client\n      expiry\n      tokenType\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      name\n    }\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  followingCount\n  followersCount\n  listingsCount\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
+    "metadata": {}
+  }
+};
+})();
+(node as any).hash = '78f523ef60b2a907ac4bcfbb31e2f71c';
+export default node;

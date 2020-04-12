@@ -7,7 +7,7 @@ type AuthReducerState = {
   user?: ApiUser
   signUpForm: {
     username: string
-    birthday?: Date
+    birthday: Date
     email: string
     password: string
   }
@@ -20,6 +20,7 @@ const initialState: AuthReducerState = {
     username: '',
     email: '',
     password: '',
+    birthday: new Date(),
   },
   identityExists: false,
   suggestedUsername: null,

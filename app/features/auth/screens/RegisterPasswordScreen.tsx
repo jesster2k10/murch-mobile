@@ -1,7 +1,11 @@
 import React from 'react'
-import {Container, Form} from 'components'
+import {Container, Form, Whisper} from 'components'
 import {Formik} from 'formik'
 import * as yup from 'yup'
+import {useMutation} from 'relay-hooks'
+import {SignUpMutation} from 'mutations'
+import ProgressHUD from 'lib/native/ProgressHUD'
+import {Alert} from 'react-native'
 import useSignUp from '../hooks/useSignUp'
 
 const RegisterPasswordScreenScreen = () => {
@@ -18,9 +22,21 @@ const RegisterPasswordScreenScreen = () => {
       .min(8, 'Your password must be at least 8 characters')
       .required('This field is required'),
   })
+  const [signUp, {data}] = SignUpMutation.useMutation()
 
   const onSubmit = (formValues: typeof values) => {
+    ProgressHUD.show()
     onChangeValues(formValues)
+    signUp({
+      variables: formValues,
+      onCompleted: () => {
+        ProgressHUD.show('success')
+      },
+      onError: error => {
+        ProgressHUD.show(null, 'error')
+        Alert.alert('Failed to sign up', 'Unable to sign up at this time. Please try again later')
+      },
+    })
   }
 
   return (
@@ -32,6 +48,7 @@ const RegisterPasswordScreenScreen = () => {
         onSubmit={onSubmit}
         initialValues={values}>
         <Form>
+          <Form.ErrorMessages messages={data?.signUp?.errors?.fullMessages} />
           <Form.Group
             title="Create a Password"
             message="Your password must be at least 8 characters, include an uppercase characer, special character and a number">
