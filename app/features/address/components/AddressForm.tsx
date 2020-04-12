@@ -76,33 +76,32 @@ const AddressForm = ({address = null}: AddressFormProps) => {
           <Form.SubmitHeader loading={loading} leftType="back" />
           <ErrorMessages messages={submitErrors} />
           <InputRow name="firstName" title="First Name" placeholder="John" />
-            <InputRow name="lastName" title="Last Name" placeholder="Doe" />
-            <InputRow
-              name="line1"
-              title="Address Line 1"
-              placeholder="House Number"
-            />
-            <InputRow
-              name="line2"
-              title="Address Line 2"
-              placeholder="Street Address"
-            />
-            <InputRow name="city" title="City" placeholder="City" />
-            <InputRow name="state" title="State/Province" placeholder="State" />
-            <InputRow
-              name="postalCode"
-              title="Zip/Postal Code"
-              placeholder="Postal Code"
-            />
-            <TextRow
-              title="Country"
-              onPress={() => PickerActions.openCountryPicker('addressForm')}
-              message={values.country?.name}
-              small
-            />
-            <CountrySelection />
-            <Submit title="Submit" bottomSpacing={25} />
-          </Form>
+          <InputRow name="lastName" title="Last Name" placeholder="Doe" />
+          <InputRow
+            name="line1"
+            title="Address Line 1"
+            placeholder="House Number"
+          />
+          <InputRow
+            name="line2"
+            title="Address Line 2"
+            placeholder="Street Address"
+          />
+          <InputRow name="city" title="City" placeholder="City" />
+          <InputRow name="state" title="State/Province" placeholder="State" />
+          <InputRow
+            name="postalCode"
+            title="Zip/Postal Code"
+            placeholder="Postal Code"
+          />
+          <TextRow
+            title="Country"
+            onPress={() => PickerActions.openCountryPicker('addressForm')}
+            message={values.country?.name}
+            small
+          />
+          <CountrySelection />
+        </Form>
       )}
     </Formik>
   )
