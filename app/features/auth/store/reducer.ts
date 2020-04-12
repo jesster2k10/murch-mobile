@@ -11,6 +11,8 @@ type AuthReducerState = {
     email: string
     password: string
   }
+  identityExists: boolean
+  suggestedUsername?: string | null
 }
 
 const initialState: AuthReducerState = {
@@ -19,9 +21,11 @@ const initialState: AuthReducerState = {
     email: '',
     password: '',
   },
+  identityExists: false,
+  suggestedUsername: null,
 }
 
-const {signIn, signUp} = actions
+const {signIn, signUp, identities} = actions
 
 const AuthReducer = createReducer(initialState, {
   [signIn.success.type]: (state, {payload: {user, token}}) => {
@@ -33,6 +37,15 @@ const AuthReducer = createReducer(initialState, {
       ...(state.signUpForm || {}),
       ...payload,
     }
+  },
+  [identities.success.type]: (state, {payload: exists}) => {
+    state.identityExists = exists
+  },
+  [identities.failure.type]: (state, _) => {
+    state.identityExists = false
+  },
+  [identities.setSuggestedUsername.type]: (state, {payload}) => {
+    state.suggestedUsername = payload
   },
 })
 

@@ -11,5 +11,19 @@ export default function useSignUp() {
     [dispatch],
   )
 
-  return {dispatch, values, onChangeValues}
+  const checkForEmail = useCallback(
+    (email: string) => dispatch(actions.identities.request(email)),
+    [dispatch],
+  )
+  const emailExists = useSelector(selectors.identityExists)
+  const checkForEmailLoading = useSelector(selectors.fetchIdentityLoading)
+
+  return {
+    dispatch,
+    values,
+    onChangeValues,
+    checkForEmail,
+    emailExists,
+    checkForEmailLoading,
+  }
 }

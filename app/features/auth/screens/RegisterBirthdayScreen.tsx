@@ -30,7 +30,7 @@ const RegisterBirthdayScreenScreen = () => {
         onSubmit={onSubmit}
         initialValues={values}>
         <Form>
-          <Form.ConfirmHeader />
+          <Form.ConfirmHeader type="close" />
           <Form.Group
             title="When's your birthday?"
             message="Your birthday won't be shown publicly">

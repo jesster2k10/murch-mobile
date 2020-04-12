@@ -37,4 +37,12 @@ export default {
       failure: createAction<FailurePayload>('auth/socialSignIn/googleFailure'),
     },
   },
+  identities: {
+    request: createAction<string>('auth/identitiesRequest'),
+    success: createAction<{exists: boolean}>('auth/identitiesSuccess'),
+    failure: createAction<FailurePayload>('auth/identitiesFailure'),
+    setSuggestedUsername: createAction<string>(
+      'auth/identities/setSuggestedUsername',
+    ),
+  },
 }

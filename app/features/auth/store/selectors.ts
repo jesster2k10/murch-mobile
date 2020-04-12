@@ -14,4 +14,7 @@ export default {
   signUp: {
     form: (state: State) => state.auth.signUpForm || {},
   },
+  identityExists: (state: State) => state.auth.identityExists,
+  suggestedUsername: (state: State) => state.auth.suggestedUsername,
+  fetchIdentityLoading: UiSelectors.loading('auth/identities'),
 }

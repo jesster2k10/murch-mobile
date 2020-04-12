@@ -6,8 +6,9 @@ import {storeAuthHeaders} from 'store/auth'
 import {navigate} from 'navigation/service'
 import pick from 'lodash/pick'
 import {Whisper} from 'components'
+import {getDeepLink} from 'utils/links'
 import actions from './actions'
-import { getDeepLink } from 'utils/links'
+import registerSagas from './registerSagas'
 
 function* signIn({payload}: AnyAction) {
   try {
