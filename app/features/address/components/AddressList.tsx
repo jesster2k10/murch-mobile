@@ -1,15 +1,13 @@
 import React from 'react'
-import {View, Text} from 'react-native'
 import {
   createPaginationContainer,
   graphql,
   RelayPaginationProp,
 } from 'react-relay'
 import {AddressList_viewer} from 'generated/AddressList_viewer.graphql'
-import {List} from 'components'
+import {List, AddressRow} from 'components'
 import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
-import AddressRow from './AddressRow'
 
 interface AddressListProps {
   viewer?: AddressList_viewer

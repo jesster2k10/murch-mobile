@@ -1,9 +1,11 @@
 import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {AddressRow_address} from 'generated/AddressRow_address.graphql'
-import {TextRow, CheckRow, TagCollection} from 'components'
 import {fonts} from 'theme'
-import formatAddress from '../util/formatAddress'
+import {TagCollection} from 'components/tags/TagCollection'
+import CheckRow from 'components/form/input/CheckRow'
+import TextRow from 'components/form/input/TextRow'
+import formatAddress from 'utils/formatAddress'
 
 interface AddressRowProps {
   address: AddressRow_address
