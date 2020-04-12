@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 42c4122c0f89b92b129f7446989f50f0 */
+/* @relayHash b3e48149ee5f185c5bd41d9f2a7ad8ac */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -58,6 +58,7 @@ fragment CheckoutCart_cart on Cart {
   totalItems
   shippingCost
   subtotal
+  currency
 }
 
 fragment Checkout_cart on Cart {
@@ -110,6 +111,13 @@ v2 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v3 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "currency",
   "args": null,
   "storageKey": null
 };
@@ -270,13 +278,7 @@ return {
                               }
                             ]
                           },
-                          {
-                            "kind": "ScalarField",
-                            "alias": null,
-                            "name": "currency",
-                            "args": null,
-                            "storageKey": null
-                          },
+                          (v3/*: any*/),
                           {
                             "kind": "ScalarField",
                             "alias": null,
@@ -350,7 +352,8 @@ return {
                 "name": "subtotal",
                 "args": null,
                 "storageKey": null
-              }
+              },
+              (v3/*: any*/)
             ]
           }
         ]
@@ -373,7 +376,7 @@ return {
     "operationKind": "query",
     "name": "CheckoutScreenQuery",
     "id": null,
-    "text": "query CheckoutScreenQuery(\n  $cartId: ID!\n) {\n  checkoutCart: node(id: $cartId) {\n    __typename\n    ... on Cart {\n      ...Checkout_cart\n    }\n    id\n  }\n  viewer {\n    ...Checkout_viewer\n    id\n  }\n}\n\nfragment CheckoutAddress_viewer on User {\n  id\n}\n\nfragment CheckoutCart_cart on Cart {\n  id\n  lineItems {\n    id\n    ...ListingRow_lineItem\n  }\n  shop {\n    name\n    username\n    id\n  }\n  totalPrice\n  totalItems\n  shippingCost\n  subtotal\n}\n\nfragment Checkout_cart on Cart {\n  id\n  ...CheckoutCart_cart\n}\n\nfragment Checkout_viewer on User {\n  ...CheckoutAddress_viewer\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "query CheckoutScreenQuery(\n  $cartId: ID!\n) {\n  checkoutCart: node(id: $cartId) {\n    __typename\n    ... on Cart {\n      ...Checkout_cart\n    }\n    id\n  }\n  viewer {\n    ...Checkout_viewer\n    id\n  }\n}\n\nfragment CheckoutAddress_viewer on User {\n  id\n}\n\nfragment CheckoutCart_cart on Cart {\n  id\n  lineItems {\n    id\n    ...ListingRow_lineItem\n  }\n  shop {\n    name\n    username\n    id\n  }\n  totalPrice\n  totalItems\n  shippingCost\n  subtotal\n  currency\n}\n\nfragment Checkout_cart on Cart {\n  id\n  ...CheckoutCart_cart\n}\n\nfragment Checkout_viewer on User {\n  ...CheckoutAddress_viewer\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

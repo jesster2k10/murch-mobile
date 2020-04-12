@@ -3,6 +3,7 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
+export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type CheckoutCart_cart = {
     readonly id: string;
     readonly lineItems: ReadonlyArray<{
@@ -17,6 +18,7 @@ export type CheckoutCart_cart = {
     readonly totalItems: number;
     readonly shippingCost: number;
     readonly subtotal: number;
+    readonly currency: Currency;
     readonly " $refType": "CheckoutCart_cart";
 };
 export type CheckoutCart_cart$data = CheckoutCart_cart;
@@ -112,9 +114,16 @@ return {
       "name": "subtotal",
       "args": null,
       "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "currency",
+      "args": null,
+      "storageKey": null
     }
   ]
 };
 })();
-(node as any).hash = 'cd9a88d6edeb1618941638ca5d1f3022';
+(node as any).hash = 'f6afdad008b1428f9217b828ebbe668d';
 export default node;
