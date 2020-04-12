@@ -16,7 +16,7 @@ import colors from 'theme/colors'
 import isEmpty from 'lodash/isEmpty'
 import {fonts, themeStyles} from 'theme'
 
-interface FormGroupProps {
+export interface FormGroupProps {
   title?: string
   message?: string
   children?: React.ReactNode
