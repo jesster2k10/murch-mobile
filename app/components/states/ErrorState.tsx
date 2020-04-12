@@ -14,7 +14,7 @@ import {rfs} from 'utils/rfs'
 import {Icon, IconProps} from 'components/layout/Icon'
 import isEmpty from 'lodash/isEmpty'
 
-interface ErrorStateProps {
+export interface ErrorStateProps {
   message?: string
   retry?: any
   icon?: string
