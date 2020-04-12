@@ -4,12 +4,7 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type CheckoutAddress_viewer = {
-    readonly addresses: {
-        readonly nodes: ReadonlyArray<{
-            readonly id: string;
-            readonly " $fragmentRefs": FragmentRefs<"AddressRow_address">;
-        } | null> | null;
-    } | null;
+    readonly id: string;
     readonly " $refType": "CheckoutAddress_viewer";
 };
 export type CheckoutAddress_viewer$data = CheckoutAddress_viewer;
@@ -28,46 +23,13 @@ const node: ReaderFragment = {
   "argumentDefinitions": [],
   "selections": [
     {
-      "kind": "LinkedField",
+      "kind": "ScalarField",
       "alias": null,
-      "name": "addresses",
-      "storageKey": "addresses(first:1000)",
-      "args": [
-        {
-          "kind": "Literal",
-          "name": "first",
-          "value": 1000
-        }
-      ],
-      "concreteType": "AddressConnection",
-      "plural": false,
-      "selections": [
-        {
-          "kind": "LinkedField",
-          "alias": null,
-          "name": "nodes",
-          "storageKey": null,
-          "args": null,
-          "concreteType": "Address",
-          "plural": true,
-          "selections": [
-            {
-              "kind": "ScalarField",
-              "alias": null,
-              "name": "id",
-              "args": null,
-              "storageKey": null
-            },
-            {
-              "kind": "FragmentSpread",
-              "name": "AddressRow_address",
-              "args": null
-            }
-          ]
-        }
-      ]
+      "name": "id",
+      "args": null,
+      "storageKey": null
     }
   ]
 };
-(node as any).hash = 'bb970fd76e9f7c32de57726cff527597';
+(node as any).hash = '978903cbd0a526fe6dd6bc02591f5d99';
 export default node;

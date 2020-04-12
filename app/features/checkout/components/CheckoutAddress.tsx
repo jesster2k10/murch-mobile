@@ -1,18 +1,42 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {CheckoutAddress_viewer} from 'generated/CheckoutAddress_viewer.graphql'
-import {Section, TextRow} from 'components'
-import { PickerActions } from 'navigation/actions'
+import {Section, TextRow, AddressRow} from 'components'
+import {PickerActions} from 'navigation/actions'
+import {useFormikContext} from 'formik'
+import {useSelector} from 'react-redux'
+import {useTheme} from 'styled-components'
+import {CheckoutFormValues} from '../form/schema'
+import selectors from '../store/selectors'
+import formatAddress from 'features/address/util/formatAddress'
 
 interface CheckoutAddressProps {
   viewer: CheckoutAddress_viewer
 }
 
-const CheckoutAddress = ({viewer}: CheckoutAddressProps) => {
-  const addresses = viewer.addresses?.nodes || []
+const CheckoutAddress = (_: CheckoutAddressProps) => {
+  const {setFieldValue, values} = useFormikContext<CheckoutFormValues>()
+  const {fonts} = useTheme()
+  const selected = useSelector(selectors.selectedAddress)
+  const hasSelection = values.addressId && selected
+  useEffect(() => {
+    setFieldValue('addressId', selected?.id)
+    setFieldValue('address', selected)
+  }, [selected])
+
   return (
     <Section title="Delivery Address">
-      <TextRow title="Select an Address" onPress={() => PickerActions.openAddressPicker('checkout')} />
+      {values.address && (
+        <TextRow
+          title={formatAddress(values.address).title}
+          message={formatAddress(values.address).address}
+          titleStyle={{fontFamily: fonts.medium}}
+        />
+      )}
+      <TextRow
+        title={!hasSelection ? 'Select an Address' : 'Select a Different Address'}
+        onPress={() => PickerActions.openAddressPicker('checkout')}
+      />
     </Section>
   )
 }
@@ -20,12 +44,7 @@ const CheckoutAddress = ({viewer}: CheckoutAddressProps) => {
 export default createFragmentContainer(CheckoutAddress, {
   viewer: graphql`
     fragment CheckoutAddress_viewer on User {
-      addresses(first: 1000) {
-        nodes {
-          id
-          ...AddressRow_address
-        }
-      }
+      id
     }
   `,
 })
