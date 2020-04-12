@@ -3,9 +3,8 @@ import {useFormikContext} from 'formik'
 import styled from 'styled-components/native'
 import {ButtonProps, Button} from '../buttons'
 
-type FormSubmitProps = {title: String; bottomSpacing?: number} & Omit<
-  ButtonProps,
-  'onPress'
+type FormSubmitProps = {title: String; bottomSpacing?: number} & Partial<
+  ButtonProps
 >
 
 const FormSubmit = ({
@@ -13,6 +12,8 @@ const FormSubmit = ({
   size = 'small',
   theme = 'monochrome-bordered',
   bottomSpacing = 0,
+  onPress,
+  disabled,
   ...props
 }: FormSubmitProps) => {
   const {handleSubmit, isValid} = useFormikContext()
@@ -20,10 +21,10 @@ const FormSubmit = ({
     <Footer bottomSpacing={bottomSpacing}>
       <Button
         {...props}
-        disabled={!isValid}
+        disabled={!isValid || disabled}
         size={size}
         theme={theme}
-        onPress={handleSubmit}>
+        onPress={onPress || handleSubmit}>
         {title}
       </Button>
     </Footer>

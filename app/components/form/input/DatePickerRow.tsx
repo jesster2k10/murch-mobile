@@ -47,6 +47,7 @@ const DatePickerRow = ({
         ) : null}
         <DatePicker
           {...props}
+          date={value}
           style={[fonts.body, inputStyle]}
           cancelBtnText="Cancel"
           confirmBtnText="Confirm"

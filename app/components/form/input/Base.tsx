@@ -9,6 +9,7 @@ export type BaseInputProps = {
   titleStyle?: object
   inputStyle?: object
   error?: string | React.ReactNode
+  additionalError?: string | null
   message?: string
   style?: object
 } & TextInputProps
@@ -37,11 +38,11 @@ export const Title = styled<any>(Body)`
   font-size: ${rfs(11)}px;
   font-family: ${({theme}) => theme.fonts.regular}
   padding-bottom: 5px;
-  ${({hasError, theme}) =>
+  /* ${({hasError, theme}) =>
     hasError &&
     css`
       color: ${theme.dangerDark};
-    `}
+    `} */
 `
 
 export const Error = styled(Title)`

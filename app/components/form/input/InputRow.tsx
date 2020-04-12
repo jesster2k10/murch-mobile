@@ -28,13 +28,15 @@ const InputRow = forwardRef(
       titleStyle,
       maskType,
       secureTextEntry,
+      additionalError,
       ...props
     }: InputRowProps,
     ref,
   ) => {
-    const hasError = !isEmpty(error)
+    const err = additionalError || error
+    const hasError = !isEmpty(err)
     const hasMessage = !isEmpty(message) || hasError
-    const displayMessage = hasError ? error : message
+    const displayMessage = hasError ? err : message
     const Input: any = masked ? MaskedInput : TextInput
     const [textVisible, setTextVisible] = useState(!secureTextEntry)
     const InputComponent: any = secureTextEntry ? InputContainer : Fragment
@@ -101,11 +103,11 @@ const MaskedInput = styled<any>(TextInputMask)`
 const TextInput = styled.TextInput<any>`
   ${({theme}) => theme.fontStyles.body}
   font-size: ${rfs(12)}px;
-  ${({hasError, theme}) =>
+  /* ${({hasError, theme}) =>
     hasError &&
     css`
       color: ${theme.dangerDark};
-    `}
+    `} */
   ${({multiline}) =>
     multiline &&
     css`
