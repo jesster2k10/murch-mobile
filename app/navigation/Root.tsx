@@ -9,6 +9,7 @@ import {
 import {CreateVariationScreen, CreateListingScreen} from 'features/listing'
 import {CreateOfferScreen} from 'features/offers'
 import {PurchaseScreen} from 'features/purchase'
+import {AddressPickerScreen, CreateAddressScreen} from 'features/address'
 
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
@@ -51,11 +52,7 @@ const RootNavigator = () => {
         component={CategoryNavigator}
         options={{header: () => null}}
       />
-      <Stack.Screen
-        name={routes.modals.checkout}
-        component={CheckoutScreen}
-        options={{header: () => null}}
-      />
+      <Stack.Screen name={routes.modals.checkout} component={CheckoutScreen} />
       <Stack.Screen
         name={routes.modals.purchase}
         component={PurchaseScreen}
@@ -69,6 +66,10 @@ const RootNavigator = () => {
       <Stack.Screen
         name={routes.pickers.country}
         component={CountryPickerScreen}
+      />
+      <Stack.Screen
+        name={routes.pickers.address}
+        component={AddressPickerScreen}
       />
       <Stack.Screen
         name={routes.pickers.photo}
@@ -87,6 +88,10 @@ const RootNavigator = () => {
       <Stack.Screen
         name={routes.modals.createOffer}
         component={CreateOfferScreen}
+      />
+      <Stack.Screen
+        name={routes.modals.createAddress}
+        component={CreateAddressScreen}
       />
     </Stack.Navigator>
   )
