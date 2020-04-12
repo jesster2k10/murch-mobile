@@ -11,4 +11,7 @@ export default {
     loading: UiSelectors.loading('auth/resetPassword'),
   },
   signedIn: (state: State) => state.auth.token && state.auth.user,
+  signUp: {
+    form: (state: State) => state.auth.signUpForm || {},
+  },
 }

@@ -18,7 +18,7 @@ import {fontFamilies} from 'theme'
 import {IconButton} from './IconButton'
 
 interface Props {
-  type?: 'back' | 'add' | 'close' | 'drawer' | 'done' | 'cart' | 'loading'
+  type?: 'back' | 'add' | 'close' | 'drawer' | 'done' | 'cart' | 'loading' | 'next'
   icon?: string
   iconType?: string
   onPress?: () => void

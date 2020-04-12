@@ -21,7 +21,7 @@ const RegisterOptionsScreen = () => {
   }
 
   const goToRegister = () => {
-    navigate(routes.auth.register)
+    navigate(routes.auth.register.page)
   }
   const majorVersionIOS = parseInt(String(Platform.Version), 10)
   const hasAppleSignIn = majorVersionIOS >= 13 && Platform.OS === 'ios'

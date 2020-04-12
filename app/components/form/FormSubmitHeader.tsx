@@ -13,19 +13,21 @@ import {goBack} from 'navigation/service'
 interface FormSubmitHeaderProps {
   loading?: boolean
   leftType?: 'close' | 'back'
+  rightType?: 'check' | 'next'
   confirmation?: boolean
 }
 
 const FormSubmitHeader = ({
   loading,
   leftType = 'back',
+  rightType = 'check',
   confirmation,
 }: FormSubmitHeaderProps) => {
   const {setOptions} = useNavigation()
   const {handleSubmit, values, initialValues} = useFormikContext()
   const checkRight = (
     <NavigationButtons>
-      <NavigationButton icon="check" onPress={handleSubmit} />
+      <NavigationButton icon={rightType} onPress={handleSubmit} />
     </NavigationButtons>
   )
   const confirmGoingBack = () => {

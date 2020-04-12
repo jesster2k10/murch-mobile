@@ -2,13 +2,13 @@ import React from 'react'
 import {createStackNavigator, TransitionPresets} from '@react-navigation/stack'
 import {
   LoginScreen,
-  RegisterScreen,
   LandingScreen,
   RegisterOptionsScreen,
   ForgotPasswordScreen,
 } from 'features/auth'
 import {NavigationButtons, NavigationButton} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {RegisterNavigator} from './RegisterNavigator'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
@@ -24,11 +24,16 @@ const AuthNavigator = () => {
         gestureResponseDistance: {vertical: 1000},
         headerStyle,
         headerTitleStyle,
+        headerLeft: () => (
+          <NavigationButtons>
+            <NavigationButton type="back" />
+          </NavigationButtons>
+        ),
       }}>
       <Stack.Screen
         name={routes.auth.landing}
         component={LandingScreen}
-        options={{headerShown: false}}
+        options={{headerShown: false, headerLeft: () => <></>}}
       />
       <Stack.Screen
         name={routes.auth.registerOptions}
@@ -36,6 +41,7 @@ const AuthNavigator = () => {
         options={{
           headerShown: false,
           cardStyle: {backgroundColor: 'transparent'},
+          headerLeft: () => <></>,
         }}
       />
       <Stack.Screen
@@ -50,7 +56,6 @@ const AuthNavigator = () => {
           ),
         }}
       />
-      <Stack.Screen name={routes.auth.register} component={RegisterScreen} />
       <Stack.Screen
         name={routes.auth.forgotPassword}
         component={ForgotPasswordScreen}
@@ -62,6 +67,11 @@ const AuthNavigator = () => {
             </NavigationButtons>
           ),
         }}
+      />
+      <Stack.Screen
+        name={routes.auth.register.page}
+        component={RegisterNavigator}
+        options={{headerShown: false, cardOverlayEnabled: true, gestureEnabled: false}}
       />
     </Stack.Navigator>
   )

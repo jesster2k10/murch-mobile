@@ -1,10 +1,16 @@
 const routes = {
   auth: {
     login: 'Login',
-    register: 'Sign Up',
     landing: 'Landing',
     registerOptions: 'Register Options',
     forgotPassword: 'Forgot Password',
+    register: {
+      email: 'Register/Email',
+      password: 'Register/Password',
+      username: 'Register/Username',
+      birthday: 'Register/Birthday',
+      page: 'Register',
+    },
   },
   tabs: {
     home: 'Home',

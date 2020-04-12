@@ -20,7 +20,7 @@ const AppNavigator = () => {
     <Stack.Navigator
       screenOptions={{header: () => null}}
       headerMode="none"
-      initialRouteName={signedIn ? 'Root' : 'Auth'}>
+      initialRouteName={signedIn ? 'Auth' : 'Auth'}>
       <Stack.Screen name="Auth" component={AuthNavigator} />
       <Stack.Screen name="Root" component={RootNavigator} />
     </Stack.Navigator>
