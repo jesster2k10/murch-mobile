@@ -71,7 +71,11 @@ const AuthNavigator = () => {
       <Stack.Screen
         name={routes.auth.register.page}
         component={RegisterNavigator}
-        options={{headerShown: false, cardOverlayEnabled: true, gestureEnabled: false}}
+        options={{
+          headerShown: false,
+          cardOverlayEnabled: true,
+          gestureEnabled: false,
+        }}
       />
     </Stack.Navigator>
   )
