@@ -16,6 +16,7 @@ import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
 import MainNavigator from './Main'
 import {OnBoardingNavigator} from './navigators/OnBoardingNavigator'
+import {PersonalizeNavigator} from './navigators/PersonalizeNavigator'
 
 const Stack = createStackNavigator()
 
@@ -92,6 +93,11 @@ const RootNavigator = () => {
       <Stack.Screen
         name={routes.modals.createAddress}
         component={CreateAddressScreen}
+      />
+      <Stack.Screen
+        name={routes.modals.personalize}
+        component={PersonalizeNavigator}
+        options={{headerShown: false}}
       />
     </Stack.Navigator>
   )

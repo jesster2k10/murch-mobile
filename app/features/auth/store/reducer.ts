@@ -26,7 +26,7 @@ const initialState: AuthReducerState = {
   suggestedUsername: null,
 }
 
-const {signIn, signUp, identities} = actions
+const {signIn, signUp, identities, setCurrentUser} = actions
 
 const AuthReducer = createReducer(initialState, {
   [signIn.success.type]: (state, {payload: {user, token}}) => {
@@ -47,6 +47,9 @@ const AuthReducer = createReducer(initialState, {
   },
   [identities.setSuggestedUsername.type]: (state, {payload}) => {
     state.suggestedUsername = payload
+  },
+  [setCurrentUser.type]: (state, {payload: {user}}) => {
+    state.user = user
   },
 })
 

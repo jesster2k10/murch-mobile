@@ -45,4 +45,5 @@ export default {
       'auth/identities/setSuggestedUsername',
     ),
   },
+  setCurrentUser: createAction<{user: ApiUser}>('auth/setCurrentUser'),
 }

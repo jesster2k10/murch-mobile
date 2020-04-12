@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import {ActivityIndicator} from 'react-native'
 import {graphql} from 'react-relay'
 import {
@@ -11,6 +11,7 @@ import {
 import styled from 'styled-components/native'
 import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
+import {useAuth} from 'hooks'
 import User from '../components/User'
 
 const ME_QUERY = graphql`
@@ -34,6 +35,7 @@ const MeScreen = () => {
       </NavigationButtons>
     ),
   })
+
   return (
     <Container>
       <Query query={ME_QUERY} fetchPolicy="store-and-network">

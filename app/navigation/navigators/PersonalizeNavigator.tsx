@@ -14,7 +14,6 @@ const Stack = createStackNavigator()
 const PersonalizeNavigator = () => {
   return (
     <Stack.Navigator
-      initialRouteName={routes.personalize.categories}
       screenOptions={{
         headerStyle: {
           ...StyleSheet.flatten(headerStyle),
@@ -27,6 +26,7 @@ const PersonalizeNavigator = () => {
           </NavigationButtons>
         ),
         title: '',
+        headerStatusBarHeight: 15,
       }}>
       <Stack.Screen
         name={routes.personalize.brands}

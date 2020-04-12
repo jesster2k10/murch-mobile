@@ -7,9 +7,12 @@ declare interface AuthToken {
 }
 
 declare interface ApiUser {
-  id: string
+  id: number
   relay_id: string
   bio?: string
   name?: string
   username: string
+  onboarded?: boolean
+  uid: string
+  provider: string
 }

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {useAuth} from 'hooks'
 import {useRestore} from 'react-relay-offline'
@@ -10,9 +10,13 @@ import environment from '../relay/environment'
 const Stack = createStackNavigator()
 
 const AppNavigator = () => {
-  const {signedIn} = useAuth()
+  const {signedIn, fetchCurrentUser, fetchCurrentUserLoading} = useAuth()
   const isRehydrated = useRestore(environment)
-  if (!isRehydrated) {
+  useEffect(() => {
+    fetchCurrentUser()
+  }, [])
+
+  if (!isRehydrated && !fetchCurrentUserLoading) {
     return <SplashScreen />
   }
 
@@ -20,7 +24,7 @@ const AppNavigator = () => {
     <Stack.Navigator
       screenOptions={{header: () => null}}
       headerMode="none"
-      initialRouteName={signedIn ? 'Auth' : 'Auth'}>
+      initialRouteName={signedIn ? 'Root' : 'Auth'}>
       <Stack.Screen name="Auth" component={AuthNavigator} />
       <Stack.Screen name="Root" component={RootNavigator} />
     </Stack.Navigator>

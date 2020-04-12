@@ -14,7 +14,7 @@ const Tab = createBottomTabNavigator()
 export const TabNavigator = () => {
   return (
     <Tab.Navigator
-      initialRouteName={routes.tabs.sell}
+      initialRouteName={routes.tabs.me}
       tabBarOptions={tabBarOptions}
       tabBar={renderTabBar}>
       <Tab.Screen name={routes.tabs.home} component={FeedNavigator} />

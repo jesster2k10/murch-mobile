@@ -45,11 +45,6 @@ const MainNavigator = () => {
         options={nullHeader}
       />
       <Stack.Screen
-        name={routes.main.personalize}
-        component={PersonalizeNavigator}
-        options={nullHeader}
-      />
-      <Stack.Screen
         name={routes.main.addresses}
         component={AddressNavigator}
         options={nullHeader}

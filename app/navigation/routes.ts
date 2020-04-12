@@ -84,6 +84,7 @@ const routes = {
     createOffer: 'Create Offer',
     registerOptions: 'Register Options',
     createAddress: 'Create Address',
+    personalize: 'Personalize',
   },
   categories: {
     page: 'Category',

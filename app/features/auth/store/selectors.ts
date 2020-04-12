@@ -17,4 +17,5 @@ export default {
   identityExists: (state: State) => state.auth.identityExists,
   suggestedUsername: (state: State) => state.auth.suggestedUsername,
   fetchIdentityLoading: UiSelectors.loading('auth/identities'),
+  onboarded: (state: State) => state.auth.user?.onboarded ?? true
 }
