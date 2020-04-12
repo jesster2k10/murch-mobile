@@ -2,7 +2,7 @@
 import React, {useState, useEffect} from 'react'
 import {RefreshControl, Animated} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {Query, ListingCarouselLoader} from 'components'
+import {Query} from 'components'
 import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
 import {truncate} from 'utils/strings'
 import {DetailListing_viewer} from 'generated/DetailListing_viewer.graphql'
