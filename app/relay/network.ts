@@ -27,7 +27,7 @@ const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
   }
 
   // Otherwise, fetch data from server
-  return fetch('http://172.20.10.2:3000/graphql', {
+  return fetch('http://localhost:3000/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

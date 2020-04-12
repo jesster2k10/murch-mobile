@@ -13,6 +13,10 @@ export type CheckoutCart_cart = {
         readonly name: string | null;
         readonly username: string;
     };
+    readonly totalPrice: number;
+    readonly totalItems: number;
+    readonly shippingCost: number;
+    readonly subtotal: number;
     readonly " $refType": "CheckoutCart_cart";
 };
 export type CheckoutCart_cart$data = CheckoutCart_cart;
@@ -80,9 +84,37 @@ return {
           "storageKey": null
         }
       ]
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "totalPrice",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "totalItems",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "shippingCost",
+      "args": null,
+      "storageKey": null
+    },
+    {
+      "kind": "ScalarField",
+      "alias": null,
+      "name": "subtotal",
+      "args": null,
+      "storageKey": null
     }
   ]
 };
 })();
-(node as any).hash = '0b5a1e4a34c4fc7baba28c55d374079d';
+(node as any).hash = 'cd9a88d6edeb1618941638ca5d1f3022';
 export default node;

@@ -3,7 +3,7 @@ import {StyleSheet} from 'react-native'
 import {Row, Icon} from 'components/layout'
 import {metrics, fonts, colors} from 'theme'
 import styled from 'styled-components/native'
-import {Small} from 'components/typography'
+import {Small, Text} from 'components/typography'
 
 interface TextRowProps {
   title?: string
@@ -17,6 +17,7 @@ interface TextRowProps {
   icon?: string
   iconType?: any
   value?: string | React.ReactNode
+  display?: 'block' | 'inline'
 }
 
 const TextRow = ({
@@ -26,14 +27,23 @@ const TextRow = ({
   message,
   error,
   titleStyle,
-  messageStyle,
+  messageStyle: messageStyleOverride,
   icon,
   iconType = 'feather',
   renderFooter,
   value,
+  display = 'block',
 }: TextRowProps) => {
+  const messageStyle = [
+    !small ? fonts.body : fonts.small,
+    messageStyleOverride,
+    error ? {color: colors.danger} : null,
+  ]
   const disclosure = (
     <Disclosure>
+      {display === 'inline' && message ? (
+        <Text style={messageStyle}>{message}</Text>
+      ) : null}
       {React.isValidElement(value)
         ? value
         : value && <Small>{String(value)}</Small>}
@@ -48,12 +58,8 @@ const TextRow = ({
     <Row
       title={title}
       style={styles.container}
-      message={error || message}
-      messageStyle={[
-        !small ? fonts.body : fonts.small,
-        messageStyle,
-        error ? {color: colors.danger} : null,
-      ]}
+      message={error || (display === 'block' && message)}
+      messageStyle={messageStyle}
       titleStyle={[
         !small ? fonts.body : fonts.small,
         titleStyle,

@@ -1,8 +1,9 @@
-import React from 'react'
+import React, {Fragment} from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {CheckoutCart_cart} from 'generated/CheckoutCart_cart.graphql'
-import {Section, ListingRow, Small} from 'components'
-import styled from 'styled-components/native'
+import {Section, ListingRow, Small, TextRow} from 'components'
+import styled, { useTheme } from 'styled-components/native'
+import { formatMoney } from 'utils/money'
 
 interface CheckoutCartProps {
   cart: CheckoutCart_cart
@@ -10,10 +11,11 @@ interface CheckoutCartProps {
 
 const CheckoutCart = ({cart}: CheckoutCartProps) => {
   const {lineItems} = cart
+  const {fonts} = useTheme()
   const itemCount = lineItems?.length || 1
 
   return (
-    <>
+    <Fragment>
       <Banner>
         <BannerText>
           {itemCount} item{itemCount > 1 ? 's' : ''} from <ShopName>{cart.shop.username}</ShopName>
@@ -24,7 +26,25 @@ const CheckoutCart = ({cart}: CheckoutCartProps) => {
           <ListingRow key={item.id} lineItem={item} variant={null} listing={null} />
         ))}
       </Section>
-    </>
+      <TextRow
+        title="Total Price"
+        message={formatMoney(cart.totalPrice, cart.currency)}
+        messageStyle={fonts.bold}
+        display="inline"
+      />
+      <TextRow
+        title="+ Shipping"
+        message={formatMoney(cart.shippingCost, cart.currency)}
+        messageStyle={fonts.bold}
+        display="inline"
+      />
+      <TextRow
+        title="Subtotal"
+        message={formatMoney(cart.subtotal, cart.currency)}
+        messageStyle={fonts.bold}
+        display="inline"
+      />
+    </Fragment>
   )
 }
 
@@ -55,6 +75,11 @@ export default createFragmentContainer(CheckoutCart, {
         name
         username
       }
+      totalPrice
+      totalItems
+      shippingCost
+      subtotal
+      currency
     }
   `,
 })
