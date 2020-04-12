@@ -11,81 +11,61 @@ import SellIcon from './icons/Sell'
 import {routes} from '../routes'
 import {fontFamilies} from '../../theme'
 
+const background = {
+  activeColor: 'rgba(207,235,239,1)',
+  inactiveColor: 'rgba(207,235,239,0)',
+}
+
+const labelStyle = {
+  color: '#1194AA',
+  fontFamily: fontFamilies.regular,
+}
+
 const tabs: TabsConfigsType = {
   [routes.tabs.home]: {
-    labelStyle: {
-      color: '#1194AA',
-      fontFamily: fontFamilies.regular,
-    },
     icon: {
       component: HomeIcon,
       activeColor: 'rgba(17,148,170,1)',
       inactiveColor: 'rgba(0,0,0,1)',
     },
-    background: {
-      activeColor: 'rgba(207,235,239,1)',
-      inactiveColor: 'rgba(207,235,239,0)',
-    },
+    labelStyle,
+    background,
   },
   [routes.tabs.explore]: {
-    labelStyle: {
-      color: '#1194AA',
-      fontFamily: fontFamilies.regular,
-    },
     icon: {
       component: SearchIcon,
       activeColor: 'rgba(17,148,170,1)',
       inactiveColor: 'rgba(0,0,0,1)',
     },
-    background: {
-      activeColor: 'rgba(207,235,239,1)',
-      inactiveColor: 'rgba(207,235,239,0)',
-    },
+    labelStyle,
+    background,
   },
-  [routes.tabs.create]: {
-    labelStyle: {
-      color: '#1194AA',
-      fontFamily: fontFamilies.regular,
-    },
+  [routes.tabs.sell]: {
     icon: {
       component: SellIcon,
       activeColor: 'rgba(17,148,170,1)',
       inactiveColor: 'rgba(0,0,0,1)',
     },
-    background: {
-      activeColor: 'rgba(207,235,239,1)',
-      inactiveColor: 'rgba(207,235,239,0)',
-    },
+    labelStyle,
+    background,
   },
   [routes.tabs.inbox]: {
-    labelStyle: {
-      color: '#1194AA',
-      fontFamily: fontFamilies.regular,
-    },
     icon: {
       component: InboxIcon,
       activeColor: 'rgba(17,148,170,1)',
       inactiveColor: 'rgba(0,0,0,1)',
     },
-    background: {
-      activeColor: 'rgba(207,235,239,1)',
-      inactiveColor: 'rgba(207,235,239,0)',
-    },
+    labelStyle,
+    background,
   },
   [routes.tabs.me]: {
-    labelStyle: {
-      color: '#1194AA',
-      fontFamily: fontFamilies.regular,
-    },
     icon: {
       component: ProfileIcon,
       activeColor: 'rgba(17,148,170,1)',
       inactiveColor: 'rgba(0,0,0,1)',
     },
-    background: {
-      activeColor: 'rgba(207,235,239,1)',
-      inactiveColor: 'rgba(207,235,239,0)',
-    },
+    labelStyle,
+    background,
   },
 }
 
