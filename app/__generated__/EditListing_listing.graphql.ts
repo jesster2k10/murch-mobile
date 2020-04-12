@@ -37,7 +37,7 @@ export type EditListing_listing = {
     }>;
     readonly acceptDate: unknown | null;
     readonly withdrawDate: unknown | null;
-    readonly state: ListingState;
+    readonly state: ListingState | null;
     readonly rejectDate: unknown | null;
     readonly rejectReason: string | null;
     readonly currency: Currency;
