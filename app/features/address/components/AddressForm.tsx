@@ -58,13 +58,11 @@ const AddressForm = ({address = null}: AddressFormProps) => {
     }
   }, [response])
 
-  setOptions({
-    headerLeft: () => (
-      <NavigationButtons>
-        <NavigationButton type="back" />
-      </NavigationButtons>
-    ),
-  })
+  useEffect(() => {
+    setOptions({
+      gestureEnabled: false,
+    })
+  }, [])
 
   return (
     <Formik
@@ -74,11 +72,10 @@ const AddressForm = ({address = null}: AddressFormProps) => {
       validateOnChange
       validateOnBlur>
       {({values}) => (
-        <KeyboardAwareScrollView>
-          <SpinnerOverlay visible={loading} />
-          <Form>
-            <ErrorMessages messages={submitErrors} />
-            <InputRow name="firstName" title="First Name" placeholder="John" />
+        <Form>
+          <Form.SubmitHeader loading={loading} leftType="back" />
+          <ErrorMessages messages={submitErrors} />
+          <InputRow name="firstName" title="First Name" placeholder="John" />
             <InputRow name="lastName" title="Last Name" placeholder="Doe" />
             <InputRow
               name="line1"
@@ -106,7 +103,6 @@ const AddressForm = ({address = null}: AddressFormProps) => {
             <CountrySelection />
             <Submit title="Submit" bottomSpacing={25} />
           </Form>
-        </KeyboardAwareScrollView>
       )}
     </Formik>
   )
