@@ -7,6 +7,7 @@ import {
   withFormik,
   withFormikControl,
 } from 'react-native-formik'
+import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
 import {FormGroup} from './FormGroup'
 import InputRow, {InputRowProps} from './input/InputRow'
@@ -19,10 +20,10 @@ import FormErrorMessages from './FormErrorMessages'
 import PickerRow, {PickerRowProps} from './input/PickerRow'
 import MoneyRow from './input/MoneyRow'
 import FormSubmitHeader from './FormSubmitHeader'
+import FormConfirmHeader from './FormConfirmHeader'
 import DatePickerRow, {DatePickerRowProps} from './input/DatePickerRow'
 import TagInputRow from './input/TagInputRow'
 import SliderRow from './input/SliderRow'
-import {ifIphoneX} from 'react-native-iphone-x-helper'
 
 const FormComponent = withNextInputAutoFocusForm(View)
 
@@ -60,6 +61,7 @@ export class Form extends Component<ViewProps & {scrollable?: boolean}> {
   public static TextRow = TextRow
   public static Group = FormGroup
   public static SubmitHeader = FormSubmitHeader
+  public static ConfirmHeader = FormConfirmHeader
   public static Submit = FormSubmit
   public static ErrorMessages = FormErrorMessages
 

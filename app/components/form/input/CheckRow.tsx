@@ -24,7 +24,7 @@ const CheckRow = ({
   titleStyle,
 }: CheckRowProps) => {
   const disclosure = checked && (
-    <Icon type="ion-icons" icon="ios-checkmark" size={15} />
+    <Icon type="ion-icons" icon="ios-checkmark" size={24} />
   )
   return (
     <Row
