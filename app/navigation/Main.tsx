@@ -23,7 +23,7 @@ const MainNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}
-      initialRouteName={routes.main.cart}>
+      initialRouteName={routes.main.tabs}>
       <Stack.Screen
         name={routes.main.tabs}
         component={TabNavigator}
