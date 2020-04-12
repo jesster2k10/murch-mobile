@@ -36,7 +36,7 @@ const MeScreen = () => {
   })
   return (
     <Container>
-      <Query query={ME_QUERY}>
+      <Query query={ME_QUERY} fetchPolicy="store-and-network">
         {({error, props, retry}) => {
           const loading = !error && !props
           return (
