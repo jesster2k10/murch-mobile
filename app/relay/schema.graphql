@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Sun Apr 12 2020 16:37:38 GMT+0100 (Irish Standard Time)
+# timestamp: Sun Apr 12 2020 18:56:09 GMT+0100 (Irish Standard Time)
 
 type Activity implements Node {
   actor: User!
@@ -259,9 +259,9 @@ type Cart implements Node {
   id: ID!
   lineItems: [LineItem!]
   publicId: ID!
-  shippingPrice: Int!
+  shippingCost: Int!
   shop: Shop!
-  subtotalPrice: Int!
+  subtotal: Int!
   totalItems: Int!
   totalPrice: Int!
   updatedAt: Date

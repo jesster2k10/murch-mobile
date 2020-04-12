@@ -1,5 +1,6 @@
 /* eslint-disable no-param-reassign */
 import {createReducer} from '@reduxjs/toolkit'
+import moment from 'moment'
 import actions from './actions'
 
 type AuthReducerState = {
@@ -20,7 +21,9 @@ const initialState: AuthReducerState = {
     username: '',
     email: '',
     password: '',
-    birthday: new Date(),
+    birthday: moment()
+      .subtract(16, 'years')
+      .toDate(),
   },
   identityExists: false,
   suggestedUsername: null,
