@@ -1,8 +1,10 @@
 import React from 'react'
-import {Container, TextRow, Button, Query} from 'components'
+import {TextRow, Button, Query} from 'components'
 import {graphql} from 'react-relay'
 import styled from 'styled-components/native'
+import {ScrollView} from 'react-native-gesture-handler'
 import DashboardListings from './DashboardListings'
+import DashboardNotifications from './DashboardNotifications'
 
 const LISTINGS_QUERY = graphql`
   query DashboardListingsQuery {
@@ -12,12 +14,28 @@ const LISTINGS_QUERY = graphql`
   }
 `
 
+const NOTIFICATIONS_QUERY = graphql`
+  query DashboardNotificationsQuery {
+    viewer {
+      ...DashboardNotifications_viewer
+    }
+  }
+`
+
 const Dashboard = () => {
   return (
-    <Container>
+    <ScrollView>
       <Header>
         <Button>Add a Listing</Button>
       </Header>
+      <Query query={NOTIFICATIONS_QUERY}>
+        {({props, error}) => (
+          <DashboardNotifications
+            viewer={props && props.viewer}
+            loading={!error && !props}
+          />
+        )}
+      </Query>
       <TextRow title="Analytics" />
       <TextRow title="Disputes" />
       <Query query={LISTINGS_QUERY}>
@@ -28,7 +46,7 @@ const Dashboard = () => {
           />
         )}
       </Query>
-    </Container>
+    </ScrollView>
   )
 }
 

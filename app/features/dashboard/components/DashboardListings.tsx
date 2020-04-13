@@ -10,29 +10,27 @@ interface DashboardListingsProps {
 }
 
 const DashboardListings = ({viewer, loading}: DashboardListingsProps) => {
-  const listings = viewer?.shop?.listings?.nodes as any[] || []
   return (
-    <ListingCarousel
-      title="Active Items"
-      loading={loading}
-      listings={listings}
-      viewer={viewer}
-    />
+    <>
+      <ListingCarousel
+        title="Active Items"
+        loading={loading}
+        listings={viewer?.listings?.nodes}
+        viewer={viewer}
+      />
+    </>
   )
 }
 
 export default createFragmentContainer(DashboardListings, {
   viewer: graphql`
     fragment DashboardListings_viewer on User {
-      shop {
-        listings(first: 5) {
-          nodes {
-            id
-            ...ListingCard_listing
-          }
+      listings {
+        nodes {
+          id
+          ...ListingCard_listing
         }
       }
-
       ...ListingCard_viewer
     }
   `,

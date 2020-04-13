@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash cd9de057a7f648ffd6b3b63c216c8a61 */
+/* @relayHash cc8d71ce0fa89f2a402c748d1ef66953 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -26,14 +26,11 @@ query DashboardListingsQuery {
 }
 
 fragment DashboardListings_viewer on User {
-  shop {
-    listings(first: 5) {
-      nodes {
-        id
-        ...ListingCard_listing
-      }
+  listings {
+    nodes {
+      id
+      ...ListingCard_listing
     }
-    id
   }
   ...ListingCard_viewer
 }
@@ -124,129 +121,111 @@ return {
           {
             "kind": "LinkedField",
             "alias": null,
-            "name": "shop",
+            "name": "listings",
             "storageKey": null,
             "args": null,
-            "concreteType": "Shop",
+            "concreteType": "ListingConnection",
             "plural": false,
             "selections": [
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "listings",
-                "storageKey": "listings(first:5)",
-                "args": [
-                  {
-                    "kind": "Literal",
-                    "name": "first",
-                    "value": 5
-                  }
-                ],
-                "concreteType": "ListingConnection",
-                "plural": false,
+                "name": "nodes",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Listing",
+                "plural": true,
                 "selections": [
+                  (v0/*: any*/),
                   {
                     "kind": "LinkedField",
                     "alias": null,
-                    "name": "nodes",
+                    "name": "media",
                     "storageKey": null,
                     "args": null,
-                    "concreteType": "Listing",
+                    "concreteType": "Attachment",
                     "plural": true,
-                    "selections": [
-                      (v0/*: any*/),
+                    "selections": (v1/*: any*/)
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": "thumbnails",
+                    "name": "media",
+                    "storageKey": "media(variant:\"small\")",
+                    "args": [
                       {
-                        "kind": "LinkedField",
-                        "alias": null,
-                        "name": "media",
-                        "storageKey": null,
-                        "args": null,
-                        "concreteType": "Attachment",
-                        "plural": true,
-                        "selections": (v1/*: any*/)
-                      },
-                      {
-                        "kind": "LinkedField",
-                        "alias": "thumbnails",
-                        "name": "media",
-                        "storageKey": "media(variant:\"small\")",
-                        "args": [
-                          {
-                            "kind": "Literal",
-                            "name": "variant",
-                            "value": "small"
-                          }
-                        ],
-                        "concreteType": "Attachment",
-                        "plural": true,
-                        "selections": (v1/*: any*/)
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "title",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "price",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "compareAtPrice",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "priceVaries",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "currency",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "updatedAt",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "liked",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "LinkedField",
-                        "alias": null,
-                        "name": "user",
-                        "storageKey": null,
-                        "args": null,
-                        "concreteType": "User",
-                        "plural": false,
-                        "selections": [
-                          (v0/*: any*/)
-                        ]
+                        "kind": "Literal",
+                        "name": "variant",
+                        "value": "small"
                       }
+                    ],
+                    "concreteType": "Attachment",
+                    "plural": true,
+                    "selections": (v1/*: any*/)
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "title",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "price",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "compareAtPrice",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "priceVaries",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "currency",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "updatedAt",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "liked",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "user",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "User",
+                    "plural": false,
+                    "selections": [
+                      (v0/*: any*/)
                     ]
                   }
                 ]
-              },
-              (v0/*: any*/)
+              }
             ]
           },
           (v0/*: any*/)
@@ -258,7 +237,7 @@ return {
     "operationKind": "query",
     "name": "DashboardListingsQuery",
     "id": null,
-    "text": "query DashboardListingsQuery {\n  viewer {\n    ...DashboardListings_viewer\n    id\n  }\n}\n\nfragment DashboardListings_viewer on User {\n  shop {\n    listings(first: 5) {\n      nodes {\n        id\n        ...ListingCard_listing\n      }\n    }\n    id\n  }\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
+    "text": "query DashboardListingsQuery {\n  viewer {\n    ...DashboardListings_viewer\n    id\n  }\n}\n\nfragment DashboardListings_viewer on User {\n  listings {\n    nodes {\n      id\n      ...ListingCard_listing\n    }\n  }\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };

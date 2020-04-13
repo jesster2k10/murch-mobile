@@ -4,13 +4,11 @@
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type DashboardListings_viewer = {
-    readonly shop: {
-        readonly listings: {
-            readonly nodes: ReadonlyArray<{
-                readonly id: string;
-                readonly " $fragmentRefs": FragmentRefs<"ListingCard_listing">;
-            } | null> | null;
-        };
+    readonly listings: {
+        readonly nodes: ReadonlyArray<{
+            readonly id: string;
+            readonly " $fragmentRefs": FragmentRefs<"ListingCard_listing">;
+        } | null> | null;
     } | null;
     readonly " $fragmentRefs": FragmentRefs<"ListingCard_viewer">;
     readonly " $refType": "DashboardListings_viewer";
@@ -33,49 +31,32 @@ const node: ReaderFragment = {
     {
       "kind": "LinkedField",
       "alias": null,
-      "name": "shop",
+      "name": "listings",
       "storageKey": null,
       "args": null,
-      "concreteType": "Shop",
+      "concreteType": "ListingConnection",
       "plural": false,
       "selections": [
         {
           "kind": "LinkedField",
           "alias": null,
-          "name": "listings",
-          "storageKey": "listings(first:5)",
-          "args": [
-            {
-              "kind": "Literal",
-              "name": "first",
-              "value": 5
-            }
-          ],
-          "concreteType": "ListingConnection",
-          "plural": false,
+          "name": "nodes",
+          "storageKey": null,
+          "args": null,
+          "concreteType": "Listing",
+          "plural": true,
           "selections": [
             {
-              "kind": "LinkedField",
+              "kind": "ScalarField",
               "alias": null,
-              "name": "nodes",
-              "storageKey": null,
+              "name": "id",
               "args": null,
-              "concreteType": "Listing",
-              "plural": true,
-              "selections": [
-                {
-                  "kind": "ScalarField",
-                  "alias": null,
-                  "name": "id",
-                  "args": null,
-                  "storageKey": null
-                },
-                {
-                  "kind": "FragmentSpread",
-                  "name": "ListingCard_listing",
-                  "args": null
-                }
-              ]
+              "storageKey": null
+            },
+            {
+              "kind": "FragmentSpread",
+              "name": "ListingCard_listing",
+              "args": null
             }
           ]
         }
@@ -88,5 +69,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '9d1b1b369d5145e3fe1562e8e27fc89a';
+(node as any).hash = 'b436a8a777533a913e395729c268262f';
 export default node;
