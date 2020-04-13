@@ -1,9 +1,9 @@
 import {StyleProp, ViewStyle, Platform} from 'react-native'
-import {BottomTabBarOptions} from '@react-navigation/bottom-tabs'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {fonts, fontFamilies} from './fonts'
 import {themeStyles} from './styles'
 import {colors} from './colors'
+import {metrics} from './metrics'
 
 export const headerStyle: StyleProp<ViewStyle> = {
   ...themeStyles.borderBottom,
@@ -23,10 +23,10 @@ export const headerTitleStyle: any = {
   ...fonts.navigation,
 }
 
-export const tabBarOptions: BottomTabBarOptions = {
+export const tabBarOptions: any = {
   style: {
     ...themeStyles.borderTop,
-    paddingBottom: ifIphoneX(8, 0),
+    paddingBottom: ifIphoneX(1, 0),
   },
   labelStyle: {
     fontFamily: fontFamilies.regular,
@@ -36,4 +36,13 @@ export const tabBarOptions: BottomTabBarOptions = {
   showLabel: false,
   activeTintColor: colors.headings,
   inactiveTintColor: colors.lightgray,
+  itemOuterSpace: {
+    horizontal: metrics.selectDevice({
+      xsmall: 0,
+      small: 3,
+      normal: 8,
+      default: 8,
+    }),
+    vertical: ifIphoneX(8, 8),
+  },
 }

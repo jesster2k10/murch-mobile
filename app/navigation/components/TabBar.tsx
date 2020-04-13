@@ -1,7 +1,6 @@
 /* eslint-disable import/no-unresolved */
 import React from 'react'
-// @ts-ignore
-import AnimatedTabBar, {TabsConfigsType} from '@gorhom/animated-tabbar'
+import AnimatedTabBar, {TabsConfigsType} from '@gorhom/animated-tabbar/src'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import HomeIcon from './icons/Home'
 import ProfileIcon from './icons/Profile'
@@ -10,6 +9,8 @@ import InboxIcon from './icons/Inbox'
 import SellIcon from './icons/Sell'
 import {routes} from '../routes'
 import {fontFamilies} from '../../theme'
+
+console.disableYellowBox = true
 
 const background = {
   activeColor: 'rgba(207,235,239,1)',
