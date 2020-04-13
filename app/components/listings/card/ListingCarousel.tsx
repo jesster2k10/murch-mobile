@@ -10,7 +10,7 @@ import ListingCard from './ListingCard'
 import ListingCarouselLoader from './ListingCarouselLoader'
 
 interface ListingCarouselProps {
-  listings: any[]
+  listings: any[] | null | undefined
   title?: string
   style?: object
   viewer?: any
