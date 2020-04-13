@@ -3,6 +3,7 @@ import {useCallback, useState} from 'react'
 import AuthActions from 'features/auth/store/actions'
 import AuthSelectors from 'features/auth/store/selectors'
 import api from 'store/api'
+import isEmpty from 'lodash/isEmpty'
 
 function useAuth() {
   const [fetchCurrentUserLoading, setFetchCurrentUserLoading] = useState(false)
@@ -27,9 +28,12 @@ function useAuth() {
   const fetchCurrentUser = useCallback(async () => {
     setFetchCurrentUserLoading(true)
     const {
-      data: {user},
+      data,
     } = await api.get('/me').catch(e => e)
-    dispatch(AuthActions.setCurrentUser({user}))
+    const user = data?.user
+    if (!isEmpty(user)) {
+      dispatch(AuthActions.setCurrentUser({user}))
+    }
     setFetchCurrentUserLoading(false)
   }, [dispatch])
 

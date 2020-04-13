@@ -3,7 +3,7 @@ import styled from 'styled-components/native'
 import {TouchableOpacity, Platform} from 'react-native'
 import {Icon} from 'components'
 import ImagePicker from 'react-native-image-picker'
-import ProgressHUD from 'lib/native/ProgressHUD'
+import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import ActionSheet from 'react-native-action-sheet'
 
 const pickerOptions = {

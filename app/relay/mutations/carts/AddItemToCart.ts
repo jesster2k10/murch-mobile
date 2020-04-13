@@ -7,7 +7,7 @@ import {
 import {Purchase_listing} from 'generated/Purchase_listing.graphql'
 import {ShippingRate_rate} from 'generated/ShippingRate_rate.graphql'
 import {useCallback} from 'react'
-import ProgressHUD from 'lib/native/ProgressHUD'
+import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import isEmpty from 'lodash/isEmpty'
 import {goBack} from 'navigation/service'
 import CreateCart from './CreateCart'

@@ -1,5 +1,5 @@
 import {useState, useCallback} from 'react'
-import ProgressHUD from 'lib/native/ProgressHUD'
+import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import OnboardingService from '../store/service'
 import {OnboardingForm} from '../form/schema'
 import useStripeAuthorize from './useStripeAuthorize'

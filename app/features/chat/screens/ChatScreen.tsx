@@ -2,8 +2,9 @@ import React, {useEffect} from 'react'
 import {graphql} from 'react-relay'
 import {useRoute, useNavigation} from '@react-navigation/native'
 import {Query, Container, NavigationButtons, NavigationButton} from 'components'
-import Chat from '../components/Chat'
 import {ReadChatMessagesMutation} from 'mutations'
+import styled from 'styled-components/native'
+import Chat from '../components/Chat'
 
 const CHAT_QUERY = graphql`
   query ChatScreenQuery($chatId: ID!) {

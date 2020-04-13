@@ -3,7 +3,7 @@ import {CreateChatMutationVariables} from 'generated/CreateChatMutation.graphql'
 import {mutate} from '../helper'
 import {useCallback} from 'react'
 import isEmpty from 'lodash/isEmpty'
-import ProgressHUD from 'lib/native/ProgressHUD'
+import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import {ChatActions} from 'navigation/actions'
 
 const mutation = graphql`

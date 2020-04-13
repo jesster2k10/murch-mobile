@@ -2,7 +2,7 @@ import React, {useEffect} from 'react'
 import {Container, Query, SpinnerOverlay, Whisper} from 'components'
 import {graphql} from 'react-relay'
 import FeedList from '../components/FeedList'
-import ProgressHUD from 'lib/native/ProgressHUD'
+import ProgressHUD from '@jesster2k10/rn-progress-hud'
 
 const FEED_QUERY = graphql`
   query FeedScreenQuery {

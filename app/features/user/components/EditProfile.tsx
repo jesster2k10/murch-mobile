@@ -8,7 +8,7 @@ import {UpdateProfileMutation} from 'mutations'
 import moment from 'moment'
 import {useNavigation} from '@react-navigation/native'
 import isEmpty from 'lodash/isEmpty'
-import ProgressHUD from 'lib/native/ProgressHUD'
+import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import editProfileValidationSchema from '../validation/editProfile'
 import EditProfileImage from './EditProfileImage'
 
