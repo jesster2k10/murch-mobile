@@ -3,11 +3,11 @@ import {StyleSheet, ListRenderItemInfo} from 'react-native'
 import {PhotoIdentifier} from '@react-native-community/cameraroll'
 import {List, Button, Fade} from 'components'
 import {metrics} from 'theme'
+import isEmpty from 'lodash/isEmpty'
+import styled from 'styled-components/native'
 import PhotoListItem from './PhotoListItem'
 import PhotoListLoader from './PhotoListLoader'
 import usePhotoPicker from '../hooks/usePhotoPicker'
-import isEmpty from 'lodash/isEmpty'
-import styled from 'styled-components/native'
 
 type Photo = PhotoIdentifier['node']
 
@@ -26,7 +26,7 @@ const PhotoList = ({
   fetchMore,
   fetchMoreLoading,
 }: PhotoListProps) => {
-  const {selectedPhotos} = usePhotoPicker()
+  const {selectedPhotos, config} = usePhotoPicker()
   const renderItem = ({item}: ListRenderItemInfo<Photo>) => (
     <PhotoListItem photo={item} />
   )
@@ -52,13 +52,13 @@ const PhotoList = ({
         emptyStateMessage="No photos"
       />
       <Overlay pointerEvents="box-none" visible={!isEmpty(selectedPhotos)}>
-        <Button theme="ios-blue">Select</Button>
+        <Button theme="ios-blue">{config.actionTitle}</Button>
       </Overlay>
     </>
   )
 }
 
-const Overlay = styled(Fade)`
+const Overlay = styled(Fade)<any>`
   ${StyleSheet.flatten(StyleSheet.absoluteFillObject) as any};
   justify-content: flex-end;
   margin-left: ${({theme}) => theme.containerPadding}px;

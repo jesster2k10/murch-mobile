@@ -3,7 +3,9 @@ import {routes} from '../routes'
 
 const defaultCountryPickerConfig = {}
 
-const defaultPhotoPickerConfig = {}
+const defaultPhotoPickerConfig = {
+  actionTitle: 'Select',
+}
 
 const openCountryPicker = (
   key: string,
@@ -21,7 +23,7 @@ const openPhotoPicker = (
 ) =>
   navigate(routes.pickers.photo, {
     key,
-    ...config,
+    config,
   })
 
 const openAddressPicker = (key: 'checkout') => {

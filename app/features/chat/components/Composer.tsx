@@ -40,7 +40,8 @@ const Composer = (props: ComposerProps) => {
           icon="image"
           type="feather"
           style={styles.photoLibrary}
-          onPress={() => PickerActions.openPhotoPicker('inbox', {})}
+          onPress={() =>
+            PickerActions.openPhotoPicker('inbox', {actionTitle: 'Send'})}
         />
         <IconButton
           icon="dollar"

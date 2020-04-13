@@ -6,7 +6,7 @@ import actions from '../store/actions'
 import selectors from '../store/selectors'
 
 export default function usePhotoPicker() {
-  const {params: {key = 'sell'} = {}} = useRoute<any>()
+  const {params: {key = 'sell', config = {}} = {}} = useRoute<any>()
   const dispatch = useDispatch()
   const selectedPhotos = useSelector(selectors.photoPicker.selection(key))
   const selectPhoto = useCallback(
@@ -26,5 +26,5 @@ export default function usePhotoPicker() {
     [dispatch, key],
   )
 
-  return {selectPhoto, deselectPhoto, clearSelection, selectedPhotos}
+  return {selectPhoto, deselectPhoto, clearSelection, selectedPhotos, config}
 }
