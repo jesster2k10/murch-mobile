@@ -878,10 +878,11 @@
     "@types/hoist-non-react-statics" "^3.3.1"
     hoist-non-react-statics "^3.3.0"
 
-"@gorhom/animated-tabbar@https://github.com/jesster2k10/react-native-animated-tabbar.git":
+"@gorhom/animated-tabbar@https://github.com/gorhom/react-native-animated-tabbar.git#feature/item-size":
   version "0.2.2"
-  resolved "https://github.com/jesster2k10/react-native-animated-tabbar.git#dae3dce50a88ab45c86d816a5a338a3e3eb748c0"
+  resolved "https://github.com/gorhom/react-native-animated-tabbar.git#c9b9cee70bf63df53201f6a057d0655131e5fa11"
   dependencies:
+    lodash.isequal "^4.5.0"
     react-native-redash "^10.0.1"
 
 "@hapi/address@2.x.x":
@@ -925,6 +926,11 @@
   version "0.3.1"
   resolved "https://registry.yarnpkg.com/@jesster2k10/react-native-range-slider/-/react-native-range-slider-0.3.1.tgz#c349ee08a376c0710052c2bb774a2b32cb8ec5e0"
   integrity sha512-84N/GxYH9/NtqnJ93MjhUKiyYvjMfsJOBWW1gkZaR7rR0j2oYlXuQd0c7WAOkPKh66aiNX0QEg3tY/XEjia9eA==
+
+"@jesster2k10/rn-progress-hud@^0.1.2":
+  version "0.1.2"
+  resolved "https://registry.yarnpkg.com/@jesster2k10/rn-progress-hud/-/rn-progress-hud-0.1.2.tgz#0a51ea9b5ef5c1cf13fe7617c8e4e1e1c6ba0783"
+  integrity sha512-RwHQbVM51BCk0IFx5qJ76ajhGid9vI2MW1Knd66Xxp35ujwbWaM2M9g+lBwMebfjkCwnfhHDIelVSiZTd5HXIw==
 
 "@jest/console@^24.7.1", "@jest/console@^24.9.0":
   version "24.9.0"
