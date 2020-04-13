@@ -23,7 +23,7 @@ const CheckoutCart = ({cart}: CheckoutCartProps) => {
       </Banner>
       <Section title="Shopping Bag">
         {lineItems?.map(item => (
-          <ListingRow key={item.id} lineItem={item} variant={null} listing={null} />
+          <ListingRow key={item.id} lineItem={item} variant={null} listing={null} touchable={false} />
         ))}
       </Section>
       <TextRow
