@@ -5,6 +5,7 @@ import {
   IMessage,
   MessageImage,
 } from 'react-native-gifted-chat'
+import {metrics} from 'theme'
 
 export const renderMessageImage = (
   props: RenderMessageImageProps<IMessage>,
@@ -15,5 +16,7 @@ export const renderMessageImage = (
 const styles = StyleSheet.create({
   image: {
     borderRadius: 0,
+    width: metrics.screenWidth * 0.5,
+    height: metrics.screenWidth * 0.5,
   },
 })
