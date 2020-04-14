@@ -33,7 +33,7 @@ const DetailListingFooter = ({listing, viewerId}: DetailListingFooterProps) => {
             onPress={() => ListingActions.goToPurchase(listing)}>
             {listing.soldOut ? 'Sold Out' : 'Purchase'}
           </Button>
-          {listing.acceptsOffers && (
+          {listing.acceptsOffers && !listing.soldOut && (
             <OfferButton
               size="small"
               buttonTheme="monochrome-bordered"

@@ -1,10 +1,11 @@
-import React, {memo} from 'react'
+import React, {memo, useCallback, useEffect} from 'react'
 import {StyleSheet, ListRenderItemInfo} from 'react-native'
 import {PhotoIdentifier} from '@react-native-community/cameraroll'
 import {List, Button, Fade} from 'components'
 import {metrics} from 'theme'
 import isEmpty from 'lodash/isEmpty'
 import styled from 'styled-components/native'
+import {useDispatch} from 'react-redux'
 import PhotoListItem from './PhotoListItem'
 import PhotoListLoader from './PhotoListLoader'
 import usePhotoPicker from '../hooks/usePhotoPicker'
@@ -26,12 +27,16 @@ const PhotoList = ({
   fetchMore,
   fetchMoreLoading,
 }: PhotoListProps) => {
-  const {selectedPhotos, config} = usePhotoPicker()
+  const {selectedPhotos, config, dismiss, clearSelection} = usePhotoPicker()
   const renderItem = ({item}: ListRenderItemInfo<Photo>) => (
     <PhotoListItem photo={item} />
   )
   const keyExtractor = (item: Photo, index: number) =>
     `${item.image.uri}--${index}`
+
+  useEffect(() => {
+    clearSelection()
+  }, [])
 
   return (
     <>
@@ -52,7 +57,10 @@ const PhotoList = ({
         emptyStateMessage="No photos"
       />
       <Overlay pointerEvents="box-none" visible={!isEmpty(selectedPhotos)}>
-        <Button theme="ios-blue">{config.actionTitle}</Button>
+        <Button theme="ios-blue" onPress={dismiss}>
+          {config.actionTitle}{' '}
+          {selectedPhotos?.length > 1 && selectedPhotos?.length}
+        </Button>
       </Overlay>
     </>
   )

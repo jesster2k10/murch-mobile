@@ -27,6 +27,7 @@ export default {
       'pickers/photo/remove',
     ),
     clearSelection: createAction<{key: string}>('pickers/photo/clearSelection'),
+    dismiss: createAction<{key: string}>('pickers/photo/dismiss'),
   },
   categories: {
     fetch: {

@@ -5,6 +5,7 @@ const defaultCountryPickerConfig = {}
 
 const defaultPhotoPickerConfig = {
   actionTitle: 'Select',
+  maxItems: 12,
 }
 
 const openCountryPicker = (
