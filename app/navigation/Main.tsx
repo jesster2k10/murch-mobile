@@ -5,6 +5,7 @@ import {CartScreen} from 'features/cart'
 import {BookmarksScreen} from 'features/bookmarks'
 import {OffersScreen} from 'features/offers'
 import {headerStyle, headerTitleStyle} from 'theme'
+import {NavigationButtons, NavigationButton} from 'components'
 import {UserNavigator} from './navigators/UserNavigator'
 import {ListingNavigator} from './navigators/ListingNavigator'
 import {routes} from './routes'
@@ -13,7 +14,6 @@ import {SearchNavigator} from './navigators/SearchNavigator'
 import {AddressNavigator} from './navigators/AddressNavigator'
 import {TabNavigator} from './navigators/TabNavigator'
 import {SettingsNavigator} from './navigators/SettingsNavigator'
-import {PersonalizeNavigator} from './navigators/PersonalizeNavigator'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
 
 const Stack = createStackNavigator()
@@ -52,7 +52,10 @@ const MainNavigator = () => {
       <Stack.Screen
         name={routes.main.chat}
         component={ChatScreen}
-        options={{}}
+        options={{
+          title: '',
+          header: () => null,
+        }}
       />
       <Stack.Screen
         name={routes.main.cart}

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 207c476c1f8be10ab84159a6a2d08c6f */
+/* @relayHash 29f10b1b2298f93f6eaebfbb37373c40 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -36,6 +36,12 @@ query ChatPaginationQuery(
   }
 }
 
+fragment Accessory_listing on Listing {
+  id
+  soldOut
+  acceptsOffers
+}
+
 fragment Avatar_user on User {
   avatar
 }
@@ -69,6 +75,10 @@ fragment Chat_chat_1G22uz on Chat {
           id
         }
         system: systemMessage
+        media {
+          url
+          type
+        }
         createdAt
         id
         __typename
@@ -79,6 +89,10 @@ fragment Chat_chat_1G22uz on Chat {
       endCursor
       hasNextPage
     }
+  }
+  listing {
+    ...Accessory_listing
+    id
   }
   ...ChatHeader_chat
 }
@@ -162,6 +176,13 @@ v6 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "avatar",
+  "args": null,
+  "storageKey": null
+},
+v7 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
   "args": null,
   "storageKey": null
 };
@@ -299,6 +320,25 @@ return {
                             "storageKey": null
                           },
                           {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "media",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "Attachment",
+                            "plural": true,
+                            "selections": [
+                              (v7/*: any*/),
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "type",
+                                "args": null,
+                                "storageKey": null
+                              }
+                            ]
+                          },
+                          {
                             "kind": "ScalarField",
                             "alias": null,
                             "name": "createdAt",
@@ -357,34 +397,6 @@ return {
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "receiver",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "User",
-                "plural": false,
-                "selections": [
-                  (v3/*: any*/),
-                  (v5/*: any*/),
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "name",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "lastActive",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  (v6/*: any*/)
-                ]
-              },
-              {
-                "kind": "LinkedField",
-                "alias": null,
                 "name": "listing",
                 "storageKey": null,
                 "args": null,
@@ -392,6 +404,20 @@ return {
                 "plural": false,
                 "selections": [
                   (v3/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "soldOut",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "acceptsOffers",
+                    "args": null,
+                    "storageKey": null
+                  },
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -428,13 +454,7 @@ return {
                     "concreteType": "Attachment",
                     "plural": true,
                     "selections": [
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "url",
-                        "args": null,
-                        "storageKey": null
-                      }
+                      (v7/*: any*/)
                     ]
                   },
                   {
@@ -447,17 +467,38 @@ return {
                   {
                     "kind": "ScalarField",
                     "alias": null,
-                    "name": "soldOut",
+                    "name": "currency",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "receiver",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "User",
+                "plural": false,
+                "selections": [
+                  (v3/*: any*/),
+                  (v5/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "name",
                     "args": null,
                     "storageKey": null
                   },
                   {
                     "kind": "ScalarField",
                     "alias": null,
-                    "name": "currency",
+                    "name": "lastActive",
                     "args": null,
                     "storageKey": null
-                  }
+                  },
+                  (v6/*: any*/)
                 ]
               }
             ]
@@ -470,7 +511,7 @@ return {
     "operationKind": "query",
     "name": "ChatPaginationQuery",
     "id": null,
-    "text": "query ChatPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat_1G22uz\n    }\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat_1G22uz on Chat {\n  id\n  messages(first: $count, after: $cursor) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar\n          id\n        }\n        system: systemMessage\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ChatHeader_chat\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
+    "text": "query ChatPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat_1G22uz\n    }\n    id\n  }\n}\n\nfragment Accessory_listing on Listing {\n  id\n  soldOut\n  acceptsOffers\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat_1G22uz on Chat {\n  id\n  messages(first: $count, after: $cursor) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  listing {\n    ...Accessory_listing\n    id\n  }\n  ...ChatHeader_chat\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
     "metadata": {}
   }
 };

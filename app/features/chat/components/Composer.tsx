@@ -1,6 +1,6 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
-import {IconButton, Fade} from 'components'
+import {Fade} from 'components'
 import {
   Composer as GiftedComposer,
   ComposerProps,
@@ -8,22 +8,10 @@ import {
 import {colors, fontFamilies} from 'theme'
 import isEmpty from 'lodash/isEmpty'
 import {rfs} from 'utils/rfs'
-import {PickerActions, OfferActions} from 'navigation/actions'
-import {GiphyUi} from 'react-native-giphy-ui'
+import {renderActions} from './Actions'
 
 const Composer = (props: ComposerProps) => {
   const {text} = props
-  const showGifPicker = () => {
-    GiphyUi.present(
-      {
-        theme: 'light',
-        layout: 'waterfall',
-      },
-      gif => {
-        console.log('selected gif: ', gif)
-      },
-    )
-  }
 
   return (
     <>
@@ -32,30 +20,12 @@ const Composer = (props: ComposerProps) => {
         textInputStyle={styles.input}
         placeholderTextColor={colors.placeholder}
       />
-      <Fade
+      {/* <Fade
         visible={isEmpty(text)}
         style={styles.actionContainer}
         direction="left">
-        <IconButton
-          icon="image"
-          type="feather"
-          style={styles.photoLibrary}
-          onPress={() =>
-            PickerActions.openPhotoPicker('inbox', {actionTitle: 'Send'})}
-        />
-        <IconButton
-          icon="dollar"
-          type="foundation"
-          style={styles.offer}
-          onPress={OfferActions.openCreateOffer}
-        />
-        <IconButton
-          icon="gif"
-          type="md"
-          style={styles.gif}
-          onPress={showGifPicker}
-        />
-      </Fade>
+        {renderActions()}
+      </Fade> */}
     </>
   )
 }
@@ -71,7 +41,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.1,
     lineHeight: rfs(12) * 1.5,
     paddingTop: -(rfs(12) * 1.5),
-    marginLeft: 4,
+    marginLeft: 0,
   },
   action: {
     fontSize: rfs(16),

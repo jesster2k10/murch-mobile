@@ -1,6 +1,6 @@
 import React from 'react'
-import {View, StyleSheet} from 'react-native'
-import {IconButton, Icon} from 'components'
+import {StyleSheet} from 'react-native'
+import {Icon} from 'components'
 import {Send, SendProps} from 'react-native-gifted-chat'
 import {rfs} from 'utils/rfs'
 import {fonts} from 'theme'
@@ -17,7 +17,6 @@ export const renderSend = (props: SendProps) => (
 const styles = StyleSheet.create({
   sendText: {
     ...fonts.bold,
-    fontSize: rfs(13),
     paddingTop: 10,
   },
   container: {
@@ -25,6 +24,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   sendIcon: {
-    marginTop: 9,
+    fontSize: rfs(18),
+    marginTop: 10,
   },
 })

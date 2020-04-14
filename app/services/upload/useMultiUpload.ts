@@ -2,7 +2,7 @@ import {useState, useCallback} from 'react'
 import {UploadStatus, UploadResponse} from './useUpload'
 import Uploader, {File} from './uploader'
 
-type UploadFn = (index: number, file: File) => void
+export type UploadFn = (index: number, file: File) => void
 type UploadVars = {
   status: Record<number, UploadStatus>
   error: Record<number, Error | undefined>

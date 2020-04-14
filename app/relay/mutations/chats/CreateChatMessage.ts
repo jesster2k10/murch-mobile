@@ -4,12 +4,18 @@ import {mutate, useMutationCommit} from '../helper'
 
 const mutation = graphql`
   mutation CreateChatMessageMutation(
-    $content: String!
+    $content: String
+    $uuid: Uuid
     $chatId: ID!
-    $uuid: Uuid!
+    $blobIds: [String!]
   ) {
     createChatMessage(
-      input: {content: $content, chatId: $chatId, uuid: $uuid}
+      input: {
+        content: $content
+        chatId: $chatId
+        uuid: $uuid
+        blobIds: $blobIds
+      }
     ) {
       chat {
         id
@@ -30,6 +36,10 @@ const mutation = graphql`
             avatar
           }
           system: systemMessage
+          media {
+            url
+            type
+          }
           createdAt
         }
       }

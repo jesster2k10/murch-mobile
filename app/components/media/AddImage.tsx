@@ -24,6 +24,8 @@ interface AddImageProps {
   uri?: string | null
   onChangeUri?: (uri?: string) => void
   touchable?: boolean
+  size?: number
+  iconSize?: number
 }
 
 const AddImage = ({
@@ -38,6 +40,8 @@ const AddImage = ({
   onRemove,
   touchable = true,
   removable = true,
+  size,
+  iconSize,
 }: AddImageProps) => {
   const [pickerResponse, setPickerResponse] = useState<ImagePickerResponse>()
   const [progressBarWidth, setProgressBarWidth] = useState<number>(null)
@@ -107,7 +111,7 @@ const AddImage = ({
   }
 
   return (
-    <Container onLayout={onLayout}>
+    <Container onLayout={onLayout} size={size}>
       {uploadStatus === 'uploading' && (
         <OverlayContainer imageDisplay={display} activeOpacity={0}>
           <ProgressBar
@@ -125,7 +129,7 @@ const AddImage = ({
       )}
       {uri && touchable && removable ? (
         <TouchableOpacity onPress={showRemoveActionSheet} activeOpacity={0.8}>
-          <Image source={{uri}} imageDisplay={display} />
+          <Image source={{uri}} imageDisplay={display} size={size} />
         </TouchableOpacity>
       ) : (
         <Placeholder
@@ -133,7 +137,7 @@ const AddImage = ({
           onPress={showPicker}
           imageDisplay={display}>
           {uploadStatus !== 'uploading' && (
-            <AddIcon type="md" icon="add-a-photo" />
+            <AddIcon type="md" icon="add-a-photo" size={iconSize} />
           )}
           <Message>{message}</Message>
         </Placeholder>
@@ -150,9 +154,17 @@ const rounded = css<any>`
     `}
 `
 
-const Container = styled.View`
+const Container = styled.View<{size?: number}>`
   height: ${({theme}) => theme.screenWidth * 0.3}px;
-  aspect-ratio: 1;
+  ${({size}) =>
+    size
+      ? css`
+          width: ${size}px;
+          height: ${size}px;
+        `
+      : css`
+          aspect-ratio: 1;
+        `}
   margin-left: 5px;
   margin-right: 5px;
   margin-bottom: 10px;
@@ -168,11 +180,19 @@ const Placeholder = styled.TouchableOpacity<any>`
 `
 
 const Image = styled(FastImage)<any>`
-  height: ${({theme}) => theme.screenWidth * 0.3}px;
-  aspect-ratio: 1;
   align-items: center;
   justify-content: center;
   ${rounded}
+  ${({size}) =>
+    size
+      ? css`
+          width: ${size}px;
+          height: ${size}px;
+        `
+      : css`
+          height: ${({theme}) => theme.screenWidth * 0.3}px;
+          aspect-ratio: 1;
+        `}
 `
 
 const OverlayContainer = styled.TouchableOpacity<any>`
@@ -189,6 +209,12 @@ const OverlayContainer = styled.TouchableOpacity<any>`
 
 const AddIcon = styled(Icon)`
   color: lightgray;
+  ${({size, theme}) =>
+    size
+      ? css`
+          font-size: ${theme.rfs(size)};
+        `
+      : ''}
 `
 
 const Message = styled(Small)`

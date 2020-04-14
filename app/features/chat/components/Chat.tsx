@@ -1,58 +1,59 @@
-import React, {useEffect, useCallback} from 'react'
+import React, {memo} from 'react'
 import {
   graphql,
   createPaginationContainer,
   RelayPaginationProp,
 } from 'react-relay'
 import {Chat_chat} from 'generated/Chat_chat.graphql'
-import {GiftedChat, IMessage} from 'react-native-gifted-chat'
-import {useNavigation} from '@react-navigation/native'
-import isEmpty from 'lodash/isEmpty'
-import {useFetchMore} from 'relay/hooks'
-import {CreateChatMessage} from 'mutations'
+import {GiftedChat} from 'react-native-gifted-chat'
+import {Chat_viewer} from 'generated/Chat_viewer.graphql'
+import {UserActions} from 'navigation/actions'
 import {renderChatBubble} from './ChatBubble'
 import {renderMessageText} from './MessageText'
 import {renderDay} from './Day'
 import {renderInputToolbar} from './InputToolbar'
 import {renderSend} from './Send'
 import {renderComposer} from './Composer'
-import ChatHeader from './ChatHeader'
 import {renderSystemMessage} from './SystemMessage'
-import {Chat_viewer} from 'generated/Chat_viewer.graphql'
-import {UserActions} from 'navigation/actions'
+import Accessory from './Accessory'
+import ChatHeader from './ChatHeader'
+import Attachments from './Attachments'
+import useChat from '../hooks/useChat'
 
 interface ChatProps {
   chat: Chat_chat
   viewer: Chat_viewer
-  loading?: boolean
-  error?: any
   retry?: any
   relay: RelayPaginationProp
 }
 
-const Chat = ({chat, loading, error, retry, relay, viewer}: ChatProps) => {
-  const {setOptions} = useNavigation()
-  const messages = chat?.messages?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node)) as IMessage[]
-
-  useEffect(() => {
-    setOptions({
-      header: () => null,
-    })
-  }, [])
-  const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
-  const [commit] = CreateChatMessage.useCommit()
-  const onSend = useCallback(
-    (messages: IMessage[]) => {
-      const message = messages[0]
-      commit({
-        chatId: chat.id,
-        content: message.text,
-        uuid: message._id,
-      })
-    },
-    [chat],
+const Chat = (props: ChatProps) => {
+  const {chat, viewer} = props
+  const {
+    messages,
+    fetchMore,
+    fetchMoreLoading,
+    onSend,
+    uploadAttachment,
+    uploadProgress,
+    uploadStatus,
+    onChangeUri,
+    onRemoveAttachment,
+    attachmentCount,
+    uris,
+  } = useChat(props)
+  
+  const renderAccessory = () => <Accessory listing={chat?.listing} />
+  const renderChatFooter = () => (
+    <Attachments
+      attachmentCount={attachmentCount}
+      onChangeUri={onChangeUri}
+      onRemoveAttachment={onRemoveAttachment}
+      uploadAttachment={uploadAttachment}
+      uploadProgress={uploadProgress}
+      uploadStatus={uploadStatus}
+      uris={uris}
+    />
   )
 
   return (
@@ -68,10 +69,12 @@ const Chat = ({chat, loading, error, retry, relay, viewer}: ChatProps) => {
         renderSend={renderSend}
         renderComposer={renderComposer}
         renderSystemMessage={renderSystemMessage}
-        minInputToolbarHeight={53}
+        renderAccessory={renderAccessory}
+        minInputToolbarHeight={50}
         onLoadEarlier={fetchMore}
         isLoadingEarlier={fetchMoreLoading}
         onPressAvatar={UserActions.pushToUser}
+        renderChatFooter={renderChatFooter}
         onSend={onSend}
       />
     </>
@@ -79,7 +82,7 @@ const Chat = ({chat, loading, error, retry, relay, viewer}: ChatProps) => {
 }
 
 export default createPaginationContainer(
-  Chat,
+  memo(Chat),
   {
     chat: graphql`
       fragment Chat_chat on Chat
@@ -100,9 +103,16 @@ export default createPaginationContainer(
                 avatar
               }
               system: systemMessage
+              media {
+                url
+                type
+              }
               createdAt
             }
           }
+        }
+        listing {
+          ...Accessory_listing
         }
         ...ChatHeader_chat
       }

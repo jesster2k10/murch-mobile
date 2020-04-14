@@ -4,11 +4,13 @@ import {InputToolbar, InputToolbarProps} from 'react-native-gifted-chat'
 import {themeStyles} from 'theme'
 
 export const renderInputToolbar = (props: InputToolbarProps) => (
-  <InputToolbar
-    {...props}
-    containerStyle={styles.inputContainer}
-    primaryStyle={styles.inputPrimary}
-  />
+  <>
+    <InputToolbar
+      {...props}
+      containerStyle={styles.inputContainer}
+      primaryStyle={styles.inputPrimary}
+    />
+  </>
 )
 
 const styles = StyleSheet.create({

@@ -4,6 +4,7 @@ import {
   ImagePickerOptions,
   ImagePickerResponse,
 } from 'react-native-image-picker'
+import {ScrollView} from 'react-native-gesture-handler'
 import {UploadStatus} from '../../services/upload/useUpload'
 import AddImage from './AddImage'
 
@@ -18,6 +19,9 @@ type AddImageGridProps = {
   progress?: (index: number) => number
   uploadStatus?: (index: number) => UploadStatus
   touchable?: boolean
+  display?: 'grid' | 'carousel'
+  itemSize?: number
+  iconSize?: number
 }
 
 const AddImageGrid = ({
@@ -30,24 +34,37 @@ const AddImageGrid = ({
   onAdd,
   onRemove,
   touchable = true,
+  display = 'grid',
+  itemSize,
+  iconSize,
 }: AddImageGridProps) => {
   const items = [...Array(count).keys()]
+  const renderItems = () => {
+    return items.map((key, index) => (
+      <AddImage
+        key={key}
+        onChangeUri={uri => onChangeUri && onChangeUri(index, uri)}
+        uri={uriExtractor && uriExtractor(index)}
+        pickerOptions={pickerOptions}
+        progress={progress && progress(index)}
+        uploadStatus={uploadStatus ? uploadStatus(index) : 'idle'}
+        onAdd={response => onAdd && onAdd(index, response)}
+        onRemove={() => onRemove && onRemove(index)}
+        touchable={touchable}
+        size={itemSize}
+        iconSize={iconSize}
+      />
+    ))
+  }
+
+  if (display === 'grid') {
+    return <Grid>{renderItems()}</Grid>
+  }
+
   return (
-    <Grid>
-      {items.map((key, index) => (
-        <AddImage
-          key={key}
-          onChangeUri={uri => onChangeUri && onChangeUri(index, uri)}
-          uri={uriExtractor && uriExtractor(index)}
-          pickerOptions={pickerOptions}
-          progress={progress && progress(index)}
-          uploadStatus={uploadStatus ? uploadStatus(index) : 'idle'}
-          onAdd={response => onAdd && onAdd(index, response)}
-          onRemove={() => onRemove && onRemove(index)}
-          touchable={touchable}
-        />
-      ))}
-    </Grid>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      {renderItems()}
+    </ScrollView>
   )
 }
 

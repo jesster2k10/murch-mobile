@@ -3,6 +3,7 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
+export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
 export type Chat_chat = {
     readonly id: string;
     readonly messages: {
@@ -16,10 +17,17 @@ export type Chat_chat = {
                     readonly avatar: string | null;
                 } | null;
                 readonly system: boolean;
+                readonly media: ReadonlyArray<{
+                    readonly url: string;
+                    readonly type: AttachmentContentTypeEnum;
+                }> | null;
                 readonly createdAt: unknown | null;
             } | null;
         } | null> | null;
     } | null;
+    readonly listing: {
+        readonly " $fragmentRefs": FragmentRefs<"Accessory_listing">;
+    };
     readonly " $fragmentRefs": FragmentRefs<"ChatHeader_chat">;
     readonly " $refType": "Chat_chat";
 };
@@ -150,6 +158,31 @@ const node: ReaderFragment = {
                   "storageKey": null
                 },
                 {
+                  "kind": "LinkedField",
+                  "alias": null,
+                  "name": "media",
+                  "storageKey": null,
+                  "args": null,
+                  "concreteType": "Attachment",
+                  "plural": true,
+                  "selections": [
+                    {
+                      "kind": "ScalarField",
+                      "alias": null,
+                      "name": "url",
+                      "args": null,
+                      "storageKey": null
+                    },
+                    {
+                      "kind": "ScalarField",
+                      "alias": null,
+                      "name": "type",
+                      "args": null,
+                      "storageKey": null
+                    }
+                  ]
+                },
+                {
                   "kind": "ScalarField",
                   "alias": null,
                   "name": "createdAt",
@@ -202,11 +235,27 @@ const node: ReaderFragment = {
       ]
     },
     {
+      "kind": "LinkedField",
+      "alias": null,
+      "name": "listing",
+      "storageKey": null,
+      "args": null,
+      "concreteType": "Listing",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "FragmentSpread",
+          "name": "Accessory_listing",
+          "args": null
+        }
+      ]
+    },
+    {
       "kind": "FragmentSpread",
       "name": "ChatHeader_chat",
       "args": null
     }
   ]
 };
-(node as any).hash = '29c4a0ba7ca4e3fdb466139d9d227d1c';
+(node as any).hash = '31ac469ce8cc999bd334c35ff2a4737d';
 export default node;
