@@ -26,6 +26,7 @@ interface AddImageProps {
   touchable?: boolean
   size?: number
   iconSize?: number
+  showFailureText?: boolean
 }
 
 const AddImage = ({
@@ -42,6 +43,7 @@ const AddImage = ({
   removable = true,
   size,
   iconSize,
+  showFailureText = false,
 }: AddImageProps) => {
   const [pickerResponse, setPickerResponse] = useState<ImagePickerResponse>()
   const [progressBarWidth, setProgressBarWidth] = useState<number>(null)
@@ -124,7 +126,7 @@ const AddImage = ({
       {uploadStatus === 'failure' && uri && (
         <OverlayContainer imageDisplay={display} onPress={retry}>
           <Icon icon="ios-refresh" color="white" />
-          <Retry>Upload Failed</Retry>
+          {showFailureText && <Retry>Upload Failed</Retry>}
         </OverlayContainer>
       )}
       {uri && touchable && removable ? (

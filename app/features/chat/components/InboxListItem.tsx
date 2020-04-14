@@ -33,7 +33,7 @@ const InboxListItem = ({chat}: InboxListItemProps) => {
         <TitleContainer>
           <Title>{chat.receiver.name || chat.receiver.username}</Title>
           <HStack align="center">
-            {chat.lastMessage ? (
+            {chat.lastMessage && chat.lastMessage.content ? (
               <Preview unread={!chat.lastMessage.read}>
                 {truncate(chat.lastMessage.content, 550)}
               </Preview>

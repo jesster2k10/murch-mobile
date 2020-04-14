@@ -71,8 +71,9 @@ function useChat(props: UseChatProps) {
     })
   }
   const onRemoveAttachment = (position: number) => {
-    setBlobIds(old => old.splice(position, 1))
+    setBlobIds(old => old.splice(position - 1, 1))
   }
+  const uploading = Object.values(status).some(status => status === 'uploading')
 
   useEffect(() => {
     const signedIds = Object.values(data)
@@ -97,6 +98,7 @@ function useChat(props: UseChatProps) {
     onChangeUri,
     onRemoveAttachment,
     uris,
+    uploading,
   }
 }
 

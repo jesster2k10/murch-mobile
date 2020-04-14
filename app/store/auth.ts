@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-community/async-storage'
 import pick from 'lodash/pick'
 import isEmpty from 'lodash/isEmpty'
 import equal from 'shallowequal'
+import {AxiosResponse} from 'axios'
 
 enum Keys {
   AUTH_HEADERS = 'AUTH_HEADERS',
@@ -35,7 +36,7 @@ export async function clearAuthHeaders() {
 
 export const setHeadersFromResponse = (
   originalAuthHeaders?: AuthToken | null,
-) => async (response: Response) => {
+) => async (response: AxiosResponse) => {
   const {headers} = response
   const authHeaders = pick(headers, [
     'access-token',
@@ -47,5 +48,5 @@ export const setHeadersFromResponse = (
   if (!isEmpty(authHeaders) && !equal(originalAuthHeaders, authHeaders)) {
     await storeAuthHeaders(authHeaders)
   }
-  return response
+  return response.data
 }

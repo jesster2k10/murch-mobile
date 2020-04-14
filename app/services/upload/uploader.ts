@@ -1,6 +1,7 @@
 /* eslint-disable no-useless-constructor */
 import {CreateUploadMutation} from 'mutations'
 import FetchBlob, {StatefulPromise, FetchBlobResponse} from 'rn-fetch-blob'
+import {lookup} from 'react-native-mime-types'
 import {Buffer} from 'buffer'
 
 export interface File {
@@ -32,6 +33,7 @@ class Uploader {
     this.file = file
     this.progressHandler = progressHandler
     this.pathPrefix = pathPrefix
+    console.log(this.file)
   }
 
   private get filePath() {
@@ -41,10 +43,11 @@ class Uploader {
 
   public async upload() {
     const checksum = await this.calculateChecksum()
+    const stats = await FetchBlob.fs.stat(this.filePath)
     const upload = await CreateUploadMutation.commit({
-      filename: this.file.fileName || new Date().toDateString(),
-      byteSize: this.file.fileSize,
-      contentType: this.file.type || 'image/jpeg',
+      filename: stats.filename,
+      byteSize: stats.size,
+      contentType: this.file.type || lookup(stats.type) || 'image/jpeg',
       checksum,
     })
     if (!upload || !upload.createDirectUpload) {
@@ -87,7 +90,7 @@ class Uploader {
             this.progressHandler(progress)
           }
         })
-        .then((response) => {
+        .then(response => {
           const {status} = response.info()
           if (status >= 200 && status < 400) {
             return resolve()

@@ -12,13 +12,15 @@ import {renderChatBubble} from './ChatBubble'
 import {renderMessageText} from './MessageText'
 import {renderDay} from './Day'
 import {renderInputToolbar} from './InputToolbar'
-import {renderSend} from './Send'
 import {renderComposer} from './Composer'
 import {renderSystemMessage} from './SystemMessage'
 import Accessory from './Accessory'
+import Send from './Send'
 import ChatHeader from './ChatHeader'
 import Attachments from './Attachments'
 import useChat from '../hooks/useChat'
+import { renderMessageVideo } from './Video'
+import { renderMessageImage } from './Image'
 
 interface ChatProps {
   chat: Chat_chat
@@ -41,6 +43,7 @@ const Chat = (props: ChatProps) => {
     onRemoveAttachment,
     attachmentCount,
     uris,
+    uploading,
   } = useChat(props)
   
   const renderAccessory = () => <Accessory listing={chat?.listing} />
@@ -54,6 +57,10 @@ const Chat = (props: ChatProps) => {
       uploadStatus={uploadStatus}
       uris={uris}
     />
+  )
+
+  const renderSend = (props: any) => (
+    <Send {...props} uploading={uploading} />
   )
 
   return (
@@ -75,6 +82,8 @@ const Chat = (props: ChatProps) => {
         isLoadingEarlier={fetchMoreLoading}
         onPressAvatar={UserActions.pushToUser}
         renderChatFooter={renderChatFooter}
+        renderMessageVideo={renderMessageVideo}
+        renderMessageImage={renderMessageImage}
         onSend={onSend}
       />
     </>

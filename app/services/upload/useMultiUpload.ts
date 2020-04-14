@@ -52,6 +52,7 @@ function useMultiUpload(count: number): [UploadFn, UploadVars] {
       updateData(position, response)
       updateStatus(position, 'completed')
     } catch (err) {
+      console.log(err)
       updateStatus(position, 'failure')
       updateError(position, err)
     }

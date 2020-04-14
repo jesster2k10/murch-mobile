@@ -9,6 +9,7 @@ PODS:
     - React
   - DeepDiff (2.2.0)
   - DoubleConversion (1.1.6)
+  - DVAssetLoaderDelegate (0.3.3)
   - FBLazyVector (0.61.5)
   - FBReactNativeSpec (0.61.5):
     - Folly (= 2018.10.22.00)
@@ -267,6 +268,13 @@ PODS:
     - React
   - react-native-safe-area-context (0.7.3):
     - React
+  - react-native-video/Video (4.4.5):
+    - React
+  - react-native-video/VideoCaching (4.4.5):
+    - DVAssetLoaderDelegate (~> 0.3.1)
+    - React
+    - react-native-video/Video
+    - SPTPersistentCache (~> 1.1.0)
   - react-native-webview (9.0.1):
     - React
   - React-RCTActionSheet (0.61.5):
@@ -348,6 +356,7 @@ PODS:
   - SDWebImageWebPCoder (0.2.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.0)
+  - SPTPersistentCache (1.1.0)
   - Stripe (14.0.0)
   - SVProgressHUD (2.2.5)
   - tipsi-stripe (7.5.1):
@@ -381,6 +390,7 @@ DEPENDENCIES:
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
+  - react-native-video/VideoCaching (from `../node_modules/react-native-video/react-native-video.podspec`)
   - react-native-webview (from `../node_modules/react-native-webview`)
   - React-RCTActionSheet (from `../node_modules/react-native/Libraries/ActionSheetIOS`)
   - React-RCTAnimation (from `../node_modules/react-native/Libraries/NativeAnimation`)
@@ -419,6 +429,7 @@ SPEC REPOS:
     - AppAuth
     - boost-for-react-native
     - DeepDiff
+    - DVAssetLoaderDelegate
     - FBSDKCoreKit
     - FBSDKLoginKit
     - FBSDKShareKit
@@ -430,6 +441,7 @@ SPEC REPOS:
     - PINCache
     - SDWebImage
     - SDWebImageWebPCoder
+    - SPTPersistentCache
     - Stripe
     - SVProgressHUD
 
@@ -480,6 +492,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-community/netinfo"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
+  react-native-video:
+    :path: "../node_modules/react-native-video/react-native-video.podspec"
   react-native-webview:
     :path: "../node_modules/react-native-webview"
   React-RCTActionSheet:
@@ -547,6 +561,7 @@ SPEC CHECKSUMS:
   BVLinearGradient: e3aad03778a456d77928f594a649e96995f1c872
   DeepDiff: e329bc46dd14ca788d8ec08d34420799ba1d77f2
   DoubleConversion: 5805e889d232975c086db112ece9ed034df7a0b2
+  DVAssetLoaderDelegate: 0caec20e4e08b8560b691131539e9180024d4bce
   FBLazyVector: aaeaf388755e4f29cd74acbc9e3b8da6d807c37f
   FBReactNativeSpec: 118d0d177724c2d67f08a59136eb29ef5943ec75
   FBSDKCoreKit: e7dcac0aabcfb09d0166998edd95fe3b05a0ce5d
@@ -577,6 +592,7 @@ SPEC CHECKSUMS:
   react-native-image-picker: 6a850c41f57f0848d918c2a77aedd7aa272ffa30
   react-native-netinfo: ddaca8bbb9e6e914b1a23787ccb879bc642931c9
   react-native-safe-area-context: e200d4433aba6b7e60b52da5f37af11f7a0b0392
+  react-native-video: eee541262ada11bc7ffe8ec5508e6a877937c462
   react-native-webview: 3f2f9934ba8633a170d209cb84045b6cbc5e5f48
   React-RCTActionSheet: 600b4d10e3aea0913b5a92256d2719c0cdd26d76
   React-RCTAnimation: 791a87558389c80908ed06cc5dfc5e7920dfa360
@@ -607,11 +623,12 @@ SPEC CHECKSUMS:
   RNVectorIcons: 0bb4def82230be1333ddaeee9fcba45f0b288ed4
   SDWebImage: 7137d57385fb632129838c1e6ab9528a22c666cc
   SDWebImageWebPCoder: 947093edd1349d820c40afbd9f42acb6cdecd987
+  SPTPersistentCache: df36ea46762d7cf026502bbb86a8b79d0080dff4
   Stripe: db29ad197c74aca6fb981e4e8355cf7ebd0fca5a
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
   tipsi-stripe: 61c247493a58d7e8e0bf6ee6b014271f473d2b11
   Yoga: f2a7cd4280bfe2cca5a7aed98ba0eb3d1310f18b
 
-PODFILE CHECKSUM: d74f85870807989d5a078dc362097e75f3eaef7b
+PODFILE CHECKSUM: f27ef9026056b129b5c9bc34cb81acb8bd06be22
 
 COCOAPODS: 1.8.4
