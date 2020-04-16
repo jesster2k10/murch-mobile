@@ -3,27 +3,27 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type UserFollowingList_viewer = {
-    readonly following: {
+export type UserFollowersList_user = {
+    readonly followers: {
         readonly edges: ReadonlyArray<{
             readonly node: {
                 readonly " $fragmentRefs": FragmentRefs<"UserListItem_user">;
             } | null;
         } | null> | null;
     } | null;
-    readonly " $refType": "UserFollowingList_viewer";
+    readonly " $refType": "UserFollowersList_user";
 };
-export type UserFollowingList_viewer$data = UserFollowingList_viewer;
-export type UserFollowingList_viewer$key = {
-    readonly " $data"?: UserFollowingList_viewer$data;
-    readonly " $fragmentRefs": FragmentRefs<"UserFollowingList_viewer">;
+export type UserFollowersList_user$data = UserFollowersList_user;
+export type UserFollowersList_user$key = {
+    readonly " $data"?: UserFollowersList_user$data;
+    readonly " $fragmentRefs": FragmentRefs<"UserFollowersList_user">;
 };
 
 
 
 const node: ReaderFragment = {
   "kind": "Fragment",
-  "name": "UserFollowingList_viewer",
+  "name": "UserFollowersList_user",
   "type": "User",
   "metadata": {
     "connection": [
@@ -32,7 +32,7 @@ const node: ReaderFragment = {
         "cursor": "cursor",
         "direction": "forward",
         "path": [
-          "following"
+          "followers"
         ]
       }
     ]
@@ -54,8 +54,8 @@ const node: ReaderFragment = {
   "selections": [
     {
       "kind": "LinkedField",
-      "alias": "following",
-      "name": "__UserFollowingList_following_connection",
+      "alias": "followers",
+      "name": "__UserFollowersList_followers_connection",
       "storageKey": null,
       "args": null,
       "concreteType": "UserConnection",
@@ -131,5 +131,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '1e883c13f4a531c5fb10ee77a1c6ddd7';
+(node as any).hash = '17d93e61f6747e95cb31f9d159cb4913';
 export default node;

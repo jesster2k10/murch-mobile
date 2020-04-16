@@ -13,8 +13,9 @@ export type UserHeader_user = {
     readonly mutualFollowers: {
         readonly nodes: ReadonlyArray<{
             readonly id: string;
-            readonly name: string | null;
+            readonly username: string | null;
         } | null> | null;
+        readonly totalCount: number;
     } | null;
     readonly shop: {
         readonly id: string;
@@ -22,9 +23,11 @@ export type UserHeader_user = {
         readonly vacationEnabled: boolean | null;
         readonly vacationMessage: string | null;
     } | null;
-    readonly followingCount: number | null;
-    readonly followersCount: number | null;
-    readonly listingsCount: number | null;
+    readonly counter: {
+        readonly followers: number;
+        readonly following: number;
+        readonly listings: number;
+    };
     readonly " $fragmentRefs": FragmentRefs<"Avatar_user">;
     readonly " $refType": "UserHeader_user";
 };
@@ -47,7 +50,7 @@ var v0 = {
 v1 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "name",
+  "name": "username",
   "args": null,
   "storageKey": null
 };
@@ -66,14 +69,14 @@ return {
       "args": null,
       "storageKey": null
     },
-    (v1/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "username",
+      "name": "name",
       "args": null,
       "storageKey": null
     },
+    (v1/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
@@ -109,6 +112,13 @@ return {
             (v0/*: any*/),
             (v1/*: any*/)
           ]
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "totalCount",
+          "args": null,
+          "storageKey": null
         }
       ]
     },
@@ -146,25 +156,36 @@ return {
       ]
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
-      "name": "followingCount",
+      "name": "counter",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "followersCount",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "listingsCount",
-      "args": null,
-      "storageKey": null
+      "concreteType": "UserCounter",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "followers",
+          "args": null,
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "following",
+          "args": null,
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "listings",
+          "args": null,
+          "storageKey": null
+        }
+      ]
     },
     {
       "kind": "FragmentSpread",
@@ -174,5 +195,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '26276a71722e654f02a0e71d40be33b7';
+(node as any).hash = 'bad7343b949e739caf7b424ffffbda98';
 export default node;

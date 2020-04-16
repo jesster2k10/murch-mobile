@@ -1,16 +1,17 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash f393414df0ecc0997c213c6c89c87065 */
+/* @relayHash 58d57d8bc1b1d47a13013e66e3d208e2 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type UserFollowingListPaginationQueryVariables = {
     count: number;
     cursor: string;
+    userId: string;
 };
 export type UserFollowingListPaginationQueryResponse = {
-    readonly viewer: {
-        readonly " $fragmentRefs": FragmentRefs<"UserFollowingList_viewer">;
+    readonly user: {
+        readonly " $fragmentRefs": FragmentRefs<"UserFollowingList_user">;
     } | null;
 };
 export type UserFollowingListPaginationQuery = {
@@ -24,14 +25,16 @@ export type UserFollowingListPaginationQuery = {
 query UserFollowingListPaginationQuery(
   $count: Int!
   $cursor: String!
+  $userId: ID!
 ) {
-  viewer {
-    ...UserFollowingList_viewer_1G22uz
+  user: node(id: $userId) {
+    __typename
+    ...UserFollowingList_user_1G22uz
     id
   }
 }
 
-fragment UserFollowingList_viewer_1G22uz on User {
+fragment UserFollowingList_user_1G22uz on User {
   following(first: $count, after: $cursor) {
     edges {
       node {
@@ -70,9 +73,36 @@ var v0 = [
     "name": "cursor",
     "type": "String!",
     "defaultValue": null
+  },
+  {
+    "kind": "LocalArgument",
+    "name": "userId",
+    "type": "ID!",
+    "defaultValue": null
   }
 ],
 v1 = [
+  {
+    "kind": "Variable",
+    "name": "id",
+    "variableName": "userId"
+  }
+],
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "__typename",
+  "args": null,
+  "storageKey": null
+},
+v3 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v4 = [
   {
     "kind": "Variable",
     "name": "after",
@@ -83,14 +113,7 @@ v1 = [
     "name": "first",
     "variableName": "count"
   }
-],
-v2 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "id",
-  "args": null,
-  "storageKey": null
-};
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -102,16 +125,16 @@ return {
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": null,
-        "name": "viewer",
+        "alias": "user",
+        "name": "node",
         "storageKey": null,
-        "args": null,
-        "concreteType": "User",
+        "args": (v1/*: any*/),
+        "concreteType": null,
         "plural": false,
         "selections": [
           {
             "kind": "FragmentSpread",
-            "name": "UserFollowingList_viewer",
+            "name": "UserFollowingList_user",
             "args": [
               {
                 "kind": "Variable",
@@ -136,124 +159,125 @@ return {
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": null,
-        "name": "viewer",
+        "alias": "user",
+        "name": "node",
         "storageKey": null,
-        "args": null,
-        "concreteType": "User",
+        "args": (v1/*: any*/),
+        "concreteType": null,
         "plural": false,
         "selections": [
+          (v2/*: any*/),
+          (v3/*: any*/),
           {
-            "kind": "LinkedField",
-            "alias": null,
-            "name": "following",
-            "storageKey": null,
-            "args": (v1/*: any*/),
-            "concreteType": "UserConnection",
-            "plural": false,
+            "kind": "InlineFragment",
+            "type": "User",
             "selections": [
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "edges",
+                "name": "following",
                 "storageKey": null,
-                "args": null,
-                "concreteType": "UserEdge",
-                "plural": true,
+                "args": (v4/*: any*/),
+                "concreteType": "UserConnection",
+                "plural": false,
                 "selections": [
                   {
                     "kind": "LinkedField",
                     "alias": null,
-                    "name": "node",
+                    "name": "edges",
                     "storageKey": null,
                     "args": null,
-                    "concreteType": "User",
-                    "plural": false,
+                    "concreteType": "UserEdge",
+                    "plural": true,
                     "selections": [
-                      (v2/*: any*/),
                       {
-                        "kind": "ScalarField",
+                        "kind": "LinkedField",
                         "alias": null,
-                        "name": "username",
+                        "name": "node",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "User",
+                        "plural": false,
+                        "selections": [
+                          (v3/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "username",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "name",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "avatar",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "follows",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          (v2/*: any*/)
+                        ]
                       },
                       {
                         "kind": "ScalarField",
                         "alias": null,
-                        "name": "name",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "avatar",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "follows",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "__typename",
+                        "name": "cursor",
                         "args": null,
                         "storageKey": null
                       }
                     ]
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
-                    "name": "cursor",
+                    "name": "pageInfo",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "PageInfo",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "endCursor",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "hasNextPage",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "kind": "LinkedField",
+                "kind": "LinkedHandle",
                 "alias": null,
-                "name": "pageInfo",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "PageInfo",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "endCursor",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "hasNextPage",
-                    "args": null,
-                    "storageKey": null
-                  }
-                ]
+                "name": "following",
+                "args": (v4/*: any*/),
+                "handle": "connection",
+                "key": "UserFollowingList_following",
+                "filters": null
               }
             ]
-          },
-          {
-            "kind": "LinkedHandle",
-            "alias": null,
-            "name": "following",
-            "args": (v1/*: any*/),
-            "handle": "connection",
-            "key": "UserFollowingList_following",
-            "filters": null
-          },
-          (v2/*: any*/)
+          }
         ]
       }
     ]
@@ -262,10 +286,10 @@ return {
     "operationKind": "query",
     "name": "UserFollowingListPaginationQuery",
     "id": null,
-    "text": "query UserFollowingListPaginationQuery(\n  $count: Int!\n  $cursor: String!\n) {\n  viewer {\n    ...UserFollowingList_viewer_1G22uz\n    id\n  }\n}\n\nfragment UserFollowingList_viewer_1G22uz on User {\n  following(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
+    "text": "query UserFollowingListPaginationQuery(\n  $count: Int!\n  $cursor: String!\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ...UserFollowingList_user_1G22uz\n    id\n  }\n}\n\nfragment UserFollowingList_user_1G22uz on User {\n  following(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '870076dd5f1485d1a141cdfd0dbfc196';
+(node as any).hash = '7b94429a857c045b37c2326ffdc2f5de';
 export default node;

@@ -1,13 +1,15 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash de3c3e046c97e08d405c0071d27073bc */
+/* @relayHash 61b5f3cb0601866966e4b57864495355 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type UserFollowingScreenQueryVariables = {};
+export type UserFollowingScreenQueryVariables = {
+    userId: string;
+};
 export type UserFollowingScreenQueryResponse = {
-    readonly viewer: {
-        readonly " $fragmentRefs": FragmentRefs<"UserFollowingList_viewer">;
+    readonly user: {
+        readonly " $fragmentRefs": FragmentRefs<"UserFollowingList_user">;
     } | null;
 };
 export type UserFollowingScreenQuery = {
@@ -18,14 +20,17 @@ export type UserFollowingScreenQuery = {
 
 
 /*
-query UserFollowingScreenQuery {
-  viewer {
-    ...UserFollowingList_viewer
+query UserFollowingScreenQuery(
+  $userId: ID!
+) {
+  user: node(id: $userId) {
+    __typename
+    ...UserFollowingList_user
     id
   }
 }
 
-fragment UserFollowingList_viewer on User {
+fragment UserFollowingList_user on User {
   following(first: 10) {
     edges {
       node {
@@ -54,18 +59,40 @@ fragment UserListItem_user on User {
 const node: ConcreteRequest = (function(){
 var v0 = [
   {
-    "kind": "Literal",
-    "name": "first",
-    "value": 10
+    "kind": "LocalArgument",
+    "name": "userId",
+    "type": "ID!",
+    "defaultValue": null
   }
 ],
-v1 = {
+v1 = [
+  {
+    "kind": "Variable",
+    "name": "id",
+    "variableName": "userId"
+  }
+],
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "__typename",
+  "args": null,
+  "storageKey": null
+},
+v3 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
   "args": null,
   "storageKey": null
-};
+},
+v4 = [
+  {
+    "kind": "Literal",
+    "name": "first",
+    "value": 10
+  }
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -73,20 +100,20 @@ return {
     "name": "UserFollowingScreenQuery",
     "type": "Query",
     "metadata": null,
-    "argumentDefinitions": [],
+    "argumentDefinitions": (v0/*: any*/),
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": null,
-        "name": "viewer",
+        "alias": "user",
+        "name": "node",
         "storageKey": null,
-        "args": null,
-        "concreteType": "User",
+        "args": (v1/*: any*/),
+        "concreteType": null,
         "plural": false,
         "selections": [
           {
             "kind": "FragmentSpread",
-            "name": "UserFollowingList_viewer",
+            "name": "UserFollowingList_user",
             "args": null
           }
         ]
@@ -96,128 +123,129 @@ return {
   "operation": {
     "kind": "Operation",
     "name": "UserFollowingScreenQuery",
-    "argumentDefinitions": [],
+    "argumentDefinitions": (v0/*: any*/),
     "selections": [
       {
         "kind": "LinkedField",
-        "alias": null,
-        "name": "viewer",
+        "alias": "user",
+        "name": "node",
         "storageKey": null,
-        "args": null,
-        "concreteType": "User",
+        "args": (v1/*: any*/),
+        "concreteType": null,
         "plural": false,
         "selections": [
+          (v2/*: any*/),
+          (v3/*: any*/),
           {
-            "kind": "LinkedField",
-            "alias": null,
-            "name": "following",
-            "storageKey": "following(first:10)",
-            "args": (v0/*: any*/),
-            "concreteType": "UserConnection",
-            "plural": false,
+            "kind": "InlineFragment",
+            "type": "User",
             "selections": [
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "edges",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "UserEdge",
-                "plural": true,
+                "name": "following",
+                "storageKey": "following(first:10)",
+                "args": (v4/*: any*/),
+                "concreteType": "UserConnection",
+                "plural": false,
                 "selections": [
                   {
                     "kind": "LinkedField",
                     "alias": null,
-                    "name": "node",
+                    "name": "edges",
                     "storageKey": null,
                     "args": null,
-                    "concreteType": "User",
-                    "plural": false,
+                    "concreteType": "UserEdge",
+                    "plural": true,
                     "selections": [
-                      (v1/*: any*/),
                       {
-                        "kind": "ScalarField",
+                        "kind": "LinkedField",
                         "alias": null,
-                        "name": "username",
+                        "name": "node",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "User",
+                        "plural": false,
+                        "selections": [
+                          (v3/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "username",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "name",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "avatar",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "follows",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          (v2/*: any*/)
+                        ]
                       },
                       {
                         "kind": "ScalarField",
                         "alias": null,
-                        "name": "name",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "avatar",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "follows",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "__typename",
+                        "name": "cursor",
                         "args": null,
                         "storageKey": null
                       }
                     ]
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
-                    "name": "cursor",
+                    "name": "pageInfo",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "PageInfo",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "endCursor",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "hasNextPage",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "kind": "LinkedField",
+                "kind": "LinkedHandle",
                 "alias": null,
-                "name": "pageInfo",
-                "storageKey": null,
-                "args": null,
-                "concreteType": "PageInfo",
-                "plural": false,
-                "selections": [
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "endCursor",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "hasNextPage",
-                    "args": null,
-                    "storageKey": null
-                  }
-                ]
+                "name": "following",
+                "args": (v4/*: any*/),
+                "handle": "connection",
+                "key": "UserFollowingList_following",
+                "filters": null
               }
             ]
-          },
-          {
-            "kind": "LinkedHandle",
-            "alias": null,
-            "name": "following",
-            "args": (v0/*: any*/),
-            "handle": "connection",
-            "key": "UserFollowingList_following",
-            "filters": null
-          },
-          (v1/*: any*/)
+          }
         ]
       }
     ]
@@ -226,10 +254,10 @@ return {
     "operationKind": "query",
     "name": "UserFollowingScreenQuery",
     "id": null,
-    "text": "query UserFollowingScreenQuery {\n  viewer {\n    ...UserFollowingList_viewer\n    id\n  }\n}\n\nfragment UserFollowingList_viewer on User {\n  following(first: 10) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
+    "text": "query UserFollowingScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ...UserFollowingList_user\n    id\n  }\n}\n\nfragment UserFollowingList_user on User {\n  following(first: 10) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '8f3e5af1c4fb79767c320474d4fa3d78';
+(node as any).hash = 'c3f7237070519f6da5cf2ab1239ee2f7';
 export default node;
