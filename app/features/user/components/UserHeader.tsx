@@ -1,13 +1,14 @@
 import React, {useCallback, useState, useEffect} from 'react'
 import {VStack, Avatar, Bold, Small, Button, Icon} from 'components'
 import styled from 'styled-components/native'
-import {routes} from 'navigation/routes'
 import {useNavigation} from '@react-navigation/native'
 import {rfs} from 'utils/rfs'
 import moment from 'moment'
 import {FollowUserMutation} from 'mutations'
 import {UserActions} from 'navigation/actions'
 import {graphql, createFragmentContainer} from 'react-relay'
+import {UserHeader_user} from 'generated/UserHeader_user.graphql'
+import {isEmpty} from 'lodash'
 import UserStat from './UserStat'
 // import SuggestedUsers from './SuggestedUsers'
 
@@ -27,6 +28,8 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
   const toggleSuggestedUsers = () => {
     setSuggestedUsersVisible((visible) => !visible)
   }
+  const mututalFollowers = user?.mutualFollowers?.nodes || []
+  const maxMutualIdx = mututalFollowers.length - 1
 
   useEffect(() => {
     setOptions({
@@ -59,13 +62,17 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
           <Avatar user={user} size="medium" />
           <Stats>
             {user.shop ? (
-              <UserStat label="Listings" stat={user.listingsCount} />
+              <UserStat label="Listings" stat={user.counter.listings} />
             ) : null}
-            <UserStat label="Followers" stat={user.followersCount} />
+            <UserStat
+              label="Followers"
+              stat={user.counter.followers}
+              onPress={() => UserActions.goToFollowers(user)}
+            />
             <UserStat
               label="Following"
-              stat={user.followingCount}
-              onPress={() => navigate(routes.user.following)}
+              stat={user.counter.following}
+              onPress={() => UserActions.goToFollowing(user)}
             />
           </Stats>
         </AvatarContainer>
@@ -74,6 +81,19 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
         <Username>{user.name || user.username}</Username>
         {user.bio ? <Bio>{user.bio}</Bio> : null}
       </Title>
+      {!isEmpty(mututalFollowers) && (
+        <MutualFollowers>
+          Followed by{' '}
+          {mututalFollowers.map((node, index) => (
+            <MutualFollower
+              key={node?.id}
+              onTouchStart={() => UserActions.pushToUser(node)}>
+              {node?.username}
+              {(index > 0 || index < maxMutualIdx) && ','}
+            </MutualFollower>
+          ))}
+        </MutualFollowers>
+      )}
       <Actions>
         {isCurrentUser ? (
           <FollowButton
@@ -174,6 +194,14 @@ const VacationAction = styled(Button)<any>`
   margin-bottom: 2px;
 `
 
+const MutualFollowers = styled(Small)`
+  margin-top: 5px;
+`
+
+const MutualFollower = styled(MutualFollowers)`
+  font-family: ${({theme}) => theme.fonts.medium};
+`
+
 export default createFragmentContainer(UserHeader, {
   user: graphql`
     fragment UserHeader_user on User {
@@ -186,8 +214,10 @@ export default createFragmentContainer(UserHeader, {
       mutualFollowers {
         nodes {
           id
-          name
+          username
         }
+
+        totalCount
       }
       shop {
         id
@@ -195,9 +225,11 @@ export default createFragmentContainer(UserHeader, {
         vacationEnabled
         vacationMessage
       }
-      followingCount
-      followersCount
-      listingsCount
+      counter {
+        followers
+        following
+        listings
+      }
       ...Avatar_user
     }
   `,

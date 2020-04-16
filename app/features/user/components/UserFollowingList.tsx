@@ -1,12 +1,18 @@
 import React from 'react'
-import {createPaginationContainer, graphql} from 'react-relay'
+import {
+  createPaginationContainer,
+  graphql,
+  RelayPaginationProp,
+} from 'react-relay'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import UserListItem from 'components/user/list/UserListItem'
 import {useFetchMore} from 'relay/hooks'
+import {ListRenderItemInfo} from 'react-native'
+import {UserFollowingList_user} from 'generated/UserFollowingList_user.graphql'
 
 interface UserFollowingListProps {
-  viewer?: UserFollowingList_viewer
+  user?: UserFollowingList_user
   loading?: boolean
   error?: any
   relay: RelayPaginationProp
@@ -14,14 +20,14 @@ interface UserFollowingListProps {
 }
 
 const UserFollowingList = ({
-  viewer,
+  user,
   error,
   loading,
   relay,
   retry,
 }: UserFollowingListProps) => {
   const users =
-    viewer?.following?.edges
+    user?.following?.edges
       ?.map((edge) => edge?.node)
       .filter((node) => !isEmpty(node)) || []
   const renderItem = ({item}: ListRenderItemInfo<any>) => {
@@ -32,7 +38,7 @@ const UserFollowingList = ({
   return (
     <List
       data={users}
-      loading={false}
+      loading={loading}
       error={error}
       renderItem={renderItem}
       keyExtractor={keyExtractor}
@@ -46,8 +52,8 @@ const UserFollowingList = ({
 export default createPaginationContainer(
   UserFollowingList,
   {
-    viewer: graphql`
-      fragment UserFollowingList_viewer on User
+    user: graphql`
+      fragment UserFollowingList_user on User
         @argumentDefinitions(
           count: {type: "Int", defaultValue: 10}
           cursor: {type: "String"}
@@ -66,9 +72,13 @@ export default createPaginationContainer(
   {
     getVariables: (_, {count, cursor}) => ({count, cursor}),
     query: graphql`
-      query UserFollowingListPaginationQuery($count: Int!, $cursor: String!) {
-        viewer {
-          ...UserFollowingList_viewer @arguments(count: $count, cursor: $cursor)
+      query UserFollowingListPaginationQuery(
+        $count: Int!
+        $cursor: String!
+        $userId: ID!
+      ) {
+        user: node(id: $userId) {
+          ...UserFollowingList_user @arguments(count: $count, cursor: $cursor)
         }
       }
     `,
