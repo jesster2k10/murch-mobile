@@ -9,11 +9,9 @@ import {
   ImageBackgroundProps,
   View,
 } from 'react-native'
-import {User} from 'types'
 import isEmpty from 'lodash/isEmpty'
 import Animated from 'react-native-reanimated'
 import {Bold} from 'components/typography'
-import {colors} from 'theme'
 import {rfs} from 'utils/rfs'
 import get from 'lodash/get'
 import FastImage from 'react-native-fast-image'
@@ -100,13 +98,13 @@ const Avatar: React.FunctionComponent<AvatarProps> = ({
 }
 
 const BlankAvatar = styled.View`
-  background-color: ${props => props.theme.dirtysnow};
+  background-color: ${(props) => props.theme.dirtysnow};
   justify-content: center;
   align-items: center;
 `
 
 const BlankTitle = styled<any>(Bold)`
-  font-size: ${props => (props.size === 'tiny' ? rfs(8) : rfs(11))}px;
+  font-size: ${(props) => (props.size === 'tiny' ? rfs(8) : rfs(11))}px;
 `
 
 export default createFragmentContainer(Avatar, {

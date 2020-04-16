@@ -174,7 +174,7 @@ export default class Typist extends Component<TypistProps> {
     }
     const {onCharacterTyped} = this.props
 
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       const {textLines: unslicedLines} = this.state
       const textLines = unslicedLines.slice()
 

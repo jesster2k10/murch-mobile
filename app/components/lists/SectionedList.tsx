@@ -65,7 +65,9 @@ export function SectionedList<T>({
   const ListComponent = Animated.createAnimatedComponent(SectionList)
   const data = sections
 
-  const hasData = data ? !isEmpty(data.map(item => item.data)) : !isEmpty(data)
+  const hasData = data
+    ? !isEmpty(data.map((item) => item.data))
+    : !isEmpty(data)
 
   useEffect(() => {
     if (spinnerOnLoad) {

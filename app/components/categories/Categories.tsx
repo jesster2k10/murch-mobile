@@ -1,5 +1,5 @@
-import React, {useState, useCallback, useEffect} from 'react'
-import {useDispatch, useSelector} from 'react-redux'
+import React, {useState, useCallback} from 'react'
+import {useDispatch} from 'react-redux'
 import {useRoute} from '@react-navigation/native'
 import styled from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
@@ -69,7 +69,7 @@ const Categories = ({categories = []}: CategoryListProps) => {
   return (
     <Container>
       <Grid>
-        {categories?.map(node => (
+        {categories?.map((node) => (
           <CategoryTag
             key={node.id}
             category={node}

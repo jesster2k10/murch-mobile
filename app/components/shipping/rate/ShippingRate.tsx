@@ -42,7 +42,7 @@ const ShippingRate = ({rate, checked, setChecked}: ShippingRateProps) => {
       message={renderMessage()}
       messageStyle={styles.message}
       value={checked?.id === rate.id}
-      onChange={value => setChecked(rate, value)}
+      onChange={(value) => setChecked(rate, value)}
     />
   )
 }

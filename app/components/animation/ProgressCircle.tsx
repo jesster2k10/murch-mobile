@@ -93,7 +93,8 @@ const Root: FunctionComponent<Props> = ({
           ],
         },
         otherStyles,
-      ]}></Animated.View>
+      ]}
+    />
   )
 
   const rotate1 = animatedValue1.interpolate({

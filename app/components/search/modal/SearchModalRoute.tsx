@@ -30,7 +30,7 @@ const SearchModalRoute = ({type}: SearchModalRouteProps) => {
 
   return (
     <View>
-      <Text></Text>
+      <Text />
     </View>
   )
 }

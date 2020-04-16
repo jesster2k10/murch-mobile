@@ -75,7 +75,7 @@ const AddImage = ({
         noData: false,
         ...pickerOptions,
       },
-      response => {
+      (response) => {
         setPickerResponse(response)
         if (!response.error && !response.didCancel) {
           onChangeUri(response.uri)
@@ -101,7 +101,7 @@ const AddImage = ({
         cancelButtonIndex: 1,
         destructiveButtonIndex: 0,
       },
-      index => {
+      (index) => {
         if (index === 0 && onChangeUri) {
           onChangeUri(undefined)
           if (onRemove) {

@@ -10,12 +10,12 @@ type NotificationListProps = {
 } & Omit<ListProps<Notification>, 'data' | 'connection'>
 
 const NotificationList = ({notifications, ...props}: NotificationListProps) => {
-  const renderItem = ({
-    item,
-  }: ListRenderItemInfo<any>) => {
+  const renderItem = ({item}: ListRenderItemInfo<any>) => {
     return <NotificationListItem notification={item} />
   }
-  const data = (notifications?.filter(item => item !== null && item !== undefined) || []) as Notification[]
+  const data = (notifications?.filter(
+    (item) => item !== null && item !== undefined,
+  ) || []) as Notification[]
   return <List data={data} renderItem={renderItem} {...props} />
 }
 

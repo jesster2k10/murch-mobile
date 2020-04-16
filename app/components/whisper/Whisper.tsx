@@ -3,7 +3,7 @@ import styled from 'styled-components/native'
 import {Small, Bold} from 'components/typography'
 import {getHeaderHeight} from 'utils/header'
 import {Animated, Easing} from 'react-native'
-import {ButtonTheme, buttonThemes, colors} from 'theme'
+import {ButtonTheme, buttonThemes} from 'theme'
 import {getStatusBarHeight} from 'react-native-iphone-x-helper'
 import {Avatar} from 'components/media'
 

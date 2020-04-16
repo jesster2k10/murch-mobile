@@ -66,10 +66,10 @@ export class ZoomDraggableImage extends PureComponent<ZoomDraggableImageProps> {
 
   private createPanResponder = () =>
     PanResponder.create({
-      onStartShouldSetPanResponder: event => {
+      onStartShouldSetPanResponder: (event) => {
         return event.nativeEvent.touches.length === 2
       },
-      onMoveShouldSetPanResponder: event => {
+      onMoveShouldSetPanResponder: (event) => {
         const {isDragging} = this.state
         return isDragging ? true : event.nativeEvent.touches.length === 2
       },

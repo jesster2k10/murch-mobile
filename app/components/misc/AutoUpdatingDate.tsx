@@ -18,7 +18,7 @@ const getTimeInterval = (date: Moment) => {
   }
 }
 
-export const AutoUpdatingDate: React.FC<AutoUpdatingDateProps> = props => {
+export const AutoUpdatingDate: React.FC<AutoUpdatingDateProps> = (props) => {
   const [date, setDate] = useState(moment(props.date))
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export const AutoUpdatingDate: React.FC<AutoUpdatingDateProps> = props => {
         clearInterval(interval)
       }
 
-      return function() {
+      return function () {
         clearInterval(interval)
       }
     }

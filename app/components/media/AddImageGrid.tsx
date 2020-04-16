@@ -43,12 +43,12 @@ const AddImageGrid = ({
     return items.map((key, index) => (
       <AddImage
         key={key}
-        onChangeUri={uri => onChangeUri && onChangeUri(index, uri)}
+        onChangeUri={(uri) => onChangeUri && onChangeUri(index, uri)}
         uri={uriExtractor && uriExtractor(index)}
         pickerOptions={pickerOptions}
         progress={progress && progress(index)}
         uploadStatus={uploadStatus ? uploadStatus(index) : 'idle'}
-        onAdd={response => onAdd && onAdd(index, response)}
+        onAdd={(response) => onAdd && onAdd(index, response)}
         onRemove={() => onRemove && onRemove(index)}
         touchable={touchable}
         size={itemSize}

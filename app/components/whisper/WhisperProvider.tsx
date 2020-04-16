@@ -24,7 +24,7 @@ class WhisperProvider extends PureComponent<WhisperProviderProps> {
       <View style={rootStyle}>
         {Children.only(children)}
         <Whisper
-          ref={c => {
+          ref={(c) => {
             Whisper.whisperInstance = c
           }}
           {...props}

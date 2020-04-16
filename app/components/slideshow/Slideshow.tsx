@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react'
-import {View, Animated, Easing, StyleSheet, StatusBar} from 'react-native'
-import get from 'lodash/get'
+import {View, Animated, Easing, StyleSheet} from 'react-native'
 import {KenBurns} from '../animation'
 
 type Slide = {

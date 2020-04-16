@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react'
 import Modal from 'react-native-modal'
 import {StyleSheet, ActivityIndicator, StatusBar, View} from 'react-native'
-import {Small} from 'components/typography'
 
 interface SpinnerOverlayProps {
   visible: boolean

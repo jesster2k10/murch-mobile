@@ -16,7 +16,7 @@ const SearchModal = ({searchBarHeight = 50, visible}: SearchModalProps) => {
 
   return (
     <View>
-      <Text></Text>
+      <Text />
     </View>
   )
 }

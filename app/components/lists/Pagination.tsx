@@ -1,12 +1,5 @@
 import React, {PureComponent} from 'react'
-import {
-  View,
-  Animated,
-  Text,
-  StyleSheet,
-  StyleProp,
-  ViewStyle,
-} from 'react-native'
+import {View, Animated, StyleSheet, StyleProp, ViewStyle} from 'react-native'
 import colors from 'theme/colors'
 
 interface PaginationProps {

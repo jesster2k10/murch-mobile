@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import {TouchableOpacity} from 'react-native'
 import {Icon} from 'components/layout'
-import {Small} from 'components/typography' 
+import {Small} from 'components/typography'
 import styled, {css} from 'styled-components/native'
 import {ApiCategory} from 'reducers/categories'
 

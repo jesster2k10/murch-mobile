@@ -71,7 +71,7 @@ const Container = styled.View<{backgroundColor: string; small?: boolean}>`
   margin-right: 5px;
   flex-direction: row;
   align-items: center;
-  padding: ${props => (props.small ? '5.5px' : '10px')};
+  padding: ${(props) => (props.small ? '5.5px' : '10px')};
 `
 
 const Title = styled.Text`
