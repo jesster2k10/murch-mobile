@@ -6,7 +6,9 @@ import {useFormikContext} from 'formik'
 import {useSelector} from 'react-redux'
 import {useTheme} from 'styled-components'
 import formatAddress from 'features/address/util/formatAddress'
+import {CheckoutAddress_viewer} from 'generated/CheckoutAddress_viewer.graphql'
 import selectors from '../store/selectors'
+import {CheckoutFormValues} from '../form/schema'
 
 interface CheckoutAddressProps {
   viewer: CheckoutAddress_viewer

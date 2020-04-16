@@ -3,6 +3,7 @@ import {graphql, createFragmentContainer} from 'react-relay'
 import {Section, ListingRow, Small, TextRow} from 'components'
 import styled, {useTheme} from 'styled-components/native'
 import {formatMoney} from 'utils/money'
+import {CheckoutCart_cart} from 'generated/CheckoutCart_cart.graphql'
 
 interface CheckoutCartProps {
   cart: CheckoutCart_cart
