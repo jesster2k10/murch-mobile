@@ -1,8 +1,6 @@
 import React from 'react'
-import {ListingGrid, ListProps} from 'components'
+import {ListingGrid} from 'components'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {UserListings_user} from 'generated/UserListings_user.graphql'
-import { ListingCard_viewer } from 'generated/ListingCard_viewer.graphql'
 import {ListingActions} from 'navigation/actions'
 
 interface UserListingsProps {
@@ -50,5 +48,5 @@ export default createFragmentContainer(UserListings, {
     fragment UserListings_viewer on User {
       ...ListingCard_viewer
     }
-  `
+  `,
 })

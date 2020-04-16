@@ -2,7 +2,6 @@ import React from 'react'
 import {Form, Button} from 'components'
 import styled from 'styled-components/native'
 import FastImage from 'react-native-fast-image'
-import {EditListing_listing} from 'generated/EditListing_listing.graphql'
 import {ListingActions} from 'navigation/actions'
 
 interface EditListingPhotosProps {
@@ -22,7 +21,7 @@ const EditListingPhotos = ({listing}: EditListingPhotosProps) => {
       message="Add as many as you can so buyers can see every detail"
       aside={aside}>
       <Grid>
-        {listing.media.map(media => (
+        {listing.media.map((media) => (
           <Photo key={media.url} source={{uri: media.url}} />
         ))}
       </Grid>

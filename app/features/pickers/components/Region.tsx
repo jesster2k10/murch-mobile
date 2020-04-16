@@ -2,7 +2,6 @@ import React, {useCallback} from 'react'
 import {useDispatch} from 'react-redux'
 import {Small, Button} from 'components'
 import styled from 'styled-components/native'
-import {CountryWithFlag} from '../static/countries'
 import actions from '../store/actions'
 
 interface RegionProps {

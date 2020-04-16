@@ -1,10 +1,6 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
-import {
-  RenderMessageImageProps,
-  IMessage,
-  MessageImage,
-} from 'react-native-gifted-chat'
+import {MessageImage} from 'react-native-gifted-chat'
 import {metrics} from 'theme'
 
 export const renderMessageImage = (

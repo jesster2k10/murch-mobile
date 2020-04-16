@@ -17,8 +17,8 @@ import {
   Animated,
 } from 'react-native'
 import colors from 'theme/colors'
-import {HStack} from './Stack'
 import {Small} from 'components/typography'
+import {HStack} from './Stack'
 
 export interface IconProps {
   icon: string

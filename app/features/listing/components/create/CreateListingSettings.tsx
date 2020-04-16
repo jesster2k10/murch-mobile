@@ -1,9 +1,7 @@
 import React, {memo} from 'react'
 import {useFormikContext} from 'formik'
 import {Form} from 'components'
-import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import Section from '../misc/Section'
-import {CreateListingForm} from '../../forms/create'
 
 interface CreateListingSettingsProps {
   viewer?: CreateListing_viewer | null

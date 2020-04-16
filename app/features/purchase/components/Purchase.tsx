@@ -2,7 +2,6 @@ import React, {useState} from 'react'
 import {View} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {Text, NavigationButton} from 'components'
-import {Purchase_listing} from 'generated/Purchase_listing.graphql'
 import styled from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
 import {truncate} from 'utils/strings'
@@ -71,14 +70,14 @@ const Purchase = ({listing}: PurchaseProps) => {
         {showBack && (
           <NavigationButton
             icon="arrow-left"
-            onPress={() => setPage(old => old - 1)}
+            onPress={() => setPage((old) => old - 1)}
           />
         )}
         <Title>{truncate(listing.title, 40)}</Title>
         {showNext && (
           <NavigationButton
             icon="arrow-right"
-            onPress={() => setPage(old => old + 1)}
+            onPress={() => setPage((old) => old + 1)}
           />
         )}
         {!showNext && <View />}

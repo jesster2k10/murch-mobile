@@ -1,5 +1,4 @@
 import React, {useRef} from 'react'
-import {View, Text} from 'react-native'
 import {Form} from 'components'
 import {useFormikContext} from 'formik'
 import isEmpty from 'lodash/isEmpty'

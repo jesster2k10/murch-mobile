@@ -3,9 +3,7 @@ import React, {useState, useEffect} from 'react'
 import {RefreshControl, Animated} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {Query} from 'components'
-import {DetailListing_listing} from 'generated/DetailListing_listing.graphql'
 import {truncate} from 'utils/strings'
-import {DetailListing_viewer} from 'generated/DetailListing_viewer.graphql'
 import {useNavigation} from '@react-navigation/native'
 import ListingItemMedia from 'components/listings/item/ListingItemMedia'
 import {LikeListingMutation, BookmarkListingMutation} from 'mutations'
@@ -77,7 +75,11 @@ const DetailListing = ({listing, retry, viewer = null}: DetailListingProps) => {
         <DetailListingShop listing={listing} viewerId={viewer?.id} />
         <Query query={DETAIL_LISTING_QUERY} variables={{listingId: listing.id}}>
           {({props, loading}) => (
-            <DetailListingRelatedItems listing={props && props.listing} viewer={props && props.viewer} loading={loading} />
+            <DetailListingRelatedItems
+              listing={props && props.listing}
+              viewer={props && props.viewer}
+              loading={loading}
+            />
           )}
         </Query>
       </Animated.ScrollView>

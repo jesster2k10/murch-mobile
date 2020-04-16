@@ -1,8 +1,6 @@
 import React, {memo} from 'react'
 import {AddImageGrid} from 'components'
 import styled from 'styled-components/native'
-import {UploadFn} from 'services/upload/useMultiUpload'
-import {UploadStatus} from 'services/upload/useUpload'
 
 interface AttachmentsProps {
   attachmentCount: number
@@ -32,7 +30,7 @@ const Attachments = ({
         count={attachmentCount}
         onChangeUri={onChangeUri}
         onRemove={onRemoveAttachment}
-        uriExtractor={position => uris[position]}
+        uriExtractor={(position) => uris[position]}
         uploadStatus={uploadStatus}
         progress={uploadProgress}
         onAdd={uploadAttachment}

@@ -1,10 +1,9 @@
 import React from 'react'
-import {View, Text} from 'react-native'
-import {Section} from 'components/'
+import {Section} from 'components'
 
 interface CheckoutPaymentProps {}
 
-const CheckoutPayment = (props: CheckoutPaymentProps) => {
+const CheckoutPayment = (_: CheckoutPaymentProps) => {
   return <Section title="Payment" />
 }
 

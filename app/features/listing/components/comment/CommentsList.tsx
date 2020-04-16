@@ -1,11 +1,6 @@
 import React from 'react'
-import {ListRenderItemInfo, KeyboardAvoidingView} from 'react-native'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {CommentsList_listing} from 'generated/CommentsList_listing.graphql'
+import {KeyboardAvoidingView} from 'react-native'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
 import {List} from 'components'
@@ -29,8 +24,8 @@ const CommentsList = ({
   retry,
 }: CommentsListProps) => {
   const comments = listing?.comments?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const renderItem = ({item}: ListRenderItemInfo<any>) => (
     <CommentListItem comment={item} />

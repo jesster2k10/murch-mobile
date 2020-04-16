@@ -1,5 +1,5 @@
 import React from 'react'
-import {Container, Query, ErrorState} from 'components'
+import {Container, Query} from 'components'
 import {graphql} from 'react-relay'
 import styled from 'styled-components/native'
 import CreateListing from '../components/create/CreateListing'

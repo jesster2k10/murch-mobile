@@ -1,5 +1,5 @@
 import React from 'react'
-import {View, Text, TouchableOpacity} from 'react-native'
+import {TouchableOpacity} from 'react-native'
 import {ListingItemLikes_listing} from 'generated/ListingItemLikes_listing.graphql'
 import isEmpty from 'lodash/isEmpty'
 import styled, {css} from 'styled-components/native'
@@ -38,7 +38,7 @@ const ListingItemLikes = ({listing}: ListingItemLikesProps) => {
         <LikedBy numberOfLines={999}>
           Liked By{' '}
           <LikedByUsernames>
-            {likes.nodes.map(like => like?.username).join(', ')}
+            {likes.nodes.map((like) => like?.username).join(', ')}
           </LikedByUsernames>{' '}
           {hasOtherLikes && (
             <>

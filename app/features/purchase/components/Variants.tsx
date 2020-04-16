@@ -1,17 +1,8 @@
 import React, {useState, useEffect} from 'react'
-import {
-  Row,
-  TagCollection,
-  ListingRow,
-  NavigationButton,
-  Fade,
-} from 'components'
-import {Purchase_listing} from 'generated/Purchase_listing.graphql'
+import {Row, TagCollection, ListingRow} from 'components'
 import styled from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
 import findVariant from '../util/findVariant'
-import TopBar from './TopBar'
-import PurchaseOptions from './PurchaseOptions'
 
 interface VariantsProps {
   listing: Purchase_listing
@@ -36,7 +27,7 @@ const Variants = ({listing, onChooseVariant, chosenVariant}: VariantsProps) => {
 
   return (
     <Options>
-      {listing.options?.map(option => {
+      {listing.options?.map((option) => {
         const tags = (
           <Values>
             <TagCollection
@@ -44,7 +35,7 @@ const Variants = ({listing, onChooseVariant, chosenVariant}: VariantsProps) => {
               selectedTheme="dark"
               tags={option.values}
               selected={selectedOptions[option.position] as any}
-              onTagPress={value => onSelectOptionValue(option, value)}
+              onTagPress={(value) => onSelectOptionValue(option, value)}
             />
           </Values>
         )

@@ -1,9 +1,5 @@
 import React from 'react'
-import {
-  SystemMessageProps,
-  SystemMessage,
-  IMessage,
-} from 'react-native-gifted-chat'
+import {SystemMessage} from 'react-native-gifted-chat'
 import {StyleSheet} from 'react-native'
 import {fonts} from 'theme'
 import omit from 'lodash/omit'

@@ -1,10 +1,8 @@
 import React from 'react'
 import {TouchableOpacity, Platform} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {LineItem_lineItem} from 'generated/LineItem_lineItem.graphql'
-import {CartListItem_cart} from 'generated/CartListItem_cart.graphql'
 import styled from 'styled-components/native'
-import {ProgressiveImage, Small, HStack} from 'components'
+import {ProgressiveImage, Small} from 'components'
 import {formatMoney} from 'utils/money'
 import LinearGradient from 'react-native-linear-gradient'
 import ActionSheet from 'react-native-action-sheet'
@@ -29,7 +27,7 @@ const LineItem = ({lineItem, cart}: LineItemProps) => {
         cancelButtonIndex: 2,
         tintColor: headings,
       },
-      index => {
+      (index) => {
         switch (index) {
           case 0:
             ListingActions.pushToListing(lineItem.variant.listing)

@@ -5,8 +5,8 @@ import isEmpty from 'lodash/isEmpty'
 import {TextInputMaskProps, TextInputMask} from 'react-native-masked-text'
 import {rfs} from 'utils/rfs'
 import {colors} from 'theme'
-import {BaseInputProps, Title, Row, Message} from './Base'
 import {Icon} from '../../layout'
+import {BaseInputProps, Title, Row, Message} from './Base'
 
 export type InputRowProps = {
   masked?: boolean
@@ -114,10 +114,12 @@ const TextInput = styled.TextInput<any>`
       font-size: ${rfs(11.5)}px;
       line-height: ${rfs(18)}px;
     `}
-  ${Platform.OS === 'android' &&
+  ${
+    Platform.OS === 'android' &&
     css`
       margin-bottom: -10px;
-    `}
+    `
+  }
   ${({block}) =>
     block &&
     css`

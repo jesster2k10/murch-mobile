@@ -1,5 +1,4 @@
 import React from 'react'
-import {Text} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import {NavigationButtons, NavigationButton, Container, Query} from 'components'
 import {graphql} from 'react-relay'

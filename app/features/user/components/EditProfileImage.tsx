@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react'
 import {StyleSheet} from 'react-native'
 import {Form, AddImage} from 'components'
-import {EditProfile_viewer} from 'generated/EditProfile_viewer.graphql'
 import {useFormikContext} from 'formik'
 import {fonts} from 'theme'
 import {useUpload} from '../../../services'
@@ -29,7 +28,7 @@ const EditProfileImage = () => {
         progress={progress}
         uploadStatus={status}
         uri={values.avatarUri}
-        onChangeUri={uri => setFieldValue('avatarUri', uri)}
+        onChangeUri={(uri) => setFieldValue('avatarUri', uri)}
         onRemove={() => setFieldValue('avatarBlobId', undefined)}
       />
     </Form.Group>

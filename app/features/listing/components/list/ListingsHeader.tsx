@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react'
 import {StyleSheet} from 'react-native'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {ListingsHeader_category} from 'generated/ListingsHeader_category.graphql'
 import {TagCollection} from 'components'
 import {ListingActions} from 'navigation/actions'
 import {useNavigation} from '@react-navigation/native'
@@ -21,16 +20,16 @@ const ListingsHeader = ({category}: ListingsHeaderProps) => {
     setOptions({
       headerStyle: {
         ...StyleSheet.flatten(headerStyle),
-        borderBottomWidth: 0
-      }
+        borderBottomWidth: 0,
+      },
     })
   }, [])
 
   return (
     <TagCollection
       tags={category.subcategories?.nodes}
-      titleExtractor={category => category.name}
-      keyExtractor={category => category.id}
+      titleExtractor={(category) => category.name}
+      keyExtractor={(category) => category.id}
       theme="monochrome"
       showsHorizontalScrollIndicator={false}
       selectedTheme="dark"

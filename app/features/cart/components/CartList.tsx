@@ -1,14 +1,9 @@
 import React from 'react'
-import {ListRenderItemInfo} from 'react-native'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {CartList_viewer} from 'generated/CartList_viewer.graphql'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {useFetchMore} from 'relay/hooks'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
+import Icon from 'react-native-vector-icons/Feather'
 import CartListItem from './CartListItem'
 
 interface CartListProps {
@@ -22,8 +17,8 @@ interface CartListProps {
 const CartList = ({viewer, relay, loading, retry, error}: CartListProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const carts = viewer?.carts?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
   const renderItem = ({item}: ListRenderItemInfo<any>) => (
     <CartListItem cart={item} />
   )
@@ -36,6 +31,12 @@ const CartList = ({viewer, relay, loading, retry, error}: CartListProps) => {
       fetchMoreLoading={fetchMoreLoading}
       retry={retry}
       error={error}
+      emptyStateIconVisible
+      emptyStateIcon="shopping-bag"
+      emptyStateTitle="Your Bag Is Empty"
+      emptyStateMessage="You haven't added anything to your cart yet"
+      emptyStateActionTitle="Explore"
+      emptyStateActionIcon={<Icon name="search" />}
     />
   )
 }

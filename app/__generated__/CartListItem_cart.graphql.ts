@@ -11,9 +11,9 @@ export type CartListItem_cart = {
     readonly totalItems: number;
     readonly user: {
         readonly id: string;
-        readonly avatar: string | null;
         readonly name: string | null;
         readonly username: string | null;
+        readonly " $fragmentRefs": FragmentRefs<"Avatar_user">;
     };
     readonly lineItems: ReadonlyArray<{
         readonly " $fragmentRefs": FragmentRefs<"ListingRow_lineItem">;
@@ -78,13 +78,6 @@ return {
         {
           "kind": "ScalarField",
           "alias": null,
-          "name": "avatar",
-          "args": null,
-          "storageKey": null
-        },
-        {
-          "kind": "ScalarField",
-          "alias": null,
           "name": "name",
           "args": null,
           "storageKey": null
@@ -95,6 +88,11 @@ return {
           "name": "username",
           "args": null,
           "storageKey": null
+        },
+        {
+          "kind": "FragmentSpread",
+          "name": "Avatar_user",
+          "args": null
         }
       ]
     },
@@ -117,5 +115,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'e1e9e8e75ce0bd14b50502bf0b1c5111';
+(node as any).hash = '7e91485ca009f1946c7038969c2cfc85';
 export default node;

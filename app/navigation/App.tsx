@@ -3,9 +3,9 @@ import {createStackNavigator} from '@react-navigation/stack'
 import {useAuth} from 'hooks'
 import {useRestore} from 'react-relay-offline'
 import SplashScreen from 'screens/SplashScreen'
+import environment from '../relay/environment'
 import {AuthNavigator} from './navigators/AuthNavigator'
 import {RootNavigator} from './Root'
-import environment from '../relay/environment'
 
 const Stack = createStackNavigator()
 

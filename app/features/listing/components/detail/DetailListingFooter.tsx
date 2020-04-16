@@ -1,7 +1,6 @@
 import React from 'react'
 import styled from 'styled-components/native'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
-import {DetailListingFooter_listing} from 'generated/DetailListingFooter_listing.graphql'
 import {Button} from 'components'
 import {ListingActions} from 'navigation/actions'
 import {graphql, createFragmentContainer} from 'react-relay'

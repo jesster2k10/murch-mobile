@@ -1,11 +1,5 @@
 import React from 'react'
-import {View, Text} from 'react-native'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {BookmarksList_viewer} from 'generated/BookmarksList_viewer.graphql'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {ListingGrid} from 'components'
 import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
@@ -28,8 +22,8 @@ const BookmarksList = ({
 }: BookmarksListProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const bookmarks = viewer?.bookmarks?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
 
   return (
     <ListingGrid

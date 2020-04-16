@@ -1,13 +1,11 @@
 import React, {useEffect} from 'react'
-import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import {Form, Button} from 'components'
 import {useFormikContext, FieldArray} from 'formik'
 import styled from 'styled-components/native'
 import countries from 'features/pickers/static/countries'
 import {fonts} from 'theme'
-import {CreateListingForm, initialValues} from '../../forms/create'
-import Section from '../misc/Section'
 import isEmpty from 'lodash/isEmpty'
+import Section from '../misc/Section'
 
 interface CreateListingShippingProps {
   viewer?: CreateListing_viewer | null
@@ -22,7 +20,7 @@ const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
 
   const rateTitle = (rate: any, index: number) => {
     const name = countries.find(
-      item => item.code === rate.destinationCountryCode,
+      (item) => item.code === rate.destinationCountryCode,
     )?.name
     return `${index + 1}. ${name || ''}`
   }
@@ -48,7 +46,7 @@ const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
         name="shippingPolicy.originCountryCode"
         title="Dispatch Origin"
         message="The country you're shipping from"
-        items={countries.map(country => ({
+        items={countries.map((country) => ({
           label: country.name,
           value: country.code,
         }))}
@@ -80,7 +78,7 @@ const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
                   <PickerRow
                     name={`shippingRates.${index}.destinationCountryCode`}
                     title="Destination Country"
-                    items={countries.map(country => ({
+                    items={countries.map((country) => ({
                       label: country.name,
                       value: country.code,
                     }))}

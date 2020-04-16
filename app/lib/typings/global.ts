@@ -1,3 +1,11 @@
+interface ApiNode {
+  id: number
+  relay_id: string
+  created_at: Date
+  updated_at: Date
+  object: string
+}
+
 declare interface AuthToken {
   'access-token': string
   client: string
@@ -6,7 +14,7 @@ declare interface AuthToken {
   uid: string
 }
 
-declare interface ApiUser {
+declare type ApiUser = ApiNode & {
   id: number
   relay_id: string
   bio?: string
@@ -15,4 +23,10 @@ declare interface ApiUser {
   onboarded?: boolean
   uid: string
   provider: string
+}
+
+declare type ApiOption = ApiNode & {
+  display_name: string
+  name: string
+  slug: string
 }

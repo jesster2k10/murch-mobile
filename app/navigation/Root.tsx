@@ -10,7 +10,6 @@ import {CreateVariationScreen, CreateListingScreen} from 'features/listing'
 import {CreateOfferScreen} from 'features/offers'
 import {PurchaseScreen} from 'features/purchase'
 import {AddressPickerScreen, CreateAddressScreen} from 'features/address'
-
 import {headerTitleStyle, headerStyle} from 'theme/navigation'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'

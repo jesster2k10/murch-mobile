@@ -1,35 +1,35 @@
-import React, {useState, useEffect} from 'react'
+import React, {useEffect, useState} from 'react'
 import {BottomCard, Form} from 'components'
 import {Formik} from 'formik'
-import styled from 'styled-components/native'
 import api from 'store/api'
+import styled from 'styled-components/native'
 
 const CreateVariationScreen = () => {
-  const [options, setOptions] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(false)
+  const [options, setOptions] = useState<ApiOption[]>([])
+  const [, setLoading] = useState(false)
+  const [, setError] = useState(false)
   const initialValues = {
     optionId: undefined,
   }
 
   useEffect(() => {
+    setLoading(true)
     api
       .get('/options')
       .then(({data}) => setOptions(data.options))
-      .catch(err => setError(err))
+      .catch((err) => setError(err))
+      .finally(() => setLoading(false))
   }, [])
-
-  console.log(options)
 
   return (
     <Container>
       <BottomCard title="Create Variation">
-        <Formik initialValues={initialValues}>
+        <Formik initialValues={initialValues} onSubmit={console.log}>
           <Form>
             <Form.PickerRow
               name="optionId"
               title="Option"
-              items={options.map(option => ({
+              items={options.map((option) => ({
                 label: option.display_name || option.name,
                 value: option.id,
               }))}

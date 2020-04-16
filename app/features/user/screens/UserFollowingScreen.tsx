@@ -1,5 +1,4 @@
 import React from 'react'
-import {View, Text} from 'react-native'
 import {graphql} from 'react-relay'
 import {Container, Query} from 'components'
 import UserFollowingList from '../components/UserFollowingList'

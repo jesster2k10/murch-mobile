@@ -1,13 +1,8 @@
 import React, {memo} from 'react'
-import {
-  graphql,
-  createPaginationContainer,
-  RelayPaginationProp,
-} from 'react-relay'
-import {Chat_chat} from 'generated/Chat_chat.graphql'
+import {graphql, createPaginationContainer} from 'react-relay'
 import {GiftedChat} from 'react-native-gifted-chat'
-import {Chat_viewer} from 'generated/Chat_viewer.graphql'
 import {UserActions} from 'navigation/actions'
+import useChat from '../hooks/useChat'
 import {renderChatBubble} from './ChatBubble'
 import {renderMessageText} from './MessageText'
 import {renderDay} from './Day'
@@ -18,9 +13,8 @@ import Accessory from './Accessory'
 import Send from './Send'
 import ChatHeader from './ChatHeader'
 import Attachments from './Attachments'
-import useChat from '../hooks/useChat'
-import { renderMessageVideo } from './Video'
-import { renderMessageImage } from './Image'
+import {renderMessageVideo} from './Video'
+import {renderMessageImage} from './Image'
 
 interface ChatProps {
   chat: Chat_chat
@@ -45,7 +39,7 @@ const Chat = (props: ChatProps) => {
     uris,
     uploading,
   } = useChat(props)
-  
+
   const renderAccessory = () => <Accessory listing={chat?.listing} />
   const renderChatFooter = () => (
     <Attachments
@@ -59,9 +53,7 @@ const Chat = (props: ChatProps) => {
     />
   )
 
-  const renderSend = (props: any) => (
-    <Send {...props} uploading={uploading} />
-  )
+  const renderSend = (props: any) => <Send {...props} uploading={uploading} />
 
   return (
     <>

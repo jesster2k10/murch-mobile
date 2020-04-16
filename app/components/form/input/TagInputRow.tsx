@@ -5,9 +5,9 @@ import {fonts, colors} from 'theme'
 import {FormikProps} from 'formik'
 import {rfs} from 'utils/rfs'
 import isEmpty from 'lodash/isEmpty'
-import {TitleContainer, Title, Message} from './Base'
 import {Whisper} from 'components/whisper'
 import get from 'lodash/get'
+import {TitleContainer, Title, Message} from './Base'
 
 export type TagInputRowProps = {
   placeholder?: string
@@ -111,14 +111,14 @@ const TagInputRow = ({
         text={tagText}
         onChange={handleChange}
         onChangeText={handleTextChange}
-        labelExtractor={tag => tag}
+        labelExtractor={(tag) => tag}
         inputProps={{
           placeholder,
           placeholderTextColor: colors.placeholder,
           style: inputStyle,
           returnKeyLabel: 'next',
           returnKeyType: 'next',
-          onSubmitEditing: e => handleTextChange(e.nativeEvent.text, true),
+          onSubmitEditing: (e) => handleTextChange(e.nativeEvent.text, true),
         }}
         tagTextStyle={tagTextStyle}
         tagContainerStyle={tagContainerStyle}

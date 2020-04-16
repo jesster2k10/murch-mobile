@@ -1,7 +1,6 @@
 import React from 'react'
 import {TouchableOpacity} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {InboxListItem_chat} from 'generated/InboxListItem_chat.graphql'
 import {
   Bold,
   Small,
@@ -40,7 +39,7 @@ const InboxListItem = ({chat}: InboxListItemProps) => {
             ) : null}
           </HStack>
           <AutoUpdatingDate date={chat.lastActive}>
-            {date => <LastActive>{date.fromNow()}</LastActive>}
+            {(date) => <LastActive>{date.fromNow()}</LastActive>}
           </AutoUpdatingDate>
         </TitleContainer>
         {featuredThumbnail ? (

@@ -1,4 +1,4 @@
-import useUpload, {UploadFn, UploadVars} from './useUpload'
+import useUpload from './useUpload'
 
 type UploadChildProps = {upload: UploadFn} & UploadVars
 

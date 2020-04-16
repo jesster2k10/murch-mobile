@@ -8,7 +8,7 @@ interface ZoomImageProviderProps {
 export const ZoomImageProvider = ({children}: ZoomImageProviderProps) => (
   <>
     <ZoomImage
-      ref={instance => {
+      ref={(instance) => {
         ZoomImage.instance = instance
       }}
     />

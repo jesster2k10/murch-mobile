@@ -1,11 +1,5 @@
-import React, {useCallback} from 'react'
-import {View, Text, ListRenderItemInfo} from 'react-native'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {UserFollowingList_viewer} from 'generated/UserFollowingList_viewer.graphql'
+import React from 'react'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import UserListItem from 'components/user/list/UserListItem'
@@ -28,8 +22,8 @@ const UserFollowingList = ({
 }: UserFollowingListProps) => {
   const users =
     viewer?.following?.edges
-      ?.map(edge => edge?.node)
-      .filter(node => !isEmpty(node)) || []
+      ?.map((edge) => edge?.node)
+      .filter((node) => !isEmpty(node)) || []
   const renderItem = ({item}: ListRenderItemInfo<any>) => {
     return <UserListItem user={item} />
   }

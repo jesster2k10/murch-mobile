@@ -1,6 +1,5 @@
 import React, {useEffect} from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {EditVariant_variant} from 'generated/EditVariant_variant.graphql'
 import {Formik} from 'formik'
 import {Form, Whisper} from 'components'
 import {UpdateVariantMutation} from 'mutations'

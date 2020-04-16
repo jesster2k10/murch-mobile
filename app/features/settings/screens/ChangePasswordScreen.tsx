@@ -6,7 +6,7 @@ interface ChangePasswordScreenProps {}
 const ChangePasswordScreen = (props: ChangePasswordScreenProps) => {
   return (
     <View>
-      <Text></Text>
+      <Text />
     </View>
   )
 }

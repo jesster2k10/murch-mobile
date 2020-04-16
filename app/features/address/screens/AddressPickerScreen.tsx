@@ -16,7 +16,9 @@ const ADDRESS_QUERY = graphql`
 const AddressesScreen = () => {
   const {setOptions} = useNavigation()
   // TODO: change default destination
-  const {params: {destination = 'checkout'}} = useRoute<any>()
+  const {
+    params: {destination = 'checkout'},
+  } = useRoute<any>()
   setOptions({
     title: 'Addresses',
     headerLeft: () => (
@@ -28,7 +30,7 @@ const AddressesScreen = () => {
       <NavigationButtons position="right">
         <NavigationButton type="add" route={routes.modals.createAddress} />
       </NavigationButtons>
-    )
+    ),
   })
 
   return (

@@ -1,5 +1,5 @@
 import React from 'react'
-import {Container, Form, Whisper} from 'components'
+import {Container, Form} from 'components'
 import {Formik} from 'formik'
 import * as yup from 'yup'
 import {SignUpMutation} from 'mutations'
@@ -34,9 +34,12 @@ const RegisterPasswordScreenScreen = () => {
         ProgressHUD.show('success')
         navigate('Root')
       },
-      onError: error => {
+      onError: (error) => {
         ProgressHUD.show(null, 'error')
-        Alert.alert('Failed to sign up', 'Unable to sign up at this time. Please try again later')
+        Alert.alert(
+          'Failed to sign up',
+          'Unable to sign up at this time. Please try again later',
+        )
       },
     })
   }

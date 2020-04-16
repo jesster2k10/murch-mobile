@@ -2,10 +2,10 @@ import React, {useState} from 'react'
 import {Form, TagInputRow, TextRow, TagCollection} from 'components'
 import {fonts} from 'theme'
 import {CategoriesActions} from 'navigation/actions'
+import styled from 'styled-components/native'
+import useForm from '../forms/useForm'
 import TitleSuggestions from './TitleSuggestions'
 import PlaceholderImageGrid from './PlaceholderImageGrid'
-import useForm from '../forms/useForm'
-import styled from 'styled-components/native'
 
 const {InputRow, Group} = Form
 const FEE_PERCENTAGE = 7.5 / 100
@@ -29,8 +29,8 @@ const SellDetails = () => {
     <TagContainer>
       <TagCollection
         tags={values.categories}
-        titleExtractor={item => item.nestedName}
-        keyExtractor={item => item.id}
+        titleExtractor={(item) => item.nestedName}
+        keyExtractor={(item) => item.id}
         theme="monochrome"
       />
     </TagContainer>
@@ -84,7 +84,7 @@ const SellDetails = () => {
         value={values.tags}
         text={tagText}
         onChangeText={setTagText}
-        onChange={tags => setFieldValue('tags', tags)}
+        onChange={(tags) => setFieldValue('tags', tags)}
         placeholder="Add a tag"
         message="Add up to 10 relevant tags"
         title="Tags"

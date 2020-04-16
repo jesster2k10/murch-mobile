@@ -1,6 +1,5 @@
 import React from 'react'
 import {Platform} from 'react-native'
-import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import {Form} from 'components'
 import CreateListingTitle from './CreateListingTitle'
 import CreateListingCategory from './CreateListingCategory'

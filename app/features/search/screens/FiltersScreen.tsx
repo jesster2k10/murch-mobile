@@ -15,7 +15,7 @@ const FiltersScreen = () => {
   return (
     <Container>
       <BottomCard title="Filters">
-        {filters.map(filter => (
+        {filters.map((filter) => (
           <TextRow
             title={filter.title}
             key={filter.type}

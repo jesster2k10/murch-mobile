@@ -1,7 +1,6 @@
 import React from 'react'
-import {graphql, createPaginationContainer, RelayPaginationProp} from 'react-relay'
+import {graphql, createPaginationContainer} from 'react-relay'
 import {ListingGrid} from 'components'
-import {SimilarListings_listing} from 'generated/SimilarListings_listing.graphql'
 import {useFetchMore} from 'relay/hooks'
 import {ListingActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
@@ -23,14 +22,14 @@ const SimilarListings = ({
 }: SimilarListingsProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const listings = listing?.similarListings?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
 
   return (
     <ListingGrid
       listings={listings}
       loading={loading}
-      error={error} 
+      error={error}
       retry={retry}
       fetchMore={fetchMore}
       fetchMoreLoading={fetchMoreLoading}
@@ -49,7 +48,8 @@ export default createPaginationContainer(
           count: {type: "Int", defaultValue: 25}
           cursor: {type: "String"}
         ) {
-        similarListings(first: $count, after: $cursor) @connection(key: "SimilarListings_similarListings") {
+        similarListings(first: $count, after: $cursor)
+          @connection(key: "SimilarListings_similarListings") {
           edges {
             node {
               ...ListingCard_listing

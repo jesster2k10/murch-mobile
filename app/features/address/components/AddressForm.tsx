@@ -1,21 +1,12 @@
 import React, {useEffect, useState} from 'react'
 import {Formik} from 'formik'
-import {
-  Form,
-  TextRow,
-  NavigationButtons,
-  NavigationButton,
-  SpinnerOverlay,
-  Whisper,
-} from 'components'
+import {Form, TextRow, Whisper} from 'components'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {AddressForm_address} from 'generated/AddressForm_address.graphql'
 import {useNavigation} from '@react-navigation/native'
 import {PickerActions} from 'navigation/actions'
-import CountrySelection from './CountrySelection'
-import addressValidationSchema from '../forms/validation'
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
 import {CreateAddressMutation} from 'mutations'
+import addressValidationSchema from '../forms/validation'
+import CountrySelection from './CountrySelection'
 
 const {InputRow, Submit, ErrorMessages} = Form
 

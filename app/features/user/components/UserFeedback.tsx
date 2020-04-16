@@ -1,6 +1,5 @@
 import React from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {UserFeedback_user} from 'generated/UserFeedback_user.graphql'
 import {List} from 'components'
 
 interface UserFeedbackProps {

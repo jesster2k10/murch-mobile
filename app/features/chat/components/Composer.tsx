@@ -1,14 +1,8 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
-import {Fade} from 'components'
-import {
-  Composer as GiftedComposer,
-  ComposerProps,
-} from 'react-native-gifted-chat'
+import {Composer as GiftedComposer} from 'react-native-gifted-chat'
 import {colors, fontFamilies} from 'theme'
-import isEmpty from 'lodash/isEmpty'
 import {rfs} from 'utils/rfs'
-import {renderActions} from './Actions'
 
 const Composer = (props: ComposerProps) => {
   const {text} = props

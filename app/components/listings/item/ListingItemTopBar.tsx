@@ -39,8 +39,8 @@ const TopBar = styled.View`
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: ${props => props.theme.containerPadding}px 10px;
-  ${props => props.theme.borderBottom};
+  padding: ${(props) => props.theme.containerPadding}px 10px;
+  ${(props) => props.theme.borderBottom};
 `
 
 const TopBarTitle = styled.TouchableOpacity`

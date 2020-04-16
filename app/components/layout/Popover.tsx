@@ -1,6 +1,6 @@
-import React, {Children} from 'react'
+import React from 'react'
 import {StyleSheet} from 'react-native'
-import Modal, {OnSwipeCompleteParams} from 'react-native-modal'
+import Modal from 'react-native-modal'
 import styled, {css} from 'styled-components/native'
 import {metrics} from 'theme'
 import {Text} from 'components/typography'

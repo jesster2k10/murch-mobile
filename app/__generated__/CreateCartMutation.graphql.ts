@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash b653bfc18b764790cb2bb7d8ce265f8a */
+/* @relayHash b9bc5bd711cd82e2808a60b358d888f2 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -38,6 +38,10 @@ mutation CreateCartMutation(
   }
 }
 
+fragment Avatar_user on User {
+  avatar
+}
+
 fragment CartListItem_cart on Cart {
   id
   currency
@@ -45,9 +49,9 @@ fragment CartListItem_cart on Cart {
   totalItems
   user {
     id
-    avatar
     name
     username
+    ...Avatar_user
   }
   lineItems {
     ...ListingRow_lineItem
@@ -223,13 +227,6 @@ return {
                       {
                         "kind": "ScalarField",
                         "alias": null,
-                        "name": "avatar",
-                        "args": null,
-                        "storageKey": null
-                      },
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
                         "name": "name",
                         "args": null,
                         "storageKey": null
@@ -238,6 +235,13 @@ return {
                         "kind": "ScalarField",
                         "alias": null,
                         "name": "username",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "avatar",
                         "args": null,
                         "storageKey": null
                       }
@@ -358,7 +362,7 @@ return {
     "operationKind": "mutation",
     "name": "CreateCartMutation",
     "id": null,
-    "text": "mutation CreateCartMutation(\n  $shopId: ID!\n) {\n  createCart(input: {shopId: $shopId}) {\n    cartEdge {\n      node {\n        id\n        ...CartListItem_cart\n      }\n    }\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice\n  totalItems\n  user {\n    id\n    avatar\n    name\n    username\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "mutation CreateCartMutation(\n  $shopId: ID!\n) {\n  createCart(input: {shopId: $shopId}) {\n    cartEdge {\n      node {\n        id\n        ...CartListItem_cart\n      }\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

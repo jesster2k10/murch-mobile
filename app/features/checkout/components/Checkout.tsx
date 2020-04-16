@@ -1,7 +1,5 @@
 import React from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {Checkout_cart} from 'generated/Checkout_cart.graphql'
-import {Checkout_viewer} from 'generated/Checkout_viewer.graphql'
 import {Form} from 'components'
 import {Formik} from 'formik'
 import {initialValues} from '../form/schema'

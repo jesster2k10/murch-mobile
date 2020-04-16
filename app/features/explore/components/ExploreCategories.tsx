@@ -1,6 +1,5 @@
 import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {ExploreCategories_categories} from 'generated/ExploreCategories_categories.graphql'
 import {TagCollection} from 'components'
 import {ListingActions} from 'navigation/actions'
 
@@ -15,8 +14,8 @@ const ExploreCategories = ({categories}: ExploreCategoriesProps) => {
   return (
     <TagCollection
       tags={categories?.nodes}
-      titleExtractor={category => category.name}
-      keyExtractor={category => category.id}
+      titleExtractor={(category) => category.name}
+      keyExtractor={(category) => category.id}
       theme="monochrome"
       showsHorizontalScrollIndicator={false}
       selectedTheme="dark"

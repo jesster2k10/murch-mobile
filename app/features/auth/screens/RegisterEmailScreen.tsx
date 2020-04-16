@@ -11,10 +11,7 @@ const RegisterEmailScreenScreen = () => {
   const {values, onChangeValues} = useSignUp()
   const {navigate} = useNavigation()
   const validationSchema = yup.object().shape({
-    email: yup
-      .string()
-      .email()
-      .required(),
+    email: yup.string().email().required(),
   })
   const onSubmit = (formValues: typeof values) => {
     onChangeValues(formValues)

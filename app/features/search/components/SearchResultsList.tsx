@@ -1,13 +1,10 @@
 import React, {useState, useRef, useCallback} from 'react'
-import {Animated, NativeSyntheticEvent, NativeScrollEvent} from 'react-native'
-import {graphql, createRefetchContainer, RelayRefetchProp} from 'react-relay'
-import {SearchResultsList_listings} from 'generated/SearchResultsList_listings.graphql'
-import isEmpty from 'lodash/isEmpty'
+import {Animated} from 'react-native'
+import {graphql, createRefetchContainer} from 'react-relay'
 import {ListingGrid} from 'components'
 import {ListingActions} from 'navigation/actions'
-import {useFetchMore} from 'relay/hooks'
-import FilterBar from './FilterBar'
 import styled from 'styled-components/native'
+import FilterBar from './FilterBar'
 
 interface SearchResultsListProps {
   listings?: SearchResultsList_listings

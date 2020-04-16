@@ -2,9 +2,7 @@ import React from 'react'
 import {Formik} from 'formik'
 import {Form} from 'components'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {EditListing_listing} from 'generated/EditListing_listing.graphql'
 import {StyleSheet} from 'react-native'
-import {EditListingForm} from '../../forms/edit'
 import ListingFormTitle from '../misc/ListingFormTitle'
 import EditListingVariants from './EditListingVariants'
 import EditListingPhotos from './EditListingPhotos'
@@ -16,7 +14,7 @@ interface EditListingProps {
 const EditListing = ({listing}: EditListingProps) => {
   const initialValues = {
     ...listing,
-    mediaUris: listing.media.map(media => media.url),
+    mediaUris: listing.media.map((media) => media.url),
   }
 
   return (

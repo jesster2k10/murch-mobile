@@ -1,7 +1,7 @@
 import React from 'react'
 import {StyleSheet, ActivityIndicator} from 'react-native'
 import {Icon} from 'components'
-import {Send as GiftedSend, SendProps} from 'react-native-gifted-chat'
+import {Send as GiftedSend} from 'react-native-gifted-chat'
 import {rfs} from 'utils/rfs'
 import {fonts} from 'theme'
 

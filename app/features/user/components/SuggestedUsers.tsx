@@ -1,8 +1,6 @@
 import React from 'react'
-import {View, Text} from 'react-native'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {SuggestedUsers_user} from 'generated/SuggestedUsers_user.graphql'
-import { List } from 'components'
+import {List} from 'components'
 
 interface SuggestedUsersProps {
   user: SuggestedUsers_user
@@ -13,9 +11,7 @@ interface SuggestedUsersProps {
 const SuggestedUsers = ({user, loading, error}: SuggestedUsersProps) => {
   const suggested = user?.similarUsers?.nodes || []
 
-  return (
-    <List data={suggested} loading={loading} error={error} />
-  )
+  return <List data={suggested} loading={loading} error={error} />
 }
 
 export default createFragmentContainer(SuggestedUsers, {

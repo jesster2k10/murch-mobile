@@ -1,7 +1,6 @@
 import React, {memo} from 'react'
 import {Icon, Small} from 'components'
 import {TouchableWithoutFeedback} from 'react-native'
-import {PhotoIdentifier} from '@react-native-community/cameraroll'
 import {padLeft} from 'utils/strings'
 import styled, {css} from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
@@ -17,7 +16,7 @@ const PhotoListItem = ({photo}: PhotoListItemProps) => {
   const seconds = duration && Math.floor(duration - minutes * 60)
   const {selectedPhotos, selectPhoto, deselectPhoto} = usePhotoPicker()
   const selectedPhoto = selectedPhotos?.find(
-    item =>
+    (item) =>
       item.image.uri === photo.image.uri &&
       item.image.filename === photo.image.filename,
   )

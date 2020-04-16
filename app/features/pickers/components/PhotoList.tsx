@@ -1,14 +1,12 @@
-import React, {memo, useCallback, useEffect} from 'react'
-import {StyleSheet, ListRenderItemInfo} from 'react-native'
-import {PhotoIdentifier} from '@react-native-community/cameraroll'
+import React, {memo, useEffect} from 'react'
+import {StyleSheet} from 'react-native'
 import {List, Button, Fade} from 'components'
 import {metrics} from 'theme'
 import isEmpty from 'lodash/isEmpty'
 import styled from 'styled-components/native'
-import {useDispatch} from 'react-redux'
+import usePhotoPicker from '../hooks/usePhotoPicker'
 import PhotoListItem from './PhotoListItem'
 import PhotoListLoader from './PhotoListLoader'
-import usePhotoPicker from '../hooks/usePhotoPicker'
 
 type Photo = PhotoIdentifier['node']
 

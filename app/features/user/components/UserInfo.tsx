@@ -1,7 +1,6 @@
 import React from 'react'
 import {View, Text} from 'react-native'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {UserInfo_user} from 'generated/UserInfo_user.graphql'
 
 interface UserInfoProps {
   user: UserInfo_user

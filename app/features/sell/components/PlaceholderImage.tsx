@@ -17,7 +17,7 @@ const pickerOptions = {
 const PlaceholderImage = () => {
   const [uri, setUri] = useState<string | undefined>(undefined)
   const showPicker = useCallback(() => {
-    ImagePicker.showImagePicker(pickerOptions, response => {
+    ImagePicker.showImagePicker(pickerOptions, (response) => {
       if (response.error) {
         ProgressHUD.show('Failed to pick image', 'error')
       } else {
@@ -37,7 +37,7 @@ const PlaceholderImage = () => {
           destructiveButtonIndex: 0,
           cancelButtonIndex: 1,
         },
-        index => {
+        (index) => {
           if (index !== 0) return
           setUri(undefined)
         },

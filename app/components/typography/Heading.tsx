@@ -1,7 +1,7 @@
 /* eslint-disable react/destructuring-assignment */
 import React from 'react'
-import { Text, TextProps } from 'react-native'
-import { fonts } from 'theme/fonts'
+import {Text, TextProps} from 'react-native'
+import {fonts} from 'theme/fonts'
 
 type HeadingProps = TextProps
 

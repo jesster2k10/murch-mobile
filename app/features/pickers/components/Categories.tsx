@@ -1,14 +1,10 @@
 import React, {useState} from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {Categories_categories} from 'generated/Categories_categories.graphql'
-
 import styled from 'styled-components/native'
-import CategoryTag from './CategoryTag'
-import CategoriesLoader from './CategoriesLoader'
-import {CategoryTag_category} from 'generated/CategoryTag_category.graphql'
 import isEmpty from 'lodash/isEmpty'
 import get from 'lodash/get'
-import {Text} from 'components/'
+import CategoriesLoader from './CategoriesLoader'
+import CategoryTag from './CategoryTag'
 
 interface CategoryListProps {
   categories?: Categories_categories
@@ -29,7 +25,7 @@ const Categories = ({categories, loading, error, retry}: CategoryListProps) => {
   return (
     <Container>
       <Grid>
-        {categories?.nodes?.map(node => (
+        {categories?.nodes?.map((node) => (
           <CategoryTag
             key={get(node, '__id')}
             category={node}
@@ -40,7 +36,7 @@ const Categories = ({categories, loading, error, retry}: CategoryListProps) => {
       {!isEmpty(selectedCategory) && (
         <Selected>
           <Grid>
-            {selectedCategory?.subcategories?.nodes.map(node => (
+            {selectedCategory?.subcategories?.nodes.map((node) => (
               <CategoryTag key={get(node, 'id')} category={node} />
             ))}
           </Grid>

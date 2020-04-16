@@ -13,7 +13,7 @@ const RegisterUsernameForm = () => {
   const checkForUsername = async () => {
     setLoading(true)
     try {
-      let response = await api.get('/identities/username', config)
+      const response = await api.get('/identities/username', config)
       const exists = response.data?.identity?.exists ?? false
       setExists(exists)
       if (!exists) {
@@ -42,7 +42,11 @@ const RegisterUsernameForm = () => {
           additionalError={exists ? 'This username has been taken' : ''}
           autoCapitalize="none"
         />
-        <Form.Submit title="Next" loading={loading} onPress={checkForUsername} />
+        <Form.Submit
+          title="Next"
+          loading={loading}
+          onPress={checkForUsername}
+        />
       </Form.Group>
     </Form>
   )

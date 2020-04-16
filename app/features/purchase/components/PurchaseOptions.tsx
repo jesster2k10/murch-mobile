@@ -1,6 +1,5 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
-import {Purchase_listing} from 'generated/Purchase_listing.graphql'
 import {TextRow} from 'components'
 import {fonts, fontSizes} from 'theme'
 import {formatMoney} from 'utils/money'

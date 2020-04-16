@@ -3,7 +3,6 @@ import {useSelector} from 'react-redux'
 import {useFormikContext} from 'formik'
 import {Form} from 'components'
 import {fonts} from 'theme'
-import {PickerActions} from 'navigation/actions'
 import selectors from '../../store/selectors'
 
 const MAX_CATEGORIES = 1

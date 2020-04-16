@@ -16,7 +16,7 @@ const SetupPayments = () => {
         titleStyle={styles.bankTitle}>
         <Form.PickerRow
           name="stripe.country"
-          items={countries.map(country => ({
+          items={countries.map((country) => ({
             value: country.code,
             label: country.name,
           }))}

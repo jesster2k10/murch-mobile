@@ -1,6 +1,5 @@
 import React from 'react'
 import {Form, ListingRow} from 'components'
-import {EditListing_listing} from 'generated/EditListing_listing.graphql'
 import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
 
@@ -13,7 +12,7 @@ const EditListingVariants = ({listing}: EditListingVariants) => {
     <Group
       title="Variations"
       message="Add available options like color or size. Buyers can choose from these during checkout">
-      {listing.variants.map(variant => (
+      {listing.variants.map((variant) => (
         <ListingRow
           variant={variant}
           onPress={() => ListingActions.goToEditVariant(variant)}

@@ -1,7 +1,6 @@
 import React from 'react'
 import {View, Text} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {Offer_offer} from 'generated/Offer_offer.graphql'
 
 interface OfferProps {
   offer: Offer_offer

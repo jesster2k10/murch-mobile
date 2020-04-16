@@ -13,7 +13,7 @@ const Preferences = () => {
       <PickerRow
         name="shopAttributes.currency"
         title="Currency"
-        items={currencies.map(currency => ({
+        items={currencies.map((currency) => ({
           value: currency.code,
           label: `${currency.symbol} ${currency.name}`,
         }))}
@@ -21,7 +21,7 @@ const Preferences = () => {
       />
       <PickerRow
         name="shopAttributes.countryCode"
-        items={countries.map(country => ({
+        items={countries.map((country) => ({
           value: country.code,
           label: country.name,
         }))}
@@ -31,7 +31,7 @@ const Preferences = () => {
       />
       <PickerRow
         name="shopAttributes.isoLanguage"
-        items={languages.map(language => ({
+        items={languages.map((language) => ({
           value: language.code.toUpperCase(),
           label: `${language.name} (${language.nativeName})`,
         }))}

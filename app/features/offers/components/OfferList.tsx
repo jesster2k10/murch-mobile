@@ -1,10 +1,5 @@
 import React from 'react'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {OfferList_viewer} from 'generated/OfferList_viewer.graphql'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
 import {List} from 'components'
@@ -21,8 +16,8 @@ interface OfferListProps {
 const OfferList = ({viewer, retry, error, loading, relay}: OfferListProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const offers = viewer?.offers?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
 
   return (
     <List

@@ -1,6 +1,5 @@
 import React, {useCallback, useState, useEffect} from 'react'
-import {UserHeader_user} from 'generated/UserHeader_user.graphql'
-import {VStack, HStack, Avatar, Bold, Small, Button, Icon} from 'components'
+import {VStack, Avatar, Bold, Small, Button, Icon} from 'components'
 import styled from 'styled-components/native'
 import {routes} from 'navigation/routes'
 import {useNavigation} from '@react-navigation/native'
@@ -129,7 +128,7 @@ const AvatarContainer = styled.View`
 `
 
 const Username = styled(Bold)`
-  font-family: ${({theme}) => theme.fonts.medium}
+  font-family: ${({theme}) => theme.fonts.medium};
 `
 
 const Bio = styled(Small)`

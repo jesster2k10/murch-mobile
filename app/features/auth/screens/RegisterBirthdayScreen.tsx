@@ -10,9 +10,7 @@ import useSignUp from '../hooks/useSignUp'
 const RegisterBirthdayScreenScreen = () => {
   const {values, onChangeValues} = useSignUp()
   const {navigate} = useNavigation()
-  const maxDate = moment()
-    .subtract(16, 'years')
-    .toDate()
+  const maxDate = moment().subtract(16, 'years').toDate()
   const validationSchema = yup.object().shape({
     birthday: yup.date().required(),
   })

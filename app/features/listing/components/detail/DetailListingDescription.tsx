@@ -1,6 +1,5 @@
 import React from 'react'
 import {TouchableOpacity} from 'react-native'
-import {DetailListingDescription_listing} from 'generated/DetailListingDescription_listing.graphql'
 import {Body, TagCollection, Uppercase} from 'components'
 import {titleCase} from 'utils/strings'
 import {rfs} from 'utils/rfs'
@@ -26,8 +25,8 @@ const DetailListingDescription = ({listing}: DetailListingDescription) => {
       {listing.categories && (
         <TagCollection
           tags={listing.categories}
-          titleExtractor={category => category.name}
-          keyExtractor={category => category.id}
+          titleExtractor={(category) => category.name}
+          keyExtractor={(category) => category.id}
           onTagPress={ListingActions.goToCategory}
           theme="monochrome"
         />

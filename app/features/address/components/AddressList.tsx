@@ -1,10 +1,5 @@
 import React from 'react'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {AddressList_viewer} from 'generated/AddressList_viewer.graphql'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {List, AddressRow} from 'components'
 import {useFetchMore} from 'relay/hooks'
 import isEmpty from 'lodash/isEmpty'
@@ -26,8 +21,8 @@ const AddressList = ({
 }: AddressListProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const addresses = viewer?.addresses?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
   const renderItem = ({item}: any) => <AddressRow address={item} />
 
   return (

@@ -8,8 +8,8 @@ import {
 } from 'features/auth'
 import {NavigationButtons, NavigationButton} from 'components'
 import {headerStyle, headerTitleStyle} from 'theme/navigation'
-import {RegisterNavigator} from './RegisterNavigator'
 import {routes} from '../routes'
+import {RegisterNavigator} from './RegisterNavigator'
 
 const Stack = createStackNavigator()
 

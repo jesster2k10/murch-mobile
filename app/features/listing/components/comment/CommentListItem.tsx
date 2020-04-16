@@ -1,7 +1,6 @@
 import React from 'react'
 import {TouchableOpacity} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {CommentListItem_comment} from 'generated/CommentListItem_comment.graphql'
 import {Avatar, Small} from 'components'
 import {LikeButton} from 'components/buttons/LikeButton'
 import styled from 'styled-components/native'

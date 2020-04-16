@@ -1,14 +1,13 @@
 /* eslint-disable import/no-unresolved */
 import React from 'react'
-import AnimatedTabBar, {TabsConfigsType} from '@gorhom/animated-tabbar/src'
-import {ifIphoneX} from 'react-native-iphone-x-helper'
+import AnimatedTabBar from '@gorhom/animated-tabbar/src'
+import {routes} from '../routes'
+import {fontFamilies} from '../../theme'
 import HomeIcon from './icons/Home'
 import ProfileIcon from './icons/Profile'
 import SearchIcon from './icons/Search'
 import InboxIcon from './icons/Inbox'
 import SellIcon from './icons/Sell'
-import {routes} from '../routes'
-import {fontFamilies} from '../../theme'
 
 console.disableYellowBox = true
 

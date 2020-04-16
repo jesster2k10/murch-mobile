@@ -1,5 +1,4 @@
 import React from 'react'
-import {Album, PhotoIdentifier} from '@react-native-community/cameraroll'
 import {List, Fade} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import {StyleSheet} from 'react-native'
@@ -21,7 +20,7 @@ const AlbumList = ({albums, visible}: AlbumListProps) => {
       <List
         data={albums}
         renderItem={({item}) => <AlbumListItem album={item} />}
-        keyExtractor={album => album.title}
+        keyExtractor={(album) => album.title}
       />
     </Fade>
   )

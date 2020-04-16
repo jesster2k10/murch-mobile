@@ -13,7 +13,7 @@ import moment from 'moment'
 import {rfs} from 'utils/rfs'
 import {LikeListingMutation} from 'mutations'
 import {IconButton} from 'components/buttons'
-import { ListingActions } from 'navigation/actions'
+import {ListingActions} from 'navigation/actions'
 
 interface ListingCardProps {
   onPress?: (listing: ListingCard_listing) => void
@@ -69,7 +69,12 @@ const ListingCard = ({
                 size={rfs(10)}
               />
             ) : (
-              <IconButton icon="edit-2" type="feather" size={rfs(10)} onPress={() => ListingActions.goToEdit(listing)} />
+              <IconButton
+                icon="edit-2"
+                type="feather"
+                size={rfs(10)}
+                onPress={() => ListingActions.goToEdit(listing)}
+              />
             )}
           </PriceContainer>
         </Details>

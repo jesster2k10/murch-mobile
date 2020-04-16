@@ -8,9 +8,8 @@ import {
   CheckRow,
   SectionedList,
 } from 'components'
-import {ListRenderItemInfo, SectionListData} from 'react-native'
 import {useDispatch, useSelector} from 'react-redux'
-import countries, {CountryWithFlag} from '../static/countries'
+import countries from '../static/countries'
 import {regions} from '../static/regions'
 import selectors from '../store/selectors'
 import actions from '../store/actions'
@@ -101,14 +100,14 @@ const CountryPickerScreen = () => {
     if (sectioned) {
       return (
         <SectionedList
-          sections={regions.map(i => ({
+          sections={regions.map((i) => ({
             title: i.name,
             key: i.name,
             data: i.countries,
           }))}
           renderItem={renderItem}
           renderSectionHeader={renderSectionHeader}
-          keyExtractor={item => item.code}
+          keyExtractor={(item) => item.code}
         />
       )
     }
@@ -117,7 +116,7 @@ const CountryPickerScreen = () => {
       <List
         data={countries}
         renderItem={renderItem}
-        keyExtractor={item => item.code}
+        keyExtractor={(item) => item.code}
       />
     )
   }

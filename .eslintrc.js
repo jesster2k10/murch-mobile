@@ -8,7 +8,7 @@ module.exports = {
     '@react-native-community',
   ],
   parser: '@typescript-eslint/parser',
-  plugins: ['@typescript-eslint', 'react-hooks', 'detox'],
+  plugins: ['@typescript-eslint', 'react-hooks', 'detox', 'unused-imports'],
   rules: {
     semi: 'off',
     'react/jsx-filename-extension': [1, {extensions: ['.js', '.tsx']}],
@@ -62,6 +62,16 @@ module.exports = {
         tsx: 'never',
       },
     ],
+    'import/order': [
+      'error',
+      {
+        'newlines-between': 'never',
+      },
+    ],
+    '@typescript-eslint/no-unused-vars': 'off',
+    'unused-imports/no-unused-imports': 'off',
+    'unused-imports/no-unused-imports-ts': 'error',
+    'unused-imports/no-unused-vars': 1,
   },
   settings: {
     'import/resolver': {

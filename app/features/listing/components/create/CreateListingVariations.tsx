@@ -5,7 +5,6 @@ import {useFormikContext, FieldArray} from 'formik'
 import isEmpty from 'lodash/isEmpty'
 import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
-import {CreateListingForm} from '../../forms/create'
 
 const {Group} = Form
 
@@ -16,7 +15,7 @@ const CreateListingVariations = () => {
       title="Variations"
       message="Add available options like color or size. Buyers can choose from these during checkout">
       <FieldArray name="variants">
-        {_ =>
+        {(_) =>
           !isEmpty(values.variants) ? (
             <></>
           ) : (

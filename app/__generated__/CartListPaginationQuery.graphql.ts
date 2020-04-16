@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash e563ca3aea6f1522301fb5b3ab8b8522 */
+/* @relayHash 0e627da98763114cf6e2711244b18657 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -31,6 +31,10 @@ query CartListPaginationQuery(
   }
 }
 
+fragment Avatar_user on User {
+  avatar
+}
+
 fragment CartListItem_cart on Cart {
   id
   currency
@@ -38,9 +42,9 @@ fragment CartListItem_cart on Cart {
   totalItems
   user {
     id
-    avatar
     name
     username
+    ...Avatar_user
   }
   lineItems {
     ...ListingRow_lineItem
@@ -235,13 +239,6 @@ return {
                           {
                             "kind": "ScalarField",
                             "alias": null,
-                            "name": "avatar",
-                            "args": null,
-                            "storageKey": null
-                          },
-                          {
-                            "kind": "ScalarField",
-                            "alias": null,
                             "name": "name",
                             "args": null,
                             "storageKey": null
@@ -250,6 +247,13 @@ return {
                             "kind": "ScalarField",
                             "alias": null,
                             "name": "username",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "avatar",
                             "args": null,
                             "storageKey": null
                           }
@@ -421,7 +425,7 @@ return {
     "operationKind": "query",
     "name": "CartListPaginationQuery",
     "id": null,
-    "text": "query CartListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...CartList_viewer_1G22uz\n    id\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice\n  totalItems\n  user {\n    id\n    avatar\n    name\n    username\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment CartList_viewer_1G22uz on User {\n  carts(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...CartListItem_cart\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "query CartListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...CartList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment CartList_viewer_1G22uz on User {\n  carts(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...CartListItem_cart\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

@@ -1,6 +1,5 @@
 import React from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {RecommendedUsers_viewer} from 'generated/RecommendedUsers_viewer.graphql'
 import {List, UserCard} from 'components'
 import {useTheme} from 'styled-components'
 

@@ -2,7 +2,6 @@ import React from 'react'
 import {Button} from 'components'
 import styled from 'styled-components/native'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {Accessory_listing} from 'generated/Accessory_listing.graphql'
 import {ListingActions} from 'navigation/actions'
 
 interface AccessoryProps {

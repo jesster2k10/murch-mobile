@@ -1,9 +1,8 @@
-import React, {Fragment} from 'react'
+import React from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {CheckoutCart_cart} from 'generated/CheckoutCart_cart.graphql'
 import {Section, ListingRow, Small, TextRow} from 'components'
-import styled, { useTheme } from 'styled-components/native'
-import { formatMoney } from 'utils/money'
+import styled, {useTheme} from 'styled-components/native'
+import {formatMoney} from 'utils/money'
 
 interface CheckoutCartProps {
   cart: CheckoutCart_cart
@@ -15,15 +14,22 @@ const CheckoutCart = ({cart}: CheckoutCartProps) => {
   const itemCount = lineItems?.length || 1
 
   return (
-    <Fragment>
+    <>
       <Banner>
         <BannerText>
-          {itemCount} item{itemCount > 1 ? 's' : ''} from <ShopName>{cart.shop.username}</ShopName>
+          {itemCount} item{itemCount > 1 ? 's' : ''} from{' '}
+          <ShopName>{cart.shop.username}</ShopName>
         </BannerText>
       </Banner>
       <Section title="Shopping Bag">
-        {lineItems?.map(item => (
-          <ListingRow key={item.id} lineItem={item} variant={null} listing={null} touchable={false} />
+        {lineItems?.map((item) => (
+          <ListingRow
+            key={item.id}
+            lineItem={item}
+            variant={null}
+            listing={null}
+            touchable={false}
+          />
         ))}
       </Section>
       <TextRow
@@ -44,7 +50,7 @@ const CheckoutCart = ({cart}: CheckoutCartProps) => {
         messageStyle={fonts.bold}
         display="inline"
       />
-    </Fragment>
+    </>
   )
 }
 
@@ -54,13 +60,12 @@ const Banner = styled.View`
   ${({theme}) => theme.borderBottom};
 `
 
-
 const BannerText = styled(Small)`
   text-align: center;
 `
 
 const ShopName = styled(BannerText)`
-  font-family: ${({theme}) => theme.fonts.medium}
+  font-family: ${({theme}) => theme.fonts.medium};
 `
 
 export default createFragmentContainer(CheckoutCart, {

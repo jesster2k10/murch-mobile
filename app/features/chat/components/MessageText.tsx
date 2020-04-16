@@ -1,5 +1,5 @@
 import React from 'react'
-import {MessageText, MessageTextProps, IMessage} from 'react-native-gifted-chat'
+import {MessageText} from 'react-native-gifted-chat'
 import {rfs} from 'utils/rfs'
 import {fonts} from 'theme'
 

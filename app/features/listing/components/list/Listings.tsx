@@ -1,12 +1,6 @@
 import React from 'react'
-import {View, Text} from 'react-native'
-import {
-  graphql,
-  createPaginationContainer,
-  RelayPaginationProp,
-} from 'react-relay'
+import {graphql, createPaginationContainer} from 'react-relay'
 import {ListingGrid} from 'components'
-import {Listings_category} from 'generated/Listings_category.graphql'
 import {useFetchMore} from 'relay/hooks'
 import {ListingActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
@@ -29,8 +23,8 @@ const Listings = ({
 }: ListingsProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const listings = category?.listings?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
 
   console.log(category)
 
@@ -38,7 +32,7 @@ const Listings = ({
     <ListingGrid
       listings={listings}
       loading={loading}
-      error={error} 
+      error={error}
       retry={retry}
       fetchMore={fetchMore}
       fetchMoreLoading={fetchMoreLoading}

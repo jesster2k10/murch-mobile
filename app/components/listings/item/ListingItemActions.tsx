@@ -58,12 +58,12 @@ const ListingItemActions = ({
 
 const Actions = styled.View`
   margin-left: 5px;
-  padding: ${props => props.theme.containerPadding}px 10px;
+  padding: ${(props) => props.theme.containerPadding}px 10px;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
   height: 55;
-  ${props => props.theme.borderBottom};
+  ${(props) => props.theme.borderBottom};
 `
 
 const Left = styled.View`

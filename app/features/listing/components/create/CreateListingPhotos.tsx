@@ -2,10 +2,8 @@ import React, {useEffect} from 'react'
 import {useMultiUpload} from 'services'
 import {AddImageGrid} from 'components'
 import {useFormikContext} from 'formik'
-import {insert} from 'utils/array'
-import {CreateListingForm} from '../../forms/create'
-import Section from '../misc/Section'
 import uniqBy from 'lodash/uniqBy'
+import Section from '../misc/Section'
 
 const CreateListingPhotos = () => {
   const [uploadPhoto, {progress, status, data}] = useMultiUpload(6)
@@ -19,7 +17,7 @@ const CreateListingPhotos = () => {
   }
 
   const handleRemove = (position: number) => {
-    const media = values.media.filter(item => item.position !== position)
+    const media = values.media.filter((item) => item.position !== position)
     setFieldValue('media', media)
   }
 
@@ -38,7 +36,7 @@ const CreateListingPhotos = () => {
                 blobId,
               },
             ],
-            item => item.blobId,
+            (item) => item.blobId,
           ),
         )
       })
@@ -51,11 +49,11 @@ const CreateListingPhotos = () => {
       message="Add as many as you can so buyers can see every detail">
       <AddImageGrid
         onAdd={uploadPhoto}
-        progress={index => progress[index]}
-        uploadStatus={index => status[index]}
+        progress={(index) => progress[index]}
+        uploadStatus={(index) => status[index]}
         onChangeUri={onChangeUri}
         onRemove={handleRemove}
-        uriExtractor={index => values.mediaUri[index]}
+        uriExtractor={(index) => values.mediaUri[index]}
       />
     </Section>
   )

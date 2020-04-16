@@ -1,7 +1,6 @@
 import React, {useState, useEffect} from 'react'
-import {graphql, createRefetchContainer, RelayRefetchProp} from 'react-relay'
-import {PersonalizeBrands_query} from 'generated/PersonalizeBrands_query.graphql'
-import BubbleSelect, {Bubble, BubbleNode} from 'react-native-bubble-select'
+import {graphql, createRefetchContainer} from 'react-relay'
+import BubbleSelect, {Bubble} from 'react-native-bubble-select'
 import {metrics, fontFamilies} from 'theme'
 import {ProgressCircle, Button} from 'components'
 import styled from 'styled-components/native'
@@ -21,7 +20,7 @@ const PersonalizeBrands = ({query, relay}: PersonalizeBrandsProps) => {
     setSelection(selection.concat(node))
   }
   const onDeselect = (node: BubbleNode) => {
-    setSelection(selection.filter(item => item.id !== node.id))
+    setSelection(selection.filter((item) => item.id !== node.id))
   }
   const loadMore = () => {
     setLoadMoreLoading(true)
@@ -36,8 +35,8 @@ const PersonalizeBrands = ({query, relay}: PersonalizeBrandsProps) => {
 
   useEffect(() => {
     const nodes = query.brands?.edges
-      ?.map(edge => edge?.node)
-      .filter(node => !isEmpty(node))
+      ?.map((edge) => edge?.node)
+      .filter((node) => !isEmpty(node))
     setBrands(nodes || [])
   }, [query])
 
@@ -62,7 +61,7 @@ const PersonalizeBrands = ({query, relay}: PersonalizeBrandsProps) => {
         selectedColor="black"
         selectedFontColor="white"
         fontSize={15}>
-        {brands.map(node => (
+        {brands.map((node) => (
           <Bubble key={node!.id} id={node!.id} text={node!.name} />
         ))}
       </BubbleSelect>

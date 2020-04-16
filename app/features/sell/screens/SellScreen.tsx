@@ -6,7 +6,6 @@ import {
   NavigationButton,
 } from 'components'
 import {useSelector} from 'react-redux'
-import {Step} from 'components/form/MultiStep'
 import {View} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import SellDetails from '../components/SellDetails'

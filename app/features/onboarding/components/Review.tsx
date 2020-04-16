@@ -5,7 +5,6 @@ import styled from 'styled-components/native'
 import {FormGroup} from 'components/form/FormGroup'
 import FormErrorMessages from 'components/form/FormErrorMessages'
 import {fonts} from 'theme'
-import {OnboardingForm} from '../form/schema'
 import useSetupStore from '../hooks/useSetupStore'
 
 const Review = () => {

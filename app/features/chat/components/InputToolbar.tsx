@@ -1,6 +1,6 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
-import {InputToolbar, InputToolbarProps} from 'react-native-gifted-chat'
+import {InputToolbar} from 'react-native-gifted-chat'
 import {themeStyles} from 'theme'
 
 export const renderInputToolbar = (props: InputToolbarProps) => (

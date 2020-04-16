@@ -1,7 +1,6 @@
 import React, {memo, useEffect} from 'react'
 import {Form, Whisper} from 'components'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {CreateListing_viewer} from 'generated/CreateListing_viewer.graphql'
 import {Formik} from 'formik'
 import {CreateListingMutation} from 'mutations'
 import {ListingActions} from 'navigation/actions'

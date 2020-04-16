@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import {TagCollection, Button, Fade} from 'components'
 import {isEmpty} from 'lodash'
 import {CreateCommentMutation} from 'mutations'
-import {CommentsList_listing} from 'generated/CommentsList_listing.graphql'
 
 interface CommentComposerProps {
   listing: CommentsList_listing

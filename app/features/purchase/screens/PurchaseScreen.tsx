@@ -1,6 +1,6 @@
 import React from 'react'
 import {ActivityIndicator} from 'react-native'
-import {BottomCard, Query, Small, ErrorState, Text} from 'components'
+import {BottomCard, Query, Small, Text} from 'components'
 import {useRoute} from '@react-navigation/native'
 import {graphql} from 'react-relay'
 import styled from 'styled-components/native'

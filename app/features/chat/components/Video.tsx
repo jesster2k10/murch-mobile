@@ -1,6 +1,5 @@
 import React from 'react'
 import {Video} from 'components'
-import {RenderMessageVideoProps, IMessage} from 'react-native-gifted-chat'
 import {StyleSheet} from 'react-native'
 import {metrics} from 'theme/metrics'
 
@@ -26,5 +25,5 @@ const styles = StyleSheet.create({
     width: metrics.screenWidth * 0.5,
     height: metrics.screenWidth * 0.5,
     margin: 3,
-  }
+  },
 })

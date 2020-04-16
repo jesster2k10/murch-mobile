@@ -2,7 +2,6 @@ import React, {useState} from 'react'
 import {Query, Form} from 'components'
 import {graphql} from 'react-relay'
 import {useFormikContext} from 'formik'
-import {CreateListingForm} from '../../forms/create'
 
 const {SuggestionsInput} = Form
 

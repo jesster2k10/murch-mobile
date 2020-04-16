@@ -1,6 +1,5 @@
 import React, {useEffect} from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {EditProfile_viewer} from 'generated/EditProfile_viewer.graphql'
 import {Form, Whisper} from 'components'
 import {Formik} from 'formik'
 import {fonts} from 'theme'
@@ -9,6 +8,7 @@ import moment from 'moment'
 import {useNavigation} from '@react-navigation/native'
 import isEmpty from 'lodash/isEmpty'
 import ProgressHUD from '@jesster2k10/rn-progress-hud'
+import {EditProfile_viewer} from 'generated/EditProfile_viewer.graphql'
 import editProfileValidationSchema from '../validation/editProfile'
 import EditProfileImage from './EditProfileImage'
 
@@ -91,12 +91,8 @@ const EditProfile = ({viewer}: EditProfileProps) => {
                   name="shopAttributes.vacationUntill"
                   title="Vacation Until"
                   message="Keep your store on vacation mode until this date"
-                  minDate={moment()
-                    .add(1, 'day')
-                    .toDate()}
-                  maxDate={moment()
-                    .add(1, 'year')
-                    .toDate()}
+                  minDate={moment().add(1, 'day').toDate()}
+                  maxDate={moment().add(1, 'year').toDate()}
                 />
               </>
             )}

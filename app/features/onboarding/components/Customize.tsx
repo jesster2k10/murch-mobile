@@ -1,10 +1,9 @@
 import React, {useEffect} from 'react'
 import {StyleSheet} from 'react-native'
-import {Form, AddImage, Whisper} from 'components'
+import {Form, AddImage} from 'components'
 import {fonts, themeStyles, metrics} from 'theme'
 import {useFormikContext} from 'formik'
 import {useUpload} from '../../../services'
-import {OnboardingForm} from '../form/schema'
 
 const Customize = () => {
   const [uploadAvatar, {data, status, progress, error}] = useUpload()
@@ -43,7 +42,7 @@ const Customize = () => {
           progress={progress}
           uploadStatus={status}
           uri={values.avatarUri}
-          onChangeUri={uri => setFieldValue('avatarUri', uri)}
+          onChangeUri={(uri) => setFieldValue('avatarUri', uri)}
           onRemove={() => setFieldValue('avatarBlobId', undefined)}
         />
       </Form.Group>

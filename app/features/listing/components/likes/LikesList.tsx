@@ -1,11 +1,5 @@
 import React from 'react'
-import {ListRenderItemInfo} from 'react-native'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {LikesList_listing} from 'generated/LikesList_listing.graphql'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {List} from 'components'
 import {useFetchMore} from 'relay/hooks'
 import UserListItem from 'components/user/list/UserListItem'
@@ -28,8 +22,8 @@ const LikesList = ({
   viewer,
 }: LikesListProps) => {
   const users = listing?.likes?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => node !== undefined && node !== null)
+    ?.map((edge) => edge?.node)
+    .filter((node) => node !== undefined && node !== null)
   const keyExtractor = (item: any) => item.id || item.__id
   const renderItem = ({item}: ListRenderItemInfo<any>) => (
     <UserListItem user={item} viewer={viewer} action="follow" />

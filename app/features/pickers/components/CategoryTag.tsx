@@ -3,7 +3,6 @@ import {TouchableOpacity} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {Small, Icon} from 'components'
 import styled from 'styled-components/native'
-import {CategoryTag_category} from 'generated/CategoryTag_category.graphql'
 
 interface CategoryTagProps {
   category: CategoryTag_category | null

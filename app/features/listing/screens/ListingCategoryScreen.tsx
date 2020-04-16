@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, {useEffect} from 'react'
 import {Container, Query} from 'components'
 import {graphql} from 'react-relay'
 import {useRoute, useNavigation} from '@react-navigation/native'

@@ -72,7 +72,7 @@ function MultiStep<T>({
       return (
         touched &&
         step.requiredFields.every(
-          field => !get(errors, field) && get(values, field),
+          (field) => !get(errors, field) && get(values, field),
         )
       )
     }
@@ -89,7 +89,7 @@ function MultiStep<T>({
   return (
     <Container>
       <Formik {...props} onSubmit={handleSubmit}>
-        {childProps => {
+        {(childProps) => {
           const valid = isValid(childProps)
           return (
             <PageComponent {...props} style={{flex: 1}}>
@@ -97,7 +97,7 @@ function MultiStep<T>({
                 <StepIndicator
                   customStyles={stepIndicatorStyles}
                   currentPosition={page}
-                  labels={steps.map(step => step.title)}
+                  labels={steps.map((step) => step.title)}
                   stepCount={steps.length}
                 />
               </Header>

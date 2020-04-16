@@ -2,7 +2,6 @@ import React from 'react'
 import styled from 'styled-components/native'
 import {ListRenderItemInfo} from 'react-native'
 import {ListingActions} from 'navigation/actions'
-
 import {List} from '../../lists/List'
 import {Text} from '../../typography'
 import {Button} from '../../buttons'

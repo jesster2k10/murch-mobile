@@ -1,8 +1,8 @@
 import React from 'react'
 import {ListRenderItemInfo} from 'react-native'
 import {List, ListProps} from 'components/lists'
-import ListingGridItem from './ListingGridItem'
 import ListingCard from '../card/ListingCard'
+import ListingGridItem from './ListingGridItem'
 import ListingGridLoader from './ListingGridLoader'
 
 type ListingGridProps = {

@@ -1,5 +1,4 @@
 import React from 'react'
-import {DetailListingActions_listing} from 'generated/DetailListingActions_listing.graphql'
 import {Pagination, IconButton, BookmarkButton, HStack} from 'components'
 import styled from 'styled-components/native'
 import {LikeButton} from 'components/buttons/LikeButton'

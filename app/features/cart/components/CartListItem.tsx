@@ -1,7 +1,6 @@
 import React from 'react'
 import {TouchableOpacity} from 'react-native'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {CartListItem_cart} from 'generated/CartListItem_cart.graphql'
 import styled from 'styled-components/native'
 import {Caption, Bold, Avatar, Button, ListingRow} from 'components'
 import {rfs} from 'utils/rfs'
@@ -39,7 +38,7 @@ const CartListItem = ({cart}: CartListItemProps) => {
         </Total>
       </Header>
       <Body>
-        {cart?.lineItems.map(lineItem => (
+        {cart?.lineItems?.map((lineItem) => (
           <ListingRow lineItem={lineItem} variant={null} listing={null} />
         ))}
       </Body>
@@ -111,9 +110,9 @@ export default createFragmentContainer(CartListItem, {
       totalItems
       user {
         id
-        avatar
         name
         username
+        ...Avatar_user
       }
       lineItems {
         ...ListingRow_lineItem

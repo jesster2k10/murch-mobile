@@ -1,6 +1,5 @@
 import React from 'react'
-import {View, Text} from 'react-native'
-import ContentLoader, {Rect, Circle} from 'react-content-loader/native'
+import ContentLoader, {Rect} from 'react-content-loader/native'
 import {metrics} from 'theme'
 
 interface PhotoListLoaderProps {

@@ -72,7 +72,7 @@ export class HeaderScrollView<T extends any> extends PureComponent<
   componentDidMount = () => {
     const {showSearchComponent} = this.props
     if (showSearchComponent) {
-      this.scrollAnimatedValue.addListener(value => {
+      this.scrollAnimatedValue.addListener((value) => {
         const {searchBarFixed} = this.state
         const {searchBarHeight = SEARCH_BAR_HEIGHT} = this.props
         if (

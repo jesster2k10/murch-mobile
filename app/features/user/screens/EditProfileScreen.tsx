@@ -9,8 +9,8 @@ import {
   ErrorState,
 } from 'components'
 import {graphql} from 'react-relay'
-import EditProfile from '../components/EditProfile'
 import styled from 'styled-components/native'
+import EditProfile from '../components/EditProfile'
 
 const VIEWER_QUERY = graphql`
   query EditProfileScreenQuery {

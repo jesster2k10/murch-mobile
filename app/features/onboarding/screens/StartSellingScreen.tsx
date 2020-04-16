@@ -47,7 +47,7 @@ const StartSellingScreen = memo(() => {
         <Title>
           Sell{' '}
           <Words>
-            {words.map(word => (
+            {words.map((word) => (
               <Text>
                 <Text>{word}</Text>
                 <Words.Backspace delay={2500} count={word.length} />

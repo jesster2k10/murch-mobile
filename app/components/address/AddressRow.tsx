@@ -36,7 +36,7 @@ const AddressRow = ({
         titleStyle={fonts.medium}
         messageStyle={fonts.small}
         value={selected?.id === address.id}
-        onChange={value => onSelect(address, value)}
+        onChange={(value) => onSelect(address, value)}
       />
     )
   }

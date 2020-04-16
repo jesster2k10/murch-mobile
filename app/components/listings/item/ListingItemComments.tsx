@@ -7,6 +7,7 @@ import {Avatar} from 'components/media'
 import {rfs} from 'utils/rfs'
 import {colors} from 'theme'
 import {ListingActions, UserActions} from 'navigation/actions'
+
 interface ListingItemComments {
   listing: ListingItem_listing
 }

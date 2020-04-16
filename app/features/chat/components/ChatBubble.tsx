@@ -17,7 +17,7 @@ const ChatBubble = (props: ChatBubbleProps) => {
       useNativeDriver: true,
     }).start()
 
-    return function() {
+    return function () {
       Animated.timing(animation, {
         toValue: 0,
         duration: 1,

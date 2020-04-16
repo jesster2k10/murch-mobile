@@ -1,13 +1,7 @@
-import React, {useCallback, useState, useEffect} from 'react'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
+import React, {useCallback, useState} from 'react'
+import {createPaginationContainer, graphql} from 'react-relay'
 import isEmpty from 'lodash/isEmpty'
-import {Text, List} from 'components'
-import {View, ListRenderItemInfo, ViewToken} from 'react-native'
-import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
+import {List} from 'components'
 import ListingItem from 'components/listings/item/ListingItem'
 import {useFetchMore} from 'relay/hooks'
 import FeedListLoader from './FeedListLoader'
@@ -35,13 +29,14 @@ const FeedList = ({
   const [viewedItems, setViewedItems] = useState<ViewToken[]>([])
   const activities =
     viewer?.feed?.edges
-      ?.map(edge => edge?.node)
-      .filter(node => node?.targetType === 'LISTING')
-      .filter(node => !isEmpty(node?.target)) || []
+      ?.map((edge) => edge?.node)
+      .filter((node) => node?.targetType === 'LISTING')
+      .filter((node) => !isEmpty(node?.target)) || []
 
   const renderItem = ({item}: ListRenderItemInfo<any>) => {
     if (!item) return null
-    const viewed = viewedItems.filter(token => token.key === item.id).length > 0
+    const viewed =
+      viewedItems.filter((token) => token.key === item.id).length > 0
     return (
       <ListingItem
         viewerId={viewer?.id}
@@ -55,7 +50,7 @@ const FeedList = ({
 
   const onViewableItemsChanged = useCallback(
     ({viewableItems}: {viewableItems: ViewToken[]}) => {
-      setViewedItems(oldItems => oldItems.concat(viewableItems))
+      setViewedItems((oldItems) => oldItems.concat(viewableItems))
     },
     [],
   )

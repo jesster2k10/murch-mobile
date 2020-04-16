@@ -1,6 +1,5 @@
 import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
-import {DetailListingShop_listing} from 'generated/DetailListingShop_listing.graphql'
 import {Avatar, Text, Small, Button} from 'components'
 import styled from 'styled-components/native'
 import {FollowUserMutation, CreateChat as CreateChatMutation} from 'mutations'

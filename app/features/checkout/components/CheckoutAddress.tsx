@@ -1,14 +1,12 @@
 import React, {useEffect} from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
-import {CheckoutAddress_viewer} from 'generated/CheckoutAddress_viewer.graphql'
-import {Section, TextRow, AddressRow} from 'components'
+import {Section, TextRow} from 'components'
 import {PickerActions} from 'navigation/actions'
 import {useFormikContext} from 'formik'
 import {useSelector} from 'react-redux'
 import {useTheme} from 'styled-components'
-import {CheckoutFormValues} from '../form/schema'
-import selectors from '../store/selectors'
 import formatAddress from 'features/address/util/formatAddress'
+import selectors from '../store/selectors'
 
 interface CheckoutAddressProps {
   viewer: CheckoutAddress_viewer
@@ -34,7 +32,9 @@ const CheckoutAddress = (_: CheckoutAddressProps) => {
         />
       )}
       <TextRow
-        title={!hasSelection ? 'Select an Address' : 'Select a Different Address'}
+        title={
+          !hasSelection ? 'Select an Address' : 'Select a Different Address'
+        }
         onPress={() => PickerActions.openAddressPicker('checkout')}
       />
     </Section>

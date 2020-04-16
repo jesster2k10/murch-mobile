@@ -1,12 +1,12 @@
 import React from 'react'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 import {tabBarOptions} from 'theme/navigation'
+import {routes} from '../routes'
+import {renderTabBar} from '../components/TabBar'
 import {FeedNavigator} from './FeedNavigator'
 import {ExploreNavigator} from './ExploreNavigator'
 import {ChatNavigator} from './ChatNavigator'
-import {routes} from '../routes'
 import {MeNavigator} from './MeNavigator'
-import {renderTabBar} from '../components/TabBar'
 import {DashboardNavigator} from './DashboardNavigator'
 
 const Tab = createBottomTabNavigator()
@@ -14,7 +14,7 @@ const Tab = createBottomTabNavigator()
 export const TabNavigator = () => {
   return (
     <Tab.Navigator
-      initialRouteName={routes.tabs.inbox}
+      initialRouteName={routes.tabs.me}
       tabBarOptions={tabBarOptions}
       tabBar={renderTabBar}>
       <Tab.Screen name={routes.tabs.home} component={FeedNavigator} />

@@ -1,14 +1,8 @@
 import React from 'react'
-import {
-  createPaginationContainer,
-  graphql,
-  RelayPaginationProp,
-} from 'react-relay'
-import {InboxList_viewer} from 'generated/InboxList_viewer.graphql'
+import {createPaginationContainer, graphql} from 'react-relay'
 import {useFetchMore} from 'relay/hooks'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
-import {ListRenderItemInfo} from 'react-native'
 import InboxListItem from './InboxListItem'
 
 interface InboxListProps {
@@ -22,8 +16,8 @@ interface InboxListProps {
 const InboxList = ({viewer, loading, error, retry, relay}: InboxListProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const chats = viewer?.chats?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
   const renderItem = ({item}: ListRenderItemInfo<any>) => (
     <InboxListItem chat={item} />
   )

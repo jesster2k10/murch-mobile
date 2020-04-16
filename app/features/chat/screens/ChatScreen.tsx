@@ -2,7 +2,13 @@ import React, {useEffect} from 'react'
 import {graphql} from 'react-relay'
 import {ActivityIndicator} from 'react-native'
 import {useRoute, useNavigation} from '@react-navigation/native'
-import {Query, Container, NavigationButtons, NavigationButton, ErrorState} from 'components'
+import {
+  Query,
+  Container,
+  NavigationButtons,
+  NavigationButton,
+  ErrorState,
+} from 'components'
 import {ReadChatMessagesMutation} from 'mutations'
 import styled from 'styled-components/native'
 import Chat from '../components/Chat'
@@ -52,11 +58,7 @@ const ChatScreen = () => {
         {({props, error, retry}) => {
           if (props && props.node && props.viewer) {
             return (
-              <Chat
-                chat={props.node}
-                retry={retry}
-                viewer={props.viewer}
-              />
+              <Chat chat={props.node} retry={retry} viewer={props.viewer} />
             )
           } else if (!props && error) {
             return <ErrorState message={error.message} retry={retry} />
@@ -67,7 +69,7 @@ const ChatScreen = () => {
                   <NavigationButton type="back" />
                 </NavigationButtons>
                 <LoadingContainer>
-                <ActivityIndicator />
+                  <ActivityIndicator />
                 </LoadingContainer>
               </SafeArea>
             )
@@ -85,7 +87,7 @@ const SafeArea = styled.SafeAreaView`
 const LoadingContainer = styled.View`
   flex: 1;
   justify-content: center;
-  align-items: center
+  align-items: center;
 `
 
 export default ChatScreen

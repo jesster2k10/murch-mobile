@@ -1,10 +1,5 @@
 import React from 'react'
-import {
-  graphql,
-  createPaginationContainer,
-  RelayPaginationProp,
-} from 'react-relay'
-import {ShopListings_shop} from 'generated/ShopListings_shop.graphql'
+import {graphql, createPaginationContainer} from 'react-relay'
 import {ListingGrid} from 'components'
 import isEmpty from 'lodash/isEmpty'
 import {useFetchMore} from 'relay/hooks'
@@ -27,14 +22,14 @@ const ShopListings = ({
 }: ShopListingsProps) => {
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const listings = shop?.listings?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
 
   return (
     <ListingGrid
       listings={listings}
       loading={loading}
-      error={error} 
+      error={error}
       retry={retry}
       fetchMore={fetchMore}
       fetchMoreLoading={fetchMoreLoading}
@@ -53,7 +48,8 @@ export default createPaginationContainer(
           count: {type: "Int", defaultValue: 25}
           cursor: {type: "String"}
         ) {
-        listings(first: $count, after: $cursor) @connection(key: "ShopListings_listings") {
+        listings(first: $count, after: $cursor)
+          @connection(key: "ShopListings_listings") {
           edges {
             node {
               ...ListingCard_listing

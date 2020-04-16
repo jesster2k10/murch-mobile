@@ -1,7 +1,7 @@
 import {useEffect} from 'react'
 import {useSelector} from 'react-redux'
-import selectors from '../store/selectors'
 import {useFormikContext} from 'formik'
+import selectors from '../store/selectors'
 
 const CountrySelection = () => {
   const {setFieldValue} = useFormikContext()

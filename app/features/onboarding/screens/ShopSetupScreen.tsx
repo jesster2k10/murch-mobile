@@ -14,7 +14,6 @@ import Review from '../components/Review'
 import selectors from '../store/selectors'
 import actions from '../store/actions'
 import validationSchema from '../form/validation'
-import {OnboardingForm} from '../form/schema'
 import useSetupStore from '../hooks/useSetupStore'
 
 const steps = [

@@ -57,7 +57,7 @@ const PickerRow = ({
           <PickerSelect
             items={items}
             textInputProps={textInputProps}
-            onValueChange={newValue => handleChange(newValue)}
+            onValueChange={(newValue) => handleChange(newValue)}
             value={value}
             style={pickerSelectStyles}
             pickerProps={{
