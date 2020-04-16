@@ -21,7 +21,8 @@ const routes = {
     forYou: 'Tabs/For You',
   },
   user: {
-    following: 'User/Following',
+    following: 'Following',
+    followers: 'Followers',
     page: 'User/Page',
   },
   main: {

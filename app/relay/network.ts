@@ -1,7 +1,7 @@
 import {Network, FetchFunction, QueryResponseCache} from 'relay-runtime'
 import api from 'store/api'
-import createSubscriptionHandler from './subscriptions'
 import {getAuthHeaders, setHeadersFromResponse} from '../store/auth'
+import createSubscriptionHandler from './subscriptions'
 
 const oneMinute = 60 * 1000
 const cache = new QueryResponseCache({size: 250, ttl: oneMinute})

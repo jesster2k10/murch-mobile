@@ -31,6 +31,16 @@ const goToFollowing = (user: any) => {
   })
 }
 
+const goToFollowers = (user: any) => {
+  navigate(routes.main.user, {
+    screen: routes.user.followers,
+    params: {
+      user,
+      userId: user.id || user?._id || user.__id,
+    },
+  })
+}
+
 const goToEditProfile = () => {
   return navigate(routes.me.editProfile, {})
 }
@@ -47,6 +57,7 @@ const pushToEditProfile = () => {
 export default {
   goToUser,
   goToFollowing,
+  goToFollowers,
   pushToUser,
   goToEditProfile,
   pushToEditProfile,
