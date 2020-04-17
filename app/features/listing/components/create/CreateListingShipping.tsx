@@ -1,10 +1,11 @@
+/* eslint-disable react/no-array-index-key */
 import React, {useEffect} from 'react'
 import {Form, Button} from 'components'
 import {useFormikContext, FieldArray} from 'formik'
-import styled from 'styled-components/native'
+import styled, {useTheme} from 'styled-components/native'
 import countries from 'features/pickers/static/countries'
-import {fonts} from 'theme'
 import isEmpty from 'lodash/isEmpty'
+import {CreateListingForm} from 'features/listing/forms/create'
 import Section from '../misc/Section'
 
 interface CreateListingShippingProps {
@@ -14,6 +15,7 @@ interface CreateListingShippingProps {
 const {Group, PickerRow, SliderRow, MoneyRow} = Form
 
 const CreateListingShipping = ({viewer}: CreateListingShippingProps) => {
+  const {fontStyles: fonts} = useTheme()
   const {values, setFieldValue} = useFormikContext<CreateListingForm>()
   const blockStyle = {flex: 1}
   const currency = viewer?.shop?.currency

@@ -2,7 +2,7 @@ import {StyleProp, ViewStyle, Platform} from 'react-native'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {fonts, fontFamilies} from './fonts'
 import {themeStyles, darkThemeStyles} from './styles'
-import {colors} from './colors'
+import {colors, darkColors} from './colors'
 import {metrics} from './metrics'
 
 export const headerStyle: StyleProp<ViewStyle> = {
@@ -59,6 +59,7 @@ export default {
     headerStyle: {
       ...headerStyle,
       backgroundColor: colors.darkbackground,
+      borderBottomColor: darkColors.borderColor,
     },
     headerTitleStyle: {
       ...headerTitleStyle,

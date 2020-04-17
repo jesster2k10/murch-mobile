@@ -2,11 +2,13 @@ import React, {useEffect} from 'react'
 import {useSelector} from 'react-redux'
 import {useFormikContext} from 'formik'
 import {Form} from 'components'
-import {fonts} from 'theme'
+import {useTheme} from 'styled-components'
+import {CategoriesActions} from 'navigation/actions'
 import selectors from '../../store/selectors'
 
 const MAX_CATEGORIES = 1
 const CreateListingCategory = () => {
+  const {fontStyles: fonts} = useTheme()
   const {setFieldValue} = useFormikContext()
   const selectedCategory = useSelector(selectors.create.selectedCategories)
   const handlePress = () => {

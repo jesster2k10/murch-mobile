@@ -8,6 +8,7 @@ import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {DetailListingDescription_listing} from 'generated/DetailListingDescription_listing.graphql'
+import {useColorScheme} from 'react-native-appearance'
 
 interface DetailListingDescription {
   listing: DetailListingDescription_listing
@@ -15,6 +16,8 @@ interface DetailListingDescription {
 
 const DetailListingDescription = ({listing}: DetailListingDescription) => {
   const format = (amount: number) => formatMoney(amount, listing.currency)
+  const scheme = useColorScheme()
+  const theme = scheme === 'dark' ? 'monochrome-bordered' : 'monochrome'
   return (
     <Details>
       {listing.brand && (
@@ -29,7 +32,7 @@ const DetailListingDescription = ({listing}: DetailListingDescription) => {
           titleExtractor={(category) => category.name}
           keyExtractor={(category) => category.id}
           onTagPress={ListingActions.goToCategory}
-          theme="monochrome-bordered"
+          theme={theme}
         />
       )}
       <PriceContainer>

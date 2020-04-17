@@ -191,4 +191,17 @@ export const darkButtonThemes = {
       borderColor: darkColors.borderColor,
     },
   },
+  monochrome: {
+    ...buttonThemes['monochrome-bordered'],
+    background: colors.darkbackgroundLight,
+    color: 'white',
+    style: {
+      ...buttonThemes['monochrome-bordered'].style,
+      borderColor: darkColors.borderColor,
+    },
+  },
+  'clear-dark': {
+    background: 'transparent',
+    color: 'white',
+  },
 }

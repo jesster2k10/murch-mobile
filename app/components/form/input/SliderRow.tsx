@@ -5,8 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 import RangeSlider, {
   RangeSliderProps,
 } from '@jesster2k10/react-native-range-slider'
-import styled, {css} from 'styled-components/native'
-import {fonts, colors} from 'theme'
+import styled, {css, useTheme} from 'styled-components/native'
 import {Column, Title, Message, MessageContainer, BaseInputProps} from './Base'
 
 type SliderRowProps = {
@@ -36,6 +35,7 @@ const SliderRow = ({
   contentContainerStyle,
   ...props
 }: SliderRowProps) => {
+  const {fontStyles: fonts, text} = useTheme()
   const hasError = !isEmpty(error)
   const hasMessage = !isEmpty(message) || hasError
   const displayMessage = hasError ? error : message
@@ -60,12 +60,13 @@ const SliderRow = ({
         ) : null}
         <Slider
           {...props}
-          handleColor={colors.text}
-          tintColorBetweenHandles={colors.text}
-          maxLabelColor={colors.text}
+          handleColor={text}
+          tintColorBetweenHandles={text}
+          maxLabelColor={text}
           maxLabelFont={fonts.small.fontFamily}
           minLabelFont={fonts.small.fontFamily}
-          minLabelColor={colors.text}
+          minLabelColor={text}
+          tintColor={text}
           onChange={handleChange}
           style={style}
           hasMessage={hasMessage}

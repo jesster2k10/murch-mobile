@@ -9,6 +9,7 @@ import {
 } from 'react-native-formik'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
+import {ThemeContext} from 'styled-components'
 import {FormGroup} from './FormGroup'
 import InputRow, {InputRowProps} from './input/InputRow'
 import SwitchRow, {SwitchRowProps} from './input/SwitchRow'
@@ -77,9 +78,18 @@ export class Form extends Component<ViewProps & {scrollable?: boolean}> {
     }
     const Container = scrollable ? KeyboardAwareScrollView : View
     return (
-      <Container contentContainerStyle={contentStyle} style={style}>
-        <FormComponent {...this.props} />
-      </Container>
+      <ThemeContext.Consumer>
+        {(theme) => (
+          <Container
+            contentContainerStyle={[
+              contentStyle,
+              {backgroundColor: theme.background},
+            ]}
+            style={[style, {backgroundColor: theme.background}]}>
+            <FormComponent {...this.props} />
+          </Container>
+        )}
+      </ThemeContext.Consumer>
     )
   }
 }

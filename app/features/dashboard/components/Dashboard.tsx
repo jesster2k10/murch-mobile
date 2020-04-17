@@ -3,6 +3,8 @@ import {TextRow, Button, Query} from 'components'
 import {graphql} from 'react-relay'
 import styled from 'styled-components/native'
 import {ScrollView} from 'react-native-gesture-handler'
+import {useNavigation} from '@react-navigation/native'
+import routes from 'navigation/routes'
 import DashboardListings from './DashboardListings'
 import DashboardNotifications from './DashboardNotifications'
 
@@ -23,10 +25,13 @@ const NOTIFICATIONS_QUERY = graphql`
 `
 
 const Dashboard = () => {
+  const {navigate} = useNavigation()
   return (
     <ScrollView>
       <Header>
-        <Button>Add a Listing</Button>
+        <Button onPress={() => navigate(routes.listing.create)}>
+          Add a Listing
+        </Button>
       </Header>
       <Query query={NOTIFICATIONS_QUERY}>
         {({props, error}) => (

@@ -1,10 +1,15 @@
 /* eslint-disable global-require */
 import React from 'react'
 import styled from 'styled-components/native'
+import {useColorScheme} from 'react-native-appearance'
+import {darkColors, colors} from 'theme'
 
 const SplashScreen = () => {
+  const scheme = useColorScheme()
+  const backgroundColor =
+    scheme === 'dark' ? darkColors.background : colors.background
   return (
-    <Container>
+    <Container style={{backgroundColor}}>
       <Logo source={require('assets/images/logo-large.png')} />
     </Container>
   )

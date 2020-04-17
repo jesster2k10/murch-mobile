@@ -4,6 +4,7 @@ import {Icon} from 'components/layout'
 import {Small} from 'components/typography'
 import styled, {css} from 'styled-components/native'
 import {ApiCategory} from 'reducers/categories'
+import {useColorScheme} from 'react-native-appearance'
 
 interface CategoryTagProps {
   category: ApiCategory
@@ -12,6 +13,9 @@ interface CategoryTagProps {
 }
 
 const CategoryTag = ({category, onSelect, selected}: CategoryTagProps) => {
+  const scheme = useColorScheme()
+  const borderColor = scheme === 'dark' ? 'rgb(28, 28, 28)' : undefined
+  const checkedColor = scheme === 'dark' ? 'rgb(15, 15, 15)' : undefined
   const isSelected = selected?.id === category?.id
   const [checked, setChecked] = useState(isSelected)
   const handlePress = () => {
@@ -24,7 +28,9 @@ const CategoryTag = ({category, onSelect, selected}: CategoryTagProps) => {
       activeOpacity={0.8}
       key={category.id}
       onPress={handlePress}>
-      <Badge selected={checked}>
+      <Badge
+        selected={checked}
+        style={[{borderColor}, checked ? {backgroundColor: checkedColor} : {}]}>
         {category.icon_name && category.icon_type ? (
           <BadgeIcon
             type={category.icon_type}

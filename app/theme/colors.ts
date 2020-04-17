@@ -60,6 +60,7 @@ const darkColors = {
   borderColor: 'rgba(255, 255, 255, 0.1)',
   headings: 'white',
   blankColor: 'rgb(28, 28, 28)',
+  text: 'white',
 }
 
 export default colors

@@ -89,16 +89,18 @@ const Card = styled.View`
   padding-left: 10px;
   padding-right: 10px;
   width: ${({theme}) => theme.screenWidth / 2}px;
+  background-color: ${({theme}) => theme.background};
 `
 
 const ImageContainer = styled.View<any>`
   height: ${({height = 200}) => height}px;
   position: relative;
+  background-color: ${({theme}) => theme.background};
 `
 const Image = styled(ProgressiveImage)`
   height: 100%;
   width: 100%;
-  border-radius: 5px;
+  background-color: ${({theme}) => theme.blankColor};
 `
 
 const Details = styled.View`
