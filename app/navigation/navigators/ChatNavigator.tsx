@@ -1,12 +1,13 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {InboxScreen} from 'features/chat'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const ChatNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

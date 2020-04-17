@@ -1,5 +1,5 @@
 import {rfs} from 'utils/rfs'
-import {colors} from './colors'
+import {colors, darkColors} from './colors'
 import {fontFamilies} from './fonts'
 import {metrics} from './metrics'
 
@@ -60,6 +60,41 @@ export const themeStyles = {
     flex: 1,
     backgroundColor: colors.background,
     padding: metrics.containerPadding,
+  },
+}
+
+export const darkThemeStyles = {
+  ...themeStyles,
+  tabBar: {
+    ...themeStyles.tabBar,
+    backgroundColor: colors.darkbackground,
+  },
+  tabBarIndicator: {
+    backgroundColor: colors.light,
+  },
+  tabBarTitle: {
+    ...themeStyles.tabBarTitle,
+    color: 'white',
+  },
+  borderBottom: {
+    ...themeStyles.borderBottom,
+    borderBottomColor: darkColors.borderColor,
+  },
+  borderTop: {
+    ...themeStyles.borderTop,
+    borderTopColor: darkColors.borderColor,
+  },
+  borderLeft: {
+    ...themeStyles.borderLeft,
+    borderLeftColor: darkColors.borderColor,
+  },
+  borderRight: {
+    ...themeStyles.borderRight,
+    borderRightColor: darkColors.borderColor,
+  },
+  border: {
+    ...themeStyles.border,
+    borderColor: darkColors.borderColor,
   },
 }
 
@@ -142,5 +177,18 @@ export const buttonThemes: Record<
   'clear-dark': {
     background: 'transparent',
     color: 'black',
+  },
+}
+
+export const darkButtonThemes = {
+  ...buttonThemes,
+  'monochrome-bordered': {
+    ...buttonThemes['monochrome-bordered'],
+    background: colors.darkbackgroundLight,
+    color: 'white',
+    style: {
+      ...buttonThemes['monochrome-bordered'].style,
+      borderColor: darkColors.borderColor,
+    },
   },
 }

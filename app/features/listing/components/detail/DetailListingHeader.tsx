@@ -3,7 +3,8 @@ import {Animated, StyleSheet} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import {useHeaderHeight} from '@react-navigation/stack'
 import {HEIGHT} from 'components/listings/item/ListingItemMedia'
-import {headerTitleStyle} from 'theme'
+import {useTheme} from 'styled-components'
+import {useNavigationStyles} from 'hooks'
 
 interface DetailListingHeaderProps {
   scrollY: Animated.Value
@@ -11,11 +12,13 @@ interface DetailListingHeaderProps {
 
 const DetailListingHeader = ({scrollY}: DetailListingHeaderProps) => {
   const {setOptions} = useNavigation()
+  const {header} = useTheme()
   const headerHeight = useHeaderHeight()
+  const {headerTitleStyle} = useNavigationStyles()
   const distance = HEIGHT + headerHeight
   const backgroundColor = scrollY.interpolate({
     inputRange: [distance * 0.6, distance],
-    outputRange: ['transparent', 'white'],
+    outputRange: ['transparent', header],
     extrapolate: 'clamp',
   })
   const titleTranslateY = scrollY.interpolate({

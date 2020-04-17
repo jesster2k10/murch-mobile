@@ -1,6 +1,7 @@
 import React from 'react'
 import ContentLoader, {Rect} from 'react-content-loader/native'
 import {metrics} from 'theme'
+import {useContentLoaderColors} from 'hooks'
 
 interface PhotoListLoaderProps {
   width?: number
@@ -13,6 +14,7 @@ interface PhotoListLoaderProps {
 const PhotoListLoader = ({
   width = metrics.screenWidth,
 }: PhotoListLoaderProps) => {
+  const {backgroundColor, foregroundColor} = useContentLoaderColors()
   const list = []
   const padding = 2.5
   const column = 4
@@ -52,6 +54,8 @@ const PhotoListLoader = ({
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
+      backgroundColor={backgroundColor}
+      foregroundColor={foregroundColor}
       speed={2}>
       {list}
     </ContentLoader>

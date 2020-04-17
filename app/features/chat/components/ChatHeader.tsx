@@ -55,7 +55,7 @@ const ChatHeader = ({chat}: ChatHeaderProps) => {
 }
 
 const SafeArea = styled.SafeAreaView`
-  background-color: white;
+  background-color: ${({theme}) => theme.background};
 `
 
 const Container = styled.View`
@@ -66,6 +66,7 @@ const Container = styled.View`
   flex-direction: row;
   align-items: center;
   ${({theme}) => theme.borderBottom};
+  background-color: ${({theme}) => theme.background};
 `
 
 const AvatarContainer = styled.TouchableOpacity`

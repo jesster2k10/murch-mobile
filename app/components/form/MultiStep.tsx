@@ -11,7 +11,8 @@ import {Small} from 'components/typography'
 import StepIndicator from 'react-native-step-indicator'
 import {useNavigation} from '@react-navigation/native'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
-import {colors, fontFamilies, headerStyle} from 'theme'
+import {colors, fontFamilies} from 'theme'
+import {useNavigationStyles} from 'hooks'
 import {Form} from './Form'
 
 export interface Step<T> {
@@ -49,6 +50,7 @@ function MultiStep<T>({
   fadeDirection = 'right',
   ...props
 }: MultiStepProps<T>) {
+  const {headerStyle} = useNavigationStyles()
   const isLastPage = page === steps.length - 1
   const currentStep = steps[page]
   const toolbarVisible = currentStep?.showToolbar || true

@@ -122,3 +122,17 @@ export const fonts = {
     fontFamily: fontFamilies.boldHeading,
   },
 }
+
+export const darkFonts = Object.entries(fonts).reduce(
+  (initial: any, [key, value]) => {
+    const color = key.includes('caption') ? 'rgba(255, 255, 255, 0.6)' : 'white'
+    return {
+      ...initial,
+      [key]: {
+        ...value,
+        color,
+      },
+    }
+  },
+  {},
+)

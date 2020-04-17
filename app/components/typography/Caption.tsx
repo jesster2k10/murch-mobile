@@ -1,22 +1,13 @@
-/* eslint-disable react/destructuring-assignment */
-import React from 'react'
-import {Text, TextProps} from 'react-native'
-import {fonts} from 'theme/fonts'
-import colors from 'theme/colors'
+import styled from 'styled-components/native'
 
-interface Props {
-  color?: string
+type CaptionProps = {
+  uppercase?: boolean
 }
 
-type CaptionProps = Props & TextProps
+const Caption = styled.Text<CaptionProps>`
+  ${({theme}) => theme.fontStyles.caption}
+  ${({uppercase, theme}) =>
+    uppercase ? (theme.fontStyles.captionUppercase as any) : ''}
+`
 
-export const Caption: React.FC<CaptionProps> = ({
-  color,
-  style,
-  ...props
-}: CaptionProps) => (
-  <Text
-    {...props}
-    style={[fonts.caption, {color: color || colors.carbon}, style]}
-  />
-)
+export default Caption

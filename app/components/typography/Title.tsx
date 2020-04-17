@@ -1,16 +1,7 @@
-/* eslint-disable react/destructuring-assignment */
-import React from 'react'
-import {Text, TextProps} from 'react-native'
-import {fonts} from 'theme/fonts'
+import styled from 'styled-components/native'
 
-interface Props {
-  color?: string
-  style?: any
-  bold?: boolean
-}
+const Title = styled.Text`
+  ${({theme}) => theme.fontStyles.title}
+`
 
-type TitleProps = Props & TextProps
-
-export const Title: React.FC<TitleProps> = (props: TitleProps) => (
-  <Text {...props} style={[fonts.title, props.style]} />
-)
+export default Title

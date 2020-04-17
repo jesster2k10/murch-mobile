@@ -9,10 +9,10 @@ import {
   TouchableOpacity,
 } from 'react-native'
 import {Small} from 'components/typography'
-import {colors} from 'theme'
 import {rfs} from 'utils/rfs'
 import {Icon, IconProps} from 'components/layout/Icon'
 import isEmpty from 'lodash/isEmpty'
+import {useTheme} from 'styled-components'
 
 export interface ErrorStateProps {
   message?: string
@@ -32,6 +32,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
   retry,
   loading,
 }: ErrorStateProps) => {
+  const {background, paragraphs} = useTheme()
   const refreshControl = (
     <RefreshControl refreshing={loading || false} onRefresh={retry} />
   )
@@ -39,12 +40,17 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
   const iconType = isEmpty(iconName) ? 'ion-icons' : type
   return (
     <ScrollView
-      style={[styles.container, style]}
+      style={[styles.container, style, {backgroundColor: background}]}
       contentContainerStyle={styles.content}
       refreshControl={refreshControl}>
       <TouchableOpacity onPress={retry} style={styles.content}>
         <View style={styles.iconContainer}>
-          <Icon icon={icon} style={styles.icon} type={iconType} />
+          <Icon
+            icon={icon}
+            style={styles.icon}
+            color={paragraphs}
+            type={iconType}
+          />
         </View>
         {React.isValidElement(message) ||
           (typeof message === 'string' && (
@@ -85,6 +91,5 @@ const styles = StyleSheet.create({
   icon: {
     fontSize: 48,
     marginBottom: 10,
-    color: colors.paragraphs,
   },
 })

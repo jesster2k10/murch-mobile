@@ -1,25 +1,8 @@
-import React from 'react'
-import {View, ViewProps} from 'react-native'
-import {themeStyles, metrics} from 'theme'
+import styled from 'styled-components/native'
 
-type ContainerProps = ViewProps & {
-  padding?: 'none' | 'container' | number
-}
+const Container = styled.View`
+  flex: 1;
+  background-color: ${({theme}) => theme.background};
+`
 
-export const Container: React.FC<ContainerProps> = ({
-  padding,
-  style,
-  ...props
-}: ContainerProps) => {
-  const paddingAmount = (() => {
-    if (padding === 'none') return 0
-    if (padding === 'container') return metrics.containerPadding
-    return padding
-  })()
-  return (
-    <View
-      {...props}
-      style={[themeStyles.container, style, {padding: paddingAmount}]}
-    />
-  )
-}
+export default Container

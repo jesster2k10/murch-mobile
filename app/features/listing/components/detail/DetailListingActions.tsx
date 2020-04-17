@@ -79,6 +79,7 @@ const Actions = styled.View`
 const Action = styled(IconButton)`
   padding-left: 8px;
   align-items: flex-end;
+  color: ${({theme}) => theme.paragraphs};
 `
 
 export default createFragmentContainer(DetailListingActions, {

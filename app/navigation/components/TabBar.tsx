@@ -1,78 +1,22 @@
-/* eslint-disable import/no-unresolved */
 import React from 'react'
 import AnimatedTabBar from '@gorhom/animated-tabbar/src'
-import {routes} from '../routes'
+import {useColorScheme} from 'react-native-appearance'
+import {generateTabs} from 'static/tabs'
 import {fontFamilies} from '../../theme'
-import HomeIcon from './icons/Home'
-import ProfileIcon from './icons/Profile'
-import SearchIcon from './icons/Search'
-import InboxIcon from './icons/Inbox'
-import SellIcon from './icons/Sell'
 
 console.disableYellowBox = true
 
-const background = {
-  activeColor: 'rgba(207,235,239,1)',
-  inactiveColor: 'rgba(207,235,239,0)',
+const ColoredTabBar = (props: any) => {
+  const scheme = useColorScheme()
+  const tabs = generateTabs(scheme)
+
+  return (
+    <AnimatedTabBar
+      {...props}
+      tabs={tabs}
+      labelStyle={{fontFamily: fontFamilies.medium}}
+    />
+  )
 }
 
-const labelStyle = {
-  color: '#1194AA',
-  fontFamily: fontFamilies.regular,
-}
-
-const tabs: TabsConfigsType = {
-  [routes.tabs.home]: {
-    icon: {
-      component: HomeIcon,
-      activeColor: 'rgba(17,148,170,1)',
-      inactiveColor: 'rgba(0,0,0,1)',
-    },
-    labelStyle,
-    background,
-  },
-  [routes.tabs.explore]: {
-    icon: {
-      component: SearchIcon,
-      activeColor: 'rgba(17,148,170,1)',
-      inactiveColor: 'rgba(0,0,0,1)',
-    },
-    labelStyle,
-    background,
-  },
-  [routes.tabs.sell]: {
-    icon: {
-      component: SellIcon,
-      activeColor: 'rgba(17,148,170,1)',
-      inactiveColor: 'rgba(0,0,0,1)',
-    },
-    labelStyle,
-    background,
-  },
-  [routes.tabs.inbox]: {
-    icon: {
-      component: InboxIcon,
-      activeColor: 'rgba(17,148,170,1)',
-      inactiveColor: 'rgba(0,0,0,1)',
-    },
-    labelStyle,
-    background,
-  },
-  [routes.tabs.me]: {
-    icon: {
-      component: ProfileIcon,
-      activeColor: 'rgba(17,148,170,1)',
-      inactiveColor: 'rgba(0,0,0,1)',
-    },
-    labelStyle,
-    background,
-  },
-}
-
-export const renderTabBar = (props: any) => (
-  <AnimatedTabBar
-    {...props}
-    tabs={tabs}
-    labelStyle={{fontFamily: fontFamilies.medium}}
-  />
-)
+export const renderTabBar = (props: any) => <ColoredTabBar {...props} />

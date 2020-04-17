@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 import {fonts} from 'theme/fonts'
 import {rfs} from 'utils/rfs'
-import {buttonThemes, ButtonTheme} from 'theme'
+import {buttonThemes, ButtonTheme, darkButtonThemes} from 'theme'
+import {useColorScheme} from 'react-native-appearance'
 
 type ButtonSize = 'small' | 'default'
 
@@ -50,9 +51,11 @@ const Button: React.FC<ButtonProps> = ({
   iconLayout = 'block',
   width,
 }: ButtonProps) => {
+  const scheme = useColorScheme()
   const theme = buttonTheme || _theme
+  const themes = scheme === 'dark' ? darkButtonThemes : buttonThemes
   const {background, color, style: extraStyles = {}} =
-    buttonThemes[disabled ? 'disabled' : theme] || (buttonThemes as any)[0]
+    themes[disabled ? 'disabled' : theme] || (themes as any)[0]
   const padding = size === 'small' ? 8 : 15
   const renderIcon = () => {
     return React.cloneElement(icon, {

@@ -1,8 +1,7 @@
-/* eslint-disable react/destructuring-assignment */
-import React from 'react'
-import {Text, TextProps} from 'react-native'
-import {fonts} from 'theme/fonts'
+import styled from 'styled-components/native'
 
-export const Bold: React.FC<TextProps> = ({style, ...props}: TextProps) => (
-  <Text {...props} style={[fonts.bold, style]} />
-)
+const Bold = styled.Text`
+  ${({theme}) => theme.fontStyles.bold}
+`
+
+export default Bold

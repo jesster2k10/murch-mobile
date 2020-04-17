@@ -2,13 +2,14 @@ import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {SettingsScreen, PoliciesScreen} from 'features/settings'
 import {DashboardScreen} from 'features/dashboard'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {NavigationButton, NavigationButtons} from 'components'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const SettingsNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

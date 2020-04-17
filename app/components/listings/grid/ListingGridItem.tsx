@@ -6,6 +6,7 @@ import styled from 'styled-components/native'
 import {ListingGridItem_listing} from 'generated/ListingGridItem_listing.graphql'
 import FastImage from 'react-native-fast-image'
 import {metrics} from 'theme'
+import {useColorScheme} from 'react-native-appearance'
 
 interface ListingGridItemProps {
   listing: ListingGridItem_listing
@@ -20,19 +21,21 @@ const ListingGridItem = ({
   size = ONE_THIRD,
   onPress,
 }: ListingGridItemProps) => {
+  const scheme = useColorScheme()
   const media = listing?.media[0]
   const thumbnails = listing?.thumbnails[0]
   const handlePress = () => {
     if (!onPress) return
     onPress(listing)
   }
+  const backgroundColor = scheme === 'dark' ? 'rgb(28, 28, 28)' : 'lightgrey'
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={handlePress}>
       <Brick
         resizeMode={FastImage.resizeMode.cover}
         uri={media?.url}
         thumbnailUri={thumbnails?.url}
-        style={{width: size, height: size}}
+        style={{width: size, height: size, backgroundColor}}
       />
     </TouchableOpacity>
   )
@@ -41,7 +44,6 @@ const ListingGridItem = ({
 const Brick = styled(ProgressiveImage)`
   width: ${ONE_THIRD};
   height: ${ONE_THIRD};
-  background-color: lightgray;
 `
 
 export default createFragmentContainer(ListingGridItem, {

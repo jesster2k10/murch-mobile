@@ -1,12 +1,13 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {PurchaseScreen, ShippingScreen} from 'features/purchase'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const PurchaseNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       headerMode="none"

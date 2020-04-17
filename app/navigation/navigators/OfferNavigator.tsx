@@ -1,12 +1,13 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {OffersScreen, DetailOfferScreen} from 'features/offers'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const OfferNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

@@ -9,8 +9,9 @@ import {
 import colors from 'theme/colors'
 import Icon from 'react-native-vector-icons/Ionicons'
 import {fonts} from 'theme/fonts'
-import {ButtonTheme, buttonThemes} from 'theme/styles'
+import {ButtonTheme, buttonThemes, darkButtonThemes} from 'theme/styles'
 import {rfs} from 'utils/rfs'
+import {useColorScheme} from 'react-native-appearance'
 
 export interface TagProps {
   title: string
@@ -37,6 +38,8 @@ const Tag: React.FunctionComponent<TagProps> = ({
   const iconStyle = {
     paddingRight: 10,
   }
+  const scheme = useColorScheme()
+  const themes = scheme === 'dark' ? darkButtonThemes : buttonThemes
   let additionalStyles = {}
   if (theme === 'monochrome') {
     additionalStyles = {
@@ -49,10 +52,10 @@ const Tag: React.FunctionComponent<TagProps> = ({
     <>
       <Root onPress={onPress ? () => onPress(title) : undefined}>
         <Container
-          backgroundColor={theme ? buttonThemes[theme].background : background}
+          backgroundColor={theme ? themes[theme].background : background}
           small={small}
           style={[style, additionalStyles]}>
-          <Title style={{color: theme ? buttonThemes[theme].color : color}}>
+          <Title style={{color: theme ? themes[theme].color : color}}>
             {title}
           </Title>
           {canBeDeleted ? (

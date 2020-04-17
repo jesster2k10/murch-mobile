@@ -1,6 +1,7 @@
-import React, {PureComponent} from 'react'
+import React, {useState, useEffect} from 'react'
 import {View, Animated, StyleSheet, StyleProp, ViewStyle} from 'react-native'
 import colors from 'theme/colors'
+import {useTheme} from 'styled-components'
 
 interface PaginationProps {
   activeIndex: number
@@ -12,51 +13,41 @@ interface PaginationProps {
   inactiveDotOpacity?: number
 }
 
-export class Pagination extends PureComponent<PaginationProps> {
-  public state = {
-    indexAnimation: new Animated.Value(0),
-  }
+const Pagination = ({length, activeIndex}: PaginationProps) => {
+  const [indexAnimation] = useState(new Animated.Value(0))
+  const items = Array.from(Array(length).keys())
+  const {borderColor, headings} = useTheme()
 
-  public componentDidUpdate = ({
-    activeIndex: oldActiveIndex,
-  }: PaginationProps) => {
-    const {activeIndex} = this.props
-    if (activeIndex !== oldActiveIndex) {
-      const {indexAnimation} = this.state
-      Animated.timing(indexAnimation, {
-        toValue: activeIndex,
-        duration: 250,
-      }).start()
-    }
-  }
+  useEffect(() => {
+    Animated.timing(indexAnimation, {
+      toValue: activeIndex,
+      duration: 250,
+      useNativeDriver: false,
+    }).start()
+  }, [activeIndex])
 
-  public render(): JSX.Element {
-    const {indexAnimation} = this.state
-    const {length} = this.props
-    const items = Array.from(Array(length).keys())
-    return (
-      <View style={styles.container}>
-        {items.map((item, i) => {
-          const backgroundColor = indexAnimation.interpolate({
-            inputRange: [i - 1, i, i + 1],
-            outputRange: [colors.dirtysnow, colors.headings, colors.dirtysnow],
-            extrapolate: 'clamp',
-          })
-          return (
-            <Animated.View
-              key={item}
-              style={[
-                styles.dot,
-                {backgroundColor},
-                i === 0 ? {marginLeft: 0} : {},
-                i === items.length - 1 ? {marginRight: 0} : {},
-              ]}
-            />
-          )
-        })}
-      </View>
-    )
-  }
+  return (
+    <View style={styles.container}>
+      {items.map((item, i) => {
+        const backgroundColor = indexAnimation.interpolate({
+          inputRange: [i - 1, i, i + 1],
+          outputRange: [borderColor, headings, borderColor],
+          extrapolate: 'clamp',
+        })
+        return (
+          <Animated.View
+            key={item}
+            style={[
+              styles.dot,
+              {backgroundColor},
+              i === 0 ? styles.firstDot : {},
+              i === items.length - 1 ? styles.lastDot : {},
+            ]}
+          />
+        )
+      })}
+    </View>
+  )
 }
 
 const styles = StyleSheet.create({
@@ -71,4 +62,12 @@ const styles = StyleSheet.create({
     width: 8,
     backgroundColor: colors.dirtysnow,
   },
+  firstDot: {
+    marginLeft: 0,
+  },
+  lastDot: {
+    marginRight: 0,
+  },
 })
+
+export {Pagination}

@@ -1,14 +1,18 @@
 import React from 'react'
 import ContentLoader, {Rect} from 'react-content-loader/native'
 import {metrics} from 'theme'
+import {useContentLoaderColors} from 'hooks'
 
 const CategoryListLoader = () => {
+  const {backgroundColor, foregroundColor} = useContentLoaderColors()
   const itemWidth = metrics.screenWidth / 2 - 13
   const itemHeight = itemWidth * 0.2
   return (
     <ContentLoader
       width={metrics.screenWidth}
       height={metrics.screenHeight}
+      foregroundColor={foregroundColor}
+      backgroundColor={backgroundColor}
       speed={2}>
       <Rect x={10} y={10} rx={5} ry={5} width={itemWidth} height={itemHeight} />
       <Rect

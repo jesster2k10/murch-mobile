@@ -1,12 +1,13 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {CheckoutScreen} from 'features/checkout'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const CheckoutNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

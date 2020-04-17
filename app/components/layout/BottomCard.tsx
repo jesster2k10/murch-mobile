@@ -54,8 +54,8 @@ export const BottomCardContainer = styled.View`
   background-color: transparent;
 `
 
-const Panel = styled.View`
-  background-color: white;
+const Panel = styled.View<any>`
+  background-color: ${({theme}) => theme.background};
   flex-direction: column;
   border-radius: 10px;
   padding-bottom: ${({theme}) => theme.ifIphoneX(90, 90)};

@@ -1,8 +1,8 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
 import {Row, Icon} from 'components/layout'
-import {metrics, fonts, colors} from 'theme'
-import styled from 'styled-components/native'
+import {metrics} from 'theme'
+import styled, {useTheme} from 'styled-components/native'
 import {Small, Text} from 'components/typography'
 
 interface TextRowProps {
@@ -34,10 +34,11 @@ const TextRow = ({
   value,
   display = 'block',
 }: TextRowProps) => {
+  const {fontStyles: fonts, danger} = useTheme()
   const messageStyle = [
     !small ? fonts.body : fonts.small,
     messageStyleOverride,
-    error ? {color: colors.danger} : null,
+    error ? {color: danger} : null,
   ]
   const disclosure = (
     <Disclosure>
@@ -63,7 +64,7 @@ const TextRow = ({
       titleStyle={[
         !small ? fonts.body : fonts.small,
         titleStyle,
-        error ? {color: colors.danger} : null,
+        error ? {color: danger} : null,
       ]}
       onPress={onPress}
       aside={disclosure}

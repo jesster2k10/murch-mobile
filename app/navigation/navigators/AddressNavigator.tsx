@@ -5,12 +5,13 @@ import {
   CreateAddressScreen,
   EditAddressScreen,
 } from 'features/address'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const AddressNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       initialRouteName={routes.address.list}

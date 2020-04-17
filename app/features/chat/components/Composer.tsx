@@ -1,26 +1,21 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
-import {Composer as GiftedComposer} from 'react-native-gifted-chat'
+import {
+  Composer as GiftedComposer,
+  ComposerProps,
+} from 'react-native-gifted-chat'
 import {colors, fontFamilies} from 'theme'
 import {rfs} from 'utils/rfs'
+import {useTheme} from 'styled-components'
 
 const Composer = (props: ComposerProps) => {
-  const {text} = props
-
+  const {paragraphs: color} = useTheme()
   return (
-    <>
-      <GiftedComposer
-        {...props}
-        textInputStyle={styles.input}
-        placeholderTextColor={colors.placeholder}
-      />
-      {/* <Fade
-        visible={isEmpty(text)}
-        style={styles.actionContainer}
-        direction="left">
-        {renderActions()}
-      </Fade> */}
-    </>
+    <GiftedComposer
+      {...props}
+      textInputStyle={[styles.input, {color}]}
+      placeholderTextColor={colors.placeholder}
+    />
   )
 }
 

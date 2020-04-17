@@ -1,7 +1,7 @@
 import {StyleProp, ViewStyle, Platform} from 'react-native'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {fonts, fontFamilies} from './fonts'
-import {themeStyles} from './styles'
+import {themeStyles, darkThemeStyles} from './styles'
 import {colors} from './colors'
 import {metrics} from './metrics'
 
@@ -41,8 +41,33 @@ export const tabBarOptions: any = {
       xsmall: 0,
       small: 3,
       normal: 8,
-      default: 8,
+      default: 12,
     }),
     vertical: ifIphoneX(8, 8),
+  },
+}
+
+export default {
+  dark: {
+    tabBarOptions: {
+      ...tabBarOptions,
+      style: {
+        backgroundColor: colors.darkbackground,
+        ...darkThemeStyles.borderBottom,
+      },
+    },
+    headerStyle: {
+      ...headerStyle,
+      backgroundColor: colors.darkbackground,
+    },
+    headerTitleStyle: {
+      ...headerTitleStyle,
+      color: 'white',
+    },
+  },
+  light: {
+    tabBarOptions,
+    headerStyle,
+    headerTitleStyle,
   },
 }

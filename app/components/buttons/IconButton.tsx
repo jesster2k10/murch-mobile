@@ -11,7 +11,7 @@ import Antd from 'react-native-vector-icons/AntDesign'
 import Entypo from 'react-native-vector-icons/Entypo'
 import Foundation from 'react-native-vector-icons/Foundation'
 import {StyleProp, ViewStyle, View, TouchableOpacity} from 'react-native'
-import colors from 'theme/colors'
+import {useTheme} from 'styled-components'
 
 export interface IconButtonProps {
   icon: string
@@ -37,12 +37,13 @@ export interface IconButtonProps {
 export const IconButton: React.FunctionComponent<IconButtonProps> = ({
   icon,
   size = 'small',
-  color = colors.headings,
+  color = undefined,
   style,
   containerStyle,
   type,
   onPress,
 }: IconButtonProps): JSX.Element => {
+  const {headings: defaultColor} = useTheme()
   const iconSize = (() => {
     switch (size) {
       case 'small':
@@ -88,7 +89,7 @@ export const IconButton: React.FunctionComponent<IconButtonProps> = ({
       <Icon
         name={icon}
         size={iconSize}
-        color={color || undefined}
+        color={color || defaultColor}
         style={style}
       />
     </Container>

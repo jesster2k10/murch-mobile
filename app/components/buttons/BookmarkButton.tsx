@@ -1,5 +1,6 @@
 import React from 'react'
 import {Bounce} from 'components/animation'
+import {useTheme} from 'styled-components'
 import {IconButton} from './IconButton'
 
 interface BookmarkButtonProps {
@@ -14,13 +15,17 @@ export const BookmarkButton: React.FC<BookmarkButtonProps> = ({
   onBookmark,
   style,
   size = 24,
-}: BookmarkButtonProps) => (
-  <Bounce onPress={onBookmark ? () => onBookmark(!bookmarked) : () => {}}>
-    <IconButton
-      icon={bookmarked ? 'bookmark' : 'bookmark-o'}
-      type="fa"
-      size={size}
-      style={style}
-    />
-  </Bounce>
-)
+}: BookmarkButtonProps) => {
+  const {paragraphs} = useTheme()
+  return (
+    <Bounce onPress={onBookmark ? () => onBookmark(!bookmarked) : () => {}}>
+      <IconButton
+        icon={bookmarked ? 'bookmark' : 'bookmark-o'}
+        type="fa"
+        size={size}
+        style={style}
+        color={paragraphs}
+      />
+    </Bounce>
+  )
+}

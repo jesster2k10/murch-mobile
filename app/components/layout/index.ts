@@ -1,6 +1,6 @@
 export * from './Icon'
 export * from './Stack'
-export * from './Container'
+export {default as Container} from './Container'
 export * from './SpinnerOverlay'
 export {default as Row} from './Row'
 export {default as HeaderScrollView} from './HeaderScrollView'

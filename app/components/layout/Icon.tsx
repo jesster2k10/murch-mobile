@@ -16,9 +16,7 @@ import {
   TouchableOpacity,
   Animated,
 } from 'react-native'
-import colors from 'theme/colors'
-import {Small} from 'components/typography'
-import {HStack} from './Stack'
+import {useTheme} from 'styled-components'
 
 export interface IconProps {
   icon: string
@@ -46,11 +44,12 @@ export interface IconProps {
 export const Icon: React.FunctionComponent<IconProps> = ({
   icon,
   size = 'small',
-  color = colors.headings,
+  color,
   style,
   type,
   onPress,
 }: IconProps): JSX.Element => {
+  const {headings: defaultColor} = useTheme()
   const iconSize = (() => {
     switch (size) {
       case 'small':
@@ -94,17 +93,12 @@ export const Icon: React.FunctionComponent<IconProps> = ({
   return (
     // @ts-ignore
     <Container onPress={onPress} activeOpacity={0.8}>
-      <AnimatedIcon name={icon} size={iconSize} color={color} style={style} />
+      <AnimatedIcon
+        name={icon}
+        size={iconSize}
+        color={color || defaultColor}
+        style={style}
+      />
     </Container>
   )
 }
-
-export const IconText: React.FC<IconProps & {children: React.ReactNode}> = ({
-  children,
-  ...props
-}: any) => (
-  <HStack>
-    <Icon {...props} size={13} />
-    <Small style={{marginTop: 1, marginLeft: 2.5}}>{children}</Small>
-  </HStack>
-)

@@ -1,9 +1,11 @@
 import React from 'react'
-import ContentLoader, {Rect, Circle} from 'react-content-loader/native'
+import ContentLoader, {Circle, Rect} from 'react-content-loader/native'
 import {metrics} from 'theme'
 import {LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER} from 'components/listings/item/ListingItemMedia'
+import {useContentLoaderColors} from 'hooks'
 
 const FeedListLoader = () => {
+  const {backgroundColor, foregroundColor} = useContentLoaderColors()
   const width = metrics.screenWidth
   const height = metrics.screenHeight
   const imageHeight =
@@ -11,7 +13,12 @@ const FeedListLoader = () => {
   const spacing = 500
 
   return (
-    <ContentLoader width={width} height={height} speed={2}>
+    <ContentLoader
+      backgroundColor={backgroundColor}
+      foregroundColor={foregroundColor}
+      width={width}
+      height={height}
+      speed={2}>
       <>
         <Circle cx="31" cy={30} r="18" />
         <Rect x="58" y={15} rx="2" ry="2" width="140" height="10" />

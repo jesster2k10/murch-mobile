@@ -1,12 +1,13 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {CategoriesScreen} from 'screens'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const CategoryNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

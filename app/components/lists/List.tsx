@@ -16,7 +16,8 @@ import get from 'lodash/get'
 import SortableList from 'react-native-sortable-list'
 import {nodesFromConnection} from 'utils/connections'
 import {parseError} from 'utils/errors'
-import {Small} from 'components/typography/Small'
+import Small from 'components/typography/Small'
+import {useTheme} from 'styled-components'
 import {EmptyState} from '../states/EmptyState'
 import {ErrorState} from '../states/ErrorState'
 
@@ -84,9 +85,11 @@ export function List<T>({
   showRefreshControl = true,
   Loader,
   type = 'list',
+  style,
   keyExtractor = (item: any, index: number) => get(item, 'id', String(index)),
   ...props
 }: ListProps<T>) {
+  const {background: backgroundColor} = useTheme()
   const [refreshing, setRefreshing] = useState(false)
   const [endReachedDuringMomentum, setEndReachedDuringMomentum] = useState(
     false,
@@ -215,6 +218,7 @@ export function List<T>({
       maintainVisibleContentPosition={{
         minIndexForVisible: 1,
       }}
+      style={[{backgroundColor}, style]}
     />
   )
 }

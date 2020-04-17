@@ -1,6 +1,7 @@
 import React from 'react'
 import ContentLoader from 'react-content-loader/native'
 import {useTheme} from 'styled-components'
+import {useContentLoaderColors} from 'hooks'
 import ListingCardLoader from '../card/ListingCardLoader'
 
 interface ListingGridLoaderProps {
@@ -10,6 +11,7 @@ interface ListingGridLoaderProps {
 }
 
 const ListingGridLoader = ({rows = 4, cols = 2}: ListingGridLoaderProps) => {
+  const {backgroundColor, foregroundColor} = useContentLoaderColors()
   const {screenWidth, containerPadding} = useTheme()
   const width = screenWidth
   const cardSize = width / 2
@@ -25,7 +27,12 @@ const ListingGridLoader = ({rows = 4, cols = 2}: ListingGridLoaderProps) => {
   }
 
   return (
-    <ContentLoader width={screenWidth} height={height} speed={4}>
+    <ContentLoader
+      backgroundColor={backgroundColor}
+      foregroundColor={foregroundColor}
+      width={screenWidth}
+      height={height}
+      speed={4}>
       {cards}
     </ContentLoader>
   )

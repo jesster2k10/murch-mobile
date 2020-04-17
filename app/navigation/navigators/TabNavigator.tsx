@@ -1,6 +1,6 @@
 import React from 'react'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
-import {tabBarOptions} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 import {renderTabBar} from '../components/TabBar'
 import {FeedNavigator} from './FeedNavigator'
@@ -12,6 +12,7 @@ import {DashboardNavigator} from './DashboardNavigator'
 const Tab = createBottomTabNavigator()
 
 export const TabNavigator = () => {
+  const {tabBarOptions} = useNavigationStyles()
   return (
     <Tab.Navigator
       initialRouteName={routes.tabs.me}

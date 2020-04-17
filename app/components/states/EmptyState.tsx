@@ -9,8 +9,8 @@ import {
 } from 'react-native'
 import {Title, Body} from 'components/typography'
 import {Button, IconButton} from 'components/buttons'
-import {colors} from 'theme/colors'
 import {rfs} from 'utils/rfs'
+import {useTheme} from 'styled-components'
 
 export interface EmptyStateProps {
   title?: string
@@ -39,19 +39,29 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   onRefresh,
   hideIcon,
 }: EmptyStateProps) => {
+  const {background: backgroundColor, paragraphs} = useTheme()
   const emptyIcon = (IconComponent && <IconComponent />) || (
-    <IconButton icon={icon} style={styles.icon} type={iconType} />
+    <IconButton
+      icon={icon}
+      style={styles.icon}
+      color={paragraphs}
+      type={iconType}
+    />
   )
   const refreshControl = (
     <RefreshControl refreshing={loading} onRefresh={onRefresh} />
   )
   return (
     <ScrollView
-      contentContainerStyle={[styles.container, style]}
-      style={styles.scroll}
+      contentContainerStyle={[styles.container, {backgroundColor}, style]}
+      style={[styles.scroll, {backgroundColor}]}
       refreshControl={refreshControl}
       showsVerticalScrollIndicator={false}>
-      {!hideIcon && <View style={styles.iconContainer}>{emptyIcon}</View>}
+      {!hideIcon && (
+        <View style={[styles.iconContainer, {borderColor: paragraphs}]}>
+          {emptyIcon}
+        </View>
+      )}
       <View style={styles.textContainer}>
         {title && <Title style={styles.title}>{title}</Title>}
         <Body style={styles.message}>{message}</Body>
@@ -85,7 +95,6 @@ const styles = StyleSheet.create({
     width: 70,
     height: 70,
     borderRadius: 35,
-    borderColor: colors.paragraphs,
     borderWidth: 2,
     justifyContent: 'center',
     alignItems: 'center',
@@ -93,7 +102,6 @@ const styles = StyleSheet.create({
   },
   icon: {
     fontSize: rfs(26),
-    color: colors.paragraphs,
     alignSelf: 'center',
   },
   buttonContainer: {

@@ -4,7 +4,7 @@ import {graphql, createFragmentContainer} from 'react-relay'
 import {TagCollection} from 'components'
 import {ListingActions} from 'navigation/actions'
 import {useNavigation} from '@react-navigation/native'
-import {headerStyle} from 'theme'
+import {useNavigationStyles} from 'hooks'
 
 interface ListingsHeaderProps {
   category: ListingsHeader_category
@@ -12,6 +12,7 @@ interface ListingsHeaderProps {
 
 const ListingsHeader = ({category}: ListingsHeaderProps) => {
   const {setOptions} = useNavigation()
+  const {headerStyle} = useNavigationStyles()
   const styles = {
     list: {paddingHorizontal: 8},
   }

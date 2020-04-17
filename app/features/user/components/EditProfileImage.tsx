@@ -2,13 +2,15 @@ import React, {useEffect} from 'react'
 import {StyleSheet} from 'react-native'
 import {Form, AddImage} from 'components'
 import {useFormikContext} from 'formik'
-import {fonts} from 'theme'
+import {useTheme} from 'styled-components'
+import {EditProfile_viewer} from 'generated/EditProfile_viewer.graphql'
 import {useUpload} from '../../../services'
 
 interface EditProfileImageProps {}
 
 const EditProfileImage = () => {
   const [uploadAvatar, {data, status, progress}] = useUpload()
+  const {fontStyles: fonts} = useTheme()
   const {setFieldValue, values} = useFormikContext<EditProfile_viewer>()
   useEffect(() => {
     if (data?.signedId) {

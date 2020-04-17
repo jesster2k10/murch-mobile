@@ -1,46 +1,50 @@
 import React from 'react'
 import {TabBar} from 'react-native-tab-view'
-import {themeStyles, colors} from 'theme'
 import Icon from 'react-native-vector-icons/Feather'
+import {useTheme} from 'styled-components'
+import {useColorScheme} from 'react-native-appearance'
+
+const autoWidth = {width: 'auto'}
+
+const ColoredTabBar = (props: any) => {
+  const {tabStyle} = props
+  const {tabBar, tabBarIndicator, tabBarTitle, headings} = useTheme()
+  const state = useColorScheme()
+  const iconColor = state === 'dark' ? 'white' : undefined
+  return (
+    <TabBar
+      {...props}
+      style={[tabBar, tabStyle]}
+      indicatorStyle={tabBarIndicator}
+      labelStyle={tabBarTitle}
+      activeColor={headings}
+      inactiveColor="grey"
+      renderIcon={({route, color}: any) => {
+        return (
+          <Icon
+            name={route.icon || 'check'}
+            color={iconColor || color}
+            size={18}
+          />
+        )
+      }}
+    />
+  )
+}
 
 export const renderTabBar = (props: any) => (
-  <TabBar
-    {...props}
-    style={themeStyles.tabBar}
-    indicatorStyle={themeStyles.tabBarIndicator}
-    labelStyle={themeStyles.tabBarTitle}
-    activeColor={colors.headings}
-    inactiveColor="grey"
-    getLabelText={(t) => t.route.title}
-    bounces
-  />
+  <ColoredTabBar {...props} getLabelText={(t: any) => t.route.title} bounces />
 )
 
 export const renderIconTabBar = (props: any) => (
-  <TabBar
-    {...props}
-    bounces
-    style={themeStyles.tabBar}
-    indicatorStyle={themeStyles.tabBarIndicator}
-    activeColor={colors.headings}
-    inactiveColor={colors.carbon}
-    getLabelText={() => null}
-    renderIcon={({route, color}) => {
-      return <Icon name={route.icon || 'check'} color={color} size={18} />
-    }}
-  />
+  <ColoredTabBar {...props} bounces getLabelText={() => null} />
 )
 
 export const renderInfiniteTabBar = (props: any) => (
-  <TabBar
+  <ColoredTabBar
     {...props}
-    style={themeStyles.tabBar}
-    tabStyle={{width: 'auto'}}
-    indicatorStyle={themeStyles.tabBarIndicator}
-    labelStyle={themeStyles.tabBarTitle}
-    activeColor={colors.headings}
-    inactiveColor="grey"
-    getLabelText={(t) => t.route.title}
+    tabStyle={autoWidth}
+    getLabelText={(t: any) => t.route.title}
     scrollEnabled
     bounces
   />

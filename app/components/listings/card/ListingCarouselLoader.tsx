@@ -1,6 +1,7 @@
 import React, {Fragment} from 'react'
 import ContentLoader, {Rect} from 'react-content-loader/native'
 import {useTheme} from 'styled-components'
+import {useContentLoaderColors} from 'hooks'
 
 interface ListingCarouselLoaderProps {
   showHeader?: boolean
@@ -11,6 +12,7 @@ const ListingCarouselLoader = ({
   showHeader = false,
   count = 2,
 }: ListingCarouselLoaderProps) => {
+  const {backgroundColor, foregroundColor} = useContentLoaderColors()
   const {screenWidth, containerPadding} = useTheme()
   const width = screenWidth
   const cardSize = width / 2
@@ -74,7 +76,12 @@ const ListingCarouselLoader = ({
   }
 
   return (
-    <ContentLoader width={screenWidth} height={height} speed={4}>
+    <ContentLoader
+      width={screenWidth}
+      height={height}
+      backgroundColor={backgroundColor}
+      foregroundColor={foregroundColor}
+      speed={4}>
       {/* header */}
       {showHeader && (
         <>

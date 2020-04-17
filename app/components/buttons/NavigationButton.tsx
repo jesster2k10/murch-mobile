@@ -15,6 +15,7 @@ import {useNavigation} from '@react-navigation/native'
 import {routes} from 'navigation/routes'
 import {rfs} from 'utils/rfs'
 import {fontFamilies} from 'theme'
+import {useTheme} from 'styled-components'
 import {IconButton} from './IconButton'
 
 interface Props {
@@ -30,7 +31,6 @@ interface Props {
   icon?: string
   iconType?: string
   onPress?: () => void
-  tintColor?: string
   containerStyle?: StyleProp<ViewStyle>
   style?: StyleProp<TextStyle>
   route?: string
@@ -43,7 +43,6 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
   onPress,
   type,
   icon,
-  tintColor,
   containerStyle,
   style,
   iconType,
@@ -51,6 +50,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
   children,
 }: NavigationButtonProps) => {
   const navigation = useNavigation()
+  const {paragraphs: tintColor} = useTheme()
   // const cartItems = useSelector(cartItemCountSelector)
   // const [badgeAnimation] = useState(new Animated.Value(0))
 

@@ -10,7 +10,7 @@ import {CreateVariationScreen, CreateListingScreen} from 'features/listing'
 import {CreateOfferScreen} from 'features/offers'
 import {PurchaseScreen} from 'features/purchase'
 import {AddressPickerScreen, CreateAddressScreen} from 'features/address'
-import {headerTitleStyle, headerStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
 import MainNavigator from './Main'
@@ -25,6 +25,7 @@ const RootNavigator = () => {
     cardStyle: {backgroundColor: 'transparent'},
     gestureResponseDistance: {vertical: 1000},
   }
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
 
   return (
     <Stack.Navigator

@@ -1,7 +1,7 @@
 import React, {memo} from 'react'
 import {Bounce} from 'components/animation'
-import colors from 'theme/colors'
 import Icon from 'react-native-vector-icons/AntDesign'
+import {useTheme} from 'styled-components'
 
 interface LikeButtonProps {
   size?: 'small' | 'large' | number
@@ -11,6 +11,7 @@ interface LikeButtonProps {
 
 export const LikeButton: React.FC<LikeButtonProps> = memo(
   ({size = 'large', onLike, liked}: LikeButtonProps) => {
+    const {headings} = useTheme()
     const onPress = () => onLike(!liked)
     return (
       <Bounce onPress={onPress} expandScale={1.2}>
@@ -23,7 +24,7 @@ export const LikeButton: React.FC<LikeButtonProps> = memo(
         ) : (
           <Icon
             name="hearto"
-            color={colors.headings}
+            color={headings}
             size={typeof size === 'number' ? size : 30}
           />
         )}

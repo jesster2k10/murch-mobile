@@ -1,10 +1,12 @@
 import React from 'react'
 import {TextRow} from 'components'
+import {useColorScheme} from 'react-native-appearance'
 import {Container, Section} from '../components/Common'
 
 const PoliciesScreen = () => {
+  const scheme = useColorScheme()
   return (
-    <Container>
+    <Container scheme={scheme}>
       <Section first>
         <TextRow title="Safety and Protection" />
         <TextRow title="GDPR" />

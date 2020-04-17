@@ -127,7 +127,7 @@ const PriceFrom = styled(Price)`
 const DateContainer = styled.View`
   margin-bottom: 6.5px;
   border-bottom-width: 0.5px;
-  border-bottom-color: #e1e1e1;
+  border-bottom-color: ${({theme}) => theme.borderColor};
 `
 
 const Date = styled(Small)`

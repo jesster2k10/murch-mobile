@@ -7,6 +7,7 @@ import {formatMoney} from 'utils/money'
 import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
 import {createFragmentContainer, graphql} from 'react-relay'
+import {DetailListingDescription_listing} from 'generated/DetailListingDescription_listing.graphql'
 
 interface DetailListingDescription {
   listing: DetailListingDescription_listing
@@ -28,7 +29,7 @@ const DetailListingDescription = ({listing}: DetailListingDescription) => {
           titleExtractor={(category) => category.name}
           keyExtractor={(category) => category.id}
           onTagPress={ListingActions.goToCategory}
-          theme="monochrome"
+          theme="monochrome-bordered"
         />
       )}
       <PriceContainer>

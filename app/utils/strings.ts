@@ -33,17 +33,15 @@ export function titleCase(item: string = '') {
     .toLowerCase()
     .split(' ')
     .map(
-      word =>
-        word
-          .toLowerCase()
-          .charAt(0)
-          .toUpperCase() + word.toLowerCase().slice(1),
+      (word) =>
+        word.toLowerCase().charAt(0).toUpperCase() +
+        word.toLowerCase().slice(1),
     )
     .join(' ')
 }
 
 export function truncate(
-  str: string,
+  str: string = '',
   length: number = 100,
   delim: string | undefined = '...',
 ) {
@@ -58,7 +56,7 @@ export function parsePatterns(
   handler?: ParsePatternHandler,
   baseStyle: StyleProp<TextStyle> = fonts.paragraph,
 ): ParseShape[] {
-  const parseHandler = handler || function() {}
+  const parseHandler = handler || function () {}
   const flattenedBaseStyle = StyleSheet.flatten(baseStyle)
   const styles = StyleSheet.create({
     url: {

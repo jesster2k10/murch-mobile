@@ -146,7 +146,6 @@ const styles = StyleSheet.create({
   tabView: {
     flex: 1,
     position: 'relative',
-    backgroundColor: 'white', // TODO: use theme
   },
 })
 

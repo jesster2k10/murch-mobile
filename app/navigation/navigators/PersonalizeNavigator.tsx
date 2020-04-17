@@ -5,13 +5,14 @@ import {
   PersonalizeBrandsScreen,
   PersonalizeCategoriesScreen,
 } from 'features/personalize'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {NavigationButtons, NavigationButton} from 'components'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const PersonalizeNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

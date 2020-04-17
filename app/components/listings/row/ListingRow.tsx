@@ -103,6 +103,7 @@ const Container = styled.View`
   padding-left: ${({theme}) => theme.containerPadding}px;
   padding-right: ${({theme}) => theme.containerPadding}px;
   align-items: center;
+  background-color: ${({theme}) => theme.background};
 `
 
 const DisclosureContainer = styled.View`

@@ -3,8 +3,10 @@ import ContentLoader, {Rect} from 'react-content-loader/native'
 import {metrics} from 'theme'
 import {LISTING_ITEM_IMAGE_HEIGHT_MULTIPLIER} from 'components/listings/item/ListingItemMedia'
 import {useHeaderHeight} from '@react-navigation/stack'
+import {useContentLoaderColors} from 'hooks'
 
 const DetailListingLoader = () => {
+  const {backgroundColor, foregroundColor} = useContentLoaderColors()
   const headerHeight = useHeaderHeight()
   const width = metrics.screenWidth
   const height = metrics.screenHeight
@@ -15,6 +17,8 @@ const DetailListingLoader = () => {
     <ContentLoader
       width={metrics.screenWidth}
       height={metrics.screenHeight}
+      backgroundColor={backgroundColor}
+      foregroundColor={foregroundColor}
       speed={4}>
       <Rect x={0} y={0} width={width} height={imageHeight} />
       <Rect

@@ -1,13 +1,14 @@
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {FeedScreen} from 'features/feed'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
 import {NavigationButtons, NavigationButton} from 'components'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 
 const Stack = createStackNavigator()
 
 const FeedNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{

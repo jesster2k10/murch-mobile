@@ -7,13 +7,14 @@ import {
   ForgotPasswordScreen,
 } from 'features/auth'
 import {NavigationButtons, NavigationButton} from 'components'
-import {headerStyle, headerTitleStyle} from 'theme/navigation'
+import {useNavigationStyles} from 'hooks'
 import {routes} from '../routes'
 import {RegisterNavigator} from './RegisterNavigator'
 
 const Stack = createStackNavigator()
 
 const AuthNavigator = () => {
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       mode="modal"

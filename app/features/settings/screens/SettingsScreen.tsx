@@ -4,10 +4,14 @@ import {NavigationButtons, NavigationButton, TextRow} from 'components'
 import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
 import {OfferActions} from 'navigation/actions'
+import {useColorScheme} from 'react-native-appearance'
+import {useTheme} from 'styled-components'
 import {Container, Section} from '../components/Common'
 
 const SettingsScreen = () => {
   const {setOptions, navigate} = useNavigation()
+  const scheme = useColorScheme()
+  const {background: backgroundColor} = useTheme()
   setOptions({
     headerLeft: () => (
       <NavigationButtons>
@@ -17,8 +21,8 @@ const SettingsScreen = () => {
   })
 
   return (
-    <ScrollView>
-      <Container>
+    <ScrollView style={{backgroundColor}}>
+      <Container scheme={scheme}>
         <Section first>
           <TextRow
             title="Edit Profile"

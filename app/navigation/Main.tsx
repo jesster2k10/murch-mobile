@@ -4,7 +4,7 @@ import {ChatScreen} from 'features/chat'
 import {CartScreen} from 'features/cart'
 import {BookmarksScreen} from 'features/bookmarks'
 import {OffersScreen} from 'features/offers'
-import {headerStyle, headerTitleStyle} from 'theme'
+import {useNavigationStyles} from 'hooks'
 import {WebViewScreen} from '../screens'
 import {UserNavigator} from './navigators/UserNavigator'
 import {ListingNavigator} from './navigators/ListingNavigator'
@@ -19,6 +19,7 @@ const Stack = createStackNavigator()
 
 const MainNavigator = () => {
   const nullHeader = {header: () => null}
+  const {headerStyle, headerTitleStyle} = useNavigationStyles()
   return (
     <Stack.Navigator
       screenOptions={{headerStyle, headerTitleStyle}}

@@ -20,7 +20,7 @@ export const baseColors = {
   light: 'rgba(248, 248, 248, 0.9)',
 }
 
-const lightColors = {
+const colors = {
   ...baseColors,
   danger: 'rgb(252,97,86)',
   dangerBackground: 'rgb(255,234,238)',
@@ -29,6 +29,8 @@ const lightColors = {
   emptyStar: 'gray',
   star: baseColors.eveningsky,
   text: 'black',
+  borderColor: baseColors.dirtysnow,
+  blankColor: 'lightgray',
 
   // Theme colors
   primaryDark: baseColors.blue,
@@ -45,10 +47,21 @@ const lightColors = {
   backgroundContrast: baseColors.dirtysnow,
   header: baseColors.white,
   accentdisabled: baseColors.dirtysnow,
+  darkbackground: 'rgb(22, 22, 22)',
+  darkbackgroundLight: 'rgb(28, 28, 28)',
+  darkborder: 'rgb(0, 0, 0, 1)',
 }
 
-const colors = lightColors
+const darkColors = {
+  ...colors,
+  background: colors.darkbackground,
+  header: colors.darkbackground,
+  paragraphs: 'white',
+  borderColor: 'rgba(255, 255, 255, 0.1)',
+  headings: 'white',
+  blankColor: 'rgb(28, 28, 28)',
+}
 
-export default lightColors
+export default colors
 export {colors}
-export {lightColors}
+export {darkColors}

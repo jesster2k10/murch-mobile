@@ -3,12 +3,16 @@ import {Animated} from 'react-native'
 import {Bubble, BubbleProps, IMessage} from 'react-native-gifted-chat'
 // @ts-ignore
 import {useTheme} from 'styled-components'
+import {useColorScheme} from 'react-native-appearance'
 
 type ChatBubbleProps = BubbleProps<IMessage>
 
 const ChatBubble = (props: ChatBubbleProps) => {
   const [animation] = useState(new Animated.Value(1))
-  const theme = useTheme()
+  const {headings} = useTheme()
+  const scheme = useColorScheme()
+  const rightBubbleBackgroundColor =
+    scheme === 'light' ? headings : 'rgb(28, 28, 28)'
 
   useEffect(() => {
     Animated.timing(animation, {
@@ -48,7 +52,7 @@ const ChatBubble = (props: ChatBubbleProps) => {
       borderRadius: 5,
     },
     right: {
-      backgroundColor: theme.headings,
+      backgroundColor: rightBubbleBackgroundColor,
       borderRadius: 5,
     },
   }

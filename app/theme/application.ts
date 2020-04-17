@@ -1,10 +1,10 @@
 import {rfs} from 'utils/rfs'
-import {fontFamilies, fonts} from './fonts'
-import {colors} from './colors'
-import {themeStyles} from './styles'
+import {fontFamilies, fonts, darkFonts} from './fonts'
+import {colors, darkColors} from './colors'
+import {themeStyles, darkThemeStyles} from './styles'
 import {metrics} from './metrics'
 
-export const lightTheme = {
+const lightTheme = {
   ...colors,
   fonts: fontFamilies,
   fontStyles: fonts,
@@ -12,3 +12,13 @@ export const lightTheme = {
   ...metrics,
   rfs,
 }
+
+const darkTheme = {
+  ...lightTheme,
+  ...darkColors,
+  fontStyles: darkFonts,
+  ...darkThemeStyles,
+}
+
+export {darkTheme}
+export {lightTheme}

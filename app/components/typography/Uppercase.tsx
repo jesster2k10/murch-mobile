@@ -1,17 +1,7 @@
-/* eslint-disable react/destructuring-assignment */
-import React from 'react'
-import {Animated, TextProps, StyleProp, TextStyle} from 'react-native'
-import {fonts} from 'theme/fonts'
+import styled from 'styled-components/native'
 
-interface Props {
-  style?: StyleProp<TextStyle>
-}
+const Uppercase = styled.Text`
+  ${({theme}) => theme.fontStyles.captionUppercase as any}
+`
 
-type UppercaseProps = Props & TextProps
-
-export const Uppercase: React.FC<UppercaseProps> = (props: UppercaseProps) => (
-  <Animated.Text
-    {...props}
-    style={[fonts.captionUppercase, props.style as any]}
-  />
-)
+export default Uppercase

@@ -1,16 +1,7 @@
-/* eslint-disable react/destructuring-assignment */
-import React from 'react'
-import {Text, TextProps} from 'react-native'
-import {fonts} from 'theme/fonts'
+import styled from 'styled-components/native'
 
-interface Props {
-  color?: string
-  style?: any
-  bold?: boolean
-}
+const SmallTitle = styled.Text`
+  ${({theme}) => theme.fontStyles.smallTitle}
+`
 
-type SmallTitleProps = Props & TextProps
-
-export const SmallTitle: React.FC<SmallTitleProps> = (
-  props: SmallTitleProps,
-) => <Text {...props} style={[fonts.smallTitle, props.style]} />
+export default SmallTitle

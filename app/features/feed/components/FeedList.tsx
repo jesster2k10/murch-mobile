@@ -1,9 +1,15 @@
 import React, {useCallback, useState} from 'react'
-import {createPaginationContainer, graphql} from 'react-relay'
+import {
+  createPaginationContainer,
+  graphql,
+  RelayPaginationProp,
+} from 'react-relay'
 import isEmpty from 'lodash/isEmpty'
 import {List} from 'components'
 import ListingItem from 'components/listings/item/ListingItem'
 import {useFetchMore} from 'relay/hooks'
+import {FeedList_viewer} from 'generated/FeedList_viewer.graphql'
+import {ViewToken, ListRenderItemInfo} from 'react-native'
 import FeedListLoader from './FeedListLoader'
 
 interface FeedListProps {
@@ -59,6 +65,7 @@ const FeedList = ({
       data={activities}
       keyExtractor={keyExtractor}
       loading={loading}
+      loadIfNotEmpty
       error={error}
       renderItem={renderItem}
       retry={retry}

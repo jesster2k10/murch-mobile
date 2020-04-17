@@ -1,6 +1,6 @@
 import React from 'react'
-import {Text, TextProps} from 'react-native'
-import {fonts} from 'theme/fonts'
+import {TextProps} from 'react-native'
+import Caption from './Caption'
 
 export type HintEmoji = 'lightbulb' | 'star' | 'rocket' | 'sparkle'
 
@@ -32,8 +32,8 @@ export const Hint: React.FC<HintProps> = ({
   emoji = 'sparkle',
   ...props
 }: HintProps) => (
-  <Text {...props} style={[fonts.caption, style]}>
+  <Caption {...props} style={style}>
     {`${getEmoji(emoji)} `}
     {children}
-  </Text>
+  </Caption>
 )

@@ -91,6 +91,7 @@ const Container = styled.View`
   align-items: center;
   padding-bottom: 15px;
   margin-top: 15px;
+  background-color: ${({theme}) => theme.background};
 `
 
 const Image = styled(ProgressiveImage)`
