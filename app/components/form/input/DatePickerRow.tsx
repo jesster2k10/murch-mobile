@@ -1,9 +1,8 @@
 import React from 'react'
-import {View, TextInputProps, StyleSheet} from 'react-native'
+import {View, TextInputProps} from 'react-native'
 import isEmpty from 'lodash/isEmpty'
-import styled from 'styled-components/native'
+import styled, {useTheme} from 'styled-components/native'
 import DatePicker, {DatePickerProps} from 'react-native-datepicker'
-import {fonts, colors} from 'theme'
 import {BaseInputProps, Row, Title, MessageContainer, Message} from './Base'
 
 export type DatePickerRowProps = {
@@ -28,6 +27,13 @@ const DatePickerRow = ({
   format = 'DD/MM/YYYY',
   ...props
 }: DatePickerRowProps) => {
+  const {
+    fontStyles: fonts,
+    placeholder,
+    background: backgroundColor,
+    backgroundAlt,
+    borderColor,
+  } = useTheme()
   const hasError = !isEmpty(error)
   const hasMessage = !isEmpty(message) || hasError
   const displayMessage = hasError ? error : message
@@ -35,6 +41,39 @@ const DatePickerRow = ({
     const handler = setFieldValue || setDate
     if (!handler) return
     handler(date)
+  }
+  const styles = {
+    dateIcon: {
+      opacity: 0,
+    },
+    dateText: {
+      ...fonts.body,
+    },
+    inputContainer: {
+      borderWidth: 0,
+      padding: 0,
+      margin: 0,
+      marginTop: -10,
+      marginLeft: -10,
+    },
+    placeholder: {
+      ...fonts.body,
+      color: placeholder,
+    },
+    confirm: {
+      ...fonts.medium,
+    },
+    cancel: {
+      ...fonts.body,
+      color: 'grey',
+    },
+    datePicker: {
+      backgroundColor,
+      borderTopColor: borderColor,
+    },
+    toolbar: {
+      backgroundColor: backgroundAlt,
+    },
   }
 
   return (
@@ -59,6 +98,8 @@ const DatePickerRow = ({
             placeholderText: styles.placeholder,
             btnTextConfirm: styles.confirm,
             btnTextCancel: styles.cancel,
+            datePicker: styles.datePicker,
+            datePickerCon: styles.toolbar,
           }}
           onDateChange={handleChange}
         />
@@ -71,33 +112,6 @@ const DatePickerRow = ({
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  dateIcon: {
-    opacity: 0,
-  },
-  dateText: {
-    ...fonts.body,
-  },
-  inputContainer: {
-    borderWidth: 0,
-    padding: 0,
-    margin: 0,
-    marginTop: -10,
-    marginLeft: -10,
-  },
-  placeholder: {
-    ...fonts.body,
-    color: colors.placeholder,
-  },
-  confirm: {
-    ...fonts.medium,
-  },
-  cancel: {
-    ...fonts.body,
-    color: 'grey',
-  },
-})
 
 const Column = styled(Row)`
   flex-direction: column;
