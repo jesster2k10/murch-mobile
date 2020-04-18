@@ -1,8 +1,0 @@
-overwrite: true
-schema: 'http://localhost:3000/graphql'
-generates:
-  app/types.ts:
-    - typescript
-  ./graphql.schema.json:
-    plugins:
-      - '@graphql-codegen/introspection'
