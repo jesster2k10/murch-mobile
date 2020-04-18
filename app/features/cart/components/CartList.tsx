@@ -1,10 +1,16 @@
 import React from 'react'
-import {createPaginationContainer, graphql} from 'react-relay'
+import {
+  createPaginationContainer,
+  graphql,
+  RelayPaginationProp,
+} from 'react-relay'
 import {useFetchMore} from 'relay/hooks'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
-import Icon from 'react-native-vector-icons/Feather'
+import {CartList_viewer} from 'generated/CartList_viewer.graphql'
+import {ListRenderItemInfo} from 'react-native'
 import CartListItem from './CartListItem'
+import CartListLoader from './CartListLoader'
 
 interface CartListProps {
   viewer?: CartList_viewer
@@ -29,6 +35,7 @@ const CartList = ({viewer, relay, loading, retry, error}: CartListProps) => {
       renderItem={renderItem}
       fetchMore={fetchMore}
       fetchMoreLoading={fetchMoreLoading}
+      loading={loading}
       retry={retry}
       error={error}
       emptyStateIconVisible
@@ -36,7 +43,9 @@ const CartList = ({viewer, relay, loading, retry, error}: CartListProps) => {
       emptyStateTitle="Your Bag Is Empty"
       emptyStateMessage="You haven't added anything to your cart yet"
       emptyStateActionTitle="Explore"
-      emptyStateActionIcon={<Icon name="search" />}
+      emptyStateActionIcon="search"
+      emptyStateActionIconType="feather"
+      Loader={CartListLoader}
     />
   )
 }
