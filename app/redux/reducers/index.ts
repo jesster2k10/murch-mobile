@@ -1,13 +1,13 @@
-import {combineReducers} from 'redux'
+import {combineReducers, AnyAction} from 'redux'
 import {SellReducer} from 'features/sell'
 import {PickersReducer} from 'features/pickers'
-import {AuthReducer} from 'features/auth'
+import {AuthReducer, AuthActions} from 'features/auth'
 import OnBoardingReducer from 'features/onboarding/store/reducer'
 import {AddressReducer} from 'features/address'
 import UiReducer from './ui'
 import CategoriesReducer from './categories'
 
-const reducers = combineReducers({
+const appReducer = combineReducers({
   auth: AuthReducer,
   sell: SellReducer,
   categories: CategoriesReducer,
@@ -17,5 +17,13 @@ const reducers = combineReducers({
   address: AddressReducer,
 })
 
-export type State = ReturnType<typeof reducers>
-export default reducers
+const rootReducer = (state: any, action: AnyAction) => {
+  let newState = state
+  if (action.type === AuthActions.logout.success.type) {
+    newState = undefined
+  }
+  return appReducer(newState, action)
+}
+
+export type State = ReturnType<typeof rootReducer>
+export default rootReducer

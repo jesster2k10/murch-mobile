@@ -6,12 +6,14 @@ import routes from 'navigation/routes'
 import {OfferActions} from 'navigation/actions'
 import {useColorScheme} from 'react-native-appearance'
 import {useTheme} from 'styled-components'
+import {useAuth} from 'hooks'
 import {Container, Section} from '../components/Common'
 
 const SettingsScreen = () => {
   const {setOptions, navigate} = useNavigation()
   const scheme = useColorScheme()
   const {background: backgroundColor} = useTheme()
+  const {signOut} = useAuth()
   setOptions({
     headerLeft: () => (
       <NavigationButtons>
@@ -66,7 +68,7 @@ const SettingsScreen = () => {
           />
         </Section>
         <Section>
-          <TextRow title="Logout" />
+          <TextRow title="Logout" onPress={() => signOut()} />
         </Section>
       </Container>
     </ScrollView>

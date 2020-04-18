@@ -21,15 +21,13 @@ const initialState: AuthReducerState = {
     username: '',
     email: '',
     password: '',
-    birthday: moment()
-      .subtract(16, 'years')
-      .toDate(),
+    birthday: moment().subtract(16, 'years').toDate(),
   },
   identityExists: false,
   suggestedUsername: null,
 }
 
-const {signIn, signUp, identities, setCurrentUser} = actions
+const {signIn, signUp, identities, setCurrentUser, logout} = actions
 
 const AuthReducer = createReducer(initialState, {
   [signIn.success.type]: (state, {payload: {user, token}}) => {
@@ -53,6 +51,10 @@ const AuthReducer = createReducer(initialState, {
   },
   [setCurrentUser.type]: (state, {payload: {user}}) => {
     state.user = user
+  },
+  [logout.success.type]: (state) => {
+    state.token = undefined
+    state.user = undefined
   },
 })
 

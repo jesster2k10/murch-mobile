@@ -27,15 +27,17 @@ function useAuth() {
   const resetPasswordLoading = useSelector(AuthSelectors.resetPassword.loading)
   const fetchCurrentUser = useCallback(async () => {
     setFetchCurrentUserLoading(true)
-    const {
-      data,
-    } = await api.get('/me').catch(e => e)
+    const {data} = await api.get('/me').catch((e) => e)
     const user = data?.user
     if (!isEmpty(user)) {
       dispatch(AuthActions.setCurrentUser({user}))
     }
     setFetchCurrentUserLoading(false)
   }, [dispatch])
+
+  const signOut = useCallback(() => dispatch(AuthActions.logout.request()), [
+    dispatch,
+  ])
 
   return {
     signIn,
@@ -48,6 +50,7 @@ function useAuth() {
     fetchCurrentUserLoading,
     fetchCurrentUser,
     onboarded,
+    signOut,
   }
 }
 

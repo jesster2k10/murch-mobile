@@ -20,6 +20,11 @@ export default {
     success: createAction<SignInSuccessPayload>('auth/signInSuccess'),
     failure: createAction<FailurePayload>('auth/signInFailure'),
   },
+  logout: {
+    request: createAction('auth/logoutRequest'),
+    success: createAction('auth/logoutSuccess'),
+    failure: createAction('auth/logoutFailure'),
+  },
   signUp: {
     setFormValues: createAction<any>('auth/signUpSetFormValues'),
   },
