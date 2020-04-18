@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react'
 import {graphql} from 'react-relay'
-import {Query} from 'components'
+import {Query, Container} from 'components'
 import {useRoute, useNavigation} from '@react-navigation/native'
 import get from 'lodash/get'
 import User from '../components/User'
@@ -31,16 +31,18 @@ export const UserScreen = () => {
   }, [user, navigation.setOptions])
 
   return (
-    <Query query={USER_QUERY} variables={{userId}}>
-      {({error, props, retry}) => (
-        <User
-          user={props?.user}
-          viewer={props?.viewer}
-          retry={retry}
-          loading={!props && !error}
-          error={error}
-        />
-      )}
-    </Query>
+    <Container>
+      <Query query={USER_QUERY} variables={{userId}}>
+        {({error, props, retry}) => (
+          <User
+            user={props?.user}
+            viewer={props?.viewer}
+            retry={retry}
+            loading={!props && !error}
+            error={error}
+          />
+        )}
+      </Query>
+    </Container>
   )
 }
