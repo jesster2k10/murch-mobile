@@ -1,6 +1,7 @@
 import React from 'react'
-import {Container, Query} from 'components'
+import {Container, Query, UnAuthenticatedEmptyState} from 'components'
 import {graphql} from 'react-relay'
+import {useAuth, useAuthModal} from 'hooks'
 import FeedList from '../components/FeedList'
 
 const FEED_QUERY = graphql`
@@ -12,6 +13,19 @@ const FEED_QUERY = graphql`
 `
 
 export const FeedScreen = () => {
+  const {signedIn} = useAuth()
+  const modalProps = useAuthModal()
+
+  if (!signedIn) {
+    return (
+      <UnAuthenticatedEmptyState
+        {...modalProps}
+        icon="feed"
+        iconType="simple-line-icons"
+      />
+    )
+  }
+
   return (
     <Container>
       <Query query={FEED_QUERY} variables={{}}>

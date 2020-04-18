@@ -22,6 +22,11 @@ const LandingScreen = () => {
   // const {screenWidth} = useTheme()
   const {navigate} = useNavigation()
   const slide = slides[0]
+  const skipToExplore = () => {
+    navigate('Root', {
+      screen: routes.main.tabs,
+    })
+  }
 
   const goToOtherOptions = () => {
     navigate(routes.auth.registerOptions)
@@ -38,7 +43,8 @@ const LandingScreen = () => {
               buttonTheme="clear"
               icon={<Icon type="feather" icon="arrow-right" />}
               iconPosition="right"
-              iconLayout="default">
+              iconLayout="default"
+              onPress={skipToExplore}>
               Skip
             </Button>
           </Header>

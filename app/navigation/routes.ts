@@ -86,6 +86,7 @@ const routes = {
     registerOptions: 'Register Options',
     createAddress: 'Create Address',
     personalize: 'Personalize',
+    auth: 'Modals/Auth',
   },
   categories: {
     page: 'Category',

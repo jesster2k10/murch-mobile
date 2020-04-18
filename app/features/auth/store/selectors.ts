@@ -1,5 +1,6 @@
 import {State} from 'reducers'
 import UiSelectors from 'selectors/ui'
+import isEmpty from 'lodash'
 
 export default {
   authHeaders: (state: State) => state.auth.token,
@@ -10,12 +11,14 @@ export default {
   resetPassword: {
     loading: UiSelectors.loading('auth/resetPassword'),
   },
-  signedIn: (state: State) => state.auth.token && state.auth.user,
+  signedIn: (state: State) => {
+    return !isEmpty(state.auth.token) && !isEmpty(state.auth.user)
+  },
   signUp: {
     form: (state: State) => state.auth.signUpForm || {},
   },
   identityExists: (state: State) => state.auth.identityExists,
   suggestedUsername: (state: State) => state.auth.suggestedUsername,
   fetchIdentityLoading: UiSelectors.loading('auth/identities'),
-  onboarded: (state: State) => state.auth.user?.onboarded ?? true
+  onboarded: (state: State) => state.auth.user?.onboarded ?? true,
 }

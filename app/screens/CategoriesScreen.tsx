@@ -35,8 +35,6 @@ const CategoriesScreen = () => {
     })
   }, [selection])
 
-  console.log(categories)
-
   return (
     <Container>
       {loading && isEmpty(categories) ? (

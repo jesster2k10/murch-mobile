@@ -102,18 +102,14 @@ export default createRefetchContainer(
     listings: graphql`
       fragment SearchResultsList_listings on Query
         @argumentDefinitions(
-          limit: {type: "Int", defaultValue: 15}
-          offset: {type: "Int", defaultValue: 0}
           where: {type: "ListingSearchInput"}
           query: {type: "String!"}
         ) {
-        listings(limit: $limit, offset: $offset, where: $where, query: $query) {
-          results {
+        listings(where: $where, query: $query) {
+          results: nodes {
             ...ListingCard_listing
           }
 
-          futureOffset
-          hasNextPage
           totalCount
         }
       }
@@ -121,13 +117,10 @@ export default createRefetchContainer(
   },
   graphql`
     query SearchResultsListRefetchQuery(
-      $limit: Int
-      $offset: Int
       $query: String!
       $where: ListingSearchInput
     ) {
-      ...SearchResultsList_listings
-        @arguments(limit: $limit, offset: $offset, where: $where, query: $query)
+      ...SearchResultsList_listings @arguments(where: $where, query: $query)
     }
   `,
 )

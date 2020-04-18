@@ -1,6 +1,6 @@
 import React from 'react'
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
-import {useNavigationStyles} from 'hooks'
+import {useNavigationStyles, useAuth} from 'hooks'
 import {routes} from '../routes'
 import {renderTabBar} from '../components/TabBar'
 import {FeedNavigator} from './FeedNavigator'
@@ -13,9 +13,10 @@ const Tab = createBottomTabNavigator()
 
 export const TabNavigator = () => {
   const {tabBarOptions} = useNavigationStyles()
+  const {signedIn} = useAuth()
   return (
     <Tab.Navigator
-      initialRouteName={routes.tabs.me}
+      initialRouteName={signedIn ? routes.tabs.me : routes.tabs.explore}
       tabBarOptions={tabBarOptions}
       tabBar={renderTabBar}>
       <Tab.Screen name={routes.tabs.home} component={FeedNavigator} />

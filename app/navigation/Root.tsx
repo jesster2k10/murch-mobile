@@ -11,11 +11,13 @@ import {CreateOfferScreen} from 'features/offers'
 import {PurchaseScreen} from 'features/purchase'
 import {AddressPickerScreen, CreateAddressScreen} from 'features/address'
 import {useNavigationStyles} from 'hooks'
+import {RegisterOptionsScreen} from 'features/auth'
 import {routes} from './routes'
 import {CategoryNavigator} from './navigators/CategoryNavigator'
 import MainNavigator from './Main'
 import {OnBoardingNavigator} from './navigators/OnBoardingNavigator'
 import {PersonalizeNavigator} from './navigators/PersonalizeNavigator'
+import {AuthNavigator} from './navigators/AuthNavigator'
 
 const Stack = createStackNavigator()
 
@@ -87,6 +89,11 @@ const RootNavigator = () => {
         options={cardModal}
       />
       <Stack.Screen
+        name={routes.modals.registerOptions}
+        component={RegisterOptionsScreen}
+        options={cardModal}
+      />
+      <Stack.Screen
         name={routes.modals.createOffer}
         component={CreateOfferScreen}
       />
@@ -97,6 +104,11 @@ const RootNavigator = () => {
       <Stack.Screen
         name={routes.modals.personalize}
         component={PersonalizeNavigator}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={routes.modals.auth}
+        component={AuthNavigator}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

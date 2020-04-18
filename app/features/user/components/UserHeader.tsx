@@ -13,18 +13,19 @@ import UserStat from './UserStat'
 // import SuggestedUsers from './SuggestedUsers'
 
 interface UserHeaderProps {
-  user: UserHeader_user
-  viewer: any
+  user?: UserHeader_user
+  viewer?: any
 }
 
 const UserHeader = ({user, viewer}: UserHeaderProps) => {
-  const {navigate, setOptions} = useNavigation()
+  const {setOptions} = useNavigation()
   const [suggestedUsersVisible, setSuggestedUsersVisible] = useState(true)
   const isCurrentUser = viewer?.id === user?.id
   const followUser = useCallback(() => {
+    if (!user) return
     FollowUserMutation.commit({userId: user.id, followed: !user.follows})
   }, [user])
-  const vacationUntil = user.shop?.vacationUntil as string
+  const vacationUntil = user?.shop?.vacationUntil as string
   const toggleSuggestedUsers = () => {
     setSuggestedUsersVisible((visible) => !visible)
   }
@@ -33,14 +34,14 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
 
   useEffect(() => {
     setOptions({
-      title: user.username,
+      title: user?.username,
     })
   }, [user])
 
   return (
     <Container>
       <VStack>
-        {user.shop && user.shop.vacationEnabled && (
+        {user?.shop && user?.shop.vacationEnabled && (
           <VacationNotice>
             <VacationMessage>
               {isCurrentUser ? 'You are on' : 'This store is on'} vacation mode,
@@ -61,33 +62,31 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
         <AvatarContainer>
           <Avatar user={user} size="medium" />
           <Stats>
-            {user.shop ? (
-              <UserStat label="Listings" stat={user.counter?.listings} />
+            {user?.shop ? (
+              <UserStat label="Listings" stat={user?.counter?.listings} />
             ) : null}
             <UserStat
               label="Followers"
-              stat={user.counter?.followers}
+              stat={user?.counter?.followers}
               onPress={() => UserActions.goToFollowers(user)}
             />
             <UserStat
               label="Following"
-              stat={user.counter?.following}
+              stat={user?.counter?.following}
               onPress={() => UserActions.goToFollowing(user)}
             />
           </Stats>
         </AvatarContainer>
       </VStack>
       <Title>
-        <Username>{user.name || user.username}</Username>
-        {user.bio ? <Bio>{user.bio}</Bio> : null}
+        <Username>{user?.name || user?.username}</Username>
+        {user && user.bio ? <Bio>{user.bio}</Bio> : null}
       </Title>
       {!isEmpty(mututalFollowers) && (
         <MutualFollowers>
           Followed by{' '}
           {mututalFollowers.map((node, index) => (
-            <MutualFollower
-              key={node?.id}
-              onTouchStart={() => UserActions.pushToUser(node)}>
+            <MutualFollower key={node?.id}>
               {node?.username}
               {(index > 0 || index < maxMutualIdx) && ','}
             </MutualFollower>
@@ -108,9 +107,9 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
             <FollowButton
               block
               size="small"
-              theme={!user.follows ? 'dark' : 'monochrome-bordered'}
+              theme={!user?.follows ? 'dark' : 'monochrome-bordered'}
               onPress={followUser}>
-              {user.follows ? 'Unfollow' : 'Follow'}
+              {user?.follows ? 'Unfollow' : 'Follow'}
             </FollowButton>
             <CaretButton onPress={toggleSuggestedUsers}>
               <Icon

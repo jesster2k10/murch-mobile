@@ -11,11 +11,14 @@ import UserListings from './UserListings'
 import UserHeader from './UserHeader'
 import UserFeedback from './UserFeedback'
 import UserInfo from './UserInfo'
+import UserLoader from './UserLoader'
 
 interface UserProps {
-  user: User_user
-  viewer: User_viewer
+  user?: User_user
+  loading?: boolean
+  viewer?: User_viewer
   retry?: any
+  error?: any
 }
 
 const DEFAULT_HEADER_HEIGHT = 200
@@ -108,6 +111,12 @@ class User extends Component<UserProps> {
 
   render() {
     const {routes, index, position} = this.state
+    const {loading} = this.props
+
+    if (loading) {
+      return <UserLoader />
+    }
+
     return (
       <>
         <TabView
