@@ -35,7 +35,7 @@ const SliderRow = ({
   contentContainerStyle,
   ...props
 }: SliderRowProps) => {
-  const {fontStyles: fonts, text} = useTheme()
+  const {fontStyles: fonts, borderColor, paragraphs} = useTheme()
   const hasError = !isEmpty(error)
   const hasMessage = !isEmpty(message) || hasError
   const displayMessage = hasError ? error : message
@@ -60,13 +60,12 @@ const SliderRow = ({
         ) : null}
         <Slider
           {...props}
-          handleColor={text}
-          tintColorBetweenHandles={text}
-          maxLabelColor={text}
+          handleColor={borderColor}
+          tintColorBetweenHandles="red"
+          maxLabelColor={paragraphs}
           maxLabelFont={fonts.small.fontFamily}
           minLabelFont={fonts.small.fontFamily}
-          minLabelColor={text}
-          tintColor={text}
+          minLabelColor={paragraphs}
           onChange={handleChange}
           style={style}
           hasMessage={hasMessage}

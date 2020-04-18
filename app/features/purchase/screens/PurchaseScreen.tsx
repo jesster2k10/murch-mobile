@@ -57,6 +57,7 @@ const LoadingContainer = styled.View`
   height: 100%;
   justify-content: center;
   align-items: center;
+  background-color: ${({theme}) => theme.background};
 `
 
 const LoadingMessage = styled(Small)`

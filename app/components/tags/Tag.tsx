@@ -41,7 +41,7 @@ const Tag: React.FunctionComponent<TagProps> = ({
   const scheme = useColorScheme()
   const themes = scheme === 'dark' ? darkButtonThemes : buttonThemes
   let additionalStyles = {}
-  if (theme === 'monochrome') {
+  if (theme === 'monochrome' && scheme === 'light') {
     additionalStyles = {
       borderWidth: 0.5,
       borderRadius: 5,

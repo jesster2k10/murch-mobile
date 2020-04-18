@@ -1,9 +1,14 @@
 import React from 'react'
-import {graphql, createPaginationContainer} from 'react-relay'
+import {
+  graphql,
+  createPaginationContainer,
+  RelayPaginationProp,
+} from 'react-relay'
 import {ListingGrid} from 'components'
 import {useFetchMore} from 'relay/hooks'
 import {ListingActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
+import {Listings_category} from 'generated/Listings_category.graphql'
 import ListingsHeader from './ListingsHeader'
 
 interface ListingsProps {
@@ -25,8 +30,6 @@ const Listings = ({
   const listings = category?.listings?.edges
     ?.map((edge) => edge?.node)
     .filter((node) => !isEmpty(node))
-
-  console.log(category)
 
   return (
     <ListingGrid

@@ -49,12 +49,15 @@ const colors = {
   accentdisabled: baseColors.dirtysnow,
   darkbackground: 'rgb(22, 22, 22)',
   darkbackgroundLight: 'rgb(28, 28, 28)',
+  darkerbackground: 'rgb(16, 16, 16)',
   darkborder: 'rgb(0, 0, 0, 1)',
 }
 
 const darkColors = {
   ...colors,
   background: colors.darkbackground,
+  backgroundAlt: colors.darkbackgroundLight,
+  backgroundDark: colors.darkerbackground,
   header: colors.darkbackground,
   paragraphs: 'white',
   borderColor: 'rgba(255, 255, 255, 0.1)',

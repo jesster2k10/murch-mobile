@@ -4,9 +4,10 @@ import {createFragmentContainer, graphql} from 'react-relay'
 import {UserListItem_user} from 'generated/UserListItem_user.graphql'
 import Row from 'components/layout/Row'
 import {Avatar} from 'components/media'
-import {fonts, metrics} from 'theme'
+import {metrics} from 'theme'
 import {Button} from 'components/buttons'
 import {UserActions} from 'navigation/actions'
+import {useTheme} from 'styled-components'
 
 interface UserListItem {
   user: UserListItem_user
@@ -14,7 +15,8 @@ interface UserListItem {
   viewer?: {id: string}
 }
 
-const UserListItem = ({user, action, viewer}: UserListItem) => {
+const UserListItem = ({user, action = 'follow', viewer}: UserListItem) => {
+  const {fontStyles: fonts} = useTheme()
   const width = metrics.screenWidth * 0.2
   const aside = (() => {
     switch (action) {
@@ -22,11 +24,11 @@ const UserListItem = ({user, action, viewer}: UserListItem) => {
         return (
           <Button
             size="small"
-            theme={user.isFollowing ? 'monochrome-bordered' : 'dark'}
+            theme={user.follows ? 'monochrome-bordered' : 'dark'}
             style={{width}}>
             {viewer?.id === user.id
               ? 'Edit Profile'
-              : user.isFollowing
+              : user.follows
               ? 'Unfollow'
               : 'Follow'}
           </Button>
@@ -46,7 +48,7 @@ const UserListItem = ({user, action, viewer}: UserListItem) => {
       image={<Avatar user={user} size="small" />}
       title={user.username}
       message={user.name}
-      titleStyle={styles.title}
+      titleStyle={fonts.medium}
       style={styles.container}
       messageStyle={styles.message}
       aside={aside}
@@ -61,9 +63,6 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     paddingBottom: 5,
     paddingHorizontal: 15,
-  },
-  title: {
-    ...fonts.medium,
   },
   message: {
     marginTop: 2,

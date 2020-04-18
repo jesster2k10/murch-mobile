@@ -22,7 +22,14 @@ const ListingGridLoader = ({rows = 4, cols = 2}: ListingGridLoaderProps) => {
     let y = cardSize * 1.5 * r
     if (r === 0) y += containerPadding
     for (let c = 0; c < cols; c++) {
-      cards.push(<ListingCardLoader i={c} y={y} headerHeight={0} />)
+      cards.push(
+        <ListingCardLoader
+          key={`row-${r}--col-${c}`}
+          i={c}
+          y={y}
+          headerHeight={0}
+        />,
+      )
     }
   }
 

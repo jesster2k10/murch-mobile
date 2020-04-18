@@ -1,9 +1,8 @@
 import React from 'react'
 import PickerSelect, {Item} from 'react-native-picker-select'
-import styled from 'styled-components/native'
+import styled, {useTheme} from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
-import {TextInputProps, StyleSheet, Platform} from 'react-native'
-import {fonts, themeStyles} from 'theme'
+import {TextInputProps, Platform} from 'react-native'
 import {rfs} from 'utils/rfs'
 import {Icon} from '../../layout'
 import {MessageContainer, Message, Row, Title} from './Base'
@@ -17,6 +16,7 @@ export type PickerRowProps = {
   contentContainerStyle?: object
   items: Item[]
   value?: any
+  error?: string | null
   onChange?: (value: any) => void
   onChangeText?: (value: any) => void
 } & Omit<TextInputProps, 'value' | 'onChange' | 'onChangeText'>
@@ -35,6 +35,12 @@ const PickerRow = ({
   value,
   ...textInputProps
 }: PickerRowProps) => {
+  const {
+    background: backgroundColor,
+    fontStyles: fonts,
+    borderTop,
+    borderBottom,
+  } = useTheme()
   const hasError = !isEmpty(error)
   const hasMessage = !isEmpty(message) || hasError
   const displayMessage = hasError ? error : message
@@ -43,6 +49,48 @@ const PickerRow = ({
     if (handler) {
       handler(changedValue)
     }
+  }
+
+  const pickerSelectStyles = {
+    viewContainer: {
+      flex: 1,
+      ...Platform.select({
+        android: {
+          marginBottom: -10,
+          marginLeft: -5,
+          marginRight: -5,
+          marginTop: -5,
+        },
+      }),
+    },
+    inputIOS: {
+      ...fonts.body,
+      fontSize: rfs(12),
+      marginTop: 3.5,
+    },
+    inputAndroid: {
+      ...fonts.body,
+      fontSize: rfs(12),
+      marginTop: 3.5,
+    },
+    done: {
+      ...fonts.medium,
+    },
+    doneDepressed: {
+      ...fonts.medium,
+    },
+    modalViewBottom: {
+      backgroundColor,
+    },
+    modalViewMiddle: {
+      backgroundColor,
+      ...borderBottom,
+      ...borderTop,
+    },
+    itemStyle: {
+      ...fonts.body,
+      fontWeight: 'normal',
+    },
   }
 
   return (
@@ -93,47 +141,5 @@ const Input = styled.View`
 const Disclosure = styled(Icon)`
   font-size: ${({theme}) => theme.rfs(12)};
 `
-
-const pickerSelectStyles = StyleSheet.create({
-  viewContainer: {
-    flex: 1,
-    ...Platform.select({
-      android: {
-        marginBottom: -10,
-        marginLeft: -5,
-        marginRight: -5,
-        marginTop: -5,
-      },
-    }),
-  },
-  inputIOS: {
-    ...fonts.body,
-    fontSize: rfs(12),
-    marginTop: 3.5,
-  },
-  inputAndroid: {
-    ...fonts.body,
-    fontSize: rfs(12),
-    marginTop: 3.5,
-  },
-  done: {
-    ...fonts.medium,
-  },
-  doneDepressed: {
-    ...fonts.medium,
-  },
-  modalViewBottom: {
-    backgroundColor: 'white',
-  },
-  modalViewMiddle: {
-    backgroundColor: 'white',
-    ...themeStyles.borderBottom,
-    ...themeStyles.borderTop,
-  },
-  itemStyle: {
-    ...fonts.body,
-    fontWeight: 'normal',
-  },
-})
 
 export default PickerRow

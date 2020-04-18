@@ -33,7 +33,7 @@ const PersonalizeBrandsScreen = () => {
   )
 }
 
-const LoadingContainer = styled.View`
+const LoadingContainer = styled(Container)`
   flex: 1;
   justify-content: center;
   align-items: center;

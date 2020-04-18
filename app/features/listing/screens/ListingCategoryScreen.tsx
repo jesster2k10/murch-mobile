@@ -27,17 +27,14 @@ const ListingCategoryScreen = () => {
   return (
     <Container>
       <Query query={LISTINGS_QUERY} variables={{categoryId}}>
-        {({props, error, retry}) => {
-          console.log(props)
-          return (
-            <Listings
-              category={props && props.category}
-              loading={!props && !error}
-              error={error}
-              retry={retry}
-            />
-          )
-        }}
+        {({props, error, retry}) => (
+          <Listings
+            category={props && props.category}
+            loading={!props && !error}
+            error={error}
+            retry={retry}
+          />
+        )}
       </Query>
     </Container>
   )

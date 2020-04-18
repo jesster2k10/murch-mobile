@@ -48,7 +48,7 @@ const ExploreHeader = ({setSearchVisible}: ExploreHeaderProps) => {
             <NavigationButton type="cart" />
           </Cart>
         </SearchBarContainer>
-        <Query query={CATEGORIES_QUERY}>
+        <Query query={CATEGORIES_QUERY} fetchPolicy="network-only">
           {({props}) => {
             if (!props || focused) return null
             return <ExploreCategories categories={props.categories} />

@@ -3,7 +3,7 @@ import styled from 'styled-components/native'
 export const Container = styled.View<any>`
   flex: 1;
   ${({scheme, theme}) =>
-    scheme === 'dark' && ` background-color: ${theme.background};`}
+    scheme === 'dark' && ` background-color: ${theme.darkbackgroundLight};`}
 `
 
 export const Section = styled.View<{first?: boolean}>`

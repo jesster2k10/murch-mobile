@@ -44,7 +44,12 @@ function connectedControl<T>(
   return withFormikControl(component) as any
 }
 
-export class Form extends Component<ViewProps & {scrollable?: boolean}> {
+type FormProps = ViewProps & {
+  backgroundStyle?: 'grouped' | 'plain'
+  scrollable?: boolean
+}
+
+export class Form extends Component<FormProps> {
   public static CheckRow = connected<CheckRowProps>(CheckRow as any)
   public static InputRow = connected<InputRowProps>(InputRow)
   public static MoneyRow = withFormik(MoneyRow)
@@ -67,7 +72,7 @@ export class Form extends Component<ViewProps & {scrollable?: boolean}> {
   public static ErrorMessages = FormErrorMessages
 
   render() {
-    const {scrollable = true, style} = this.props
+    const {scrollable = true, style, backgroundStyle = 'plain'} = this.props
     const contentStyle = scrollable && {
       ...ifIphoneX(
         {
@@ -79,16 +84,17 @@ export class Form extends Component<ViewProps & {scrollable?: boolean}> {
     const Container = scrollable ? KeyboardAwareScrollView : View
     return (
       <ThemeContext.Consumer>
-        {(theme) => (
-          <Container
-            contentContainerStyle={[
-              contentStyle,
-              {backgroundColor: theme.background},
-            ]}
-            style={[style, {backgroundColor: theme.background}]}>
-            <FormComponent {...this.props} />
-          </Container>
-        )}
+        {(theme) => {
+          const backgroundColor =
+            backgroundStyle === 'plain' ? theme.background : theme.backgroundAlt
+          return (
+            <Container
+              contentContainerStyle={[contentStyle, {backgroundColor}]}
+              style={[style, {backgroundColor}]}>
+              <FormComponent {...this.props} />
+            </Container>
+          )
+        }}
       </ThemeContext.Consumer>
     )
   }

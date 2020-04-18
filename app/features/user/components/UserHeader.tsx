@@ -62,16 +62,16 @@ const UserHeader = ({user, viewer}: UserHeaderProps) => {
           <Avatar user={user} size="medium" />
           <Stats>
             {user.shop ? (
-              <UserStat label="Listings" stat={user.counter.listings} />
+              <UserStat label="Listings" stat={user.counter?.listings} />
             ) : null}
             <UserStat
               label="Followers"
-              stat={user.counter.followers}
+              stat={user.counter?.followers}
               onPress={() => UserActions.goToFollowers(user)}
             />
             <UserStat
               label="Following"
-              stat={user.counter.following}
+              stat={user.counter?.following}
               onPress={() => UserActions.goToFollowing(user)}
             />
           </Stats>

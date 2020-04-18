@@ -5,6 +5,7 @@ import {TagCollection} from 'components'
 import {ListingActions} from 'navigation/actions'
 import {useNavigation} from '@react-navigation/native'
 import {useNavigationStyles} from 'hooks'
+import {ListingsHeader_category} from 'generated/ListingsHeader_category.graphql'
 
 interface ListingsHeaderProps {
   category: ListingsHeader_category
@@ -29,13 +30,13 @@ const ListingsHeader = ({category}: ListingsHeaderProps) => {
   return (
     <TagCollection
       tags={category.subcategories?.nodes}
-      titleExtractor={(category) => category.name}
-      keyExtractor={(category) => category.id}
+      titleExtractor={(item) => item.name}
+      keyExtractor={(item) => item.id}
       theme="monochrome"
       showsHorizontalScrollIndicator={false}
       selectedTheme="dark"
       listStyle={styles.list}
-      onTagPress={ListingActions.goToCategory}
+      onTagPress={ListingActions.pushToCategory}
       scrollable
       small
     />

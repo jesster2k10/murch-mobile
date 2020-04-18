@@ -54,7 +54,7 @@ const CreateListing = memo(({viewer}: CreateListingProps) => {
 
   return (
     <Formik initialValues={initialValues} onSubmit={createListing}>
-      <Form>
+      <Form backgroundStyle="grouped">
         <Form.SubmitHeader leftType="close" />
         <Form.ErrorMessages
           messages={response?.createListing?.errors?.fullMessages}

@@ -28,6 +28,8 @@ interface Props {
   emptyStateIcon?: string
   emptyStateIconType?: string
   emptyStateAction?: () => void
+  emptyStateActionIcon?: string
+  emptyStateActionIconType?: string
   emptyStateIconVisible?: boolean
   emptyStateStyle?: StyleProp<ViewStyle>
   loading?: boolean
