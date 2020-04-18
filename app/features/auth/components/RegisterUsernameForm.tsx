@@ -6,7 +6,7 @@ import api from 'store/api'
 const RegisterUsernameForm = () => {
   const [loading, setLoading] = useState(false)
   const [exists, setExists] = useState(false)
-  const {values, submitForm, setFieldValue} = useFormikContext<any>()
+  const {values, submitForm} = useFormikContext<any>()
   const {username} = values
   const config = {params: {username}}
 
@@ -14,9 +14,9 @@ const RegisterUsernameForm = () => {
     setLoading(true)
     try {
       const response = await api.get('/identities/username', config)
-      const exists = response.data?.identity?.exists ?? false
-      setExists(exists)
-      if (!exists) {
+      const usernameExists = response.data?.identity?.exists ?? false
+      setExists(usernameExists)
+      if (!usernameExists) {
         submitForm()
       }
     } catch (error) {

@@ -14,18 +14,18 @@ const RegisterEmailForm = () => {
     setLoading(true)
     try {
       let response = await api.get('/identities/email', config)
-      const exists = response.data?.identity?.exists ?? false
+      const emailExists = response.data?.identity?.exists ?? false
       response = await api.get('identities/suggested', config)
       const suggestion = response.data?.identity?.suggestion
-      setExists(exists)
+      setExists(emailExists)
       setFieldValue('username', suggestion)
+      if (!emailExists) {
+        submitForm()
+      }
     } catch (error) {
       setExists(false)
     } finally {
       setLoading(false)
-      if (!exists) {
-        submitForm()
-      }
     }
   }
 
