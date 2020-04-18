@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash aceb5f2d75bb555252d54cc67a4fc923 */
+/* @relayHash c89d232ecb5b8f792f564fd1ecae869a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -83,13 +83,11 @@ fragment ListingCard_listing on Listing {
 }
 
 fragment SearchResultsList_listings_sJHIJ on Query {
-  listings(limit: 15, offset: 0, where: $where, query: $query) {
-    results {
+  listings(where: $where, query: $query) {
+    results: nodes {
       ...ListingCard_listing
       id
     }
-    futureOffset
-    hasNextPage
     totalCount
   }
 }
@@ -110,24 +108,26 @@ var v0 = [
     "defaultValue": null
   }
 ],
-v1 = {
-  "kind": "Variable",
-  "name": "query",
-  "variableName": "query"
-},
+v1 = [
+  {
+    "kind": "Variable",
+    "name": "query",
+    "variableName": "query"
+  },
+  {
+    "kind": "Variable",
+    "name": "where",
+    "variableName": "where"
+  }
+],
 v2 = {
-  "kind": "Variable",
-  "name": "where",
-  "variableName": "where"
-},
-v3 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
   "args": null,
   "storageKey": null
 },
-v4 = [
+v3 = [
   {
     "kind": "ScalarField",
     "alias": null,
@@ -148,10 +148,7 @@ return {
       {
         "kind": "FragmentSpread",
         "name": "SearchResultsList_listings",
-        "args": [
-          (v1/*: any*/),
-          (v2/*: any*/)
-        ]
+        "args": (v1/*: any*/)
       }
     ]
   },
@@ -165,33 +162,20 @@ return {
         "alias": null,
         "name": "listings",
         "storageKey": null,
-        "args": [
-          {
-            "kind": "Literal",
-            "name": "limit",
-            "value": 15
-          },
-          {
-            "kind": "Literal",
-            "name": "offset",
-            "value": 0
-          },
-          (v1/*: any*/),
-          (v2/*: any*/)
-        ],
-        "concreteType": "ListingSearchResults",
+        "args": (v1/*: any*/),
+        "concreteType": "ListingConnection",
         "plural": false,
         "selections": [
           {
             "kind": "LinkedField",
-            "alias": null,
-            "name": "results",
+            "alias": "results",
+            "name": "nodes",
             "storageKey": null,
             "args": null,
             "concreteType": "Listing",
             "plural": true,
             "selections": [
-              (v3/*: any*/),
+              (v2/*: any*/),
               {
                 "kind": "LinkedField",
                 "alias": null,
@@ -200,7 +184,7 @@ return {
                 "args": null,
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v4/*: any*/)
+                "selections": (v3/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -216,7 +200,7 @@ return {
                 ],
                 "concreteType": "Attachment",
                 "plural": true,
-                "selections": (v4/*: any*/)
+                "selections": (v3/*: any*/)
               },
               {
                 "kind": "ScalarField",
@@ -276,24 +260,10 @@ return {
                 "concreteType": "User",
                 "plural": false,
                 "selections": [
-                  (v3/*: any*/)
+                  (v2/*: any*/)
                 ]
               }
             ]
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "futureOffset",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "hasNextPage",
-            "args": null,
-            "storageKey": null
           },
           {
             "kind": "ScalarField",
@@ -310,7 +280,7 @@ return {
     "operationKind": "query",
     "name": "SearchResultsScreenQuery",
     "id": null,
-    "text": "query SearchResultsScreenQuery(\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_sJHIJ\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SearchResultsList_listings_sJHIJ on Query {\n  listings(limit: 15, offset: 0, where: $where, query: $query) {\n    results {\n      ...ListingCard_listing\n      id\n    }\n    futureOffset\n    hasNextPage\n    totalCount\n  }\n}\n",
+    "text": "query SearchResultsScreenQuery(\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_sJHIJ\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SearchResultsList_listings_sJHIJ on Query {\n  listings(where: $where, query: $query) {\n    results: nodes {\n      ...ListingCard_listing\n      id\n    }\n    totalCount\n  }\n}\n",
     "metadata": {}
   }
 };

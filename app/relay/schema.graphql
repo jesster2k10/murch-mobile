@@ -1,5 +1,5 @@
 # source: http://localhost:3000/graphql
-# timestamp: Thu Apr 16 2020 14:38:57 GMT+0100 (Irish Standard Time)
+# timestamp: Sat Apr 18 2020 15:14:38 GMT+0100 (Irish Standard Time)
 
 type Activity implements Node {
   actor: User!
@@ -2552,14 +2552,6 @@ input ListingSearchInput {
   updatedAt: DateSearchInput
 }
 
-type ListingSearchResults {
-  futureOffset: Int
-  hasNextPage: Boolean
-  hasPreviousPage: Boolean
-  results: [Listing!]!
-  totalCount: Int!
-}
-
 enum ListingState {
   PENDING
   ACCEPTED
@@ -3220,7 +3212,26 @@ type Query {
     """Returns the last _n_ elements from the list."""
     last: Int
   ): CategoryConnection
-  listings(query: String!, where: ListingSearchInput, limit: Int, offset: Int): ListingSearchResults
+  listings(
+    where: ListingSearchInput
+
+    """A search query"""
+    query: String
+
+    """Returns the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """Returns the first _n_ elements from the list."""
+    first: Int
+
+    """Returns the last _n_ elements from the list."""
+    last: Int
+  ): ListingConnection
 
   """Fetches an object given its ID."""
   node(

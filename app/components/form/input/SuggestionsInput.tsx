@@ -115,8 +115,8 @@ const SuggestionsTitle = styled(Uppercase)`
 
 export default createFragmentContainer(SuggestionsInput, {
   listings: graphql`
-    fragment SuggestionsInput_listings on ListingSearchResults {
-      results {
+    fragment SuggestionsInput_listings on ListingConnection {
+      results: nodes {
         id
         title
       }

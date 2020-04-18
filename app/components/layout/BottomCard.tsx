@@ -1,16 +1,20 @@
 import React from 'react'
-import {Platform, View} from 'react-native'
+import {Platform, View, StyleProp, ViewStyle} from 'react-native'
 import {NavigationButton} from 'components/buttons'
 import styled, {css} from 'styled-components/native'
 import {Text} from 'components/typography'
 
-interface BottomCardProps {
+export interface BottomCardProps {
   children: React.ReactNode
   title?: string
   borderedHeader?: boolean
   onTitlePress?: () => void
   style?: any
   height?: number
+  showClose?: boolean
+  swipeable?: boolean
+  onClose?: () => void
+  headerStyle?: StyleProp<ViewStyle>
 }
 
 const BottomCard = ({
@@ -20,26 +24,34 @@ const BottomCard = ({
   onTitlePress,
   style,
   height,
+  showClose = false,
+  onClose,
+  headerStyle,
+  swipeable = true,
 }: BottomCardProps) => {
+  const headerVisible = title || Platform.OS === 'android' || showClose
+  const blockStyle = {width: 20}
   return (
     <Panel height={height} style={style}>
-      {Platform.OS === 'ios' && (
+      {Platform.OS === 'ios' && swipeable && (
         <IndicatorContainer>
           <Indicator />
         </IndicatorContainer>
       )}
-      {(title || Platform.OS === 'android') && (
+      {headerVisible && (
         <>
-          <Header bordered={borderedHeader}>
-            {Platform.OS === 'android' && <NavigationButton type="close" />}
-            {title && (
+          <Header bordered={borderedHeader} style={headerStyle}>
+            {(Platform.OS === 'android' || showClose) && (
+              <NavigationButton type="close" onPress={onClose} />
+            )}
+            {title ? (
               <Touchable
                 onPress={onTitlePress}
                 activeOpacity={onTitlePress ? 0.8 : 1}>
                 <Title>{title}</Title>
               </Touchable>
-            )}
-            {Platform.OS === 'android' && <View style={{width: 20}} />}
+            ) : null}
+            {headerVisible && <View style={blockStyle} />}
           </Header>
         </>
       )}
@@ -63,7 +75,10 @@ const Panel = styled.View<any>`
   padding-right: ${({theme}) => theme.containerPadding}px;
   padding-top: ${({theme}) => theme.containerPadding}px;
   min-height: ${({theme}) => theme.screenHeight * 0.3};
-  ${({height}) => height && `height: ${height}px`}
+  ${({height}) =>
+    height && typeof height === 'number'
+      ? `height: ${height}px`
+      : `height: ${height}`}
 `
 
 const IndicatorContainer = styled.View`

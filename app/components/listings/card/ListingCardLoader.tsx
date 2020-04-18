@@ -5,6 +5,7 @@ import {useTheme} from 'styled-components'
 interface ListingCardLoaderProps {
   i: number
   y?: number
+  padding?: number
   headerHeight: number
 }
 

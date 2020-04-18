@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash f6443132b41bc0cdc3ad8453b726e34a */
+/* @relayHash 65ab93193589937d706c0c3bba9c1e6b */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -41,8 +41,6 @@ export type DateSearchInput = {
     lte?: unknown | null;
 };
 export type SearchResultsListRefetchQueryVariables = {
-    limit?: number | null;
-    offset?: number | null;
     query: string;
     where?: ListingSearchInput | null;
 };
@@ -58,12 +56,10 @@ export type SearchResultsListRefetchQuery = {
 
 /*
 query SearchResultsListRefetchQuery(
-  $limit: Int
-  $offset: Int
   $query: String!
   $where: ListingSearchInput
 ) {
-  ...SearchResultsList_listings_2gHc4r
+  ...SearchResultsList_listings_sJHIJ
 }
 
 fragment ListingCard_listing on Listing {
@@ -86,14 +82,12 @@ fragment ListingCard_listing on Listing {
   }
 }
 
-fragment SearchResultsList_listings_2gHc4r on Query {
-  listings(limit: $limit, offset: $offset, where: $where, query: $query) {
-    results {
+fragment SearchResultsList_listings_sJHIJ on Query {
+  listings(where: $where, query: $query) {
+    results: nodes {
       ...ListingCard_listing
       id
     }
-    futureOffset
-    hasNextPage
     totalCount
   }
 }
@@ -101,18 +95,6 @@ fragment SearchResultsList_listings_2gHc4r on Query {
 
 const node: ConcreteRequest = (function(){
 var v0 = [
-  {
-    "kind": "LocalArgument",
-    "name": "limit",
-    "type": "Int",
-    "defaultValue": null
-  },
-  {
-    "kind": "LocalArgument",
-    "name": "offset",
-    "type": "Int",
-    "defaultValue": null
-  },
   {
     "kind": "LocalArgument",
     "name": "query",
@@ -127,16 +109,6 @@ var v0 = [
   }
 ],
 v1 = [
-  {
-    "kind": "Variable",
-    "name": "limit",
-    "variableName": "limit"
-  },
-  {
-    "kind": "Variable",
-    "name": "offset",
-    "variableName": "offset"
-  },
   {
     "kind": "Variable",
     "name": "query",
@@ -191,13 +163,13 @@ return {
         "name": "listings",
         "storageKey": null,
         "args": (v1/*: any*/),
-        "concreteType": "ListingSearchResults",
+        "concreteType": "ListingConnection",
         "plural": false,
         "selections": [
           {
             "kind": "LinkedField",
-            "alias": null,
-            "name": "results",
+            "alias": "results",
+            "name": "nodes",
             "storageKey": null,
             "args": null,
             "concreteType": "Listing",
@@ -296,20 +268,6 @@ return {
           {
             "kind": "ScalarField",
             "alias": null,
-            "name": "futureOffset",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
-            "name": "hasNextPage",
-            "args": null,
-            "storageKey": null
-          },
-          {
-            "kind": "ScalarField",
-            "alias": null,
             "name": "totalCount",
             "args": null,
             "storageKey": null
@@ -322,10 +280,10 @@ return {
     "operationKind": "query",
     "name": "SearchResultsListRefetchQuery",
     "id": null,
-    "text": "query SearchResultsListRefetchQuery(\n  $limit: Int\n  $offset: Int\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_2gHc4r\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SearchResultsList_listings_2gHc4r on Query {\n  listings(limit: $limit, offset: $offset, where: $where, query: $query) {\n    results {\n      ...ListingCard_listing\n      id\n    }\n    futureOffset\n    hasNextPage\n    totalCount\n  }\n}\n",
+    "text": "query SearchResultsListRefetchQuery(\n  $query: String!\n  $where: ListingSearchInput\n) {\n  ...SearchResultsList_listings_sJHIJ\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SearchResultsList_listings_sJHIJ on Query {\n  listings(where: $where, query: $query) {\n    results: nodes {\n      ...ListingCard_listing\n      id\n    }\n    totalCount\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '27ead181336099e2c889a6ddbe570a3d';
+(node as any).hash = 'aa88f0ad77d8d5a1cccc1c1a44898cb6';
 export default node;

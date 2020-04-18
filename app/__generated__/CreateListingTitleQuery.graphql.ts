@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 33ad259eed3cd9138204b47fa6848366 */
+/* @relayHash 06967dd47989a4fbc4727f19645de939 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -23,13 +23,13 @@ export type CreateListingTitleQuery = {
 query CreateListingTitleQuery(
   $query: String!
 ) {
-  listings(query: $query, limit: 5) {
+  listings(query: $query, first: 5) {
     ...SuggestionsInput_listings
   }
 }
 
-fragment SuggestionsInput_listings on ListingSearchResults {
-  results {
+fragment SuggestionsInput_listings on ListingConnection {
+  results: nodes {
     id
     title
   }
@@ -48,7 +48,7 @@ var v0 = [
 v1 = [
   {
     "kind": "Literal",
-    "name": "limit",
+    "name": "first",
     "value": 5
   },
   {
@@ -72,7 +72,7 @@ return {
         "name": "listings",
         "storageKey": null,
         "args": (v1/*: any*/),
-        "concreteType": "ListingSearchResults",
+        "concreteType": "ListingConnection",
         "plural": false,
         "selections": [
           {
@@ -95,13 +95,13 @@ return {
         "name": "listings",
         "storageKey": null,
         "args": (v1/*: any*/),
-        "concreteType": "ListingSearchResults",
+        "concreteType": "ListingConnection",
         "plural": false,
         "selections": [
           {
             "kind": "LinkedField",
-            "alias": null,
-            "name": "results",
+            "alias": "results",
+            "name": "nodes",
             "storageKey": null,
             "args": null,
             "concreteType": "Listing",
@@ -131,10 +131,10 @@ return {
     "operationKind": "query",
     "name": "CreateListingTitleQuery",
     "id": null,
-    "text": "query CreateListingTitleQuery(\n  $query: String!\n) {\n  listings(query: $query, limit: 5) {\n    ...SuggestionsInput_listings\n  }\n}\n\nfragment SuggestionsInput_listings on ListingSearchResults {\n  results {\n    id\n    title\n  }\n}\n",
+    "text": "query CreateListingTitleQuery(\n  $query: String!\n) {\n  listings(query: $query, first: 5) {\n    ...SuggestionsInput_listings\n  }\n}\n\nfragment SuggestionsInput_listings on ListingConnection {\n  results: nodes {\n    id\n    title\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = 'f2e3ae6e0b468172d64921bea7a3d7bd';
+(node as any).hash = 'eb4b6706673a252e8fe5dd0ef2a8adf1';
 export default node;

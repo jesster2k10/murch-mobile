@@ -7,7 +7,7 @@ export type SuggestionsInput_listings = {
     readonly results: ReadonlyArray<{
         readonly id: string;
         readonly title: string;
-    }>;
+    } | null> | null;
     readonly " $refType": "SuggestionsInput_listings";
 };
 export type SuggestionsInput_listings$data = SuggestionsInput_listings;
@@ -21,14 +21,14 @@ export type SuggestionsInput_listings$key = {
 const node: ReaderFragment = {
   "kind": "Fragment",
   "name": "SuggestionsInput_listings",
-  "type": "ListingSearchResults",
+  "type": "ListingConnection",
   "metadata": null,
   "argumentDefinitions": [],
   "selections": [
     {
       "kind": "LinkedField",
-      "alias": null,
-      "name": "results",
+      "alias": "results",
+      "name": "nodes",
       "storageKey": null,
       "args": null,
       "concreteType": "Listing",
@@ -52,5 +52,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = 'dbafc4254a98cbf7b67f2aa0486b5c63';
+(node as any).hash = 'cfd5851e82ed69261b0488e8251651c9';
 export default node;

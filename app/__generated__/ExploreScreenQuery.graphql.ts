@@ -1,14 +1,17 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 82057d58fa34e62301bd1f898da797d6 */
+/* @relayHash e35ce91c5d1a01f710bb4a84b67b70a8 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type ExploreScreenQueryVariables = {};
+export type ExploreScreenQueryVariables = {
+    signedIn: boolean;
+};
 export type ExploreScreenQueryResponse = {
     readonly viewer: {
         readonly " $fragmentRefs": FragmentRefs<"RecommendedUsers_viewer">;
     } | null;
+    readonly " $fragmentRefs": FragmentRefs<"PublicExplore_query">;
 };
 export type ExploreScreenQuery = {
     readonly response: ExploreScreenQueryResponse;
@@ -18,15 +21,38 @@ export type ExploreScreenQuery = {
 
 
 /*
-query ExploreScreenQuery {
+query ExploreScreenQuery(
+  $signedIn: Boolean!
+) {
   viewer {
-    ...RecommendedUsers_viewer
+    ...RecommendedUsers_viewer @include(if: $signedIn)
     id
   }
+  ...PublicExplore_query @skip(if: $signedIn)
 }
 
 fragment Avatar_user on User {
   avatar
+}
+
+fragment ListingCard_listing on Listing {
+  id
+  media {
+    url
+  }
+  thumbnails: media(variant: small) {
+    url
+  }
+  title
+  price
+  compareAtPrice
+  priceVaries
+  currency
+  updatedAt
+  liked
+  user {
+    id
+  }
 }
 
 fragment ListingGridItem_listing on Listing {
@@ -36,6 +62,23 @@ fragment ListingGridItem_listing on Listing {
   }
   thumbnails: media(variant: small) {
     url
+  }
+}
+
+fragment PublicExplore_query on Query {
+  listings(first: 20) {
+    edges {
+      node {
+        id
+        ...ListingCard_listing
+        __typename
+      }
+      cursor
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
   }
 }
 
@@ -64,20 +107,51 @@ fragment UserCard_user on User {
 */
 
 const node: ConcreteRequest = (function(){
-var v0 = {
+var v0 = [
+  {
+    "kind": "LocalArgument",
+    "name": "signedIn",
+    "type": "Boolean!",
+    "defaultValue": null
+  }
+],
+v1 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
   "args": null,
   "storageKey": null
 },
-v1 = [
+v2 = [
   {
     "kind": "ScalarField",
     "alias": null,
     "name": "url",
     "args": null,
     "storageKey": null
+  }
+],
+v3 = {
+  "kind": "LinkedField",
+  "alias": "thumbnails",
+  "name": "media",
+  "storageKey": "media(variant:\"small\")",
+  "args": [
+    {
+      "kind": "Literal",
+      "name": "variant",
+      "value": "small"
+    }
+  ],
+  "concreteType": "Attachment",
+  "plural": true,
+  "selections": (v2/*: any*/)
+},
+v4 = [
+  {
+    "kind": "Literal",
+    "name": "first",
+    "value": 20
   }
 ];
 return {
@@ -87,7 +161,7 @@ return {
     "name": "ExploreScreenQuery",
     "type": "Query",
     "metadata": null,
-    "argumentDefinitions": [],
+    "argumentDefinitions": (v0/*: any*/),
     "selections": [
       {
         "kind": "LinkedField",
@@ -99,8 +173,27 @@ return {
         "plural": false,
         "selections": [
           {
+            "kind": "Condition",
+            "passingValue": true,
+            "condition": "signedIn",
+            "selections": [
+              {
+                "kind": "FragmentSpread",
+                "name": "RecommendedUsers_viewer",
+                "args": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "Condition",
+        "passingValue": false,
+        "condition": "signedIn",
+        "selections": [
+          {
             "kind": "FragmentSpread",
-            "name": "RecommendedUsers_viewer",
+            "name": "PublicExplore_query",
             "args": null
           }
         ]
@@ -110,7 +203,7 @@ return {
   "operation": {
     "kind": "Operation",
     "name": "ExploreScreenQuery",
-    "argumentDefinitions": [],
+    "argumentDefinitions": (v0/*: any*/),
     "selections": [
       {
         "kind": "LinkedField",
@@ -121,111 +214,264 @@ return {
         "concreteType": "User",
         "plural": false,
         "selections": [
-          (v0/*: any*/),
+          (v1/*: any*/),
+          {
+            "kind": "Condition",
+            "passingValue": true,
+            "condition": "signedIn",
+            "selections": [
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "recommendedUsers",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "UserConnection",
+                "plural": false,
+                "selections": [
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "nodes",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "User",
+                    "plural": true,
+                    "selections": [
+                      (v1/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "name",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "username",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "LinkedField",
+                        "alias": null,
+                        "name": "listings",
+                        "storageKey": "listings(first:6)",
+                        "args": [
+                          {
+                            "kind": "Literal",
+                            "name": "first",
+                            "value": 6
+                          }
+                        ],
+                        "concreteType": "ListingConnection",
+                        "plural": false,
+                        "selections": [
+                          {
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "nodes",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "Listing",
+                            "plural": true,
+                            "selections": [
+                              (v1/*: any*/),
+                              {
+                                "kind": "LinkedField",
+                                "alias": null,
+                                "name": "media",
+                                "storageKey": "media(variant:\"large\")",
+                                "args": [
+                                  {
+                                    "kind": "Literal",
+                                    "name": "variant",
+                                    "value": "large"
+                                  }
+                                ],
+                                "concreteType": "Attachment",
+                                "plural": true,
+                                "selections": (v2/*: any*/)
+                              },
+                              (v3/*: any*/)
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "avatar",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "Condition",
+        "passingValue": false,
+        "condition": "signedIn",
+        "selections": [
           {
             "kind": "LinkedField",
             "alias": null,
-            "name": "recommendedUsers",
-            "storageKey": null,
-            "args": null,
-            "concreteType": "UserConnection",
+            "name": "listings",
+            "storageKey": "listings(first:20)",
+            "args": (v4/*: any*/),
+            "concreteType": "ListingConnection",
             "plural": false,
             "selections": [
               {
                 "kind": "LinkedField",
                 "alias": null,
-                "name": "nodes",
+                "name": "edges",
                 "storageKey": null,
                 "args": null,
-                "concreteType": "User",
+                "concreteType": "ListingEdge",
                 "plural": true,
                 "selections": [
-                  (v0/*: any*/),
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "name",
-                    "args": null,
-                    "storageKey": null
-                  },
-                  {
-                    "kind": "ScalarField",
-                    "alias": null,
-                    "name": "username",
-                    "args": null,
-                    "storageKey": null
-                  },
                   {
                     "kind": "LinkedField",
                     "alias": null,
-                    "name": "listings",
-                    "storageKey": "listings(first:6)",
-                    "args": [
-                      {
-                        "kind": "Literal",
-                        "name": "first",
-                        "value": 6
-                      }
-                    ],
-                    "concreteType": "ListingConnection",
+                    "name": "node",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Listing",
                     "plural": false,
                     "selections": [
+                      (v1/*: any*/),
                       {
                         "kind": "LinkedField",
                         "alias": null,
-                        "name": "nodes",
+                        "name": "media",
                         "storageKey": null,
                         "args": null,
-                        "concreteType": "Listing",
+                        "concreteType": "Attachment",
                         "plural": true,
+                        "selections": (v2/*: any*/)
+                      },
+                      (v3/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "title",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "price",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "compareAtPrice",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "priceVaries",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "currency",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "updatedAt",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "liked",
+                        "args": null,
+                        "storageKey": null
+                      },
+                      {
+                        "kind": "LinkedField",
+                        "alias": null,
+                        "name": "user",
+                        "storageKey": null,
+                        "args": null,
+                        "concreteType": "User",
+                        "plural": false,
                         "selections": [
-                          (v0/*: any*/),
-                          {
-                            "kind": "LinkedField",
-                            "alias": null,
-                            "name": "media",
-                            "storageKey": "media(variant:\"large\")",
-                            "args": [
-                              {
-                                "kind": "Literal",
-                                "name": "variant",
-                                "value": "large"
-                              }
-                            ],
-                            "concreteType": "Attachment",
-                            "plural": true,
-                            "selections": (v1/*: any*/)
-                          },
-                          {
-                            "kind": "LinkedField",
-                            "alias": "thumbnails",
-                            "name": "media",
-                            "storageKey": "media(variant:\"small\")",
-                            "args": [
-                              {
-                                "kind": "Literal",
-                                "name": "variant",
-                                "value": "small"
-                              }
-                            ],
-                            "concreteType": "Attachment",
-                            "plural": true,
-                            "selections": (v1/*: any*/)
-                          }
+                          (v1/*: any*/)
                         ]
+                      },
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "__typename",
+                        "args": null,
+                        "storageKey": null
                       }
                     ]
                   },
                   {
                     "kind": "ScalarField",
                     "alias": null,
-                    "name": "avatar",
+                    "name": "cursor",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
+              },
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "pageInfo",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "PageInfo",
+                "plural": false,
+                "selections": [
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "endCursor",
+                    "args": null,
+                    "storageKey": null
+                  },
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "hasNextPage",
                     "args": null,
                     "storageKey": null
                   }
                 ]
               }
             ]
+          },
+          {
+            "kind": "LinkedHandle",
+            "alias": null,
+            "name": "listings",
+            "args": (v4/*: any*/),
+            "handle": "connection",
+            "key": "PublicExplore_listings",
+            "filters": null
           }
         ]
       }
@@ -235,10 +481,10 @@ return {
     "operationKind": "query",
     "name": "ExploreScreenQuery",
     "id": null,
-    "text": "query ExploreScreenQuery {\n  viewer {\n    ...RecommendedUsers_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings(first: 6) {\n    nodes {\n      id\n      ...ListingGridItem_listing\n    }\n  }\n  ...Avatar_user\n}\n",
+    "text": "query ExploreScreenQuery(\n  $signedIn: Boolean!\n) {\n  viewer {\n    ...RecommendedUsers_viewer @include(if: $signedIn)\n    id\n  }\n  ...PublicExplore_query @skip(if: $signedIn)\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment PublicExplore_query on Query {\n  listings(first: 20) {\n    edges {\n      node {\n        id\n        ...ListingCard_listing\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings(first: 6) {\n    nodes {\n      id\n      ...ListingGridItem_listing\n    }\n  }\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '50d145b4c7c96e979b4a23dedd7121ff';
+(node as any).hash = 'd38f1ce384869a4c5f8c901137309930';
 export default node;

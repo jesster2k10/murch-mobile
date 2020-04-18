@@ -7,9 +7,7 @@ export type SearchResultsList_listings = {
     readonly listings: {
         readonly results: ReadonlyArray<{
             readonly " $fragmentRefs": FragmentRefs<"ListingCard_listing">;
-        }>;
-        readonly futureOffset: number | null;
-        readonly hasNextPage: boolean | null;
+        } | null> | null;
         readonly totalCount: number;
     } | null;
     readonly " $refType": "SearchResultsList_listings";
@@ -28,18 +26,6 @@ const node: ReaderFragment = {
   "type": "Query",
   "metadata": null,
   "argumentDefinitions": [
-    {
-      "kind": "LocalArgument",
-      "name": "limit",
-      "type": "Int",
-      "defaultValue": 15
-    },
-    {
-      "kind": "LocalArgument",
-      "name": "offset",
-      "type": "Int",
-      "defaultValue": 0
-    },
     {
       "kind": "LocalArgument",
       "name": "where",
@@ -62,16 +48,6 @@ const node: ReaderFragment = {
       "args": [
         {
           "kind": "Variable",
-          "name": "limit",
-          "variableName": "limit"
-        },
-        {
-          "kind": "Variable",
-          "name": "offset",
-          "variableName": "offset"
-        },
-        {
-          "kind": "Variable",
           "name": "query",
           "variableName": "query"
         },
@@ -81,13 +57,13 @@ const node: ReaderFragment = {
           "variableName": "where"
         }
       ],
-      "concreteType": "ListingSearchResults",
+      "concreteType": "ListingConnection",
       "plural": false,
       "selections": [
         {
           "kind": "LinkedField",
-          "alias": null,
-          "name": "results",
+          "alias": "results",
+          "name": "nodes",
           "storageKey": null,
           "args": null,
           "concreteType": "Listing",
@@ -103,20 +79,6 @@ const node: ReaderFragment = {
         {
           "kind": "ScalarField",
           "alias": null,
-          "name": "futureOffset",
-          "args": null,
-          "storageKey": null
-        },
-        {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "hasNextPage",
-          "args": null,
-          "storageKey": null
-        },
-        {
-          "kind": "ScalarField",
-          "alias": null,
           "name": "totalCount",
           "args": null,
           "storageKey": null
@@ -125,5 +87,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '1d581f3f4dceba4f1eb1e81748c574a9';
+(node as any).hash = '1edb9936794c334520f31253313dc458';
 export default node;

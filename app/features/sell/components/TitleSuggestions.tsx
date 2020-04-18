@@ -7,7 +7,7 @@ const {SuggestionsInput} = Form
 
 const SUGGESTIONS_QUERY = graphql`
   query TitleSuggestionsQuery($query: String!) {
-    listings(query: $query, limit: 5) {
+    listings(query: $query, first: 5) {
       ...SuggestionsInput_listings
     }
   }
