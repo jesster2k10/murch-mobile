@@ -311,7 +311,7 @@ PODS:
     - React
   - rn-fetch-blob (0.12.0):
     - React-Core
-  - rn-progress-hud (0.1.2):
+  - rn-progress-hud (0.2.0):
     - React
     - SVProgressHUD
   - rn-range-slider (1.3.2):
@@ -594,7 +594,7 @@ SPEC CHECKSUMS:
   ReactCommon: 198c7c8d3591f975e5431bec1b0b3b581aa1c5dd
   ReactNativeLocalization: dbb269b27d8a84bb22b9c2cdec38ba780b51dd72
   rn-fetch-blob: f065bb7ab7fb48dd002629f8bdcb0336602d3cba
-  rn-progress-hud: d089141e19843b64beb92d389e662cc6f7931b60
+  rn-progress-hud: bd7f92f9a7e44431b231e9305978ecc52b604554
   rn-range-slider: 4b9bddd7e259cdb4d8e98c78f2a6a8efcd928833
   RNAppleAuthentication: e875711ddda0361c2b7fca28fb6c64cdd94f7968
   RNCAsyncStorage: 453cd7c335ec9ba3b877e27d02238956b76f3268

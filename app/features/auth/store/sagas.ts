@@ -60,12 +60,12 @@ function* signOut() {
     yield call(api.delete, '/sessions')
     yield call(AsyncStorage.clear)
     yield put(actions.logout.success())
-    yield call(ProgressHUD.dismiss)
+    yield call(ProgressHUD.dismiss, 0)
     Whisper.whistle('Signed Out', {theme: 'success'})
     navigate('Auth', {})
   } catch (error) {
     yield put(actions.logout.failure())
-    yield call(ProgressHUD.dismiss)
+    yield call(ProgressHUD.dismiss, 0)
     Alert.alert(
       'Failed to Sign Out',
       `Please try again later. [Error: ${error}]`,

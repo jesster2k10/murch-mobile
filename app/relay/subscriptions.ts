@@ -5,7 +5,7 @@ import {authService} from 'services'
 
 const wsUri = 'ws://localhost:3000/cable'
 const actionCableJwt = ActionCable.createConnection({
-  tokenCallback: authService.fetchAccessToken,
+  tokenCallback: () => authService.fetchAccessToken(),
 })
 const cable = actionCableJwt.createConsumer(wsUri)
 const createSubscriptionHandler = (

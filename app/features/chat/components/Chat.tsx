@@ -1,7 +1,14 @@
-import React, {memo} from 'react'
-import {graphql, createPaginationContainer} from 'react-relay'
+import React, {memo, useState} from 'react'
+import {
+  graphql,
+  createPaginationContainer,
+  RelayPaginationProp,
+} from 'react-relay'
 import {GiftedChat} from 'react-native-gifted-chat'
 import {UserActions} from 'navigation/actions'
+import {Chat_chat} from 'generated/Chat_chat.graphql'
+import {Chat_viewer} from 'generated/Chat_viewer.graphql'
+import {VideoPlayer} from 'components/media'
 import useChat from '../hooks/useChat'
 import {renderChatBubble} from './ChatBubble'
 import {renderMessageText} from './MessageText'
@@ -13,7 +20,7 @@ import Accessory from './Accessory'
 import Send from './Send'
 import ChatHeader from './ChatHeader'
 import Attachments from './Attachments'
-import {renderMessageVideo} from './Video'
+import MessageVideo from './Video'
 import {renderMessageImage} from './Image'
 
 interface ChatProps {
@@ -25,6 +32,8 @@ interface ChatProps {
 
 const Chat = (props: ChatProps) => {
   const {chat, viewer} = props
+  const [videoPlayerVisible, setVideoPlayerVisible] = useState(false)
+  const [videoSrc, setVideoSrc] = useState('')
   const {
     messages,
     fetchMore,
@@ -40,6 +49,16 @@ const Chat = (props: ChatProps) => {
     uploading,
   } = useChat(props)
 
+  const openVideoPlayer = (source: string) => {
+    setVideoSrc(source)
+    setVideoPlayerVisible(true)
+  }
+
+  const closeVideoPlayer = () => {
+    setVideoPlayerVisible(false)
+    setVideoSrc('')
+  }
+
   const renderAccessory = () => <Accessory listing={chat?.listing} />
   const renderChatFooter = () => (
     <Attachments
@@ -52,11 +71,21 @@ const Chat = (props: ChatProps) => {
       uris={uris}
     />
   )
+  const renderMessageVideo = (videoProps: any) => (
+    <MessageVideo {...videoProps} openVideoPlayer={openVideoPlayer} />
+  )
 
-  const renderSend = (props: any) => <Send {...props} uploading={uploading} />
+  const renderSend = (sendProps: any) => (
+    <Send {...sendProps} uploading={uploading} />
+  )
 
   return (
     <>
+      <VideoPlayer
+        visible={videoPlayerVisible}
+        onClose={closeVideoPlayer}
+        src={videoSrc}
+      />
       <ChatHeader chat={chat} />
       <GiftedChat
         user={viewer as any}

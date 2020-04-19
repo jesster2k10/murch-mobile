@@ -1,6 +1,6 @@
 import {State} from 'reducers'
 import UiSelectors from 'selectors/ui'
-import isEmpty from 'lodash'
+import isEmpty from 'lodash/isEmpty'
 
 export default {
   authHeaders: (state: State) => state.auth.token,

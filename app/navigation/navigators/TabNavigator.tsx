@@ -16,7 +16,7 @@ export const TabNavigator = () => {
   const {signedIn} = useAuth()
   return (
     <Tab.Navigator
-      initialRouteName={signedIn ? routes.tabs.me : routes.tabs.explore}
+      initialRouteName={signedIn ? routes.tabs.inbox : routes.tabs.explore}
       tabBarOptions={tabBarOptions}
       tabBar={renderTabBar}>
       <Tab.Screen name={routes.tabs.home} component={FeedNavigator} />

@@ -921,10 +921,10 @@
   resolved "https://registry.yarnpkg.com/@jesster2k10/react-native-range-slider/-/react-native-range-slider-0.3.1.tgz#c349ee08a376c0710052c2bb774a2b32cb8ec5e0"
   integrity sha512-84N/GxYH9/NtqnJ93MjhUKiyYvjMfsJOBWW1gkZaR7rR0j2oYlXuQd0c7WAOkPKh66aiNX0QEg3tY/XEjia9eA==
 
-"@jesster2k10/rn-progress-hud@^0.1.2":
-  version "0.1.2"
-  resolved "https://registry.yarnpkg.com/@jesster2k10/rn-progress-hud/-/rn-progress-hud-0.1.2.tgz#0a51ea9b5ef5c1cf13fe7617c8e4e1e1c6ba0783"
-  integrity sha512-RwHQbVM51BCk0IFx5qJ76ajhGid9vI2MW1Knd66Xxp35ujwbWaM2M9g+lBwMebfjkCwnfhHDIelVSiZTd5HXIw==
+"@jesster2k10/rn-progress-hud@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@jesster2k10/rn-progress-hud/-/rn-progress-hud-0.2.0.tgz#8da92469aad2d0cda40096ed4b9c6fd4ddc6cf28"
+  integrity sha512-Qti6TvjdT1RrRrR3+aD2sG2eyRZzE2p49NwVE0dUFawlYU8aeXhx2qAh6g2AWHto8bJXsHgsAQk9lULna0TX9w==
 
 "@jest/console@^24.7.1", "@jest/console@^24.9.0":
   version "24.9.0"

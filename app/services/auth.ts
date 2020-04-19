@@ -20,6 +20,9 @@ class AuthService {
     try {
       const accessToken = await AsyncStorage.getItem(Keys.AccessToken)
       const refreshToken = await AsyncStorage.getItem(Keys.RefreshToken)
+      console.log(
+        `[Auth Service]: fetched tokens - ${accessToken}, ${refreshToken}`,
+      )
       return {accessToken, refreshToken}
     } catch (error) {
       return {}
@@ -32,6 +35,7 @@ class AuthService {
   fetchAccessToken = async () => {
     try {
       const token = await AsyncStorage.getItem(Keys.AccessToken)
+      console.log(`[Auth Service]: fetched access token: ${token}`)
       return token
     } catch (error) {
       return null
@@ -44,6 +48,7 @@ class AuthService {
   fetchRefreshToken = async () => {
     try {
       const token = await AsyncStorage.getItem(Keys.RefreshToken)
+      console.log(`[Auth Service]: fetched refresh token: ${token}`)
       return token
     } catch (error) {
       return null
