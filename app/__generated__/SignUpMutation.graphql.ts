@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash e49d9f9e931652d599571b32426d9ff6 */
+/* @relayHash f52dfa7744602870ac2c5db87fddf9b7 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -16,11 +16,8 @@ export type SignUpMutationResponse = {
             readonly " $fragmentRefs": FragmentRefs<"User_user">;
         } | null;
         readonly authToken: {
-            readonly uid: string;
+            readonly refreshToken: string;
             readonly accessToken: string;
-            readonly client: string;
-            readonly expiry: number;
-            readonly tokenType: string | null;
         } | null;
         readonly errors: {
             readonly fullMessages: ReadonlyArray<string>;
@@ -47,11 +44,8 @@ mutation SignUpMutation(
       id
     }
     authToken {
-      uid
+      refreshToken
       accessToken
-      client
-      expiry
-      tokenType
     }
     errors {
       fullMessages
@@ -209,7 +203,7 @@ v2 = {
     {
       "kind": "ScalarField",
       "alias": null,
-      "name": "uid",
+      "name": "refreshToken",
       "args": null,
       "storageKey": null
     },
@@ -217,27 +211,6 @@ v2 = {
       "kind": "ScalarField",
       "alias": null,
       "name": "accessToken",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "client",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "expiry",
-      "args": null,
-      "storageKey": null
-    },
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "tokenType",
       "args": null,
       "storageKey": null
     }
@@ -602,10 +575,10 @@ return {
     "operationKind": "mutation",
     "name": "SignUpMutation",
     "id": null,
-    "text": "mutation SignUpMutation(\n  $email: String!\n  $password: String!\n  $username: String!\n  $birthday: Date!\n) {\n  signUp(input: {email: $email, password: $password, username: $username, dateOfBirth: $birthday}) {\n    user {\n      ...User_user\n      id\n    }\n    authToken {\n      uid\n      accessToken\n      client\n      expiry\n      tokenType\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
+    "text": "mutation SignUpMutation(\n  $email: String!\n  $password: String!\n  $username: String!\n  $birthday: Date!\n) {\n  signUp(input: {email: $email, password: $password, username: $username, dateOfBirth: $birthday}) {\n    user {\n      ...User_user\n      id\n    }\n    authToken {\n      refreshToken\n      accessToken\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '78f523ef60b2a907ac4bcfbb31e2f71c';
+(node as any).hash = '31c71425783b4e1a57e9ccbc17444827';
 export default node;

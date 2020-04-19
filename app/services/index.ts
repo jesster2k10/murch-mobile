@@ -1,3 +1,5 @@
 export {default as Uploader} from './upload/uploader'
 export {default as useUpload} from './upload/useUpload'
 export {default as useMultiUpload} from './upload/useMultiUpload'
+export {default as authService} from './auth'
+export {default as ErrorsService} from './errors'

@@ -72,6 +72,11 @@ module.exports = {
     'unused-imports/no-unused-imports': 'off',
     'unused-imports/no-unused-imports-ts': 'error',
     'unused-imports/no-unused-vars': 1,
+    // Allow importing dev dependencies (redux-logger, axios-logger react-native-dotenv)
+    'import/no-extraneous-dependencies': ['error', {devDependencies: true}],
+    // Clashes with typescript
+    'no-useless-constructor': 'off',
+    'no-empty-function': ['error', {allow: ['constructors']}],
   },
   settings: {
     'import/resolver': {

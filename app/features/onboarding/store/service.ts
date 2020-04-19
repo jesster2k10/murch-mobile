@@ -2,7 +2,7 @@ import {OnboardingForm} from 'features/onboarding/form/schema'
 import {UpdateProfileMutation} from 'mutations'
 import isEmpty from 'lodash/isEmpty'
 import {uriEncode, websiteUrl, getDeepLink} from 'utils/links'
-import {getAuthHeaders} from 'store/auth'
+import {authService} from 'services'
 
 type ValidationErrorHandler = (errors?: {
   fullMessages: readonly string[]
@@ -40,15 +40,13 @@ class OnboardingService {
   }
 
   private async getStripeURI() {
-    const authHeaders = await getAuthHeaders()
+    const access_token = await authService.fetchAccessToken()
     const params = {
       data: {
         ...this.form.stripe,
         redirect_uri: getDeepLink('callback'),
       },
-      access_token: authHeaders?.accessToken,
-      client: authHeaders?.client,
-      uid: authHeaders?.uid,
+      access_token,
     }
     const path = websiteUrl('api/stripe/authorize')
     return uriEncode(path, params)
