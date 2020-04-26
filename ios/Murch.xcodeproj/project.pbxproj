@@ -38,6 +38,7 @@
 		953A7CA92403F78E00F8BEE3 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BE2AD6B98DFC445BBC236643 /* SimpleLineIcons.ttf */; };
 		953A7CAA2403F78E00F8BEE3 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6D2576CFA7214CBB8EC96740 /* Zocial.ttf */; };
 		95A9917A242D5B5100679A34 /* PhotoPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95A99179242D5B5100679A34 /* PhotoPickerView.swift */; };
+		95B642AE2455C92A000A9BCF /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 95B642AD2455C92A000A9BCF /* GoogleService-Info.plist */; };
 		9C5FC7F553D6610001420ABF /* Pods_Murch_tvOSTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D02300FBF5C948F2C863603C /* Pods_Murch_tvOSTests.framework */; };
 		9FF937BCD8ED4FA889F507AC /* Apercu Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 10F69E250C45490BB05E0DBA /* Apercu Bold.otf */; };
 		A714EF94D3B246419BFE2786 /* Apercu Light.otf in Resources */ = {isa = PBXBuildFile; fileRef = C5EBA0CF430A4756B3F9B054 /* Apercu Light.otf */; };
@@ -96,6 +97,7 @@
 		953A7C992403F36700F8BEE3 /* ProgressHUD.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ProgressHUD.m; sourceTree = "<group>"; };
 		95A99179242D5B5100679A34 /* PhotoPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerView.swift; sourceTree = "<group>"; };
 		95B19E7A2441E5640071D599 /* MurchRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = MurchRelease.entitlements; path = Murch/MurchRelease.entitlements; sourceTree = "<group>"; };
+		95B642AD2455C92A000A9BCF /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		A781E2FD1922D053B457A30B /* Pods-Murch-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Murch-tvOSTests.debug.xcconfig"; path = "Target Support Files/Pods-Murch-tvOSTests/Pods-Murch-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
 		B331AA608FB24B00864CCB65 /* Apercu Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Apercu Regular.otf"; path = "../app/assets/fonts/Apercu Regular.otf"; sourceTree = "<group>"; };
 		BE2AD6B98DFC445BBC236643 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SimpleLineIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf"; sourceTree = "<group>"; };
@@ -174,6 +176,7 @@
 			isa = PBXGroup;
 			children = (
 				95B19E7A2441E5640071D599 /* MurchRelease.entitlements */,
+				95B642AD2455C92A000A9BCF /* GoogleService-Info.plist */,
 				953A7C972403F2A300F8BEE3 /* Assets */,
 				953A7C962403F29C00F8BEE3 /* Application */,
 				953A7C8F2403F26900F8BEE3 /* Modules */,
@@ -457,6 +460,7 @@
 			files = (
 				953A7C9B2403F78E00F8BEE3 /* AntDesign.ttf in Resources */,
 				953A7C9C2403F78E00F8BEE3 /* Entypo.ttf in Resources */,
+				95B642AE2455C92A000A9BCF /* GoogleService-Info.plist in Resources */,
 				953A7C9D2403F78E00F8BEE3 /* EvilIcons.ttf in Resources */,
 				953A7C9E2403F78E00F8BEE3 /* Feather.ttf in Resources */,
 				953A7C9F2403F78E00F8BEE3 /* FontAwesome.ttf in Resources */,
@@ -937,7 +941,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.murch;
+				PRODUCT_BUNDLE_IDENTIFIER = app.murch;
 				PRODUCT_NAME = Murch;
 				SWIFT_OBJC_BRIDGING_HEADER = "Murch-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -962,7 +966,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.murch;
+				PRODUCT_BUNDLE_IDENTIFIER = app.murch;
 				PRODUCT_NAME = Murch;
 				SWIFT_OBJC_BRIDGING_HEADER = "Murch-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
