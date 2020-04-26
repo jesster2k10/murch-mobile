@@ -1,10 +1,9 @@
 /* eslint-disable global-require */
 import axios, {AxiosResponse} from 'axios'
 import {authService, ErrorsService} from 'services'
-import {API_URI} from 'react-native-dotenv'
 
 const api = axios.create({
-  baseURL: API_URI,
+  baseURL: 'http://172.20.10.2:3000/api',
 })
 
 if (__DEV__) {

@@ -1,4 +1,4 @@
-import {useCallback, useState, useEffect} from 'react'
+import {useState, useEffect} from 'react'
 import {CreateChatMessage} from 'mutations'
 import {Chat_chat} from 'generated/Chat_chat.graphql'
 import {IMessage} from 'react-native-gifted-chat'
@@ -18,13 +18,15 @@ function useChat(props: UseChatProps) {
   const attachmentCount = 6
   const [uris, setUris] = useState<Record<number, string | undefined>>({})
   const [blobIds, setBlobIds] = useState<string[]>([])
-  const [uploadAttachment, {progress, status, data}] = useMultiUpload(attachmentCount)
+  const [uploadAttachment, {progress, status, data}] = useMultiUpload(
+    attachmentCount,
+  )
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const [commit] = CreateChatMessage.useCommit()
 
   const messages = chat?.messages?.edges
-    ?.map(edge => edge?.node)
-    .filter(node => !isEmpty(node))
+    ?.map((edge) => edge?.node)
+    .filter((node) => !isEmpty(node))
     .reduce((previous: IMessage[], current) => {
       if (!current) return previous
       previous.push(current as IMessage)
@@ -37,7 +39,7 @@ function useChat(props: UseChatProps) {
             [key]: media.url,
             createdAt: current.createdAt,
             user: current.user,
-            text: ''
+            text: '',
           } as IMessage)
         })
       }
@@ -49,7 +51,7 @@ function useChat(props: UseChatProps) {
     if (!chat) {
       return
     }
-    
+
     const message = messages[0]
     commit({
       chatId: chat.id,
@@ -71,18 +73,17 @@ function useChat(props: UseChatProps) {
     })
   }
   const onRemoveAttachment = (position: number) => {
-    setBlobIds(old => old.splice(position - 1, 1))
+    setBlobIds((old) => old.splice(position - 1, 1))
   }
-  const uploading = Object.values(status).some(status => status === 'uploading')
+  const uploading = Object.values(status).some(
+    (status) => status === 'uploading',
+  )
 
   useEffect(() => {
     const signedIds = Object.values(data)
-      .map(response => response?.signedId)
-      .filter(item => item !== undefined && item !== null) as string[]
-    setBlobIds(old => uniq([
-      ...old,
-      ...(signedIds || []),
-    ]))
+      .map((response) => response?.signedId)
+      .filter((item) => item !== undefined && item !== null) as string[]
+    setBlobIds((old) => uniq([...old, ...(signedIds || [])]))
   }, [data])
 
   return {

@@ -30,6 +30,7 @@ module.exports = {
           config: './app/config',
           static: './app/config/static',
           relay: './app/relay',
+          helpers: './app/helpers',
         },
       },
     ],

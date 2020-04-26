@@ -49,6 +49,7 @@ module.exports = {
           'subscriptions',
           'services',
           'config',
+          'helpers',
         ],
       },
     ],

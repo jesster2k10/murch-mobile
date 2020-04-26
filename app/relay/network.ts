@@ -1,8 +1,7 @@
 import {Network, FetchFunction, QueryResponseCache} from 'relay-runtime'
 import api from 'store/api'
+import {AxiosRequestConfig} from 'axios'
 import createSubscriptionHandler from './subscriptions'
-import { GRAPHQL_URI } from 'react-native-dotenv'
-import { AxiosRequestConfig } from 'axios'
 
 const oneMinute = 60 * 1000
 const cache = new QueryResponseCache({size: 250, ttl: oneMinute})
@@ -26,8 +25,8 @@ const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
   }
 
   // Otherwise, fetch data from server
-  return api(GRAPHQL_URI, config)
-    .then(response => response.data)
+  return api('http://172.20.10.2:3000/graphql', config)
+    .then((response) => response.data)
     .then((json) => {
       if (isQuery && json) {
         cache.set(queryID!, variables, json)
