@@ -2,7 +2,9 @@ export interface OnboardingForm {
   name: string
   bio: string
   avatarBlobId?: string
-  avatarUri?: string
+  avatar?: {
+    url: string
+  }
   shopAttributes: {
     enabledOffers: boolean
     enabledComments: boolean
@@ -23,7 +25,7 @@ export const initialValues: OnboardingForm = {
   name: '',
   bio: '',
   avatarBlobId: undefined,
-  avatarUri: undefined,
+  avatar: undefined,
   shopAttributes: {
     enabledOffers: true,
     enabledNotifications: true,

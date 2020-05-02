@@ -5,8 +5,14 @@ import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingRow_variant = {
-    readonly price: number;
-    readonly compareAtPrice: number | null;
+    readonly price: {
+        readonly formatted: string;
+        readonly cents: number;
+    };
+    readonly compareAtPrice: {
+        readonly formatted: string;
+        readonly cents: number;
+    } | null;
     readonly inventory: number | null;
     readonly title: string;
     readonly currency: Currency;
@@ -27,7 +33,24 @@ export type ListingRow_variant$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  }
+];
+return {
   "kind": "Fragment",
   "name": "ListingRow_variant",
   "type": "ListingVariant",
@@ -35,18 +58,24 @@ const node: ReaderFragment = {
   "argumentDefinitions": [],
   "selections": [
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "price",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "compareAtPrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -120,5 +149,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = 'cc4d66d96d84a08c2dff32848f724914';
+})();
+(node as any).hash = '8336ca2395907b80ac2d315206c6a037';
 export default node;

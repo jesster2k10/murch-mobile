@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash a9e1634c3938092a7212215a1c87d449 */
+/* @relayHash 28b2ad82fff948c0ae73bbe9d00d1f52 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -28,7 +28,7 @@ export type UpdateProfileMutationVariables = {
     username?: string | null;
     firstName?: string | null;
     lastName?: string | null;
-    dateOfBirth?: unknown | null;
+    birthday?: unknown | null;
     avatarBlobId?: string | null;
     shopAttributes?: ShopAttributes | null;
     bio?: string | null;
@@ -56,12 +56,12 @@ mutation UpdateProfileMutation(
   $username: String
   $firstName: String
   $lastName: String
-  $dateOfBirth: Date
+  $birthday: ISO8601DateTime
   $avatarBlobId: String
   $shopAttributes: ShopAttributes
   $bio: String
 ) {
-  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {
+  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, birthday: $birthday, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {
     viewer {
       ...User_user
       id
@@ -73,7 +73,10 @@ mutation UpdateProfileMutation(
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment ListingCard_listing on Listing {
@@ -85,8 +88,14 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+  }
+  compareAtPrice {
+    cents
+    formatted
+  }
   priceVaries
   currency
   updatedAt
@@ -183,8 +192,8 @@ var v0 = [
   },
   {
     "kind": "LocalArgument",
-    "name": "dateOfBirth",
-    "type": "Date",
+    "name": "birthday",
+    "type": "ISO8601DateTime",
     "defaultValue": null
   },
   {
@@ -223,8 +232,8 @@ v1 = [
       },
       {
         "kind": "Variable",
-        "name": "dateOfBirth",
-        "variableName": "dateOfBirth"
+        "name": "birthday",
+        "variableName": "birthday"
       },
       {
         "kind": "Variable",
@@ -286,11 +295,28 @@ v4 = {
   "args": null,
   "storageKey": null
 },
-v5 = [
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+},
+v6 = [
+  (v5/*: any*/)
+],
+v7 = [
   {
     "kind": "ScalarField",
     "alias": null,
-    "name": "url",
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
     "args": null,
     "storageKey": null
   }
@@ -476,7 +502,7 @@ return {
                             "args": null,
                             "concreteType": "Attachment",
                             "plural": true,
-                            "selections": (v5/*: any*/)
+                            "selections": (v6/*: any*/)
                           },
                           {
                             "kind": "LinkedField",
@@ -492,7 +518,7 @@ return {
                             ],
                             "concreteType": "Attachment",
                             "plural": true,
-                            "selections": (v5/*: any*/)
+                            "selections": (v6/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -502,18 +528,24 @@ return {
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "price",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v7/*: any*/)
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "compareAtPrice",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v7/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -594,11 +626,23 @@ return {
                 ]
               },
               {
-                "kind": "ScalarField",
+                "kind": "LinkedField",
                 "alias": null,
                 "name": "avatar",
+                "storageKey": null,
                 "args": null,
-                "storageKey": null
+                "concreteType": "Attachment",
+                "plural": false,
+                "selections": [
+                  (v5/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "dominantColor",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
               }
             ]
           },
@@ -611,10 +655,10 @@ return {
     "operationKind": "mutation",
     "name": "UpdateProfileMutation",
     "id": null,
-    "text": "mutation UpdateProfileMutation(\n  $name: String\n  $username: String\n  $firstName: String\n  $lastName: String\n  $dateOfBirth: Date\n  $avatarBlobId: String\n  $shopAttributes: ShopAttributes\n  $bio: String\n) {\n  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {\n    viewer {\n      ...User_user\n      id\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
+    "text": "mutation UpdateProfileMutation(\n  $name: String\n  $username: String\n  $firstName: String\n  $lastName: String\n  $birthday: ISO8601DateTime\n  $avatarBlobId: String\n  $shopAttributes: ShopAttributes\n  $bio: String\n) {\n  updateProfile(input: {name: $name, username: $username, firstName: $firstName, lastName: $lastName, birthday: $birthday, avatarBlobId: $avatarBlobId, shopAttributes: $shopAttributes, bio: $bio}) {\n    viewer {\n      ...User_user\n      id\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '2936cce618a902d620a6c7faa538a321';
+(node as any).hash = '26dfc733a3b25bfc15b8caf651492a46';
 export default node;

@@ -5,6 +5,7 @@ import {Text, NavigationButton} from 'components'
 import styled from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
 import {truncate} from 'utils/strings'
+import {Purchase_listing} from 'generated/Purchase_listing.graphql'
 import Variants from './Variants'
 import Shipping from './Shipping'
 import PurchaseOptions from './PurchaseOptions'
@@ -106,15 +107,24 @@ export default createFragmentContainer(Purchase, {
     fragment Purchase_listing on Listing {
       id
       title
-      price
+      price {
+        cents
+        formatted
+      }
       currency
       hasVariants
       defaultVariant {
         id
         title
         inventory
-        price
-        compareAtPrice
+        price {
+          cents
+          formatted
+        }
+        compareAtPrice {
+          cents
+          formatted
+        }
         option1
         option2
         option3
@@ -128,8 +138,14 @@ export default createFragmentContainer(Purchase, {
         id
         title
         inventory
-        price
-        compareAtPrice
+        price {
+          cents
+          formatted
+        }
+        compareAtPrice {
+          cents
+          formatted
+        }
         option1
         option2
         option3

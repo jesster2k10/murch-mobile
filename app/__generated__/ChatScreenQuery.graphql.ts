@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash c1806df81cbec19fc445c746445e0607 */
+/* @relayHash 20560e7db83854a2b7ea90512ed3d1d1 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -46,7 +46,10 @@ fragment Accessory_listing on Listing {
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment ChatHeader_chat on Chat {
@@ -74,7 +77,9 @@ fragment Chat_chat on Chat {
         user: sender {
           _id: id
           username
-          avatar
+          avatar {
+            url
+          }
           id
         }
         system: systemMessage
@@ -103,14 +108,22 @@ fragment Chat_chat on Chat {
 fragment Chat_viewer on User {
   _id: id
   username
-  avatar
+  avatar {
+    url
+  }
 }
 
 fragment ListingRow_listing on Listing {
   id
   title
-  compareAtPrice
-  price
+  compareAtPrice {
+    formatted
+    cents
+  }
+  price {
+    formatted
+    cents
+  }
   thumbnails: media(variant: small) {
     url
   }
@@ -167,11 +180,14 @@ v5 = {
 v6 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "avatar",
+  "name": "url",
   "args": null,
   "storageKey": null
 },
 v7 = [
+  (v6/*: any*/)
+],
+v8 = [
   {
     "kind": "ScalarField",
     "alias": "_id",
@@ -180,16 +196,34 @@ v7 = [
     "storageKey": null
   },
   (v5/*: any*/),
-  (v6/*: any*/),
+  {
+    "kind": "LinkedField",
+    "alias": null,
+    "name": "avatar",
+    "storageKey": null,
+    "args": null,
+    "concreteType": "Attachment",
+    "plural": false,
+    "selections": (v7/*: any*/)
+  },
   (v3/*: any*/)
 ],
-v8 = {
-  "kind": "ScalarField",
-  "alias": null,
-  "name": "url",
-  "args": null,
-  "storageKey": null
-};
+v9 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  }
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -308,7 +342,7 @@ return {
                             "args": null,
                             "concreteType": "User",
                             "plural": false,
-                            "selections": (v7/*: any*/)
+                            "selections": (v8/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -326,7 +360,7 @@ return {
                             "concreteType": "Attachment",
                             "plural": true,
                             "selections": [
-                              (v8/*: any*/),
+                              (v6/*: any*/),
                               {
                                 "kind": "ScalarField",
                                 "alias": null,
@@ -424,18 +458,24 @@ return {
                     "storageKey": null
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
                     "name": "compareAtPrice",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": (v9/*: any*/)
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
                     "name": "price",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": (v9/*: any*/)
                   },
                   {
                     "kind": "LinkedField",
@@ -451,9 +491,7 @@ return {
                     ],
                     "concreteType": "Attachment",
                     "plural": true,
-                    "selections": [
-                      (v8/*: any*/)
-                    ]
+                    "selections": (v7/*: any*/)
                   },
                   {
                     "kind": "ScalarField",
@@ -496,7 +534,25 @@ return {
                     "args": null,
                     "storageKey": null
                   },
-                  (v6/*: any*/)
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "avatar",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Attachment",
+                    "plural": false,
+                    "selections": [
+                      (v6/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "dominantColor",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  }
                 ]
               }
             ]
@@ -511,7 +567,7 @@ return {
         "args": null,
         "concreteType": "User",
         "plural": false,
-        "selections": (v7/*: any*/)
+        "selections": (v8/*: any*/)
       }
     ]
   },
@@ -519,7 +575,7 @@ return {
     "operationKind": "query",
     "name": "ChatScreenQuery",
     "id": null,
-    "text": "query ChatScreenQuery(\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat\n    }\n    id\n  }\n  viewer {\n    ...Chat_viewer\n    id\n  }\n}\n\nfragment Accessory_listing on Listing {\n  id\n  soldOut\n  acceptsOffers\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat on Chat {\n  id\n  messages(first: 10) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  listing {\n    ...Accessory_listing\n    id\n  }\n  ...ChatHeader_chat\n}\n\nfragment Chat_viewer on User {\n  _id: id\n  username\n  avatar\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice\n  price\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
+    "text": "query ChatScreenQuery(\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat\n    }\n    id\n  }\n  viewer {\n    ...Chat_viewer\n    id\n  }\n}\n\nfragment Accessory_listing on Listing {\n  id\n  soldOut\n  acceptsOffers\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat on Chat {\n  id\n  messages(first: 10) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar {\n            url\n          }\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  listing {\n    ...Accessory_listing\n    id\n  }\n  ...ChatHeader_chat\n}\n\nfragment Chat_viewer on User {\n  _id: id\n  username\n  avatar {\n    url\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice {\n    formatted\n    cents\n  }\n  price {\n    formatted\n    cents\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
     "metadata": {}
   }
 };

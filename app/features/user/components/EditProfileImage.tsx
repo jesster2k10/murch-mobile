@@ -29,8 +29,8 @@ const EditProfileImage = () => {
         onAdd={uploadAvatar}
         progress={progress}
         uploadStatus={status}
-        uri={values.avatarUri}
-        onChangeUri={(uri) => setFieldValue('avatarUri', uri)}
+        uri={values.avatar?.url}
+        onChangeUri={(uri) => setFieldValue('avatar', {url: uri})}
         onRemove={() => setFieldValue('avatarBlobId', undefined)}
       />
     </Form.Group>

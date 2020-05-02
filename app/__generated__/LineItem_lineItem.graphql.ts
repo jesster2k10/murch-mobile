@@ -5,13 +5,19 @@ import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
 export type LineItem_lineItem = {
     readonly id: string;
-    readonly linePrice: number;
+    readonly linePrice: {
+        readonly formatted: string;
+        readonly cents: number;
+    };
     readonly quantity: number;
     readonly variant: {
         readonly title: string;
         readonly inventory: number | null;
         readonly formattedOptions: string | null;
-        readonly price: number;
+        readonly price: {
+            readonly formatted: string;
+            readonly cents: number;
+        };
         readonly listing: {
             readonly id: string;
             readonly media: ReadonlyArray<{
@@ -44,6 +50,22 @@ v1 = [
   {
     "kind": "ScalarField",
     "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  }
+],
+v2 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
     "name": "url",
     "args": null,
     "storageKey": null
@@ -58,11 +80,14 @@ return {
   "selections": [
     (v0/*: any*/),
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "linePrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v1/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -102,11 +127,14 @@ return {
           "storageKey": null
         },
         {
-          "kind": "ScalarField",
+          "kind": "LinkedField",
           "alias": null,
           "name": "price",
+          "storageKey": null,
           "args": null,
-          "storageKey": null
+          "concreteType": "Money",
+          "plural": false,
+          "selections": (v1/*: any*/)
         },
         {
           "kind": "LinkedField",
@@ -132,7 +160,7 @@ return {
               ],
               "concreteType": "Attachment",
               "plural": true,
-              "selections": (v1/*: any*/)
+              "selections": (v2/*: any*/)
             },
             {
               "kind": "LinkedField",
@@ -148,7 +176,7 @@ return {
               ],
               "concreteType": "Attachment",
               "plural": true,
-              "selections": (v1/*: any*/)
+              "selections": (v2/*: any*/)
             }
           ]
         }
@@ -157,5 +185,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '16897f2e10c37c5cf654cff1796538fc';
+(node as any).hash = '01aa5254e6771c31da93d32652718bbd';
 export default node;

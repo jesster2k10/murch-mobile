@@ -1,12 +1,10 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 27bd327086cae248804e4bc5ce2bca7f */
+/* @relayHash 54c0038f194596d9e566233f58466a8a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type CommentableTypeEnum = "Comment" | "Listing" | "%future added value";
 export type CreateCommentMutationVariables = {
-    commentableType: CommentableTypeEnum;
     commentableId: string;
     content: string;
 };
@@ -28,17 +26,23 @@ export type CreateCommentMutation = {
 
 /*
 mutation CreateCommentMutation(
-  $commentableType: CommentableTypeEnum!
   $commentableId: ID!
   $content: String!
 ) {
-  createComment(input: {commentableType: $commentableType, commentableId: $commentableId, content: $content}) {
+  createComment(input: {commentableId: $commentableId, content: $content}) {
     commentEdge {
       node {
         ...CommentListItem_comment
         id
       }
     }
+  }
+}
+
+fragment Avatar_user on User {
+  avatar {
+    url
+    dominantColor
   }
 }
 
@@ -49,20 +53,14 @@ fragment CommentListItem_comment on Comment {
   liked
   user {
     id
-    avatar
     username
+    ...Avatar_user
   }
 }
 */
 
 const node: ConcreteRequest = (function(){
 var v0 = [
-  {
-    "kind": "LocalArgument",
-    "name": "commentableType",
-    "type": "CommentableTypeEnum!",
-    "defaultValue": null
-  },
   {
     "kind": "LocalArgument",
     "name": "commentableId",
@@ -85,11 +83,6 @@ v1 = [
         "kind": "Variable",
         "name": "commentableId",
         "variableName": "commentableId"
-      },
-      {
-        "kind": "Variable",
-        "name": "commentableType",
-        "variableName": "commentableType"
       },
       {
         "kind": "Variable",
@@ -222,16 +215,34 @@ return {
                       {
                         "kind": "ScalarField",
                         "alias": null,
-                        "name": "avatar",
+                        "name": "username",
                         "args": null,
                         "storageKey": null
                       },
                       {
-                        "kind": "ScalarField",
+                        "kind": "LinkedField",
                         "alias": null,
-                        "name": "username",
+                        "name": "avatar",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "Attachment",
+                        "plural": false,
+                        "selections": [
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "url",
+                            "args": null,
+                            "storageKey": null
+                          },
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "dominantColor",
+                            "args": null,
+                            "storageKey": null
+                          }
+                        ]
                       }
                     ]
                   }
@@ -247,10 +258,10 @@ return {
     "operationKind": "mutation",
     "name": "CreateCommentMutation",
     "id": null,
-    "text": "mutation CreateCommentMutation(\n  $commentableType: CommentableTypeEnum!\n  $commentableId: ID!\n  $content: String!\n) {\n  createComment(input: {commentableType: $commentableType, commentableId: $commentableId, content: $content}) {\n    commentEdge {\n      node {\n        ...CommentListItem_comment\n        id\n      }\n    }\n  }\n}\n\nfragment CommentListItem_comment on Comment {\n  id\n  content\n  createdAt\n  liked\n  user {\n    id\n    avatar\n    username\n  }\n}\n",
+    "text": "mutation CreateCommentMutation(\n  $commentableId: ID!\n  $content: String!\n) {\n  createComment(input: {commentableId: $commentableId, content: $content}) {\n    commentEdge {\n      node {\n        ...CommentListItem_comment\n        id\n      }\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CommentListItem_comment on Comment {\n  id\n  content\n  createdAt\n  liked\n  user {\n    id\n    username\n    ...Avatar_user\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '05cd60b92696d712350186da25fd1e67';
+(node as any).hash = '16af5cda598519010bc141cb8cc416e5';
 export default node;

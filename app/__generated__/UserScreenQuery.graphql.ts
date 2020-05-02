@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash cd0c82f4503e99ef86f7c45601cdd060 */
+/* @relayHash b68f37f4ed32c0eff4e244cf1afc91e7 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -40,7 +40,10 @@ query UserScreenQuery(
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment ListingCard_listing on Listing {
@@ -52,8 +55,14 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+  }
+  compareAtPrice {
+    cents
+    formatted
+  }
   priceVaries
   currency
   updatedAt
@@ -165,16 +174,33 @@ v3 = {
   "args": null,
   "storageKey": null
 },
-v4 = [
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+},
+v5 = [
+  (v4/*: any*/)
+],
+v6 = [
   {
     "kind": "ScalarField",
     "alias": null,
-    "name": "url",
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
     "args": null,
     "storageKey": null
   }
 ],
-v5 = [
+v7 = [
   (v2/*: any*/)
 ];
 return {
@@ -370,7 +396,7 @@ return {
                             "args": null,
                             "concreteType": "Attachment",
                             "plural": true,
-                            "selections": (v4/*: any*/)
+                            "selections": (v5/*: any*/)
                           },
                           {
                             "kind": "LinkedField",
@@ -386,7 +412,7 @@ return {
                             ],
                             "concreteType": "Attachment",
                             "plural": true,
-                            "selections": (v4/*: any*/)
+                            "selections": (v5/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -396,18 +422,24 @@ return {
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "price",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v6/*: any*/)
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "compareAtPrice",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v6/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -445,7 +477,7 @@ return {
                             "args": null,
                             "concreteType": "User",
                             "plural": false,
-                            "selections": (v5/*: any*/)
+                            "selections": (v7/*: any*/)
                           }
                         ]
                       }
@@ -486,11 +518,23 @@ return {
                 ]
               },
               {
-                "kind": "ScalarField",
+                "kind": "LinkedField",
                 "alias": null,
                 "name": "avatar",
+                "storageKey": null,
                 "args": null,
-                "storageKey": null
+                "concreteType": "Attachment",
+                "plural": false,
+                "selections": [
+                  (v4/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "dominantColor",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
               }
             ]
           }
@@ -504,7 +548,7 @@ return {
         "args": null,
         "concreteType": "User",
         "plural": false,
-        "selections": (v5/*: any*/)
+        "selections": (v7/*: any*/)
       }
     ]
   },
@@ -512,7 +556,7 @@ return {
     "operationKind": "query",
     "name": "UserScreenQuery",
     "id": null,
-    "text": "query UserScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ... on User {\n      ...User_user\n    }\n    id\n  }\n  viewer {\n    ...User_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment UserListings_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n\nfragment User_viewer on User {\n  id\n  ...UserListings_viewer\n}\n",
+    "text": "query UserScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ... on User {\n      ...User_user\n    }\n    id\n  }\n  viewer {\n    ...User_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment UserListings_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n\nfragment User_viewer on User {\n  id\n  ...UserListings_viewer\n}\n",
     "metadata": {}
   }
 };

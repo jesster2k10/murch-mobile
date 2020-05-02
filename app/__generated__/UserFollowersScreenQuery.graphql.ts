@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 48affed914faaf0ff0e52278d493b36a */
+/* @relayHash ee6ac81a2000be2f6a87f7b916516c6c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -30,6 +30,13 @@ query UserFollowersScreenQuery(
   }
 }
 
+fragment Avatar_user on User {
+  avatar {
+    url
+    dominantColor
+  }
+}
+
 fragment UserFollowersList_user on User {
   followers(first: 10) {
     edges {
@@ -51,8 +58,8 @@ fragment UserListItem_user on User {
   id
   username
   name
-  avatar
   follows
+  ...Avatar_user
 }
 */
 
@@ -185,16 +192,34 @@ return {
                           {
                             "kind": "ScalarField",
                             "alias": null,
-                            "name": "avatar",
+                            "name": "follows",
                             "args": null,
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
-                            "name": "follows",
+                            "name": "avatar",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Attachment",
+                            "plural": false,
+                            "selections": [
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "url",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "dominantColor",
+                                "args": null,
+                                "storageKey": null
+                              }
+                            ]
                           },
                           (v2/*: any*/)
                         ]
@@ -254,7 +279,7 @@ return {
     "operationKind": "query",
     "name": "UserFollowersScreenQuery",
     "id": null,
-    "text": "query UserFollowersScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ...UserFollowersList_user\n    id\n  }\n}\n\nfragment UserFollowersList_user on User {\n  followers(first: 10) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
+    "text": "query UserFollowersScreenQuery(\n  $userId: ID!\n) {\n  user: node(id: $userId) {\n    __typename\n    ...UserFollowersList_user\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment UserFollowersList_user on User {\n  followers(first: 10) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  follows\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash edb8b1475e1e776ecd5c90ab86d649a4 */
+/* @relayHash 2abd795700fd65ff597338077d6c824c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -46,7 +46,10 @@ mutation CreateChatMutation(
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment InboxListItem_chat on Chat {
@@ -125,6 +128,13 @@ v3 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
   "args": null,
   "storageKey": null
 };
@@ -249,13 +259,7 @@ return {
                         "concreteType": "Attachment",
                         "plural": true,
                         "selections": [
-                          {
-                            "kind": "ScalarField",
-                            "alias": null,
-                            "name": "url",
-                            "args": null,
-                            "storageKey": null
-                          }
+                          (v4/*: any*/)
                         ]
                       },
                       (v3/*: any*/)
@@ -286,11 +290,23 @@ return {
                         "storageKey": null
                       },
                       {
-                        "kind": "ScalarField",
+                        "kind": "LinkedField",
                         "alias": null,
                         "name": "avatar",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "Attachment",
+                        "plural": false,
+                        "selections": [
+                          (v4/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "dominantColor",
+                            "args": null,
+                            "storageKey": null
+                          }
+                        ]
                       }
                     ]
                   },
@@ -340,7 +356,7 @@ return {
     "operationKind": "mutation",
     "name": "CreateChatMutation",
     "id": null,
-    "text": "mutation CreateChatMutation(\n  $listingId: ID!\n) {\n  createChat(input: {listingId: $listingId}) {\n    chatEdge {\n      node {\n        ...InboxListItem_chat\n        id\n      }\n    }\n    errors {\n      details\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment InboxListItem_chat on Chat {\n  id\n  typing\n  listing {\n    title\n    thumbnails: media(variant: thumb) {\n      url\n    }\n    id\n  }\n  receiver {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lastMessage {\n    content\n    read\n    id\n  }\n  lastActive: updatedAt\n}\n",
+    "text": "mutation CreateChatMutation(\n  $listingId: ID!\n) {\n  createChat(input: {listingId: $listingId}) {\n    chatEdge {\n      node {\n        ...InboxListItem_chat\n        id\n      }\n    }\n    errors {\n      details\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment InboxListItem_chat on Chat {\n  id\n  typing\n  listing {\n    title\n    thumbnails: media(variant: thumb) {\n      url\n    }\n    id\n  }\n  receiver {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lastMessage {\n    content\n    read\n    id\n  }\n  lastActive: updatedAt\n}\n",
     "metadata": {}
   }
 };

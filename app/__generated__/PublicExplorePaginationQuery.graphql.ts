@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash b0324cf1a621a0103cc293bd80cccdfa */
+/* @relayHash dd91dc165c00e3483783d39c31d5209a */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -35,8 +35,14 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+  }
+  compareAtPrice {
+    cents
+    formatted
+  }
   priceVaries
   currency
   updatedAt
@@ -103,6 +109,22 @@ v3 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "url",
+    "args": null,
+    "storageKey": null
+  }
+],
+v4 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
     "args": null,
     "storageKey": null
   }
@@ -201,18 +223,24 @@ return {
                     "storageKey": null
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
                     "name": "price",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": (v4/*: any*/)
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
                     "name": "compareAtPrice",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": (v4/*: any*/)
                   },
                   {
                     "kind": "ScalarField",
@@ -314,7 +342,7 @@ return {
     "operationKind": "query",
     "name": "PublicExplorePaginationQuery",
     "id": null,
-    "text": "query PublicExplorePaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  ...PublicExplore_query_1G22uz\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment PublicExplore_query_1G22uz on Query {\n  listings(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        ...ListingCard_listing\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
+    "text": "query PublicExplorePaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  ...PublicExplore_query_1G22uz\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment PublicExplore_query_1G22uz on Query {\n  listings(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        ...ListingCard_listing\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

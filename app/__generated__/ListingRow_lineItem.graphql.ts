@@ -10,8 +10,15 @@ export type ListingRow_lineItem = {
     readonly variant: {
         readonly id: string;
         readonly title: string;
-        readonly price: number;
-        readonly compareAtPrice: number | null;
+        readonly formattedOptions: string | null;
+        readonly price: {
+            readonly formatted: string;
+            readonly cents: number;
+        };
+        readonly compareAtPrice: {
+            readonly formatted: string;
+            readonly cents: number;
+        } | null;
         readonly listing: {
             readonly id: string;
             readonly thumbnails: ReadonlyArray<{
@@ -39,7 +46,23 @@ var v0 = {
   "name": "id",
   "args": null,
   "storageKey": null
-};
+},
+v1 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  }
+];
 return {
   "kind": "Fragment",
   "name": "ListingRow_lineItem",
@@ -75,16 +98,29 @@ return {
         {
           "kind": "ScalarField",
           "alias": null,
-          "name": "price",
+          "name": "formattedOptions",
           "args": null,
           "storageKey": null
         },
         {
-          "kind": "ScalarField",
+          "kind": "LinkedField",
+          "alias": null,
+          "name": "price",
+          "storageKey": null,
+          "args": null,
+          "concreteType": "Money",
+          "plural": false,
+          "selections": (v1/*: any*/)
+        },
+        {
+          "kind": "LinkedField",
           "alias": null,
           "name": "compareAtPrice",
+          "storageKey": null,
           "args": null,
-          "storageKey": null
+          "concreteType": "Money",
+          "plural": false,
+          "selections": (v1/*: any*/)
         },
         {
           "kind": "LinkedField",
@@ -148,5 +184,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '6ca7353ecf6649bacc300a5e1d9821d1';
+(node as any).hash = '33e51950e27d0ef5164e56e664d4edd8';
 export default node;

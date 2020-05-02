@@ -8,8 +8,14 @@ export type EditVariant_variant = {
     readonly id: string;
     readonly variantId: string;
     readonly title: string;
-    readonly price: number;
-    readonly compareAtPrice: number | null;
+    readonly price: {
+        readonly cents: number;
+        readonly formatted: string;
+    };
+    readonly compareAtPrice: {
+        readonly cents: number;
+        readonly formatted: string;
+    } | null;
     readonly inventory: number | null;
     readonly grams: number | null;
     readonly option1: string | null;
@@ -32,7 +38,24 @@ export type EditVariant_variant$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  }
+];
+return {
   "kind": "Fragment",
   "name": "EditVariant_variant",
   "type": "ListingVariant",
@@ -61,18 +84,24 @@ const node: ReaderFragment = {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "price",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "compareAtPrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -154,5 +183,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = 'df6f08d275da0c03f9380b184d7509d7';
+})();
+(node as any).hash = 'a8f9b3b8e427ab6be66cf7821ee083e6';
 export default node;

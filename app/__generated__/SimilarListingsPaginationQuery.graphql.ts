@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash c1483da4a570b4e8cb6b63b79833c5aa */
+/* @relayHash ce983736ae4bdc3b7c4ef9f84802177d */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -45,8 +45,14 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+  }
+  compareAtPrice {
+    cents
+    formatted
+  }
   priceVaries
   currency
   updatedAt
@@ -133,6 +139,22 @@ v5 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "url",
+    "args": null,
+    "storageKey": null
+  }
+],
+v6 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
     "args": null,
     "storageKey": null
   }
@@ -263,18 +285,24 @@ return {
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "price",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v6/*: any*/)
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "compareAtPrice",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v6/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -374,7 +402,7 @@ return {
     "operationKind": "query",
     "name": "SimilarListingsPaginationQuery",
     "id": null,
-    "text": "query SimilarListingsPaginationQuery(\n  $listingId: ID!\n  $count: Int!\n  $cursor: String\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...SimilarListings_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SimilarListings_listing_1G22uz on Listing {\n  similarListings(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
+    "text": "query SimilarListingsPaginationQuery(\n  $listingId: ID!\n  $count: Int!\n  $cursor: String\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...SimilarListings_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SimilarListings_listing_1G22uz on Listing {\n  similarListings(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

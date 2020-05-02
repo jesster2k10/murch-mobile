@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash d24009476cf47f19f119738dd41da459 */
+/* @relayHash 7fbbe7f91fe1b8594294bba0b7a442b6 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -82,8 +82,14 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+  }
+  compareAtPrice {
+    cents
+    formatted
+  }
   priceVaries
   currency
   updatedAt
@@ -164,9 +170,25 @@ v5 = [
   }
 ],
 v6 = [
-  (v2/*: any*/)
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  }
 ],
 v7 = [
+  (v2/*: any*/)
+],
+v8 = [
   {
     "kind": "LinkedField",
     "alias": null,
@@ -205,18 +227,24 @@ v7 = [
       },
       (v3/*: any*/),
       {
-        "kind": "ScalarField",
+        "kind": "LinkedField",
         "alias": null,
         "name": "price",
+        "storageKey": null,
         "args": null,
-        "storageKey": null
+        "concreteType": "Money",
+        "plural": false,
+        "selections": (v6/*: any*/)
       },
       {
-        "kind": "ScalarField",
+        "kind": "LinkedField",
         "alias": null,
         "name": "compareAtPrice",
+        "storageKey": null,
         "args": null,
-        "storageKey": null
+        "concreteType": "Money",
+        "plural": false,
+        "selections": (v6/*: any*/)
       },
       {
         "kind": "ScalarField",
@@ -254,7 +282,7 @@ v7 = [
         "args": null,
         "concreteType": "User",
         "plural": false,
-        "selections": (v6/*: any*/)
+        "selections": (v7/*: any*/)
       }
     ]
   }
@@ -355,7 +383,7 @@ return {
                     "args": null,
                     "concreteType": "ListingConnection",
                     "plural": false,
-                    "selections": (v7/*: any*/)
+                    "selections": (v8/*: any*/)
                   }
                 ]
               },
@@ -367,7 +395,7 @@ return {
                 "args": null,
                 "concreteType": "ListingConnection",
                 "plural": false,
-                "selections": (v7/*: any*/)
+                "selections": (v8/*: any*/)
               }
             ]
           }
@@ -381,7 +409,7 @@ return {
         "args": null,
         "concreteType": "User",
         "plural": false,
-        "selections": (v6/*: any*/)
+        "selections": (v7/*: any*/)
       }
     ]
   },
@@ -389,7 +417,7 @@ return {
     "operationKind": "query",
     "name": "DetailListingQuery",
     "id": null,
-    "text": "query DetailListingQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListingRelatedItems_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListingRelatedItems_viewer\n    id\n  }\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  title\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    id\n    user {\n      name\n      username\n      id\n    }\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n  }\n  similarListings {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingRelatedItems_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
+    "text": "query DetailListingQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListingRelatedItems_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListingRelatedItems_viewer\n    id\n  }\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  title\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    id\n    user {\n      name\n      username\n      id\n    }\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n  }\n  similarListings {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingRelatedItems_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };

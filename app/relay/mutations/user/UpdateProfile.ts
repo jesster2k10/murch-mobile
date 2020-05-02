@@ -11,7 +11,7 @@ const mutation = graphql`
     $username: String
     $firstName: String
     $lastName: String
-    $dateOfBirth: Date
+    $birthday: ISO8601DateTime
     $avatarBlobId: String
     $shopAttributes: ShopAttributes
     $bio: String
@@ -22,7 +22,7 @@ const mutation = graphql`
         username: $username
         firstName: $firstName
         lastName: $lastName
-        dateOfBirth: $dateOfBirth
+        birthday: $birthday
         avatarBlobId: $avatarBlobId
         shopAttributes: $shopAttributes
         bio: $bio
@@ -50,7 +50,7 @@ function useCommit() {
   return useMutationCommit<
     UpdateProfileMutationVariables,
     UpdateProfileMutationResponse
-  >(vars => commit(vars))
+  >((vars) => commit(vars))
 }
 
 export default {commit, useCommit}

@@ -3,14 +3,14 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type ActivityTargetEnum = "LISTING" | "%future added value";
+export type ActivityTargetType = "LISTING" | "%future added value";
 export type FeedList_viewer = {
     readonly id: string;
     readonly feed: {
         readonly edges: ReadonlyArray<{
             readonly node: {
                 readonly id: string;
-                readonly targetType: ActivityTargetEnum;
+                readonly targetType: ActivityTargetType;
                 readonly target: {
                     readonly " $fragmentRefs": FragmentRefs<"ListingItem_listing">;
                 };

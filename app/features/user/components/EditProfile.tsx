@@ -122,8 +122,10 @@ export default createFragmentContainer(EditProfile, {
       name
       firstName
       lastName
-      dateOfBirth
-      avatarUri: avatar
+      dateOfBirth: birthday
+      avatar {
+        url
+      }
       bio
       shopAttributes: shop {
         currency

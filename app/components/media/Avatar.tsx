@@ -59,7 +59,7 @@ const Avatar: React.FunctionComponent<AvatarProps> = ({
 }: AvatarProps): JSX.Element => {
   const Touchable: any = onPress ? TouchableOpacity : View
   const size = avatarWidthHeight(_size)
-  const imageSource = get(user, 'avatar')
+  const imageSource = get(user, 'avatar.url')
   const style = {
     width: size,
     height: size,
@@ -110,7 +110,10 @@ const BlankTitle = styled<any>(Bold)`
 export default createFragmentContainer(Avatar, {
   user: graphql`
     fragment Avatar_user on User {
-      avatar
+      avatar {
+        url
+        dominantColor
+      }
     }
   `,
 })

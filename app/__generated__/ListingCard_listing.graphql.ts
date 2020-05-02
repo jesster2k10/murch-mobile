@@ -13,8 +13,14 @@ export type ListingCard_listing = {
         readonly url: string;
     }>;
     readonly title: string;
-    readonly price: number;
-    readonly compareAtPrice: number | null;
+    readonly price: {
+        readonly cents: number;
+        readonly formatted: string;
+    } | null;
+    readonly compareAtPrice: {
+        readonly cents: number;
+        readonly formatted: string;
+    } | null;
     readonly priceVaries: boolean;
     readonly currency: Currency;
     readonly updatedAt: unknown | null;
@@ -45,6 +51,22 @@ v1 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "url",
+    "args": null,
+    "storageKey": null
+  }
+],
+v2 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
     "args": null,
     "storageKey": null
   }
@@ -91,18 +113,24 @@ return {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "price",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v2/*: any*/)
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "compareAtPrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v2/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -147,5 +175,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'e0209310709ea58222f624f4017f9fc5';
+(node as any).hash = '2eddb1f30129ce5a9012651fe3fa4531';
 export default node;

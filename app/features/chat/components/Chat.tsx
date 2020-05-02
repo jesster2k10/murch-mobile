@@ -88,7 +88,10 @@ const Chat = (props: ChatProps) => {
       />
       <ChatHeader chat={chat} />
       <GiftedChat
-        user={viewer as any}
+        user={{
+          ...viewer,
+          avatar: viewer.avatar?.url ?? undefined,
+        }}
         messages={messages}
         renderBubble={renderChatBubble}
         renderMessageText={renderMessageText}
@@ -130,7 +133,9 @@ export default createPaginationContainer(
               user: sender {
                 _id: id
                 username
-                avatar
+                avatar {
+                  url
+                }
               }
               system: systemMessage
               media {
@@ -151,7 +156,9 @@ export default createPaginationContainer(
       fragment Chat_viewer on User {
         _id: id
         username
-        avatar
+        avatar {
+          url
+        }
       }
     `,
   },

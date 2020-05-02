@@ -4,9 +4,10 @@ import {graphql, createFragmentContainer} from 'react-relay'
 import styled from 'styled-components/native'
 import {Caption, Bold, Avatar, Button, ListingRow} from 'components'
 import {rfs} from 'utils/rfs'
-import {formatMoney} from 'utils/money'
 import {UserActions, CheckoutActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
+import {formatMoney} from 'utils/money'
+import {CartListItem_cart} from 'generated/CartListItem_cart.graphql'
 
 interface CartListItemProps {
   cart?: CartListItem_cart

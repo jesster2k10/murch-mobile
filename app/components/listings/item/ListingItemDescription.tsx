@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import {TouchableOpacity} from 'react-native'
 import {Body} from 'components/typography'
 import {titleCase, truncate, parsePatterns} from 'utils/strings'
-import {formatMoney} from 'utils/money'
 import {rfs} from 'utils/rfs'
 import ParsedText from 'react-native-parsed-text'
 import {fonts} from 'theme'
@@ -19,7 +18,6 @@ const TRUNCATE_LENGTH = 100
 
 const ListingItemDescription = ({listing}: ListingItemDescriptionProps) => {
   const [expanded, setExpanded] = useState(false)
-  const format = (amount: number) => formatMoney(amount, listing.currency)
   const toggleExpansion = () => setExpanded(!expanded)
   const parse = parsePatterns(undefined, fonts.small)
   return (
@@ -29,9 +27,9 @@ const ListingItemDescription = ({listing}: ListingItemDescriptionProps) => {
       </TouchableOpacity>
       <PriceContainer>
         {!listing.priceVaries && <PriceVaries>from</PriceVaries>}
-        <Price>{format(listing.price)}</Price>
+        <Price>{listing.price?.formatted}</Price>
         {listing.compareAtPrice ? (
-          <CompareAtPrice>{format(listing.compareAtPrice)}</CompareAtPrice>
+          <CompareAtPrice>{listing.compareAtPrice.formatted}</CompareAtPrice>
         ) : null}
       </PriceContainer>
       <Description parse={parse}>
@@ -95,8 +93,14 @@ export default createFragmentContainer(ListingItemDescription, {
     fragment ListingItemDescription_listing on Listing {
       id
       title
-      price
-      compareAtPrice
+      price {
+        cents
+        formatted
+      }
+      compareAtPrice {
+        cents
+        formatted
+      }
       priceVaries
       currency
       description

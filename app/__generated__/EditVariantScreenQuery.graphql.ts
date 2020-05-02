@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 6e4211b318c26e907ad4649ded8823c9 */
+/* @relayHash 0c341d314c68579cf2222d40f1b95585 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -34,8 +34,14 @@ fragment EditVariant_variant on ListingVariant {
   id
   variantId: id
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+  }
+  compareAtPrice {
+    cents
+    formatted
+  }
   inventory
   grams
   option1
@@ -75,7 +81,23 @@ v2 = {
   "name": "id",
   "args": null,
   "storageKey": null
-};
+},
+v3 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  }
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -144,18 +166,24 @@ return {
                 "storageKey": null
               },
               {
-                "kind": "ScalarField",
+                "kind": "LinkedField",
                 "alias": null,
                 "name": "price",
+                "storageKey": null,
                 "args": null,
-                "storageKey": null
+                "concreteType": "Money",
+                "plural": false,
+                "selections": (v3/*: any*/)
               },
               {
-                "kind": "ScalarField",
+                "kind": "LinkedField",
                 "alias": null,
                 "name": "compareAtPrice",
+                "storageKey": null,
                 "args": null,
-                "storageKey": null
+                "concreteType": "Money",
+                "plural": false,
+                "selections": (v3/*: any*/)
               },
               {
                 "kind": "ScalarField",
@@ -247,7 +275,7 @@ return {
     "operationKind": "query",
     "name": "EditVariantScreenQuery",
     "id": null,
-    "text": "query EditVariantScreenQuery(\n  $variantId: ID!\n) {\n  variant: node(id: $variantId) {\n    __typename\n    ...EditVariant_variant\n    id\n  }\n}\n\nfragment EditVariant_variant on ListingVariant {\n  id\n  variantId: id\n  title\n  price\n  compareAtPrice\n  inventory\n  grams\n  option1\n  option2\n  option3\n  currency\n  listing {\n    options {\n      name\n      values\n      id\n    }\n    id\n  }\n}\n",
+    "text": "query EditVariantScreenQuery(\n  $variantId: ID!\n) {\n  variant: node(id: $variantId) {\n    __typename\n    ...EditVariant_variant\n    id\n  }\n}\n\nfragment EditVariant_variant on ListingVariant {\n  id\n  variantId: id\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  inventory\n  grams\n  option1\n  option2\n  option3\n  currency\n  listing {\n    options {\n      name\n      values\n      id\n    }\n    id\n  }\n}\n",
     "metadata": {}
   }
 };

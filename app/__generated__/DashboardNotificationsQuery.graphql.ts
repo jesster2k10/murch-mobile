@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash a80b0a542b47f65719d4cc90b16b4a2d */
+/* @relayHash c9210977276a605c39acf4c18d7f80e7 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -26,7 +26,10 @@ query DashboardNotificationsQuery {
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment ChatMessageNotification_notification on Notification {
@@ -111,6 +114,13 @@ var v0 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v1 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
   "args": null,
   "storageKey": null
 };
@@ -257,13 +267,7 @@ return {
                             "concreteType": "Attachment",
                             "plural": true,
                             "selections": [
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "url",
-                                "args": null,
-                                "storageKey": null
-                              }
+                              (v1/*: any*/)
                             ]
                           }
                         ]
@@ -288,11 +292,23 @@ return {
                       },
                       (v0/*: any*/),
                       {
-                        "kind": "ScalarField",
+                        "kind": "LinkedField",
                         "alias": null,
                         "name": "avatar",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "Attachment",
+                        "plural": false,
+                        "selections": [
+                          (v1/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "dominantColor",
+                            "args": null,
+                            "storageKey": null
+                          }
+                        ]
                       }
                     ]
                   },
@@ -316,7 +332,7 @@ return {
     "operationKind": "query",
     "name": "DashboardNotificationsQuery",
     "id": null,
-    "text": "query DashboardNotificationsQuery {\n  viewer {\n    ...DashboardNotifications_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ChatMessageNotification_notification on Notification {\n  secondaryTarget {\n    __typename\n    ... on ChatMessage {\n      id\n      content\n    }\n    ... on Node {\n      id\n    }\n  }\n  actor {\n    username\n    id\n  }\n  ...NotificationRow_notification\n}\n\nfragment CommentNotification_notification on Notification {\n  id\n}\n\nfragment DashboardNotifications_viewer on User {\n  notifications(first: 5) {\n    nodes {\n      id\n      ...NotificationListItem_notification\n    }\n  }\n}\n\nfragment FollowNotification_notification on Notification {\n  id\n}\n\nfragment LikeNotification_notification on Notification {\n  id\n  actor {\n    username\n    id\n  }\n  secondaryTarget {\n    __typename\n    ... on Listing {\n      id\n      title\n      thumbs: media(variant: thumb) {\n        url\n      }\n    }\n    ... on Node {\n      id\n    }\n  }\n}\n\nfragment NotificationListItem_notification on Notification {\n  id\n  notificationType\n  targetType\n  secondaryTargetType\n  ...ChatMessageNotification_notification\n  ...LikeNotification_notification\n  ...FollowNotification_notification\n  ...CommentNotification_notification\n}\n\nfragment NotificationRow_notification on Notification {\n  id\n  actor {\n    ...Avatar_user\n    id\n  }\n  createdAt\n}\n",
+    "text": "query DashboardNotificationsQuery {\n  viewer {\n    ...DashboardNotifications_viewer\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ChatMessageNotification_notification on Notification {\n  secondaryTarget {\n    __typename\n    ... on ChatMessage {\n      id\n      content\n    }\n    ... on Node {\n      id\n    }\n  }\n  actor {\n    username\n    id\n  }\n  ...NotificationRow_notification\n}\n\nfragment CommentNotification_notification on Notification {\n  id\n}\n\nfragment DashboardNotifications_viewer on User {\n  notifications(first: 5) {\n    nodes {\n      id\n      ...NotificationListItem_notification\n    }\n  }\n}\n\nfragment FollowNotification_notification on Notification {\n  id\n}\n\nfragment LikeNotification_notification on Notification {\n  id\n  actor {\n    username\n    id\n  }\n  secondaryTarget {\n    __typename\n    ... on Listing {\n      id\n      title\n      thumbs: media(variant: thumb) {\n        url\n      }\n    }\n    ... on Node {\n      id\n    }\n  }\n}\n\nfragment NotificationListItem_notification on Notification {\n  id\n  notificationType\n  targetType\n  secondaryTargetType\n  ...ChatMessageNotification_notification\n  ...LikeNotification_notification\n  ...FollowNotification_notification\n  ...CommentNotification_notification\n}\n\nfragment NotificationRow_notification on Notification {\n  id\n  actor {\n    ...Avatar_user\n    id\n  }\n  createdAt\n}\n",
     "metadata": {}
   }
 };

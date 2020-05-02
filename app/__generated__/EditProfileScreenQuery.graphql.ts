@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash db933dc82794118d8ffee7e1b01d9025 */
+/* @relayHash 501350370b130d7baccb15e2734465a5 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -31,8 +31,10 @@ fragment EditProfile_viewer on User {
   name
   firstName
   lastName
-  dateOfBirth
-  avatarUri: avatar
+  dateOfBirth: birthday
+  avatar {
+    url
+  }
   bio
   shopAttributes: shop {
     currency
@@ -129,17 +131,28 @@ return {
           },
           {
             "kind": "ScalarField",
-            "alias": null,
-            "name": "dateOfBirth",
+            "alias": "dateOfBirth",
+            "name": "birthday",
             "args": null,
             "storageKey": null
           },
           {
-            "kind": "ScalarField",
-            "alias": "avatarUri",
+            "kind": "LinkedField",
+            "alias": null,
             "name": "avatar",
+            "storageKey": null,
             "args": null,
-            "storageKey": null
+            "concreteType": "Attachment",
+            "plural": false,
+            "selections": [
+              {
+                "kind": "ScalarField",
+                "alias": null,
+                "name": "url",
+                "args": null,
+                "storageKey": null
+              }
+            ]
           },
           {
             "kind": "ScalarField",
@@ -231,7 +244,7 @@ return {
     "operationKind": "query",
     "name": "EditProfileScreenQuery",
     "id": null,
-    "text": "query EditProfileScreenQuery {\n  viewer {\n    ...EditProfile_viewer\n    id\n  }\n}\n\nfragment EditProfile_viewer on User {\n  id\n  username\n  name\n  firstName\n  lastName\n  dateOfBirth\n  avatarUri: avatar\n  bio\n  shopAttributes: shop {\n    currency\n    vacationEnabled\n    vacationUntill\n    vacationMessage\n    announcement\n    policyWelcome\n    policyAdditional\n    policyShipping\n    policyRefunds\n    id\n  }\n}\n",
+    "text": "query EditProfileScreenQuery {\n  viewer {\n    ...EditProfile_viewer\n    id\n  }\n}\n\nfragment EditProfile_viewer on User {\n  id\n  username\n  name\n  firstName\n  lastName\n  dateOfBirth: birthday\n  avatar {\n    url\n  }\n  bio\n  shopAttributes: shop {\n    currency\n    vacationEnabled\n    vacationUntill\n    vacationMessage\n    announcement\n    policyWelcome\n    policyAdditional\n    policyShipping\n    policyRefunds\n    id\n  }\n}\n",
     "metadata": {}
   }
 };

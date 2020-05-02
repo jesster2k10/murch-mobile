@@ -15,9 +15,15 @@ export type DetailListingDescription_listing = {
         readonly id: string;
         readonly name: string;
     }> | null;
-    readonly price: number;
+    readonly price: {
+        readonly cents: number;
+        readonly formatted: string;
+    } | null;
     readonly currency: Currency;
-    readonly compareAtPrice: number | null;
+    readonly compareAtPrice: {
+        readonly cents: number;
+        readonly formatted: string;
+    } | null;
     readonly priceVaries: boolean;
     readonly description: string;
     readonly createdAt: unknown | null;
@@ -46,6 +52,22 @@ v1 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "name",
+    "args": null,
+    "storageKey": null
+  }
+],
+v2 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
     "args": null,
     "storageKey": null
   }
@@ -86,11 +108,14 @@ return {
       "selections": (v1/*: any*/)
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "price",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v2/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -100,11 +125,14 @@ return {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "compareAtPrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v2/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -137,5 +165,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '985e372c91bb90b6a065b8a5ea7090f9';
+(node as any).hash = '22f08429a5d8cbd4bfdb1f13f19ed0e2';
 export default node;

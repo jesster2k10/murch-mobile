@@ -6,7 +6,9 @@ import { FragmentRefs } from "relay-runtime";
 export type Chat_viewer = {
     readonly _id: string;
     readonly username: string | null;
-    readonly avatar: string | null;
+    readonly avatar: {
+        readonly url: string;
+    } | null;
     readonly " $refType": "Chat_viewer";
 };
 export type Chat_viewer$data = Chat_viewer;
@@ -39,13 +41,24 @@ const node: ReaderFragment = {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "avatar",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Attachment",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "url",
+          "args": null,
+          "storageKey": null
+        }
+      ]
     }
   ]
 };
-(node as any).hash = 'a29b8dfe5f5b99856dbd4844eb5039b5';
+(node as any).hash = 'bab84084cc6cf3bd4876b5e23a9c72a5';
 export default node;

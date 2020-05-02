@@ -65,9 +65,15 @@ export default createFragmentContainer(EditListing, {
       description
       acceptsOffers
       minimumOffer
-      price
+      price {
+        formatted
+        cents
+      }
       inventory
-      compareAtPrice
+      compareAtPrice {
+        formatted
+        cents
+      }
       options {
         id
         name
@@ -79,8 +85,14 @@ export default createFragmentContainer(EditListing, {
         id
         title
         formattedOptions
-        price
-        compareAtPrice
+        price {
+          formatted
+          cents
+        }
+        compareAtPrice {
+          formatted
+          cents
+        }
         inventory
         grams
         option1

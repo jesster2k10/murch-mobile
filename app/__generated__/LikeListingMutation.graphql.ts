@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 61882547c1b9a6323aa5c01d89169b66 */
+/* @relayHash b31c60481cc110730aceb3b89daaeae6 */
 
 import { ConcreteRequest } from "relay-runtime";
 export type LikeListingMutationVariables = {
@@ -17,7 +17,9 @@ export type LikeListingMutationResponse = {
                 readonly nodes: ReadonlyArray<{
                     readonly id: string;
                     readonly username: string | null;
-                    readonly avatar: string | null;
+                    readonly avatar: {
+                        readonly url: string;
+                    } | null;
                 } | null> | null;
             } | null;
         } | null;
@@ -44,7 +46,9 @@ mutation LikeListingMutation(
         nodes {
           id
           username
-          avatar
+          avatar {
+            url
+          }
         }
       }
     }
@@ -158,11 +162,22 @@ v2 = [
                     "storageKey": null
                   },
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
                     "name": "avatar",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "Attachment",
+                    "plural": false,
+                    "selections": [
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "url",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
                   }
                 ]
               }
@@ -193,10 +208,10 @@ return {
     "operationKind": "mutation",
     "name": "LikeListingMutation",
     "id": null,
-    "text": "mutation LikeListingMutation(\n  $listingId: ID!\n  $liked: Boolean!\n) {\n  likeListing(input: {listingId: $listingId, liked: $liked}) {\n    listing {\n      id\n      liked\n      likesCount\n      likes(first: 2) {\n        nodes {\n          id\n          username\n          avatar\n        }\n      }\n    }\n  }\n}\n",
+    "text": "mutation LikeListingMutation(\n  $listingId: ID!\n  $liked: Boolean!\n) {\n  likeListing(input: {listingId: $listingId, liked: $liked}) {\n    listing {\n      id\n      liked\n      likesCount\n      likes(first: 2) {\n        nodes {\n          id\n          username\n          avatar {\n            url\n          }\n        }\n      }\n    }\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '0e0b03c64228bc2dd38f7a460c270642';
+(node as any).hash = 'c68cdbd2522a5c8699f4111c4dfd8955';
 export default node;

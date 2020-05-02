@@ -2,10 +2,10 @@ import React from 'react'
 import {StyleSheet} from 'react-native'
 import {TextRow} from 'components'
 import {fonts, fontSizes} from 'theme'
-import {formatMoney} from 'utils/money'
 import {truncate} from 'utils/strings'
 import {useNavigation} from '@react-navigation/native'
 import {AddItemToCartMutation} from 'mutations'
+import {Purchase_listing} from 'generated/Purchase_listing.graphql'
 
 interface PurchaseOptionsProps {
   listing: Purchase_listing
@@ -43,10 +43,7 @@ const PurchaseOptions = ({
       <TextRow
         {...commonProps}
         title="Buy now"
-        message={`Purchase now for ${formatMoney(
-          price,
-          listing.currency,
-        )} + shipping`}
+        message={`Purchase now for ${price.formatted} + shipping`}
         icon="tag"
       />
       <TextRow {...commonProps} title="Make an Offer" icon="dollar-sign" />

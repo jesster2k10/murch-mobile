@@ -10,8 +10,10 @@ export type EditProfile_viewer = {
     readonly name: string | null;
     readonly firstName: string | null;
     readonly lastName: string | null;
-    readonly dateOfBirth: string | null;
-    readonly avatarUri: string | null;
+    readonly dateOfBirth: unknown | null;
+    readonly avatar: {
+        readonly url: string;
+    } | null;
     readonly bio: string | null;
     readonly shopAttributes: {
         readonly currency: Currency | null;
@@ -78,17 +80,28 @@ const node: ReaderFragment = {
     },
     {
       "kind": "ScalarField",
-      "alias": null,
-      "name": "dateOfBirth",
+      "alias": "dateOfBirth",
+      "name": "birthday",
       "args": null,
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
-      "alias": "avatarUri",
+      "kind": "LinkedField",
+      "alias": null,
       "name": "avatar",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Attachment",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "url",
+          "args": null,
+          "storageKey": null
+        }
+      ]
     },
     {
       "kind": "ScalarField",
@@ -173,5 +186,5 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '9f429fc3342a36192e38485b655565bb';
+(node as any).hash = '4a59dd120553e11bd4538019c6eee741';
 export default node;

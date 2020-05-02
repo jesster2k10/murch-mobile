@@ -3,12 +3,13 @@ import {TouchableOpacity, Platform} from 'react-native'
 import {createFragmentContainer, graphql} from 'react-relay'
 import styled from 'styled-components/native'
 import {ProgressiveImage, Small} from 'components'
-import {formatMoney} from 'utils/money'
 import LinearGradient from 'react-native-linear-gradient'
 import ActionSheet from 'react-native-action-sheet'
 // @ts-ignore
 import {useTheme} from 'styled-components'
 import {ListingActions} from 'navigation/actions'
+import {LineItem_lineItem} from 'generated/LineItem_lineItem.graphql'
+import {CartListItem_cart} from 'generated/CartListItem_cart.graphql'
 
 interface LineItemProps {
   lineItem: LineItem_lineItem
@@ -31,8 +32,6 @@ const LineItem = ({lineItem, cart}: LineItemProps) => {
         switch (index) {
           case 0:
             ListingActions.pushToListing(lineItem.variant.listing)
-          case 1:
-            break
         }
       },
     )
@@ -46,9 +45,7 @@ const LineItem = ({lineItem, cart}: LineItemProps) => {
             colors={['transparent', 'transparent', 'rgba(0, 0, 0, 0.8)']}
             locations={[0, 0.6, 1]}>
             <Details>
-              <Price>
-                {formatMoney(lineItem.variant.price, cart.currency)}
-              </Price>
+              <Price>{lineItem.variant.price.formatted}</Price>
               <Options>x{lineItem.quantity}</Options>
             </Details>
           </ImageOverlay>
@@ -108,13 +105,19 @@ export default createFragmentContainer(LineItem, {
   lineItem: graphql`
     fragment LineItem_lineItem on LineItem {
       id
-      linePrice
+      linePrice {
+        formatted
+        cents
+      }
       quantity
       variant {
         title
         inventory
         formattedOptions
-        price
+        price {
+          formatted
+          cents
+        }
         listing {
           id
           media(variant: large) {

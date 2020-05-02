@@ -33,7 +33,9 @@ const mutation = graphql`
           user: sender {
             _id: id
             username: name
-            avatar
+            avatar {
+              url
+            }
           }
           system: systemMessage
           media {
@@ -73,7 +75,7 @@ function commit(variables: CreateChatMessageMutationVariables) {
 }
 
 function useCommit() {
-  return useMutationCommit<CreateChatMessageMutationVariables>(vars =>
+  return useMutationCommit<CreateChatMessageMutationVariables>((vars) =>
     commit(vars),
   )
 }
