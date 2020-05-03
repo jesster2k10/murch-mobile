@@ -10,7 +10,7 @@ export type Purchase_listing = {
     readonly price: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+    };
     readonly currency: Currency;
     readonly hasVariants: boolean;
     readonly defaultVariant: {

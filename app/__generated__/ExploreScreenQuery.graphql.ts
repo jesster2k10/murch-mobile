@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 08c9e6309b4c84c0f515047e29118022 */
+/* @relayHash bf83b896db14482e97d85bfd999ada68 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -50,10 +50,12 @@ fragment ListingCard_listing on Listing {
   price {
     cents
     formatted
+    free
   }
   compareAtPrice {
     cents
     formatted
+    free
   }
   priceVaries
   currency
@@ -176,6 +178,13 @@ v6 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -525,7 +534,7 @@ return {
     "operationKind": "query",
     "name": "ExploreScreenQuery",
     "id": null,
-    "text": "query ExploreScreenQuery(\n  $signedIn: Boolean!\n) {\n  viewer {\n    ...RecommendedUsers_viewer @include(if: $signedIn)\n    id\n  }\n  ...PublicExplore_query @skip(if: $signedIn)\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment PublicExplore_query on Query {\n  listings(first: 20) {\n    edges {\n      node {\n        id\n        ...ListingCard_listing\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings(first: 6) {\n    nodes {\n      id\n      ...ListingGridItem_listing\n    }\n  }\n  ...Avatar_user\n}\n",
+    "text": "query ExploreScreenQuery(\n  $signedIn: Boolean!\n) {\n  viewer {\n    ...RecommendedUsers_viewer @include(if: $signedIn)\n    id\n  }\n  ...PublicExplore_query @skip(if: $signedIn)\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingGridItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n}\n\nfragment PublicExplore_query on Query {\n  listings(first: 20) {\n    edges {\n      node {\n        id\n        ...ListingCard_listing\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment RecommendedUsers_viewer on User {\n  id\n  recommendedUsers {\n    nodes {\n      id\n      ...UserCard_user\n    }\n  }\n}\n\nfragment UserCard_user on User {\n  id\n  name\n  username\n  listings(first: 6) {\n    nodes {\n      id\n      ...ListingGridItem_listing\n    }\n  }\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };

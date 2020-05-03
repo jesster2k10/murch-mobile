@@ -1,8 +1,14 @@
 import React from 'react'
-import {createPaginationContainer, graphql} from 'react-relay'
+import {
+  createPaginationContainer,
+  graphql,
+  RelayPaginationProp,
+} from 'react-relay'
 import {useFetchMore} from 'relay/hooks'
 import {List} from 'components'
 import isEmpty from 'lodash/isEmpty'
+import {InboxList_viewer} from 'generated/InboxList_viewer.graphql'
+import {ListRenderItemInfo} from 'react-native'
 import InboxListItem from './InboxListItem'
 
 interface InboxListProps {
@@ -30,6 +36,11 @@ const InboxList = ({viewer, loading, error, retry, relay}: InboxListProps) => {
       fetchMore={fetchMore}
       fetchMoreLoading={fetchMoreLoading}
       renderItem={renderItem}
+      emptyStateIconVisible
+      emptyStateIcon="inbox"
+      emptyStateIconType="antd"
+      emptyStateTitle="You have no messages yet"
+      emptyStateMessage="The inbox is the place for any communication about the items you are selling, or buying."
     />
   )
 }

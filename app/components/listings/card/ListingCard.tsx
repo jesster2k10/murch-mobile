@@ -54,8 +54,8 @@ const ListingCard = ({
           <PriceContainer>
             <HStack>
               {listing.priceVaries && <PriceFrom>from</PriceFrom>}
-              <Price>{listing.price?.formatted}</Price>
-              {listing.compareAtPrice ? (
+              <Price>{listing.price.formatted}</Price>
+              {!listing.compareAtPrice.free ? (
                 <Price>{listing.compareAtPrice.formatted}</Price>
               ) : null}
             </HStack>
@@ -157,10 +157,12 @@ export default createFragmentContainer(ListingCard, {
       price {
         cents
         formatted
+        free
       }
       compareAtPrice {
         cents
         formatted
+        free
       }
       priceVaries
       currency

@@ -10,11 +10,11 @@ export type ListingRow_listing = {
     readonly compareAtPrice: {
         readonly formatted: string;
         readonly cents: number;
-    } | null;
+    };
     readonly price: {
         readonly formatted: string;
         readonly cents: number;
-    } | null;
+    };
     readonly thumbnails: ReadonlyArray<{
         readonly url: string;
     }>;

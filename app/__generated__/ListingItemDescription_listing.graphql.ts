@@ -10,11 +10,11 @@ export type ListingItemDescription_listing = {
     readonly price: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+    };
     readonly compareAtPrice: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+    };
     readonly priceVaries: boolean;
     readonly currency: Currency;
     readonly description: string;

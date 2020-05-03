@@ -3,7 +3,7 @@ import axios, {AxiosResponse} from 'axios'
 import {authService, ErrorsService} from 'services'
 
 const api = axios.create({
-  baseURL: 'http://172.20.10.2:3000/api',
+  baseURL: 'http://localhost:4000/api',
 })
 
 if (__DEV__) {

@@ -6,7 +6,6 @@ import {Caption, Bold, Avatar, Button, ListingRow} from 'components'
 import {rfs} from 'utils/rfs'
 import {UserActions, CheckoutActions} from 'navigation/actions'
 import isEmpty from 'lodash/isEmpty'
-import {formatMoney} from 'utils/money'
 import {CartListItem_cart} from 'generated/CartListItem_cart.graphql'
 
 interface CartListItemProps {
@@ -31,9 +30,7 @@ const CartListItem = ({cart}: CartListItemProps) => {
         </TouchableOpacity>
         <Total>
           <Price>
-            {cart.totalPrice < 1
-              ? 'FREE'
-              : formatMoney(cart.totalPrice, cart.currency)}
+            {cart.totalPrice.cents < 1 ? 'FREE' : cart.totalPrice.currency}
           </Price>
           <Shipping>+ Shipping</Shipping>
         </Total>
@@ -107,7 +104,10 @@ export default createFragmentContainer(CartListItem, {
     fragment CartListItem_cart on Cart {
       id
       currency
-      totalPrice
+      totalPrice {
+        cents
+        formatted
+      }
       totalItems
       user {
         id

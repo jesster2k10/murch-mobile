@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 83a8e0e4a83c5bbac3811e40bab80336 */
+/* @relayHash 26852ded1f694a8b7bcb0fa36bc46d3c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -44,10 +44,12 @@ fragment ListingCard_listing on Listing {
   price {
     cents
     formatted
+    free
   }
   compareAtPrice {
     cents
     formatted
+    free
   }
   priceVaries
   currency
@@ -134,6 +136,13 @@ v6 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -370,7 +379,7 @@ return {
     "operationKind": "query",
     "name": "SimilarListingsScreenQuery",
     "id": null,
-    "text": "query SimilarListingsScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...SimilarListings_listing\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SimilarListings_listing on Listing {\n  similarListings(first: 25) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
+    "text": "query SimilarListingsScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...SimilarListings_listing\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment SimilarListings_listing on Listing {\n  similarListings(first: 25) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

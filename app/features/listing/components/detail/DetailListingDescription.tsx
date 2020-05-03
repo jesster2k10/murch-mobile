@@ -36,7 +36,7 @@ const DetailListingDescription = ({listing}: DetailListingDescription) => {
       <PriceContainer>
         {!listing.priceVaries && <PriceVaries>from</PriceVaries>}
         <Price>{listing.price.formatted}</Price>
-        {listing.compareAtPrice ? (
+        {listing.compareAtPrice.free ? (
           <CompareAtPrice>{listing.compareAtPrice.formatted}</CompareAtPrice>
         ) : null}
       </PriceContainer>

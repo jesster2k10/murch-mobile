@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash abebe6d9fd9781bf7870bcae56ef1c15 */
+/* @relayHash 04663bd8eaaaefe73607aef28723ed6c */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -47,10 +47,12 @@ fragment ListingCard_listing on Listing {
   price {
     cents
     formatted
+    free
   }
   compareAtPrice {
     cents
     formatted
+    free
   }
   priceVaries
   currency
@@ -95,6 +97,13 @@ v2 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -265,7 +274,7 @@ return {
     "operationKind": "query",
     "name": "DashboardListingsQuery",
     "id": null,
-    "text": "query DashboardListingsQuery {\n  viewer {\n    ...DashboardListings_viewer\n    id\n  }\n}\n\nfragment DashboardListings_viewer on User {\n  listings {\n    nodes {\n      id\n      ...ListingCard_listing\n    }\n  }\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
+    "text": "query DashboardListingsQuery {\n  viewer {\n    ...DashboardListings_viewer\n    id\n  }\n}\n\nfragment DashboardListings_viewer on User {\n  listings {\n    nodes {\n      id\n      ...ListingCard_listing\n    }\n  }\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };

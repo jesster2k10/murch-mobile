@@ -16,11 +16,13 @@ export type ListingCard_listing = {
     readonly price: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+        readonly free: boolean;
+    };
     readonly compareAtPrice: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+        readonly free: boolean;
+    };
     readonly priceVaries: boolean;
     readonly currency: Currency;
     readonly updatedAt: unknown | null;
@@ -67,6 +69,13 @@ v2 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -175,5 +184,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '2eddb1f30129ce5a9012651fe3fa4531';
+(node as any).hash = '0326b0c9b942b7392055d2367bb55b4b';
 export default node;

@@ -23,18 +23,28 @@ function useChat(props: UseChatProps) {
   )
   const [fetchMore, fetchMoreLoading] = useFetchMore(relay)
   const [commit] = CreateChatMessage.useCommit()
-
-  const messages = chat?.messages?.edges
-    ?.map((edge) => edge?.node)
+  const edges = chat?.messages?.edges || []
+  const nodes = edges
+    ?.map((edge) => edge?.node!)
     .filter((node) => !isEmpty(node))
-    .reduce((previous: IMessage[], current) => {
-      if (!current) return previous
-      previous.push(current as IMessage)
+  const messages: IMessage[] = nodes
+    .map((message) => ({
+      ...message,
+      _id: message._id!,
+      createdAt: new Date(message.createdAt as string),
+      user: {
+        ...(message.user || {}),
+        _id: message.user?._id!,
+        avatar: message.user?.avatar?.url,
+      },
+    }))
+    .reduce<IMessage[]>((initial, current) => {
+      initial.push(current)
 
       if (!isEmpty(current.media)) {
         current.media?.forEach((media, index) => {
           const key = media.type === 'VIDEO' ? 'video' : 'image'
-          previous.push({
+          initial.push({
             _id: `${current._id}-${key}-${index}`,
             [key]: media.url,
             createdAt: current.createdAt,
@@ -44,15 +54,15 @@ function useChat(props: UseChatProps) {
         })
       }
 
-      return previous
+      return initial
     }, [])
 
-  const onSend = (messages: IMessage[]) => {
+  const onSend = (sentMessages: IMessage[]) => {
     if (!chat) {
       return
     }
 
-    const message = messages[0]
+    const message = sentMessages[0]
     commit({
       chatId: chat.id,
       content: message.text,

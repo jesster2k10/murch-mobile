@@ -15,12 +15,12 @@ export type EditListing_listing = {
     readonly price: {
         readonly formatted: string;
         readonly cents: number;
-    } | null;
+    };
     readonly inventory: number;
     readonly compareAtPrice: {
         readonly formatted: string;
         readonly cents: number;
-    } | null;
+    };
     readonly options: ReadonlyArray<{
         readonly id: string;
         readonly name: string;

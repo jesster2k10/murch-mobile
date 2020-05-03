@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 7fbbe7f91fe1b8594294bba0b7a442b6 */
+/* @relayHash 4ff79b4f3dc7e868830e34a33157caaf */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -85,10 +85,12 @@ fragment ListingCard_listing on Listing {
   price {
     cents
     formatted
+    free
   }
   compareAtPrice {
     cents
     formatted
+    free
   }
   priceVaries
   currency
@@ -181,6 +183,13 @@ v6 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -417,7 +426,7 @@ return {
     "operationKind": "query",
     "name": "DetailListingQuery",
     "id": null,
-    "text": "query DetailListingQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListingRelatedItems_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListingRelatedItems_viewer\n    id\n  }\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  title\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    id\n    user {\n      name\n      username\n      id\n    }\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n  }\n  similarListings {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingRelatedItems_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
+    "text": "query DetailListingQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...DetailListingRelatedItems_listing\n    }\n    id\n  }\n  viewer {\n    ...DetailListingRelatedItems_viewer\n    id\n  }\n}\n\nfragment DetailListingRelatedItems_listing on Listing {\n  id\n  title\n  user {\n    name\n    username\n    id\n  }\n  shop {\n    id\n    user {\n      name\n      username\n      id\n    }\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n  }\n  similarListings {\n    nodes {\n      ...ListingCard_listing\n      id\n    }\n  }\n}\n\nfragment DetailListingRelatedItems_viewer on User {\n  ...ListingCard_viewer\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingCard_viewer on User {\n  id\n}\n",
     "metadata": {}
   }
 };

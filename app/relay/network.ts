@@ -25,7 +25,7 @@ const fetchQuery: FetchFunction = async (operation, variables, cacheConfig) => {
   }
 
   // Otherwise, fetch data from server
-  return api('http://172.20.10.2:3000/graphql', config)
+  return api('http://localhost:4000/graphql', config)
     .then((response) => response.data)
     .then((json) => {
       if (isQuery && json) {

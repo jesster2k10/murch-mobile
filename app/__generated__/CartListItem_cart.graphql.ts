@@ -7,7 +7,10 @@ export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future 
 export type CartListItem_cart = {
     readonly id: string;
     readonly currency: Currency;
-    readonly totalPrice: number;
+    readonly totalPrice: {
+        readonly cents: number;
+        readonly formatted: string;
+    };
     readonly totalItems: number;
     readonly user: {
         readonly id: string;
@@ -52,11 +55,29 @@ return {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "totalPrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": [
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "cents",
+          "args": null,
+          "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "formatted",
+          "args": null,
+          "storageKey": null
+        }
+      ]
     },
     {
       "kind": "ScalarField",
@@ -115,5 +136,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '7e91485ca009f1946c7038969c2cfc85';
+(node as any).hash = '140517c34dac00a50a6f0b8c9ae4bf59';
 export default node;

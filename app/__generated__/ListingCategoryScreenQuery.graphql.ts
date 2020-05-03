@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 6c38ea016d4b76fe89805e958a5904ef */
+/* @relayHash b20d977f94eb8abdbcbe00fbade8026b */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -44,10 +44,12 @@ fragment ListingCard_listing on Listing {
   price {
     cents
     formatted
+    free
   }
   compareAtPrice {
     cents
     formatted
+    free
   }
   priceVaries
   currency
@@ -146,6 +148,13 @@ v6 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -412,7 +421,7 @@ return {
     "operationKind": "query",
     "name": "ListingCategoryScreenQuery",
     "id": null,
-    "text": "query ListingCategoryScreenQuery(\n  $categoryId: ID!\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...Listings_category\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingsHeader_category on Category {\n  id\n  subcategories {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment Listings_category on Category {\n  id\n  listings(first: 10) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ListingsHeader_category\n}\n",
+    "text": "query ListingCategoryScreenQuery(\n  $categoryId: ID!\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...Listings_category\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingsHeader_category on Category {\n  id\n  subcategories {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment Listings_category on Category {\n  id\n  listings(first: 10) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ListingsHeader_category\n}\n",
     "metadata": {}
   }
 };

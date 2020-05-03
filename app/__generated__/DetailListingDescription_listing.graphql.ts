@@ -18,12 +18,12 @@ export type DetailListingDescription_listing = {
     readonly price: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+    };
     readonly currency: Currency;
     readonly compareAtPrice: {
         readonly cents: number;
         readonly formatted: string;
-    } | null;
+    };
     readonly priceVaries: boolean;
     readonly description: string;
     readonly createdAt: unknown | null;

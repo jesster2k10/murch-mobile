@@ -1,10 +1,10 @@
 import {graphql} from 'react-relay'
 import {CreateChatMutationVariables} from 'generated/CreateChatMutation.graphql'
-import {mutate} from '../helper'
 import {useCallback} from 'react'
 import isEmpty from 'lodash/isEmpty'
 import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import {ChatActions} from 'navigation/actions'
+import {mutate} from '../helper'
 
 const mutation = graphql`
   mutation CreateChatMutation($listingId: ID!) {
@@ -48,15 +48,16 @@ function useCommit(listing: any) {
     try {
       const {
         // @ts-ignore
-        createChat: {errors, chatEdge},
+        createChat,
       } = await commit({listingId: listing.id})
-      if (!isEmpty(errors)) {
+      if (!isEmpty(createChat?.errors)) {
         ProgressHUD.show('Failed to create chat', 'error')
       } else {
         ProgressHUD.show('Created chat', 'success')
-        ChatActions.goToChat(chatEdge?.node)
+        ChatActions.goToChat(createChat?.chatEdge?.node)
       }
     } catch (error) {
+      console.log(error)
       ProgressHUD.show('Failed to create chat', 'error')
     }
   }, [listing])

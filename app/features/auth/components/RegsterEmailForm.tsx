@@ -8,15 +8,18 @@ const RegisterEmailForm = () => {
   const [exists, setExists] = useState(false)
   const {values, submitForm, setFieldValue} = useFormikContext<any>()
   const {email} = values
-  const config = {params: {email}}
 
   const checkForEmail = async () => {
     setLoading(true)
     try {
-      let response = await api.get('/identities/email', config)
-      const emailExists = response.data?.identity?.exists ?? false
-      response = await api.get('identities/suggested', config)
-      const suggestion = response.data?.identity?.suggestion
+      let response = await api.get('/logins', {
+        params: {email, type: 'email'},
+      })
+      const emailExists = response.data?.login?.exists ?? false
+      response = await api.get('logins/suggested', {
+        params: {email, type: 'suggested'},
+      })
+      const suggestion = response.data?.login?.suggestion
       setExists(emailExists)
       setFieldValue('username', suggestion)
       if (!emailExists) {

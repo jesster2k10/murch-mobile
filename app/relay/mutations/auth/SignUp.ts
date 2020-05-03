@@ -14,7 +14,7 @@ const mutation = graphql`
         email: $email
         password: $password
         username: $username
-        dateOfBirth: $birthday
+        birthday: $birthday
       }
     ) {
       user {
