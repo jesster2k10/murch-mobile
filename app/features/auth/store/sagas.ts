@@ -1,3 +1,4 @@
+import {Alert} from 'react-native'
 import {fork, takeLatest, call, put} from 'redux-saga/effects'
 import {AnyAction} from 'redux'
 import api from 'store/api'
@@ -5,9 +6,8 @@ import get from 'lodash/get'
 import {navigate} from 'navigation/service'
 import {Whisper} from 'components'
 import {getDeepLink} from 'utils/links'
-import AsyncStorage from '@react-native-community/async-storage'
 import ProgressHUD from '@jesster2k10/rn-progress-hud'
-import {authService} from 'services'
+import {authService, SocialService} from 'services'
 import actions from './actions'
 
 function* signIn({payload}: AnyAction) {
@@ -31,6 +31,56 @@ function* signIn({payload}: AnyAction) {
     )
     Whisper.whistle(error, {theme: 'error'})
     yield put(actions.signIn.failure({error}))
+  }
+}
+
+function* socialLogin(action: AnyAction) {
+  const {
+    payload: {provider},
+  } = action
+
+  try {
+    // Create the new service from the provider
+    const service = new SocialService(provider)
+
+    // Present the social login
+    const {status, error, accessToken} = yield call(service.presentLogin)
+
+    // If success create the user identity
+    if (status === 'success') {
+      const {
+        data: {
+          data: {token, user},
+        },
+      } = yield call(api.post, `/identities/${provider}`, {
+        data: {token: accessToken},
+      })
+      yield put(actions.socialSignIn.success({token, user, provider}))
+      yield call(
+        authService.storeTokens,
+        token.access_token,
+        token.refresh_token,
+      )
+      Whisper.whistle(`Welcome ${user?.name || user?.username}`, {
+        theme: 'success',
+      })
+      navigate('Root', {})
+
+      // If failure present the error
+    } else if (status === 'error') {
+      // Show error alert
+      ProgressHUD.show(`Failed to sign in with ${provider}`, 'error')
+      yield put(actions.socialSignIn.failure({error, provider}))
+
+      // Just cancelled
+    } else {
+      yield put(actions.socialSignIn.cancelled({provider}))
+    }
+  } catch (error) {
+    console.log(error)
+    const message = error.message || `Failed to sign in with ${provider}`
+    Alert.alert('Failed to Sign In', message)
+    yield put(actions.socialSignIn.failure({error, provider}))
   }
 }
 
@@ -61,7 +111,7 @@ function* signOut() {
   } catch (error) {
     yield put(actions.logout.failure())
   } finally {
-    yield call(AsyncStorage.clear)
+    yield call(authService.destroyTokens)
     yield call(ProgressHUD.dismiss, 0)
     Whisper.whistle('Signed Out', {theme: 'success'})
     navigate('Auth', {})
@@ -80,8 +130,13 @@ function* watchSignOut() {
   yield takeLatest(actions.logout.request.type, signOut)
 }
 
+function* watchSocialSignIn() {
+  yield takeLatest(actions.socialSignIn.request.type, socialLogin)
+}
+
 export default function* authSagas() {
   yield fork(watchSignIn)
   yield fork(watchResetPassword)
   yield fork(watchSignOut)
+  yield fork(watchSocialSignIn)
 }

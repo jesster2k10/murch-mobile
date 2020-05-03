@@ -14,6 +14,8 @@ type AuthReducerState = {
   }
   identityExists: boolean
   suggestedUsername?: string | null
+  socialSignInLoading: Record<SocialProvider, boolean>
+  socialSignInError?: Record<SocialProvider, string | null>
 }
 
 const initialState: AuthReducerState = {
@@ -25,9 +27,24 @@ const initialState: AuthReducerState = {
   },
   identityExists: false,
   suggestedUsername: null,
+  socialSignInError: {
+    facebook: null,
+    google: null,
+  },
+  socialSignInLoading: {
+    facebook: false,
+    google: false,
+  },
 }
 
-const {signIn, signUp, identities, setCurrentUser, logout} = actions
+const {
+  signIn,
+  signUp,
+  identities,
+  setCurrentUser,
+  logout,
+  socialSignIn,
+} = actions
 
 const AuthReducer = createReducer(initialState, {
   [signIn.success.type]: (state, {payload: {user, token}}) => {
@@ -55,6 +72,41 @@ const AuthReducer = createReducer(initialState, {
   [logout.success.type]: (state) => {
     state.token = undefined
     state.user = undefined
+  },
+  // Social Sign In
+  [socialSignIn.success.type]: (state, {payload: {user, token, provider}}) => {
+    state.user = user
+    state.token = token
+    state.socialSignInLoading = {
+      ...state.socialSignInLoading,
+      [provider]: false,
+    }
+  },
+  [socialSignIn.request.type]: (state, {payload: {provider}}) => {
+    state.socialSignInLoading = {
+      ...state.socialSignInLoading,
+      [provider]: true,
+    }
+    state.socialSignInError = {
+      ...state.socialSignInError,
+      [provider]: null,
+    } as any
+  },
+  [socialSignIn.failure.type]: (state, {payload: {error, provider}}) => {
+    state.socialSignInLoading = {
+      ...state.socialSignInLoading,
+      [provider]: false,
+    }
+    state.socialSignInError = {
+      ...state.socialSignInError,
+      [provider]: error,
+    } as any
+  },
+  [socialSignIn.cancelled.type]: (state, {payload: {provider}}) => {
+    state.socialSignInLoading = {
+      ...state.socialSignInLoading,
+      [provider]: false,
+    }
   },
 })
 

@@ -17,6 +17,12 @@ export default {
   signUp: {
     form: (state: State) => state.auth.signUpForm || {},
   },
+  socialSignIn: {
+    loading: (provider: SocialProvider) => (state: State) =>
+      state.auth.socialSignInLoading[provider],
+    error: (provider: SocialProvider) => (state: State) =>
+      state.auth.socialSignInError[provider],
+  },
   identityExists: (state: State) => state.auth.identityExists,
   suggestedUsername: (state: State) => state.auth.suggestedUsername,
   fetchIdentityLoading: UiSelectors.loading('auth/identities'),

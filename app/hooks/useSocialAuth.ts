@@ -1,29 +1,20 @@
-import {SocialService} from 'services'
-import {useState, useCallback} from 'react'
-import {Alert} from 'react-native'
-import useAuth from './useAuth'
+import {useCallback} from 'react'
+import {useDispatch, useSelector} from 'react-redux'
+import actions from 'features/auth/store/actions'
+import selectors from 'features/auth/store/selectors'
 
-export default function useSocialAuth(provider: OmniauthProvider) {
-  const {signedIn} = useAuth()
-  const [loading, setLoading] = useState(false)
-  const service = new SocialService(
-    provider,
-    signedIn ? 'link-account' : 'create-account',
+export default function useSocialAuth(provider: SocialProvider) {
+  const dispatch = useDispatch()
+  const signIn = useCallback(
+    () => dispatch(actions.socialSignIn.request({provider})),
+    [dispatch],
   )
-  const signIn = useCallback(async () => {
-    setLoading(true)
+  const loading = useSelector(selectors.socialSignIn.loading(provider))
+  const error = useSelector(selectors.socialSignIn.error(provider))
 
-    try {
-      await service.presentLogin()
-    } catch (error) {
-      Alert.alert(
-        'Failed to Sign In',
-        `Unable to sign in at this time. [Error: ${error}]`,
-      )
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
-  return {signIn, loading}
+  return {
+    signIn,
+    loading,
+    error,
+  }
 }

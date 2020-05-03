@@ -48,12 +48,16 @@ const createRefreshInterceptor = () => {
       return response
     },
     (error) => {
-      const {isAuthenticateError} = new ErrorsService(null, error)
+      const {isAuthenticateError, apiError} = new ErrorsService(null, error)
       if (isAuthenticateError) {
         return refresh(error.response)
       }
 
-      return Promise.reject(error)
+      if (error.response.headers['Graphql-Client'] === true) {
+        return Promise.reject(error)
+      }
+
+      return Promise.reject(apiError)
     },
   )
 }

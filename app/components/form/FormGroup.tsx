@@ -9,7 +9,7 @@ import {
   TextStyle,
 } from 'react-native'
 import Icon from 'react-native-vector-icons/AntDesign'
-import {VStack} from 'components/layout'
+import {VStack} from 'components/layout/Stack'
 import {Bold, Small} from 'components/typography'
 import {metrics} from 'theme/metrics'
 import isEmpty from 'lodash/isEmpty'

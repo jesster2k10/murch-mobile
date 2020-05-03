@@ -8,10 +8,21 @@ export type SignInRequestPayload = {
 type SignInSuccessPayload = {
   token: AuthToken
   user: ApiUser
+  provider?: string
+}
+
+type SocialRequestPayload = {
+  provider: SocialProvider
+  linkAccount?: boolean
+}
+
+type SocialCancelledPayload = {
+  provider: string
 }
 
 type FailurePayload = {
   error?: any
+  provider?: string
 }
 
 export default {
@@ -34,13 +45,12 @@ export default {
     failure: createAction<FailurePayload>('auth/resetPasswordFailure'),
   },
   socialSignIn: {
-    google: {
-      request: createAction('auth/socialSignIn/googleRequest'),
-      success: createAction<{userInfo: object}>(
-        'auth/socialSignIn/googleSuccess',
-      ),
-      failure: createAction<FailurePayload>('auth/socialSignIn/googleFailure'),
-    },
+    request: createAction<SocialRequestPayload>('auth/socialSignInRequest'),
+    success: createAction<SignInSuccessPayload>('auth/socialSignInSuccess'),
+    cancelled: createAction<SocialCancelledPayload>(
+      'auth/socialSignInCancelled',
+    ),
+    failure: createAction<FailurePayload>('auth/socialSignInFailure'),
   },
   identities: {
     request: createAction<string>('auth/identitiesRequest'),

@@ -1,3 +1,4 @@
+import isEmpty from 'lodash/isEmpty'
 import {AxiosResponse, AxiosError} from 'axios'
 
 /**
@@ -8,6 +9,24 @@ class ErrorsService {
     protected readonly response?: AxiosResponse | null,
     protected readonly error?: AxiosError,
   ) {}
+
+  get apiError() {
+    const response = this.error?.response
+    const error = response?.data?.error || {}
+
+    if (isEmpty(error)) {
+      return {
+        code: 'DomainError',
+        message:
+          'We encountered unexpected error, but our developers had been already notified about it',
+        status: 500,
+        detail: {},
+        extensions: {},
+      }
+    }
+
+    return error
+  }
 
   get isAuthenticateError() {
     const {response, error} = this
