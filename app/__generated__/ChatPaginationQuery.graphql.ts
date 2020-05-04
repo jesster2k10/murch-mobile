@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash ad2ea81038dfac3cad7c9c17f9ad5bea */
+/* @relayHash a2b31f25070a35abdbb364e1f960b648 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -108,10 +108,12 @@ fragment ListingRow_listing on Listing {
   compareAtPrice {
     formatted
     cents
+    free
   }
   price {
     formatted
     cents
+    free
   }
   thumbnails: media(variant: small) {
     url
@@ -205,6 +207,13 @@ v8 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -565,7 +574,7 @@ return {
     "operationKind": "query",
     "name": "ChatPaginationQuery",
     "id": null,
-    "text": "query ChatPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat_1G22uz\n    }\n    id\n  }\n}\n\nfragment Accessory_listing on Listing {\n  id\n  soldOut\n  acceptsOffers\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat_1G22uz on Chat {\n  id\n  messages(first: $count, after: $cursor) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar {\n            url\n          }\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  listing {\n    ...Accessory_listing\n    id\n  }\n  ...ChatHeader_chat\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice {\n    formatted\n    cents\n  }\n  price {\n    formatted\n    cents\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
+    "text": "query ChatPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $chatId: ID!\n) {\n  node(id: $chatId) {\n    __typename\n    ... on Chat {\n      ...Chat_chat_1G22uz\n    }\n    id\n  }\n}\n\nfragment Accessory_listing on Listing {\n  id\n  soldOut\n  acceptsOffers\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ChatHeader_chat on Chat {\n  id\n  receiver {\n    id\n    username\n    name\n    lastActive\n    ...Avatar_user\n  }\n  listing {\n    ...ListingRow_listing\n    id\n  }\n}\n\nfragment Chat_chat_1G22uz on Chat {\n  id\n  messages(first: $count, after: $cursor) {\n    edges {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username\n          avatar {\n            url\n          }\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  listing {\n    ...Accessory_listing\n    id\n  }\n  ...ChatHeader_chat\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice {\n    formatted\n    cents\n    free\n  }\n  price {\n    formatted\n    cents\n    free\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n",
     "metadata": {}
   }
 };

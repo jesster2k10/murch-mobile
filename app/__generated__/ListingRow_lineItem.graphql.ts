@@ -18,6 +18,7 @@ export type ListingRow_lineItem = {
         readonly compareAtPrice: {
             readonly formatted: string;
             readonly cents: number;
+            readonly free: boolean;
         } | null;
         readonly listing: {
             readonly id: string;
@@ -47,22 +48,20 @@ var v0 = {
   "args": null,
   "storageKey": null
 },
-v1 = [
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "formatted",
-    "args": null,
-    "storageKey": null
-  },
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "cents",
-    "args": null,
-    "storageKey": null
-  }
-];
+v1 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "formatted",
+  "args": null,
+  "storageKey": null
+},
+v2 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "cents",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Fragment",
   "name": "ListingRow_lineItem",
@@ -110,7 +109,10 @@ return {
           "args": null,
           "concreteType": "Money",
           "plural": false,
-          "selections": (v1/*: any*/)
+          "selections": [
+            (v1/*: any*/),
+            (v2/*: any*/)
+          ]
         },
         {
           "kind": "LinkedField",
@@ -120,7 +122,17 @@ return {
           "args": null,
           "concreteType": "Money",
           "plural": false,
-          "selections": (v1/*: any*/)
+          "selections": [
+            (v1/*: any*/),
+            (v2/*: any*/),
+            {
+              "kind": "ScalarField",
+              "alias": null,
+              "name": "free",
+              "args": null,
+              "storageKey": null
+            }
+          ]
         },
         {
           "kind": "LinkedField",
@@ -184,5 +196,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '33e51950e27d0ef5164e56e664d4edd8';
+(node as any).hash = '4355bc263510c13d1651ae2ecc0a4dde';
 export default node;

@@ -70,7 +70,7 @@ const ListingRow = ({
             ) : (
               <Price>{price?.formatted}</Price>
             )}
-            {compareAtPrice ? (
+            {!compareAtPrice.free ? (
               <CompareAtPrice>{compareAtPrice.formatted}</CompareAtPrice>
             ) : null}
           </PriceContainer>
@@ -166,10 +166,12 @@ export default createFragmentContainer(ListingRow, {
       compareAtPrice {
         formatted
         cents
+        free
       }
       price {
         formatted
         cents
+        free
       }
       thumbnails: media(variant: small) {
         url
@@ -194,6 +196,7 @@ export default createFragmentContainer(ListingRow, {
         compareAtPrice {
           formatted
           cents
+          free
         }
         listing {
           id
@@ -216,6 +219,7 @@ export default createFragmentContainer(ListingRow, {
       compareAtPrice {
         formatted
         cents
+        free
       }
       inventory
       title

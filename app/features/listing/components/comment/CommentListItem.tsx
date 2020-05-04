@@ -37,7 +37,11 @@ const CommentListItem = ({comment}: CommentListItemProps) => {
         </Footer>
       </CaptionContainer>
       <Actions>
-        <LikeButton size={15} liked={comment.liked} onLike={likeComment} />
+        <LikeButton
+          size={15}
+          liked={comment.liked ?? false}
+          onLike={likeComment}
+        />
       </Actions>
     </Container>
   )
@@ -45,7 +49,10 @@ const CommentListItem = ({comment}: CommentListItemProps) => {
 
 const Container = styled.View`
   flex-direction: row;
-  padding: ${({theme}) => theme.containerPadding}px;
+  padding-left: ${({theme}) => theme.containerPadding}px;
+  padding-right: ${({theme}) => theme.containerPadding}px;
+  padding-top: ${({theme}) => theme.containerPadding}px;
+  margin-bottom: 5px;
 `
 
 const AvatarContainer = styled.View`
@@ -60,7 +67,6 @@ const CaptionContainer = styled.View`
 
 const Footer = styled.View`
   flex-direction: row;
-  margin-top: 10px;
 `
 
 const Actions = styled.View`

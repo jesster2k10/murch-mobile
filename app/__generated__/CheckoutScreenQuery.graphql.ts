@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 6c2e56fbf6ad2ba215725d44d7648d1e */
+/* @relayHash 2b5b6393c42594d51a4d8ea6809032f5 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -93,6 +93,7 @@ fragment ListingRow_lineItem on LineItem {
     compareAtPrice {
       formatted
       cents
+      free
     }
     listing {
       id
@@ -144,18 +145,14 @@ v4 = {
   "args": null,
   "storageKey": null
 },
-v5 = [
-  (v3/*: any*/),
-  (v4/*: any*/)
-],
-v6 = {
+v5 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "currency",
   "args": null,
   "storageKey": null
 },
-v7 = [
+v6 = [
   (v4/*: any*/),
   (v3/*: any*/)
 ];
@@ -283,7 +280,10 @@ return {
                         "args": null,
                         "concreteType": "Money",
                         "plural": false,
-                        "selections": (v5/*: any*/)
+                        "selections": [
+                          (v3/*: any*/),
+                          (v4/*: any*/)
+                        ]
                       },
                       {
                         "kind": "LinkedField",
@@ -293,7 +293,17 @@ return {
                         "args": null,
                         "concreteType": "Money",
                         "plural": false,
-                        "selections": (v5/*: any*/)
+                        "selections": [
+                          (v3/*: any*/),
+                          (v4/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "free",
+                            "args": null,
+                            "storageKey": null
+                          }
+                        ]
                       },
                       {
                         "kind": "LinkedField",
@@ -329,7 +339,7 @@ return {
                               }
                             ]
                           },
-                          (v6/*: any*/),
+                          (v5/*: any*/),
                           {
                             "kind": "ScalarField",
                             "alias": null,
@@ -384,7 +394,7 @@ return {
                 "args": null,
                 "concreteType": "Money",
                 "plural": false,
-                "selections": (v7/*: any*/)
+                "selections": (v6/*: any*/)
               },
               {
                 "kind": "ScalarField",
@@ -401,7 +411,7 @@ return {
                 "args": null,
                 "concreteType": "Money",
                 "plural": false,
-                "selections": (v7/*: any*/)
+                "selections": (v6/*: any*/)
               },
               {
                 "kind": "LinkedField",
@@ -411,9 +421,9 @@ return {
                 "args": null,
                 "concreteType": "Money",
                 "plural": false,
-                "selections": (v7/*: any*/)
+                "selections": (v6/*: any*/)
               },
-              (v6/*: any*/)
+              (v5/*: any*/)
             ]
           }
         ]
@@ -436,7 +446,7 @@ return {
     "operationKind": "query",
     "name": "CheckoutScreenQuery",
     "id": null,
-    "text": "query CheckoutScreenQuery(\n  $cartId: ID!\n) {\n  checkoutCart: node(id: $cartId) {\n    __typename\n    ... on Cart {\n      ...Checkout_cart\n    }\n    id\n  }\n  viewer {\n    ...Checkout_viewer\n    id\n  }\n}\n\nfragment CheckoutAddress_viewer on User {\n  id\n}\n\nfragment CheckoutCart_cart on Cart {\n  id\n  lineItems {\n    id\n    ...ListingRow_lineItem\n  }\n  shop {\n    name\n    username\n    id\n  }\n  totalPrice {\n    cents\n    formatted\n  }\n  totalItems\n  shippingCost {\n    cents\n    formatted\n  }\n  subtotal {\n    cents\n    formatted\n  }\n  currency\n}\n\nfragment Checkout_cart on Cart {\n  id\n  ...CheckoutCart_cart\n}\n\nfragment Checkout_viewer on User {\n  ...CheckoutAddress_viewer\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "query CheckoutScreenQuery(\n  $cartId: ID!\n) {\n  checkoutCart: node(id: $cartId) {\n    __typename\n    ... on Cart {\n      ...Checkout_cart\n    }\n    id\n  }\n  viewer {\n    ...Checkout_viewer\n    id\n  }\n}\n\nfragment CheckoutAddress_viewer on User {\n  id\n}\n\nfragment CheckoutCart_cart on Cart {\n  id\n  lineItems {\n    id\n    ...ListingRow_lineItem\n  }\n  shop {\n    name\n    username\n    id\n  }\n  totalPrice {\n    cents\n    formatted\n  }\n  totalItems\n  shippingCost {\n    cents\n    formatted\n  }\n  subtotal {\n    cents\n    formatted\n  }\n  currency\n}\n\nfragment Checkout_cart on Cart {\n  id\n  ...CheckoutCart_cart\n}\n\nfragment Checkout_viewer on User {\n  ...CheckoutAddress_viewer\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n      free\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

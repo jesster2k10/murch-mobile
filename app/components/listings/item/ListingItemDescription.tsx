@@ -28,7 +28,7 @@ const ListingItemDescription = ({listing}: ListingItemDescriptionProps) => {
       <PriceContainer>
         {!listing.priceVaries && <PriceVaries>from</PriceVaries>}
         <Price>{listing.price?.formatted}</Price>
-        {listing.compareAtPrice.free ? (
+        {!listing.compareAtPrice.free ? (
           <CompareAtPrice>{listing.compareAtPrice.formatted}</CompareAtPrice>
         ) : null}
       </PriceContainer>

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 5c3612c99e5de885b2fe18a1a9308452 */
+/* @relayHash 3ff36d8ee60a5938c874fe930f152bab */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -90,6 +90,7 @@ fragment ListingRow_lineItem on LineItem {
     compareAtPrice {
       formatted
       cents
+      free
     }
     listing {
       id
@@ -162,14 +163,17 @@ v5 = {
 v6 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "url",
+  "name": "free",
   "args": null,
   "storageKey": null
 },
-v7 = [
-  (v5/*: any*/),
-  (v4/*: any*/)
-];
+v7 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Request",
   "fragment": {
@@ -262,13 +266,7 @@ return {
                         "selections": [
                           (v4/*: any*/),
                           (v5/*: any*/),
-                          {
-                            "kind": "ScalarField",
-                            "alias": null,
-                            "name": "free",
-                            "args": null,
-                            "storageKey": null
-                          }
+                          (v6/*: any*/)
                         ]
                       },
                       {
@@ -311,7 +309,7 @@ return {
                             "concreteType": "Attachment",
                             "plural": false,
                             "selections": [
-                              (v6/*: any*/),
+                              (v7/*: any*/),
                               {
                                 "kind": "ScalarField",
                                 "alias": null,
@@ -372,7 +370,10 @@ return {
                                 "args": null,
                                 "concreteType": "Money",
                                 "plural": false,
-                                "selections": (v7/*: any*/)
+                                "selections": [
+                                  (v5/*: any*/),
+                                  (v4/*: any*/)
+                                ]
                               },
                               {
                                 "kind": "LinkedField",
@@ -382,7 +383,11 @@ return {
                                 "args": null,
                                 "concreteType": "Money",
                                 "plural": false,
-                                "selections": (v7/*: any*/)
+                                "selections": [
+                                  (v5/*: any*/),
+                                  (v4/*: any*/),
+                                  (v6/*: any*/)
+                                ]
                               },
                               {
                                 "kind": "LinkedField",
@@ -409,7 +414,7 @@ return {
                                     "concreteType": "Attachment",
                                     "plural": true,
                                     "selections": [
-                                      (v6/*: any*/)
+                                      (v7/*: any*/)
                                     ]
                                   },
                                   (v3/*: any*/),
@@ -496,7 +501,7 @@ return {
     "operationKind": "query",
     "name": "CartListPaginationQuery",
     "id": null,
-    "text": "query CartListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...CartList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n    free\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment CartList_viewer_1G22uz on User {\n  carts(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...CartListItem_cart\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "query CartListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...CartList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n    free\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment CartList_viewer_1G22uz on User {\n  carts(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...CartListItem_cart\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n      free\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 4d70ddc477dd4179910578962766accf */
+/* @relayHash bfa1f1cee92b0049b5df95e69955482e */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -36,10 +36,12 @@ fragment ListingRow_listing on Listing {
   compareAtPrice {
     formatted
     cents
+    free
   }
   price {
     formatted
     cents
+    free
   }
   thumbnails: media(variant: small) {
     url
@@ -57,6 +59,7 @@ fragment ListingRow_variant on ListingVariant {
   compareAtPrice {
     formatted
     cents
+    free
   }
   inventory
   title
@@ -206,20 +209,18 @@ v5 = {
   "args": null,
   "storageKey": null
 },
-v6 = [
-  (v4/*: any*/),
-  (v5/*: any*/)
-],
-v7 = {
-  "kind": "LinkedField",
+v6 = {
+  "kind": "ScalarField",
   "alias": null,
-  "name": "price",
-  "storageKey": null,
+  "name": "free",
   "args": null,
-  "concreteType": "Money",
-  "plural": false,
-  "selections": (v6/*: any*/)
+  "storageKey": null
 },
+v7 = [
+  (v4/*: any*/),
+  (v5/*: any*/),
+  (v6/*: any*/)
+],
 v8 = {
   "kind": "ScalarField",
   "alias": null,
@@ -234,38 +235,42 @@ v9 = {
   "args": null,
   "storageKey": null
 },
-v10 = {
+v10 = [
+  (v4/*: any*/),
+  (v5/*: any*/)
+],
+v11 = {
   "kind": "LinkedField",
   "alias": null,
-  "name": "compareAtPrice",
+  "name": "price",
   "storageKey": null,
   "args": null,
   "concreteType": "Money",
   "plural": false,
-  "selections": (v6/*: any*/)
+  "selections": (v10/*: any*/)
 },
-v11 = {
+v12 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "option1",
   "args": null,
   "storageKey": null
 },
-v12 = {
+v13 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "option2",
   "args": null,
   "storageKey": null
 },
-v13 = {
+v14 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "option3",
   "args": null,
   "storageKey": null
 },
-v14 = {
+v15 = {
   "kind": "LinkedField",
   "alias": null,
   "name": "shop",
@@ -277,7 +282,7 @@ v14 = {
     (v2/*: any*/)
   ]
 },
-v15 = {
+v16 = {
   "kind": "LinkedField",
   "alias": "thumbnails",
   "name": "media",
@@ -301,7 +306,7 @@ v15 = {
     }
   ]
 },
-v16 = {
+v17 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "name",
@@ -362,7 +367,16 @@ return {
             "type": "Listing",
             "selections": [
               (v3/*: any*/),
-              (v7/*: any*/),
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "price",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Money",
+                "plural": false,
+                "selections": (v7/*: any*/)
+              },
               (v8/*: any*/),
               {
                 "kind": "ScalarField",
@@ -383,11 +397,20 @@ return {
                   (v2/*: any*/),
                   (v3/*: any*/),
                   (v9/*: any*/),
-                  (v7/*: any*/),
-                  (v10/*: any*/),
                   (v11/*: any*/),
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "compareAtPrice",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": (v10/*: any*/)
+                  },
                   (v12/*: any*/),
                   (v13/*: any*/),
+                  (v14/*: any*/),
                   {
                     "kind": "LinkedField",
                     "alias": null,
@@ -397,7 +420,7 @@ return {
                     "concreteType": "Listing",
                     "plural": false,
                     "selections": [
-                      (v14/*: any*/),
+                      (v15/*: any*/),
                       (v2/*: any*/)
                     ]
                   }
@@ -415,11 +438,20 @@ return {
                   (v2/*: any*/),
                   (v3/*: any*/),
                   (v9/*: any*/),
-                  (v7/*: any*/),
-                  (v10/*: any*/),
                   (v11/*: any*/),
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "compareAtPrice",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": (v7/*: any*/)
+                  },
                   (v12/*: any*/),
                   (v13/*: any*/),
+                  (v14/*: any*/),
                   {
                     "kind": "LinkedField",
                     "alias": null,
@@ -429,9 +461,9 @@ return {
                     "concreteType": "Listing",
                     "plural": false,
                     "selections": [
-                      (v14/*: any*/),
+                      (v15/*: any*/),
                       (v2/*: any*/),
-                      (v15/*: any*/)
+                      (v16/*: any*/)
                     ]
                   },
                   (v8/*: any*/),
@@ -454,7 +486,7 @@ return {
                 "plural": true,
                 "selections": [
                   (v2/*: any*/),
-                  (v16/*: any*/),
+                  (v17/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -516,7 +548,7 @@ return {
                     "args": null,
                     "concreteType": "Money",
                     "plural": false,
-                    "selections": (v6/*: any*/)
+                    "selections": (v10/*: any*/)
                   },
                   {
                     "kind": "LinkedField",
@@ -526,7 +558,7 @@ return {
                     "args": null,
                     "concreteType": "Money",
                     "plural": false,
-                    "selections": (v6/*: any*/)
+                    "selections": (v10/*: any*/)
                   },
                   {
                     "kind": "ScalarField",
@@ -559,7 +591,7 @@ return {
                     "concreteType": "Country",
                     "plural": false,
                     "selections": [
-                      (v16/*: any*/),
+                      (v17/*: any*/),
                       (v2/*: any*/)
                     ]
                   }
@@ -575,10 +607,11 @@ return {
                 "plural": false,
                 "selections": [
                   (v5/*: any*/),
-                  (v4/*: any*/)
+                  (v4/*: any*/),
+                  (v6/*: any*/)
                 ]
               },
-              (v15/*: any*/),
+              (v16/*: any*/),
               (v9/*: any*/),
               {
                 "kind": "ScalarField",
@@ -597,7 +630,7 @@ return {
     "operationKind": "query",
     "name": "PurchaseScreenQuery",
     "id": null,
-    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice {\n    formatted\n    cents\n  }\n  price {\n    formatted\n    cents\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price {\n    formatted\n    cents\n  }\n  compareAtPrice {\n    formatted\n    cents\n  }\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price {\n    cents\n    formatted\n  }\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price {\n      cents\n      formatted\n    }\n    compareAtPrice {\n      cents\n      formatted\n    }\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n  }\n  variants {\n    id\n    title\n    inventory\n    price {\n      cents\n      formatted\n    }\n    compareAtPrice {\n      cents\n      formatted\n    }\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  user {\n    username\n    id\n  }\n  shippingRates(countryCodes: [\"IE\"]) {\n    ...ShippingRate_rate\n    id\n  }\n  ...ListingRow_listing\n}\n\nfragment ShippingRate_rate on ShippingRate {\n  id\n  primaryCost {\n    cents\n    formatted\n  }\n  secondaryCost {\n    cents\n    formatted\n  }\n  minimumDays\n  maximumDays\n  tracking\n  currency\n  destinationCountry {\n    name\n    id\n  }\n}\n",
+    "text": "query PurchaseScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...Purchase_listing\n    id\n  }\n}\n\nfragment ListingRow_listing on Listing {\n  id\n  title\n  compareAtPrice {\n    formatted\n    cents\n    free\n  }\n  price {\n    formatted\n    cents\n    free\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  inventory\n  soldOut\n  currency\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price {\n    formatted\n    cents\n  }\n  compareAtPrice {\n    formatted\n    cents\n    free\n  }\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n\nfragment Purchase_listing on Listing {\n  id\n  title\n  price {\n    cents\n    formatted\n  }\n  currency\n  hasVariants\n  defaultVariant {\n    id\n    title\n    inventory\n    price {\n      cents\n      formatted\n    }\n    compareAtPrice {\n      cents\n      formatted\n    }\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n  }\n  variants {\n    id\n    title\n    inventory\n    price {\n      cents\n      formatted\n    }\n    compareAtPrice {\n      cents\n      formatted\n    }\n    option1\n    option2\n    option3\n    listing {\n      shop {\n        id\n      }\n      id\n    }\n    ...ListingRow_variant\n  }\n  options {\n    id\n    name\n    values\n    position\n  }\n  user {\n    username\n    id\n  }\n  shippingRates(countryCodes: [\"IE\"]) {\n    ...ShippingRate_rate\n    id\n  }\n  ...ListingRow_listing\n}\n\nfragment ShippingRate_rate on ShippingRate {\n  id\n  primaryCost {\n    cents\n    formatted\n  }\n  secondaryCost {\n    cents\n    formatted\n  }\n  minimumDays\n  maximumDays\n  tracking\n  currency\n  destinationCountry {\n    name\n    id\n  }\n}\n",
     "metadata": {}
   }
 };

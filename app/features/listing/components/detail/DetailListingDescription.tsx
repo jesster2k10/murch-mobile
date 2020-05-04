@@ -60,8 +60,8 @@ const Title = styled(Body)`
 `
 const Description = styled(Body)`
   margin-top: 5px;
-  line-height: ${rfs(18)};
-  font-size: ${rfs(12)};
+  line-height: ${rfs(18)}px;
+  font-size: ${rfs(12)}px;
 `
 
 const PriceContainer = styled.View`

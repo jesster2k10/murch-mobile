@@ -152,8 +152,8 @@ const Username = styled(Bold)`
 
 const Bio = styled(Small)`
   margin-top: 5;
-  line-height: ${rfs(11) * 1.35};
-  font-size: ${rfs(11)};
+  line-height: ${rfs(11) * 1.35}px;
+  font-size: ${rfs(11)}px;
 `
 
 const Actions = styled.View`

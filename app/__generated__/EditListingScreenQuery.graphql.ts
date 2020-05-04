@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 25d123ba97d88796223a09f67f9b2e88 */
+/* @relayHash 3a66aaa3562180009fb28bc0b035f8d8 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -92,6 +92,7 @@ fragment ListingRow_variant on ListingVariant {
   compareAtPrice {
     formatted
     cents
+    free
   }
   inventory
   title
@@ -136,23 +137,25 @@ v3 = {
   "args": null,
   "storageKey": null
 },
-v4 = [
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "formatted",
-    "args": null,
-    "storageKey": null
-  },
-  {
-    "kind": "ScalarField",
-    "alias": null,
-    "name": "cents",
-    "args": null,
-    "storageKey": null
-  }
-],
+v4 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "formatted",
+  "args": null,
+  "storageKey": null
+},
 v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "cents",
+  "args": null,
+  "storageKey": null
+},
+v6 = [
+  (v4/*: any*/),
+  (v5/*: any*/)
+],
+v7 = {
   "kind": "LinkedField",
   "alias": null,
   "name": "price",
@@ -160,40 +163,30 @@ v5 = {
   "args": null,
   "concreteType": "Money",
   "plural": false,
-  "selections": (v4/*: any*/)
+  "selections": (v6/*: any*/)
 },
-v6 = {
+v8 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "inventory",
   "args": null,
   "storageKey": null
 },
-v7 = {
-  "kind": "LinkedField",
-  "alias": null,
-  "name": "compareAtPrice",
-  "storageKey": null,
-  "args": null,
-  "concreteType": "Money",
-  "plural": false,
-  "selections": (v4/*: any*/)
-},
-v8 = {
+v9 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "position",
   "args": null,
   "storageKey": null
 },
-v9 = {
+v10 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "currency",
   "args": null,
   "storageKey": null
 },
-v10 = {
+v11 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "url",
@@ -275,9 +268,18 @@ return {
                 "args": null,
                 "storageKey": null
               },
-              (v5/*: any*/),
-              (v6/*: any*/),
               (v7/*: any*/),
+              (v8/*: any*/),
+              {
+                "kind": "LinkedField",
+                "alias": null,
+                "name": "compareAtPrice",
+                "storageKey": null,
+                "args": null,
+                "concreteType": "Money",
+                "plural": false,
+                "selections": (v6/*: any*/)
+              },
               {
                 "kind": "LinkedField",
                 "alias": null,
@@ -295,7 +297,7 @@ return {
                     "args": null,
                     "storageKey": null
                   },
-                  (v8/*: any*/),
+                  (v9/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -330,9 +332,28 @@ return {
                     "args": null,
                     "storageKey": null
                   },
-                  (v5/*: any*/),
                   (v7/*: any*/),
-                  (v6/*: any*/),
+                  {
+                    "kind": "LinkedField",
+                    "alias": null,
+                    "name": "compareAtPrice",
+                    "storageKey": null,
+                    "args": null,
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": [
+                      (v4/*: any*/),
+                      (v5/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "free",
+                        "args": null,
+                        "storageKey": null
+                      }
+                    ]
+                  },
+                  (v8/*: any*/),
                   {
                     "kind": "ScalarField",
                     "alias": null,
@@ -361,7 +382,7 @@ return {
                     "args": null,
                     "storageKey": null
                   },
-                  (v9/*: any*/),
+                  (v10/*: any*/),
                   {
                     "kind": "LinkedField",
                     "alias": null,
@@ -387,7 +408,7 @@ return {
                         "concreteType": "Attachment",
                         "plural": true,
                         "selections": [
-                          (v10/*: any*/)
+                          (v11/*: any*/)
                         ]
                       }
                     ]
@@ -429,7 +450,7 @@ return {
                 "args": null,
                 "storageKey": null
               },
-              (v9/*: any*/),
+              (v10/*: any*/),
               {
                 "kind": "LinkedField",
                 "alias": null,
@@ -452,8 +473,8 @@ return {
                     "args": null,
                     "storageKey": null
                   },
-                  (v8/*: any*/),
-                  (v10/*: any*/)
+                  (v9/*: any*/),
+                  (v11/*: any*/)
                 ]
               }
             ]
@@ -466,7 +487,7 @@ return {
     "operationKind": "query",
     "name": "EditListingScreenQuery",
     "id": null,
-    "text": "query EditListingScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...EditListing_listing\n    id\n  }\n}\n\nfragment EditListing_listing on Listing {\n  id\n  title\n  description\n  acceptsOffers\n  minimumOffer\n  price {\n    formatted\n    cents\n  }\n  inventory\n  compareAtPrice {\n    formatted\n    cents\n  }\n  options {\n    id\n    name\n    position\n    slug\n  }\n  hasVariants\n  variants {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    inventory\n    grams\n    option1\n    option2\n    option3\n    ...ListingRow_variant\n  }\n  acceptDate\n  withdrawDate\n  state\n  rejectDate\n  rejectReason\n  currency\n  media(variant: medium) {\n    type\n    position\n    url\n  }\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price {\n    formatted\n    cents\n  }\n  compareAtPrice {\n    formatted\n    cents\n  }\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n",
+    "text": "query EditListingScreenQuery(\n  $listingId: ID!\n) {\n  listing: node(id: $listingId) {\n    __typename\n    ...EditListing_listing\n    id\n  }\n}\n\nfragment EditListing_listing on Listing {\n  id\n  title\n  description\n  acceptsOffers\n  minimumOffer\n  price {\n    formatted\n    cents\n  }\n  inventory\n  compareAtPrice {\n    formatted\n    cents\n  }\n  options {\n    id\n    name\n    position\n    slug\n  }\n  hasVariants\n  variants {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    inventory\n    grams\n    option1\n    option2\n    option3\n    ...ListingRow_variant\n  }\n  acceptDate\n  withdrawDate\n  state\n  rejectDate\n  rejectReason\n  currency\n  media(variant: medium) {\n    type\n    position\n    url\n  }\n}\n\nfragment ListingRow_variant on ListingVariant {\n  price {\n    formatted\n    cents\n  }\n  compareAtPrice {\n    formatted\n    cents\n    free\n  }\n  inventory\n  title\n  currency\n  formattedOptions\n  listing {\n    id\n    thumbnails: media(variant: small) {\n      url\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

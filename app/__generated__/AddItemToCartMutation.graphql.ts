@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash e2e81ce7f3715a791e0981d8d87665e6 */
+/* @relayHash 225916873b895cae1d6e8cdebc636763 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -95,6 +95,7 @@ fragment ListingRow_lineItem on LineItem {
     compareAtPrice {
       formatted
       cents
+      free
     }
     listing {
       id
@@ -227,14 +228,17 @@ v6 = {
 v7 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "url",
+  "name": "free",
   "args": null,
   "storageKey": null
 },
-v8 = [
-  (v6/*: any*/),
-  (v5/*: any*/)
-];
+v8 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+};
 return {
   "kind": "Request",
   "fragment": {
@@ -330,13 +334,7 @@ return {
                     "selections": [
                       (v5/*: any*/),
                       (v6/*: any*/),
-                      {
-                        "kind": "ScalarField",
-                        "alias": null,
-                        "name": "free",
-                        "args": null,
-                        "storageKey": null
-                      }
+                      (v7/*: any*/)
                     ]
                   },
                   {
@@ -379,7 +377,7 @@ return {
                         "concreteType": "Attachment",
                         "plural": false,
                         "selections": [
-                          (v7/*: any*/),
+                          (v8/*: any*/),
                           {
                             "kind": "ScalarField",
                             "alias": null,
@@ -440,7 +438,10 @@ return {
                             "args": null,
                             "concreteType": "Money",
                             "plural": false,
-                            "selections": (v8/*: any*/)
+                            "selections": [
+                              (v6/*: any*/),
+                              (v5/*: any*/)
+                            ]
                           },
                           {
                             "kind": "LinkedField",
@@ -450,7 +451,11 @@ return {
                             "args": null,
                             "concreteType": "Money",
                             "plural": false,
-                            "selections": (v8/*: any*/)
+                            "selections": [
+                              (v6/*: any*/),
+                              (v5/*: any*/),
+                              (v7/*: any*/)
+                            ]
                           },
                           {
                             "kind": "LinkedField",
@@ -477,7 +482,7 @@ return {
                                 "concreteType": "Attachment",
                                 "plural": true,
                                 "selections": [
-                                  (v7/*: any*/)
+                                  (v8/*: any*/)
                                 ]
                               },
                               (v4/*: any*/),
@@ -514,7 +519,7 @@ return {
     "operationKind": "mutation",
     "name": "AddItemToCartMutation",
     "id": null,
-    "text": "mutation AddItemToCartMutation(\n  $cartId: ID!\n  $variantId: ID!\n  $quantity: Int!\n  $shippingRateId: ID\n) {\n  addItemToCart(input: {variantId: $variantId, cartId: $cartId, quantity: $quantity, shippingRateId: $shippingRateId}) {\n    cartEdge {\n      node {\n        ...CartListItem_cart\n        id\n      }\n    }\n    errors {\n      messages\n      fullMessages\n      description\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n    free\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "mutation AddItemToCartMutation(\n  $cartId: ID!\n  $variantId: ID!\n  $quantity: Int!\n  $shippingRateId: ID\n) {\n  addItemToCart(input: {variantId: $variantId, cartId: $cartId, quantity: $quantity, shippingRateId: $shippingRateId}) {\n    cartEdge {\n      node {\n        ...CartListItem_cart\n        id\n      }\n    }\n    errors {\n      messages\n      fullMessages\n      description\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n    free\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n      free\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };
