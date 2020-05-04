@@ -8,13 +8,14 @@ const RegisterUsernameForm = () => {
   const [exists, setExists] = useState(false)
   const {values, submitForm} = useFormikContext<any>()
   const {username} = values
-  const config = {params: {username}}
 
   const checkForUsername = async () => {
     setLoading(true)
     try {
-      const response = await api.get('/identities/username', config)
-      const usernameExists = response.data?.identity?.exists ?? false
+      const response = await api.get('/logins', {
+        params: {username, type: 'username'},
+      })
+      const usernameExists = response.data?.data?.exists ?? false
       setExists(usernameExists)
       if (!usernameExists) {
         submitForm()

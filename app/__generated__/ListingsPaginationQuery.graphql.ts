@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 688b03726e2a006922d07fc328cc36cc */
+/* @relayHash 4ec981ccc72a9f9bf34198132533db45 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -45,8 +45,16 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+    free
+  }
+  compareAtPrice {
+    cents
+    formatted
+    free
+  }
   priceVaries
   currency
   updatedAt
@@ -145,6 +153,29 @@ v5 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "url",
+    "args": null,
+    "storageKey": null
+  }
+],
+v6 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -275,18 +306,24 @@ return {
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "price",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v6/*: any*/)
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "compareAtPrice",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v6/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -416,7 +453,7 @@ return {
     "operationKind": "query",
     "name": "ListingsPaginationQuery",
     "id": null,
-    "text": "query ListingsPaginationQuery(\n  $categoryId: ID!\n  $count: Int!\n  $cursor: String\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...Listings_category_1G22uz\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingsHeader_category on Category {\n  id\n  subcategories {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment Listings_category_1G22uz on Category {\n  id\n  listings(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ListingsHeader_category\n}\n",
+    "text": "query ListingsPaginationQuery(\n  $categoryId: ID!\n  $count: Int!\n  $cursor: String\n) {\n  category: node(id: $categoryId) {\n    __typename\n    ... on Category {\n      ...Listings_category_1G22uz\n    }\n    id\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment ListingsHeader_category on Category {\n  id\n  subcategories {\n    nodes {\n      id\n      name\n    }\n  }\n}\n\nfragment Listings_category_1G22uz on Category {\n  id\n  listings(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...ListingCard_listing\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n  ...ListingsHeader_category\n}\n",
     "metadata": {}
   }
 };

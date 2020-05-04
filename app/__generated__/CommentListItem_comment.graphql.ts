@@ -10,8 +10,8 @@ export type CommentListItem_comment = {
     readonly liked: boolean | null;
     readonly user: {
         readonly id: string;
-        readonly avatar: string | null;
         readonly username: string | null;
+        readonly " $fragmentRefs": FragmentRefs<"Avatar_user">;
     };
     readonly " $refType": "CommentListItem_comment";
 };
@@ -73,21 +73,19 @@ return {
         {
           "kind": "ScalarField",
           "alias": null,
-          "name": "avatar",
+          "name": "username",
           "args": null,
           "storageKey": null
         },
         {
-          "kind": "ScalarField",
-          "alias": null,
-          "name": "username",
-          "args": null,
-          "storageKey": null
+          "kind": "FragmentSpread",
+          "name": "Avatar_user",
+          "args": null
         }
       ]
     }
   ]
 };
 })();
-(node as any).hash = '4bc6c0015fe01124e30091ba5b8c7fe9';
+(node as any).hash = '090dea6de6b3120515e6b71a1f1ec541';
 export default node;

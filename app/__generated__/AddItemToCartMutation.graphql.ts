@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 42aeceae95770379927e3c04a809c7a8 */
+/* @relayHash 503dbed5750cb1ff3c3dbea50ce0b0e2 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -54,13 +54,19 @@ mutation AddItemToCartMutation(
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment CartListItem_cart on Cart {
   id
   currency
-  totalPrice
+  totalPrice {
+    cents
+    formatted
+  }
   totalItems
   user {
     id
@@ -80,8 +86,15 @@ fragment ListingRow_lineItem on LineItem {
   variant {
     id
     title
-    price
-    compareAtPrice
+    formattedOptions
+    price {
+      formatted
+      cents
+    }
+    compareAtPrice {
+      formatted
+      cents
+    }
     listing {
       id
       thumbnails: media(variant: small) {
@@ -195,7 +208,32 @@ v4 = {
   "name": "currency",
   "args": null,
   "storageKey": null
-};
+},
+v5 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "cents",
+  "args": null,
+  "storageKey": null
+},
+v6 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "formatted",
+  "args": null,
+  "storageKey": null
+},
+v7 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+},
+v8 = [
+  (v6/*: any*/),
+  (v5/*: any*/)
+];
 return {
   "kind": "Request",
   "fragment": {
@@ -281,11 +319,17 @@ return {
                   (v3/*: any*/),
                   (v4/*: any*/),
                   {
-                    "kind": "ScalarField",
+                    "kind": "LinkedField",
                     "alias": null,
                     "name": "totalPrice",
+                    "storageKey": null,
                     "args": null,
-                    "storageKey": null
+                    "concreteType": "Money",
+                    "plural": false,
+                    "selections": [
+                      (v5/*: any*/),
+                      (v6/*: any*/)
+                    ]
                   },
                   {
                     "kind": "ScalarField",
@@ -319,11 +363,23 @@ return {
                         "storageKey": null
                       },
                       {
-                        "kind": "ScalarField",
+                        "kind": "LinkedField",
                         "alias": null,
                         "name": "avatar",
+                        "storageKey": null,
                         "args": null,
-                        "storageKey": null
+                        "concreteType": "Attachment",
+                        "plural": false,
+                        "selections": [
+                          (v7/*: any*/),
+                          {
+                            "kind": "ScalarField",
+                            "alias": null,
+                            "name": "dominantColor",
+                            "args": null,
+                            "storageKey": null
+                          }
+                        ]
                       }
                     ]
                   },
@@ -364,16 +420,29 @@ return {
                           {
                             "kind": "ScalarField",
                             "alias": null,
-                            "name": "price",
+                            "name": "formattedOptions",
                             "args": null,
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
+                            "alias": null,
+                            "name": "price",
+                            "storageKey": null,
+                            "args": null,
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v8/*: any*/)
+                          },
+                          {
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "compareAtPrice",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v8/*: any*/)
                           },
                           {
                             "kind": "LinkedField",
@@ -400,13 +469,7 @@ return {
                                 "concreteType": "Attachment",
                                 "plural": true,
                                 "selections": [
-                                  {
-                                    "kind": "ScalarField",
-                                    "alias": null,
-                                    "name": "url",
-                                    "args": null,
-                                    "storageKey": null
-                                  }
+                                  (v7/*: any*/)
                                 ]
                               },
                               (v4/*: any*/),
@@ -443,7 +506,7 @@ return {
     "operationKind": "mutation",
     "name": "AddItemToCartMutation",
     "id": null,
-    "text": "mutation AddItemToCartMutation(\n  $cartId: ID!\n  $variantId: ID!\n  $quantity: Int!\n  $shippingRateId: ID\n) {\n  addItemToCart(input: {variantId: $variantId, cartId: $cartId, quantity: $quantity, shippingRateId: $shippingRateId}) {\n    cartEdge {\n      node {\n        ...CartListItem_cart\n        id\n      }\n    }\n    errors {\n      messages\n      fullMessages\n      description\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    price\n    compareAtPrice\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "mutation AddItemToCartMutation(\n  $cartId: ID!\n  $variantId: ID!\n  $quantity: Int!\n  $shippingRateId: ID\n) {\n  addItemToCart(input: {variantId: $variantId, cartId: $cartId, quantity: $quantity, shippingRateId: $shippingRateId}) {\n    cartEdge {\n      node {\n        ...CartListItem_cart\n        id\n      }\n    }\n    errors {\n      messages\n      fullMessages\n      description\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

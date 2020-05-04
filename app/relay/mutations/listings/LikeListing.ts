@@ -1,7 +1,7 @@
 import {graphql} from 'react-relay'
-import {mutate} from '../helper'
 import {LikeListingMutationVariables} from 'generated/LikeListingMutation.graphql'
 import {useCallback} from 'react'
+import {mutate} from '../helper'
 
 const mutation = graphql`
   mutation LikeListingMutation($listingId: ID!, $liked: Boolean!) {
@@ -14,7 +14,9 @@ const mutation = graphql`
           nodes {
             id
             username
-            avatar
+            avatar {
+              url
+            }
           }
         }
       }

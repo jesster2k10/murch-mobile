@@ -7,6 +7,7 @@ import ProgressHUD from '@jesster2k10/rn-progress-hud'
 import isEmpty from 'lodash/isEmpty'
 import get from 'lodash/get'
 import {useNavigation} from '@react-navigation/native'
+import {EditVariant_variant} from 'generated/EditVariant_variant.graphql'
 
 interface EditVariantProps {
   variant: EditVariant_variant
@@ -85,8 +86,14 @@ export default createFragmentContainer(EditVariant, {
       id
       variantId: id
       title
-      price
-      compareAtPrice
+      price {
+        cents
+        formatted
+      }
+      compareAtPrice {
+        cents
+        formatted
+      }
       inventory
       grams
       option1

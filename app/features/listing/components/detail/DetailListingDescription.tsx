@@ -3,7 +3,6 @@ import {TouchableOpacity} from 'react-native'
 import {Body, TagCollection, Uppercase} from 'components'
 import {titleCase} from 'utils/strings'
 import {rfs} from 'utils/rfs'
-import {formatMoney} from 'utils/money'
 import styled from 'styled-components/native'
 import {ListingActions} from 'navigation/actions'
 import {createFragmentContainer, graphql} from 'react-relay'
@@ -15,7 +14,6 @@ interface DetailListingDescription {
 }
 
 const DetailListingDescription = ({listing}: DetailListingDescription) => {
-  const format = (amount: number) => formatMoney(amount, listing.currency)
   const scheme = useColorScheme()
   const theme = scheme === 'dark' ? 'monochrome-bordered' : 'monochrome'
   return (
@@ -37,9 +35,9 @@ const DetailListingDescription = ({listing}: DetailListingDescription) => {
       )}
       <PriceContainer>
         {!listing.priceVaries && <PriceVaries>from</PriceVaries>}
-        <Price>{format(listing.price)}</Price>
-        {listing.compareAtPrice ? (
-          <CompareAtPrice>{format(listing.compareAtPrice)}</CompareAtPrice>
+        <Price>{listing.price.formatted}</Price>
+        {listing.compareAtPrice.free ? (
+          <CompareAtPrice>{listing.compareAtPrice.formatted}</CompareAtPrice>
         ) : null}
       </PriceContainer>
       <Description>{listing.description}</Description>
@@ -107,9 +105,15 @@ export default createFragmentContainer(DetailListingDescription, {
         id
         name
       }
-      price
+      price {
+        cents
+        formatted
+      }
       currency
-      compareAtPrice
+      compareAtPrice {
+        cents
+        formatted
+      }
       priceVaries
       description
       createdAt

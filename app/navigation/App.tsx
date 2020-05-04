@@ -13,8 +13,10 @@ const AppNavigator = () => {
   const {signedIn, fetchCurrentUser, fetchCurrentUserLoading} = useAuth()
   const isRehydrated = useRestore(environment)
   useEffect(() => {
-    fetchCurrentUser()
-  }, [])
+    if (signedIn) {
+      fetchCurrentUser()
+    }
+  }, [signedIn])
 
   if (!isRehydrated && !fetchCurrentUserLoading) {
     return <SplashScreen />

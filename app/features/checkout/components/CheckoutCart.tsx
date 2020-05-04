@@ -2,7 +2,6 @@ import React from 'react'
 import {graphql, createFragmentContainer} from 'react-relay'
 import {Section, ListingRow, Small, TextRow} from 'components'
 import styled, {useTheme} from 'styled-components/native'
-import {formatMoney} from 'utils/money'
 import {CheckoutCart_cart} from 'generated/CheckoutCart_cart.graphql'
 
 interface CheckoutCartProps {
@@ -35,19 +34,19 @@ const CheckoutCart = ({cart}: CheckoutCartProps) => {
       </Section>
       <TextRow
         title="Total Price"
-        message={formatMoney(cart.totalPrice, cart.currency)}
+        message={cart.totalPrice.formatted}
         messageStyle={fonts.bold}
         display="inline"
       />
       <TextRow
         title="+ Shipping"
-        message={formatMoney(cart.shippingCost, cart.currency)}
+        message={cart.shippingCost.formatted}
         messageStyle={fonts.bold}
         display="inline"
       />
       <TextRow
         title="Subtotal"
-        message={formatMoney(cart.subtotal, cart.currency)}
+        message={cart.subtotal.formatted}
         messageStyle={fonts.bold}
         display="inline"
       />
@@ -81,10 +80,19 @@ export default createFragmentContainer(CheckoutCart, {
         name
         username
       }
-      totalPrice
+      totalPrice {
+        cents
+        formatted
+      }
       totalItems
-      shippingCost
-      subtotal
+      shippingCost {
+        cents
+        formatted
+      }
+      subtotal {
+        cents
+        formatted
+      }
       currency
     }
   `,

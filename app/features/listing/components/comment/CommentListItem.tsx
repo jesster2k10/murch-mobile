@@ -8,6 +8,7 @@ import moment from 'moment'
 import {rfs} from 'utils/rfs'
 import {UserActions} from 'navigation/actions'
 import {LikeCommentMutation} from 'mutations'
+import {CommentListItem_comment} from 'generated/CommentListItem_comment.graphql'
 
 interface CommentListItemProps {
   comment: CommentListItem_comment
@@ -95,8 +96,8 @@ export default createFragmentContainer(CommentListItem, {
       liked
       user {
         id
-        avatar
         username
+        ...Avatar_user
       }
     }
   `,

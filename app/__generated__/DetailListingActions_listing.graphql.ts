@@ -3,14 +3,14 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type AttachmentContent = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
 export type DetailListingActions_listing = {
     readonly id: string;
     readonly bookmarked: boolean;
     readonly liked: boolean;
     readonly media: ReadonlyArray<{
         readonly url: string;
-        readonly type: AttachmentContentTypeEnum;
+        readonly type: AttachmentContent;
         readonly position: number;
     }>;
     readonly user: {

@@ -7,7 +7,6 @@ import {LikeButton} from 'components/buttons/LikeButton'
 import styled from 'styled-components/native'
 import {ProgressiveImage} from 'components/media'
 import {Body, Small} from 'components/typography'
-import {formatMoney} from 'utils/money'
 import {HStack} from 'components/layout'
 import moment from 'moment'
 import {rfs} from 'utils/rfs'
@@ -55,11 +54,9 @@ const ListingCard = ({
           <PriceContainer>
             <HStack>
               {listing.priceVaries && <PriceFrom>from</PriceFrom>}
-              <Price>{formatMoney(listing.price, listing.currency)}</Price>
-              {listing.compareAtPrice ? (
-                <Price>
-                  {formatMoney(listing.compareAtPrice, listing.currency)}
-                </Price>
+              <Price>{listing.price.formatted}</Price>
+              {!listing.compareAtPrice.free ? (
+                <Price>{listing.compareAtPrice.formatted}</Price>
               ) : null}
             </HStack>
             {!isCurrentUser ? (
@@ -157,8 +154,16 @@ export default createFragmentContainer(ListingCard, {
         url
       }
       title
-      price
-      compareAtPrice
+      price {
+        cents
+        formatted
+        free
+      }
+      compareAtPrice {
+        cents
+        formatted
+        free
+      }
       priceVaries
       currency
       updatedAt

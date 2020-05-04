@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 250cb89c16339923f75df8fcda9686c0 */
+/* @relayHash ad848c32c574840995bb15ce71c38a4c */
 
 import { ConcreteRequest } from "relay-runtime";
 export type DeleteMediaMutationVariables = {
@@ -81,7 +81,7 @@ v1 = [
         ]
       }
     ],
-    "concreteType": "DeleteMediaPayload",
+    "concreteType": "DestroyMediaPayload",
     "plural": false,
     "selections": [
       {

@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash cba3e1b3a9a51847d78cb0e84a59494c */
+/* @relayHash cf3734ce9885ed6082b70377f7a9fd54 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -36,6 +36,13 @@ query LikesListPaginationQuery(
   }
 }
 
+fragment Avatar_user on User {
+  avatar {
+    url
+    dominantColor
+  }
+}
+
 fragment LikesList_listing_1G22uz on Listing {
   id
   likes(first: $count, after: $cursor) {
@@ -58,8 +65,8 @@ fragment UserListItem_user on User {
   id
   username
   name
-  avatar
   follows
+  ...Avatar_user
 }
 */
 
@@ -226,16 +233,34 @@ return {
                           {
                             "kind": "ScalarField",
                             "alias": null,
-                            "name": "avatar",
+                            "name": "follows",
                             "args": null,
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
-                            "name": "follows",
+                            "name": "avatar",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Attachment",
+                            "plural": false,
+                            "selections": [
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "url",
+                                "args": null,
+                                "storageKey": null
+                              },
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "dominantColor",
+                                "args": null,
+                                "storageKey": null
+                              }
+                            ]
                           },
                           (v2/*: any*/)
                         ]
@@ -295,7 +320,7 @@ return {
     "operationKind": "query",
     "name": "LikesListPaginationQuery",
     "id": null,
-    "text": "query LikesListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...LikesList_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment LikesList_listing_1G22uz on Listing {\n  id\n  likes(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  avatar\n  follows\n}\n",
+    "text": "query LikesListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...LikesList_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment LikesList_listing_1G22uz on Listing {\n  id\n  likes(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...UserListItem_user\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment UserListItem_user on User {\n  id\n  username\n  name\n  follows\n  ...Avatar_user\n}\n",
     "metadata": {}
   }
 };

@@ -1,9 +1,9 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 3cf6542c55bfc246fbda29877f06f292 */
+/* @relayHash 502bd0ac107570f7dbc18d8f66e53e48 */
 
 import { ConcreteRequest } from "relay-runtime";
-export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type AttachmentContent = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
 export type CreateChatMessageMutationVariables = {
     content?: string | null;
     uuid?: unknown | null;
@@ -27,12 +27,14 @@ export type CreateChatMessageMutationResponse = {
                 readonly user: {
                     readonly _id: string;
                     readonly username: string | null;
-                    readonly avatar: string | null;
+                    readonly avatar: {
+                        readonly url: string;
+                    } | null;
                 } | null;
                 readonly system: boolean;
                 readonly media: ReadonlyArray<{
                     readonly url: string;
-                    readonly type: AttachmentContentTypeEnum;
+                    readonly type: AttachmentContent;
                 }> | null;
                 readonly createdAt: unknown | null;
             } | null;
@@ -74,7 +76,9 @@ mutation CreateChatMessageMutation(
         user: sender {
           _id: id
           username: name
-          avatar
+          avatar {
+            url
+          }
           id
         }
         system: systemMessage
@@ -208,18 +212,30 @@ v9 = {
 v10 = {
   "kind": "ScalarField",
   "alias": null,
-  "name": "avatar",
+  "name": "url",
   "args": null,
   "storageKey": null
 },
 v11 = {
+  "kind": "LinkedField",
+  "alias": null,
+  "name": "avatar",
+  "storageKey": null,
+  "args": null,
+  "concreteType": "Attachment",
+  "plural": false,
+  "selections": [
+    (v10/*: any*/)
+  ]
+},
+v12 = {
   "kind": "ScalarField",
   "alias": "system",
   "name": "systemMessage",
   "args": null,
   "storageKey": null
 },
-v12 = {
+v13 = {
   "kind": "LinkedField",
   "alias": null,
   "name": "media",
@@ -228,13 +244,7 @@ v12 = {
   "concreteType": "Attachment",
   "plural": true,
   "selections": [
-    {
-      "kind": "ScalarField",
-      "alias": null,
-      "name": "url",
-      "args": null,
-      "storageKey": null
-    },
+    (v10/*: any*/),
     {
       "kind": "ScalarField",
       "alias": null,
@@ -244,14 +254,14 @@ v12 = {
     }
   ]
 },
-v13 = {
+v14 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "createdAt",
   "args": null,
   "storageKey": null
 },
-v14 = {
+v15 = {
   "kind": "LinkedField",
   "alias": null,
   "name": "errors",
@@ -351,17 +361,17 @@ return {
                     "selections": [
                       (v8/*: any*/),
                       (v9/*: any*/),
-                      (v10/*: any*/)
+                      (v11/*: any*/)
                     ]
                   },
-                  (v11/*: any*/),
                   (v12/*: any*/),
-                  (v13/*: any*/)
+                  (v13/*: any*/),
+                  (v14/*: any*/)
                 ]
               }
             ]
           },
-          (v14/*: any*/)
+          (v15/*: any*/)
         ]
       }
     ]
@@ -438,19 +448,19 @@ return {
                     "selections": [
                       (v8/*: any*/),
                       (v9/*: any*/),
-                      (v10/*: any*/),
+                      (v11/*: any*/),
                       (v2/*: any*/)
                     ]
                   },
-                  (v11/*: any*/),
                   (v12/*: any*/),
                   (v13/*: any*/),
+                  (v14/*: any*/),
                   (v2/*: any*/)
                 ]
               }
             ]
           },
-          (v14/*: any*/)
+          (v15/*: any*/)
         ]
       }
     ]
@@ -459,10 +469,10 @@ return {
     "operationKind": "mutation",
     "name": "CreateChatMessageMutation",
     "id": null,
-    "text": "mutation CreateChatMessageMutation(\n  $content: String\n  $uuid: Uuid\n  $chatId: ID!\n  $blobIds: [String!]\n) {\n  createChatMessage(input: {content: $content, chatId: $chatId, uuid: $uuid, blobIds: $blobIds}) {\n    chat {\n      id\n      lastMessage {\n        content\n        read\n        id\n      }\n      lastActive: updatedAt\n    }\n    chatMessageEdge {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username: name\n          avatar\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n      }\n    }\n    errors {\n      details\n      fullMessages\n    }\n  }\n}\n",
+    "text": "mutation CreateChatMessageMutation(\n  $content: String\n  $uuid: Uuid\n  $chatId: ID!\n  $blobIds: [String!]\n) {\n  createChatMessage(input: {content: $content, chatId: $chatId, uuid: $uuid, blobIds: $blobIds}) {\n    chat {\n      id\n      lastMessage {\n        content\n        read\n        id\n      }\n      lastActive: updatedAt\n    }\n    chatMessageEdge {\n      node {\n        _id: uuid\n        text: content\n        user: sender {\n          _id: id\n          username: name\n          avatar {\n            url\n          }\n          id\n        }\n        system: systemMessage\n        media {\n          url\n          type\n        }\n        createdAt\n        id\n      }\n    }\n    errors {\n      details\n      fullMessages\n    }\n  }\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '0acf35eedcce558e23fbdd5936f55356';
+(node as any).hash = 'dd6f643b276a120160bdc69ad08a25ca';
 export default node;

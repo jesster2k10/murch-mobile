@@ -19,7 +19,10 @@ const appReducer = combineReducers({
 
 const rootReducer = (state: any, action: AnyAction) => {
   let newState = state
-  if (action.type === AuthActions.logout.success.type) {
+  if (
+    action.type === AuthActions.logout.success.type ||
+    action.type === AuthActions.logout.failure.type
+  ) {
     newState = undefined
   }
   return appReducer(newState, action)

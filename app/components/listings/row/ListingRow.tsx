@@ -6,7 +6,6 @@ import {ListingRow_variant} from 'generated/ListingRow_variant.graphql'
 import {ListingRow_lineItem} from 'generated/ListingRow_lineItem.graphql'
 import {Small} from 'components/typography'
 import {VStack} from 'components/layout/Stack'
-import {formatMoney} from 'utils/money'
 import {ListingActions} from 'navigation/actions'
 import {Icon} from 'components/layout'
 import isEmpty from 'lodash/isEmpty'
@@ -38,7 +37,6 @@ const ListingRow = ({
   const variant = lineItem?.variant || itemVariant
   const title = variant?.title || listing?.title
   const price = variant?.price || listing?.price
-  const currency = listing?.currency || variant?.currency
   const compareAtPrice = variant?.compareAtPrice || listing?.compareAtPrice
   const [thumbnail] = listing?.thumbnails || variant?.listing.thumbnails || []
   const handlePress = () => {
@@ -66,16 +64,14 @@ const ListingRow = ({
           <PriceContainer>
             {isLineItem ? (
               <>
-                <Price>{formatMoney(price, currency)}</Price>
+                <Price>{price?.formatted}</Price>
                 <Quantity>(x{lineItem?.quantity})</Quantity>
               </>
             ) : (
-              <Price>{formatMoney(price, currency)}</Price>
+              <Price>{price?.formatted}</Price>
             )}
             {compareAtPrice ? (
-              <CompareAtPrice>
-                {formatMoney(compareAtPrice, currency)}
-              </CompareAtPrice>
+              <CompareAtPrice>{compareAtPrice.formatted}</CompareAtPrice>
             ) : null}
           </PriceContainer>
         </Details>
@@ -167,8 +163,14 @@ export default createFragmentContainer(ListingRow, {
     fragment ListingRow_listing on Listing {
       id
       title
-      compareAtPrice
-      price
+      compareAtPrice {
+        formatted
+        cents
+      }
+      price {
+        formatted
+        cents
+      }
       thumbnails: media(variant: small) {
         url
       }
@@ -184,8 +186,15 @@ export default createFragmentContainer(ListingRow, {
       variant {
         id
         title
-        price
-        compareAtPrice
+        formattedOptions
+        price {
+          formatted
+          cents
+        }
+        compareAtPrice {
+          formatted
+          cents
+        }
         listing {
           id
           thumbnails: media(variant: small) {
@@ -200,8 +209,14 @@ export default createFragmentContainer(ListingRow, {
   `,
   variant: graphql`
     fragment ListingRow_variant on ListingVariant {
-      price
-      compareAtPrice
+      price {
+        formatted
+        cents
+      }
+      compareAtPrice {
+        formatted
+        cents
+      }
       inventory
       title
       currency

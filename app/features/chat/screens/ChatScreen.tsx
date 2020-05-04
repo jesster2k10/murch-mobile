@@ -9,7 +9,6 @@ import {
   NavigationButton,
   ErrorState,
 } from 'components'
-import {ReadChatMessagesMutation} from 'mutations'
 import styled from 'styled-components/native'
 import Chat from '../components/Chat'
 
@@ -46,20 +45,18 @@ const ChatScreen = () => {
     })
   }, [chat])
 
-  useEffect(() => {
-    ReadChatMessagesMutation.commit({
-      chatId,
-    }).catch(() => {})
-  }, [])
-
   return (
     <Container>
-      <Query query={CHAT_QUERY} variables={{chatId}}>
+      <Query query={CHAT_QUERY} variables={{chatId}} fetchPolicy="network-only">
         {({props, error, retry}) => {
-          if (props && props.node && props.viewer) {
-            return (
-              <Chat chat={props.node} retry={retry} viewer={props.viewer} />
-            )
+          if (props) {
+            if (props.node && props.viewer) {
+              return (
+                <Chat chat={props.node} retry={retry} viewer={props.viewer} />
+              )
+            } else {
+              return <ErrorState message="Failed to fetch chat" retry={retry} />
+            }
           } else if (!props && error) {
             return <ErrorState message={error.message} retry={retry} />
           } else {

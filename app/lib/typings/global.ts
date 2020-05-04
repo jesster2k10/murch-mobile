@@ -31,4 +31,4 @@ declare type ApiOption = ApiNode & {
   slug: string
 }
 
-declare type OmniauthProvider = 'facebook' | 'google_oauth2' | 'twitter'
+declare type SocialProvider = 'facebook' | 'google'

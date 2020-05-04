@@ -11,6 +11,7 @@ import {Title, Body} from 'components/typography'
 import {Button, IconButton} from 'components/buttons'
 import {rfs} from 'utils/rfs'
 import {useTheme} from 'styled-components'
+import {fontFamilies} from 'theme/'
 
 export interface EmptyStateProps {
   title?: string
@@ -113,6 +114,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: rfs(12),
+    fontFamily: fontFamilies.medium,
   },
   textContainer: {
     flexDirection: 'column',

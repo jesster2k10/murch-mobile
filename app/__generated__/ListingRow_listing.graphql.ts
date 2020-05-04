@@ -7,8 +7,14 @@ export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future 
 export type ListingRow_listing = {
     readonly id: string;
     readonly title: string;
-    readonly compareAtPrice: number | null;
-    readonly price: number;
+    readonly compareAtPrice: {
+        readonly formatted: string;
+        readonly cents: number;
+    };
+    readonly price: {
+        readonly formatted: string;
+        readonly cents: number;
+    };
     readonly thumbnails: ReadonlyArray<{
         readonly url: string;
     }>;
@@ -25,7 +31,24 @@ export type ListingRow_listing$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  }
+];
+return {
   "kind": "Fragment",
   "name": "ListingRow_listing",
   "type": "Listing",
@@ -47,18 +70,24 @@ const node: ReaderFragment = {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "compareAtPrice",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "price",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
       "kind": "LinkedField",
@@ -107,5 +136,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '89f8d5b6669396fc798f92921aff8c51';
+})();
+(node as any).hash = '414c9473809bfbd239f42cf6b7d5f20f';
 export default node;

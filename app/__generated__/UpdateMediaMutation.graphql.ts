@@ -1,9 +1,9 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 232bba9c12a2be5bf66cbbd9b779ebec */
+/* @relayHash 307d4dd3e5a6aed0691e04f09c437fb6 */
 
 import { ConcreteRequest } from "relay-runtime";
-export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type AttachmentContent = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
 export type UpdateMediaMutationVariables = {
     listingId: string;
     currentPosition: number;
@@ -14,7 +14,7 @@ export type UpdateMediaMutationResponse = {
         readonly listing: {
             readonly id: string;
             readonly media: ReadonlyArray<{
-                readonly type: AttachmentContentTypeEnum;
+                readonly type: AttachmentContent;
                 readonly url: string;
                 readonly position: number;
             }>;

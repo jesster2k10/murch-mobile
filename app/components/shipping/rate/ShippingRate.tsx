@@ -2,7 +2,6 @@ import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {ShippingRate_rate} from 'generated/ShippingRate_rate.graphql'
 import {CheckRow} from 'components/form'
-import {formatMoney} from 'utils/money'
 import {StyleSheet} from 'react-native'
 import {fonts} from 'theme'
 
@@ -16,8 +15,8 @@ interface ShippingRateProps {
 
 const ShippingRate = ({rate, checked, setChecked}: ShippingRateProps) => {
   const title =
-    rate.primaryCost > 0
-      ? `Fixed Rate - ${formatMoney(rate.primaryCost, rate.currency)}`
+    rate.primaryCost.cents > 0
+      ? `Fixed Rate - ${rate.primaryCost.formatted}`
       : 'Free Shipping'
   const renderMessage = () => {
     let message = ''
@@ -58,8 +57,14 @@ export default createFragmentContainer(ShippingRate, {
   rate: graphql`
     fragment ShippingRate_rate on ShippingRate {
       id
-      primaryCost
-      secondaryCost
+      primaryCost {
+        cents
+        formatted
+      }
+      secondaryCost {
+        cents
+        formatted
+      }
       minimumDays
       maximumDays
       tracking

@@ -6,8 +6,14 @@ import { FragmentRefs } from "relay-runtime";
 export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ShippingRate_rate = {
     readonly id: string;
-    readonly primaryCost: number;
-    readonly secondaryCost: number;
+    readonly primaryCost: {
+        readonly cents: number;
+        readonly formatted: string;
+    };
+    readonly secondaryCost: {
+        readonly cents: number;
+        readonly formatted: string;
+    } | null;
     readonly minimumDays: number | null;
     readonly maximumDays: number | null;
     readonly tracking: boolean | null;
@@ -25,7 +31,24 @@ export type ShippingRate_rate$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  }
+];
+return {
   "kind": "Fragment",
   "name": "ShippingRate_rate",
   "type": "ShippingRate",
@@ -40,18 +63,24 @@ const node: ReaderFragment = {
       "storageKey": null
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "primaryCost",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
-      "kind": "ScalarField",
+      "kind": "LinkedField",
       "alias": null,
       "name": "secondaryCost",
+      "storageKey": null,
       "args": null,
-      "storageKey": null
+      "concreteType": "Money",
+      "plural": false,
+      "selections": (v0/*: any*/)
     },
     {
       "kind": "ScalarField",
@@ -101,5 +130,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '5ade78d862538784246dd1f5b1f55692';
+})();
+(node as any).hash = 'bb4da5e7ca0743da20dfba89e63ab93f';
 export default node;

@@ -3,7 +3,7 @@ import axios, {AxiosResponse} from 'axios'
 import {authService, ErrorsService} from 'services'
 
 const api = axios.create({
-  baseURL: 'http://172.20.10.2:3000/api',
+  baseURL: 'http://localhost:4000/api',
 })
 
 if (__DEV__) {
@@ -48,12 +48,16 @@ const createRefreshInterceptor = () => {
       return response
     },
     (error) => {
-      const {isAuthenticateError} = new ErrorsService(null, error)
+      const {isAuthenticateError, apiError} = new ErrorsService(null, error)
       if (isAuthenticateError) {
         return refresh(error.response)
       }
 
-      return Promise.reject(error)
+      if (error.response.headers['Graphql-Client'] === true) {
+        return Promise.reject(error)
+      }
+
+      return Promise.reject(apiError)
     },
   )
 }

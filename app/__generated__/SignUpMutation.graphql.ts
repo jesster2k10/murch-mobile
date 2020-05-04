@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash f52dfa7744602870ac2c5db87fddf9b7 */
+/* @relayHash c8a3b407fc540672260fa41a533a073d */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -36,9 +36,9 @@ mutation SignUpMutation(
   $email: String!
   $password: String!
   $username: String!
-  $birthday: Date!
+  $birthday: ISO8601DateTime!
 ) {
-  signUp(input: {email: $email, password: $password, username: $username, dateOfBirth: $birthday}) {
+  signUp(input: {email: $email, password: $password, username: $username, birthday: $birthday}) {
     user {
       ...User_user
       id
@@ -54,7 +54,10 @@ mutation SignUpMutation(
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment ListingCard_listing on Listing {
@@ -66,8 +69,16 @@ fragment ListingCard_listing on Listing {
     url
   }
   title
-  price
-  compareAtPrice
+  price {
+    cents
+    formatted
+    free
+  }
+  compareAtPrice {
+    cents
+    formatted
+    free
+  }
   priceVaries
   currency
   updatedAt
@@ -159,7 +170,7 @@ var v0 = [
   {
     "kind": "LocalArgument",
     "name": "birthday",
-    "type": "Date!",
+    "type": "ISO8601DateTime!",
     "defaultValue": null
   }
 ],
@@ -170,7 +181,7 @@ v1 = [
     "fields": [
       {
         "kind": "Variable",
-        "name": "dateOfBirth",
+        "name": "birthday",
         "variableName": "birthday"
       },
       {
@@ -248,11 +259,35 @@ v5 = {
   "args": null,
   "storageKey": null
 },
-v6 = [
+v6 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+},
+v7 = [
+  (v6/*: any*/)
+],
+v8 = [
   {
     "kind": "ScalarField",
     "alias": null,
-    "name": "url",
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -439,7 +474,7 @@ return {
                             "args": null,
                             "concreteType": "Attachment",
                             "plural": true,
-                            "selections": (v6/*: any*/)
+                            "selections": (v7/*: any*/)
                           },
                           {
                             "kind": "LinkedField",
@@ -455,7 +490,7 @@ return {
                             ],
                             "concreteType": "Attachment",
                             "plural": true,
-                            "selections": (v6/*: any*/)
+                            "selections": (v7/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -465,18 +500,24 @@ return {
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "price",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v8/*: any*/)
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "compareAtPrice",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Money",
+                            "plural": false,
+                            "selections": (v8/*: any*/)
                           },
                           {
                             "kind": "ScalarField",
@@ -557,11 +598,23 @@ return {
                 ]
               },
               {
-                "kind": "ScalarField",
+                "kind": "LinkedField",
                 "alias": null,
                 "name": "avatar",
+                "storageKey": null,
                 "args": null,
-                "storageKey": null
+                "concreteType": "Attachment",
+                "plural": false,
+                "selections": [
+                  (v6/*: any*/),
+                  {
+                    "kind": "ScalarField",
+                    "alias": null,
+                    "name": "dominantColor",
+                    "args": null,
+                    "storageKey": null
+                  }
+                ]
               }
             ]
           },
@@ -575,10 +628,10 @@ return {
     "operationKind": "mutation",
     "name": "SignUpMutation",
     "id": null,
-    "text": "mutation SignUpMutation(\n  $email: String!\n  $password: String!\n  $username: String!\n  $birthday: Date!\n) {\n  signUp(input: {email: $email, password: $password, username: $username, dateOfBirth: $birthday}) {\n    user {\n      ...User_user\n      id\n    }\n    authToken {\n      refreshToken\n      accessToken\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price\n  compareAtPrice\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
+    "text": "mutation SignUpMutation(\n  $email: String!\n  $password: String!\n  $username: String!\n  $birthday: ISO8601DateTime!\n) {\n  signUp(input: {email: $email, password: $password, username: $username, birthday: $birthday}) {\n    user {\n      ...User_user\n      id\n    }\n    authToken {\n      refreshToken\n      accessToken\n    }\n    errors {\n      fullMessages\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment ListingCard_listing on Listing {\n  id\n  media {\n    url\n  }\n  thumbnails: media(variant: small) {\n    url\n  }\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  updatedAt\n  liked\n  user {\n    id\n  }\n}\n\nfragment UserFeedback_user on User {\n  id\n}\n\nfragment UserHeader_user on User {\n  id\n  bio\n  name\n  username\n  follows\n  follower\n  mutualFollowers {\n    nodes {\n      id\n      username\n    }\n    totalCount\n  }\n  shop {\n    id\n    vacationUntil: vacationUntill\n    vacationEnabled\n    vacationMessage\n  }\n  counter {\n    followers\n    following\n    listings\n  }\n  ...Avatar_user\n}\n\nfragment UserInfo_user on User {\n  id\n}\n\nfragment UserListings_user on User {\n  username\n  shop {\n    listings {\n      nodes {\n        ...ListingCard_listing\n        id\n      }\n    }\n    id\n  }\n}\n\nfragment User_user on User {\n  id\n  username\n  ...UserHeader_user\n  ...UserListings_user\n  ...UserInfo_user\n  ...UserFeedback_user\n}\n",
     "metadata": {}
   }
 };
 })();
-(node as any).hash = '31c71425783b4e1a57e9ccbc17444827';
+(node as any).hash = '7df2509af3591459047fadc8257d4b67';
 export default node;

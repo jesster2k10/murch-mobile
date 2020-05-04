@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash fdb63748b7a224a54579f7cc20cf26e8 */
+/* @relayHash 52368c6112f0c01fcb5033a1e3bedf6e */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -32,7 +32,10 @@ query InboxListPaginationQuery(
 }
 
 fragment Avatar_user on User {
-  avatar
+  avatar {
+    url
+    dominantColor
+  }
 }
 
 fragment InboxListItem_chat on Chat {
@@ -108,6 +111,13 @@ v2 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "id",
+  "args": null,
+  "storageKey": null
+},
+v3 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
   "args": null,
   "storageKey": null
 };
@@ -229,13 +239,7 @@ return {
                             "concreteType": "Attachment",
                             "plural": true,
                             "selections": [
-                              {
-                                "kind": "ScalarField",
-                                "alias": null,
-                                "name": "url",
-                                "args": null,
-                                "storageKey": null
-                              }
+                              (v3/*: any*/)
                             ]
                           },
                           (v2/*: any*/)
@@ -266,11 +270,23 @@ return {
                             "storageKey": null
                           },
                           {
-                            "kind": "ScalarField",
+                            "kind": "LinkedField",
                             "alias": null,
                             "name": "avatar",
+                            "storageKey": null,
                             "args": null,
-                            "storageKey": null
+                            "concreteType": "Attachment",
+                            "plural": false,
+                            "selections": [
+                              (v3/*: any*/),
+                              {
+                                "kind": "ScalarField",
+                                "alias": null,
+                                "name": "dominantColor",
+                                "args": null,
+                                "storageKey": null
+                              }
+                            ]
                           }
                         ]
                       },
@@ -370,7 +386,7 @@ return {
     "operationKind": "query",
     "name": "InboxListPaginationQuery",
     "id": null,
-    "text": "query InboxListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...InboxList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar\n}\n\nfragment InboxListItem_chat on Chat {\n  id\n  typing\n  listing {\n    title\n    thumbnails: media(variant: thumb) {\n      url\n    }\n    id\n  }\n  receiver {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lastMessage {\n    content\n    read\n    id\n  }\n  lastActive: updatedAt\n}\n\nfragment InboxList_viewer_1G22uz on User {\n  chats(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...InboxListItem_chat\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
+    "text": "query InboxListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...InboxList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment InboxListItem_chat on Chat {\n  id\n  typing\n  listing {\n    title\n    thumbnails: media(variant: thumb) {\n      url\n    }\n    id\n  }\n  receiver {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lastMessage {\n    content\n    read\n    id\n  }\n  lastActive: updatedAt\n}\n\nfragment InboxList_viewer_1G22uz on User {\n  chats(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...InboxListItem_chat\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

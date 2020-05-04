@@ -7,14 +7,14 @@ const mutation = graphql`
     $email: String!
     $password: String!
     $username: String!
-    $birthday: Date!
+    $birthday: ISO8601DateTime!
   ) {
     signUp(
       input: {
         email: $email
         password: $password
         username: $username
-        dateOfBirth: $birthday
+        birthday: $birthday
       }
     ) {
       user {

@@ -3,7 +3,7 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type AttachmentContent = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
 export type Chat_chat = {
     readonly id: string;
     readonly messages: {
@@ -14,12 +14,14 @@ export type Chat_chat = {
                 readonly user: {
                     readonly _id: string;
                     readonly username: string | null;
-                    readonly avatar: string | null;
+                    readonly avatar: {
+                        readonly url: string;
+                    } | null;
                 } | null;
                 readonly system: boolean;
                 readonly media: ReadonlyArray<{
                     readonly url: string;
-                    readonly type: AttachmentContentTypeEnum;
+                    readonly type: AttachmentContent;
                 }> | null;
                 readonly createdAt: unknown | null;
             } | null;
@@ -39,7 +41,15 @@ export type Chat_chat$key = {
 
 
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = {
+  "kind": "ScalarField",
+  "alias": null,
+  "name": "url",
+  "args": null,
+  "storageKey": null
+};
+return {
   "kind": "Fragment",
   "name": "Chat_chat",
   "type": "Chat",
@@ -142,11 +152,16 @@ const node: ReaderFragment = {
                       "storageKey": null
                     },
                     {
-                      "kind": "ScalarField",
+                      "kind": "LinkedField",
                       "alias": null,
                       "name": "avatar",
+                      "storageKey": null,
                       "args": null,
-                      "storageKey": null
+                      "concreteType": "Attachment",
+                      "plural": false,
+                      "selections": [
+                        (v0/*: any*/)
+                      ]
                     }
                   ]
                 },
@@ -166,13 +181,7 @@ const node: ReaderFragment = {
                   "concreteType": "Attachment",
                   "plural": true,
                   "selections": [
-                    {
-                      "kind": "ScalarField",
-                      "alias": null,
-                      "name": "url",
-                      "args": null,
-                      "storageKey": null
-                    },
+                    (v0/*: any*/),
                     {
                       "kind": "ScalarField",
                       "alias": null,
@@ -257,5 +266,6 @@ const node: ReaderFragment = {
     }
   ]
 };
-(node as any).hash = '31ac469ce8cc999bd334c35ff2a4737d';
+})();
+(node as any).hash = '1a97cd144c25f9a5297ae344fcc77a27';
 export default node;

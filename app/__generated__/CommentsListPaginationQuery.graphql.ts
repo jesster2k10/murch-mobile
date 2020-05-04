@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash c4bae98cbf23e7be0de4e1b8e1a43aea */
+/* @relayHash 1f4f191b18f389dbcbe08af9f6da606f */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -36,6 +36,13 @@ query CommentsListPaginationQuery(
   }
 }
 
+fragment Avatar_user on User {
+  avatar {
+    url
+    dominantColor
+  }
+}
+
 fragment CommentListItem_comment on Comment {
   id
   content
@@ -43,8 +50,8 @@ fragment CommentListItem_comment on Comment {
   liked
   user {
     id
-    avatar
     username
+    ...Avatar_user
   }
 }
 
@@ -247,16 +254,34 @@ return {
                               {
                                 "kind": "ScalarField",
                                 "alias": null,
-                                "name": "avatar",
+                                "name": "username",
                                 "args": null,
                                 "storageKey": null
                               },
                               {
-                                "kind": "ScalarField",
+                                "kind": "LinkedField",
                                 "alias": null,
-                                "name": "username",
+                                "name": "avatar",
+                                "storageKey": null,
                                 "args": null,
-                                "storageKey": null
+                                "concreteType": "Attachment",
+                                "plural": false,
+                                "selections": [
+                                  {
+                                    "kind": "ScalarField",
+                                    "alias": null,
+                                    "name": "url",
+                                    "args": null,
+                                    "storageKey": null
+                                  },
+                                  {
+                                    "kind": "ScalarField",
+                                    "alias": null,
+                                    "name": "dominantColor",
+                                    "args": null,
+                                    "storageKey": null
+                                  }
+                                ]
                               }
                             ]
                           },
@@ -318,7 +343,7 @@ return {
     "operationKind": "query",
     "name": "CommentsListPaginationQuery",
     "id": null,
-    "text": "query CommentsListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...CommentsList_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment CommentListItem_comment on Comment {\n  id\n  content\n  createdAt\n  liked\n  user {\n    id\n    avatar\n    username\n  }\n}\n\nfragment CommentsList_listing_1G22uz on Listing {\n  id\n  comments(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...CommentListItem_comment\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
+    "text": "query CommentsListPaginationQuery(\n  $count: Int!\n  $cursor: String\n  $listingId: ID!\n) {\n  node(id: $listingId) {\n    __typename\n    ... on Listing {\n      ...CommentsList_listing_1G22uz\n    }\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CommentListItem_comment on Comment {\n  id\n  content\n  createdAt\n  liked\n  user {\n    id\n    username\n    ...Avatar_user\n  }\n}\n\nfragment CommentsList_listing_1G22uz on Listing {\n  id\n  comments(first: $count, after: $cursor) {\n    edges {\n      node {\n        ...CommentListItem_comment\n        id\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

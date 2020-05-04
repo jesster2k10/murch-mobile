@@ -38,6 +38,10 @@ const AuthModalContent = ({
     signIn: signInWithFacebook,
     loading: signInWithFacebookLoading,
   } = useSocialAuth('facebook')
+  const {
+    signIn: signInWithGoogle,
+    loading: signInWithGoogleLoading,
+  } = useSocialAuth('google')
   const handler = target === 'authModal' ? push : navigate
   const targetRoute = target === 'authModal' ? routes.modals.auth : 'Auth'
 
@@ -83,7 +87,10 @@ const AuthModalContent = ({
                 Continue with Apple
               </SocialButton>
             )}
-            <SocialButton icon={<Icon type="fa" icon="google" />}>
+            <SocialButton
+              icon={<Icon type="fa" icon="google" />}
+              onPress={signInWithGoogle}
+              loading={signInWithGoogleLoading}>
               Continue with Google
             </SocialButton>
             <SocialButton

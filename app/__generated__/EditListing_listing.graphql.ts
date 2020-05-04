@@ -3,7 +3,7 @@
 
 import { ReaderFragment } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
-export type AttachmentContentTypeEnum = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
+export type AttachmentContent = "IMAGE" | "UNKOWN" | "VIDEO" | "%future added value";
 export type Currency = "AUD" | "CAD" | "EUR" | "GBP" | "NZD" | "USD" | "%future added value";
 export type ListingState = "ACCEPTED" | "PENDING" | "REJECTED" | "WITHDRAWN" | "%future added value";
 export type EditListing_listing = {
@@ -12,9 +12,15 @@ export type EditListing_listing = {
     readonly description: string;
     readonly acceptsOffers: boolean | null;
     readonly minimumOffer: number | null;
-    readonly price: number;
+    readonly price: {
+        readonly formatted: string;
+        readonly cents: number;
+    };
     readonly inventory: number;
-    readonly compareAtPrice: number | null;
+    readonly compareAtPrice: {
+        readonly formatted: string;
+        readonly cents: number;
+    };
     readonly options: ReadonlyArray<{
         readonly id: string;
         readonly name: string;
@@ -26,8 +32,14 @@ export type EditListing_listing = {
         readonly id: string;
         readonly title: string;
         readonly formattedOptions: string | null;
-        readonly price: number;
-        readonly compareAtPrice: number | null;
+        readonly price: {
+            readonly formatted: string;
+            readonly cents: number;
+        };
+        readonly compareAtPrice: {
+            readonly formatted: string;
+            readonly cents: number;
+        } | null;
         readonly inventory: number | null;
         readonly grams: number | null;
         readonly option1: string | null;
@@ -42,7 +54,7 @@ export type EditListing_listing = {
     readonly rejectReason: string | null;
     readonly currency: Currency;
     readonly media: ReadonlyArray<{
-        readonly type: AttachmentContentTypeEnum;
+        readonly type: AttachmentContent;
         readonly position: number;
         readonly url: string;
     }>;
@@ -71,28 +83,50 @@ v1 = {
   "args": null,
   "storageKey": null
 },
-v2 = {
-  "kind": "ScalarField",
+v2 = [
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "cents",
+    "args": null,
+    "storageKey": null
+  }
+],
+v3 = {
+  "kind": "LinkedField",
   "alias": null,
   "name": "price",
+  "storageKey": null,
   "args": null,
-  "storageKey": null
+  "concreteType": "Money",
+  "plural": false,
+  "selections": (v2/*: any*/)
 },
-v3 = {
+v4 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "inventory",
   "args": null,
   "storageKey": null
 },
-v4 = {
-  "kind": "ScalarField",
+v5 = {
+  "kind": "LinkedField",
   "alias": null,
   "name": "compareAtPrice",
+  "storageKey": null,
   "args": null,
-  "storageKey": null
+  "concreteType": "Money",
+  "plural": false,
+  "selections": (v2/*: any*/)
 },
-v5 = {
+v6 = {
   "kind": "ScalarField",
   "alias": null,
   "name": "position",
@@ -129,9 +163,9 @@ return {
       "args": null,
       "storageKey": null
     },
-    (v2/*: any*/),
     (v3/*: any*/),
     (v4/*: any*/),
+    (v5/*: any*/),
     {
       "kind": "LinkedField",
       "alias": null,
@@ -149,7 +183,7 @@ return {
           "args": null,
           "storageKey": null
         },
-        (v5/*: any*/),
+        (v6/*: any*/),
         {
           "kind": "ScalarField",
           "alias": null,
@@ -184,9 +218,9 @@ return {
           "args": null,
           "storageKey": null
         },
-        (v2/*: any*/),
-        (v4/*: any*/),
         (v3/*: any*/),
+        (v5/*: any*/),
+        (v4/*: any*/),
         {
           "kind": "ScalarField",
           "alias": null,
@@ -286,7 +320,7 @@ return {
           "args": null,
           "storageKey": null
         },
-        (v5/*: any*/),
+        (v6/*: any*/),
         {
           "kind": "ScalarField",
           "alias": null,
@@ -299,5 +333,5 @@ return {
   ]
 };
 })();
-(node as any).hash = 'b61a77d8569b259f62affb22e6252ef2';
+(node as any).hash = '67325057af8acba6f2c991882f3fda6c';
 export default node;

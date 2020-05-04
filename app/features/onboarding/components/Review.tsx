@@ -18,7 +18,7 @@ const Review = () => {
         <TextRow title="Name" value={values.name} />
         <TextRow
           title="Avatar"
-          value={<Avatar source={{uri: values.avatarUri}} />}
+          value={<Avatar source={{uri: values.avatar?.url}} />}
         />
         <TextRow title="Bio" value={values.bio} />
         <TextRow title="Currency" value={values.shopAttributes.currency} />

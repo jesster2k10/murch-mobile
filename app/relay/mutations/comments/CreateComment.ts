@@ -3,18 +3,8 @@ import {CreateCommentMutationVariables} from 'generated/CreateCommentMutation.gr
 import {mutate, useMutationCommit} from '../helper'
 
 const mutation = graphql`
-  mutation CreateCommentMutation(
-    $commentableType: CommentableTypeEnum!
-    $commentableId: ID!
-    $content: String!
-  ) {
-    createComment(
-      input: {
-        commentableType: $commentableType
-        commentableId: $commentableId
-        content: $content
-      }
-    ) {
+  mutation CreateCommentMutation($commentableId: ID!, $content: String!) {
+    createComment(input: {commentableId: $commentableId, content: $content}) {
       commentEdge {
         node {
           ...CommentListItem_comment
@@ -45,7 +35,9 @@ function commit(variables: CreateCommentMutationVariables) {
 }
 
 function useCommit() {
-  return useMutationCommit<CreateCommentMutationVariables>(vars => commit(vars))
+  return useMutationCommit<CreateCommentMutationVariables>((vars) =>
+    commit(vars),
+  )
 }
 
 export default {commit, useCommit}

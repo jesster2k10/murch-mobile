@@ -1,7 +1,7 @@
 import React, {useState, memo} from 'react'
 import {TouchableOpacity} from 'react-native'
 import RNVideo, {VideoProperties} from 'react-native-video'
-import {Icon} from 'components/layout'
+import {Icon} from 'components/layout/Icon'
 import styled from 'styled-components/native'
 
 export type VideoProps = Omit<VideoProperties, 'paused' | 'source'> & {
