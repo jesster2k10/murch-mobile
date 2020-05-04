@@ -1,7 +1,8 @@
 import React from 'react'
 import {Container, Query, UnAuthenticatedEmptyState} from 'components'
 import {graphql} from 'react-relay'
-import {useAuth, useAuthModal} from 'hooks'
+import {useAuthModal, useStore} from 'hooks'
+import {observer} from 'mobx-react'
 import InboxList from '../components/InboxList'
 
 const INBOX_QUERY = graphql`
@@ -13,10 +14,10 @@ const INBOX_QUERY = graphql`
 `
 
 const InboxScreen = () => {
-  const {signedIn} = useAuth()
+  const {auth: store} = useStore()
   const modalProps = useAuthModal()
 
-  if (!signedIn) {
+  if (!store.signedIn) {
     return <UnAuthenticatedEmptyState {...modalProps} icon="message-square" />
   }
 
@@ -36,4 +37,4 @@ const InboxScreen = () => {
   )
 }
 
-export default InboxScreen
+export default observer(InboxScreen)

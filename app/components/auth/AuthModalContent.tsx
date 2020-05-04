@@ -4,7 +4,8 @@ import {Platform, StyleProp, ViewStyle} from 'react-native'
 import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
 import {push} from 'navigation/service'
-import {useSocialAuth} from 'hooks'
+import {observer} from 'mobx-react'
+import {useStore} from 'hooks'
 import BottomCard, {BottomCardContainer} from '../layout/BottomCard'
 import {Body, Small} from '../typography'
 import {Button} from '../buttons'
@@ -34,14 +35,7 @@ const AuthModalContent = ({
   target,
 }: AuthModalContentProps) => {
   const {navigate} = useNavigation()
-  const {
-    signIn: signInWithFacebook,
-    loading: signInWithFacebookLoading,
-  } = useSocialAuth('facebook')
-  const {
-    signIn: signInWithGoogle,
-    loading: signInWithGoogleLoading,
-  } = useSocialAuth('google')
+  const {auth: store} = useStore()
   const handler = target === 'authModal' ? push : navigate
   const targetRoute = target === 'authModal' ? routes.modals.auth : 'Auth'
 
@@ -89,14 +83,14 @@ const AuthModalContent = ({
             )}
             <SocialButton
               icon={<Icon type="fa" icon="google" />}
-              onPress={signInWithGoogle}
-              loading={signInWithGoogleLoading}>
+              onPress={() => store.socialLogin('google')}
+              loading={store.socialSignInState.google === 'pending'}>
               Continue with Google
             </SocialButton>
             <SocialButton
               icon={<Icon type="fa" icon="facebook-square" />}
-              onPress={signInWithFacebook}
-              loading={signInWithFacebookLoading}>
+              onPress={() => store.socialLogin('facebook')}
+              loading={store.socialSignInState.facebook === 'pending'}>
               Continue with Facebook
             </SocialButton>
             <SocialButton
@@ -157,4 +151,4 @@ const FooterButton = styled(Button)`
   padding-bottom: 15px;
 `
 
-export default AuthModalContent
+export default observer(AuthModalContent)

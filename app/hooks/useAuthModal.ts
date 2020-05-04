@@ -1,20 +1,20 @@
 import {useEffect, useState} from 'react'
 import {useNavigation} from '@react-navigation/native'
-import useAuth from './useAuth'
+import useStore from './useStore'
 
 export default function useAuthModal() {
   const {addListener} = useNavigation()
-  const {signedIn} = useAuth()
+  const {auth: store} = useStore()
   const [authModalVisible, setAuthModalVisible] = useState(false)
 
   useEffect(() => {
     const unsubscribe = addListener('focus', () => {
-      if (!signedIn) {
+      if (!store.signedIn) {
         setAuthModalVisible(true)
       }
     })
     return unsubscribe
-  }, [signedIn])
+  }, [store.signedIn])
 
   return {
     modalVisible: authModalVisible,

@@ -7,12 +7,13 @@ import {
 } from 'components'
 import {useNavigation} from '@react-navigation/native'
 import {routes} from 'navigation/routes'
-import {useAuthModal, useAuth} from 'hooks'
+import {useAuthModal, useStore} from 'hooks'
+import {observer} from 'mobx-react'
 import Dashboard from '../components/Dashboard'
 
 const DashboardScreen = () => {
   const {setOptions} = useNavigation()
-  const {signedIn} = useAuth()
+  const {auth: store} = useStore()
   const modalProps = useAuthModal()
 
   setOptions({
@@ -23,7 +24,7 @@ const DashboardScreen = () => {
     ),
   })
 
-  if (!signedIn) {
+  if (!store.signedIn) {
     return <UnAuthenticatedEmptyState {...modalProps} icon="message-square" />
   }
 
@@ -34,4 +35,4 @@ const DashboardScreen = () => {
   )
 }
 
-export default DashboardScreen
+export default observer(DashboardScreen)

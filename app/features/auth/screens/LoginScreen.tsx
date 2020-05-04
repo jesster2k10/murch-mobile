@@ -1,21 +1,22 @@
 import React from 'react'
 import {Container, Form, Button} from 'components'
 import {Formik} from 'formik'
-import useAuth from 'hooks/useAuth'
+import {observer} from 'mobx-react'
+import {useStore} from 'hooks'
 import styled from 'styled-components/native'
 import routes from 'navigation/routes'
 import {useNavigation} from '@react-navigation/native'
 import loginValidationSchema from '../validation/login'
 
 const LoginScreen = () => {
-  const {signIn, signInLoading: loading} = useAuth()
+  const {auth: store} = useStore()
   const {navigate} = useNavigation()
   const initialValues = {
     login: '',
     password: '',
   }
   const handleSubmit = (values: typeof initialValues) => {
-    signIn(values.login, values.password)
+    store.signIn(values.login, values.password)
   }
 
   return (
@@ -36,7 +37,10 @@ const LoginScreen = () => {
             placeholder="Password"
             secureTextEntry
           />
-          <Form.Submit title="Sign In" loading={loading} />
+          <Form.Submit
+            title="Sign In"
+            loading={store.state.signIn === 'pending'}
+          />
         </Form>
       </Formik>
       <Other>
@@ -59,4 +63,4 @@ const Other = styled.View`
   padding-right: 5px;
 `
 
-export default LoginScreen
+export default observer(LoginScreen)

@@ -1,10 +1,9 @@
-/* eslint-disable react/destructuring-assignment */
 import React, {useState} from 'react'
-import {Container, SmallTitle, Query, ErrorState} from 'components'
+import {Container, Query, ErrorState} from 'components'
 import {graphql} from 'react-relay'
 import {useNavigation} from '@react-navigation/native'
-import styled from 'styled-components/native'
-import {useAuth} from 'hooks'
+import {useStore} from 'hooks'
+import {observer} from 'mobx-react'
 import ExploreHeader from '../components/ExploreHeader'
 import ExploreLoader from '../components/ExploreLoader'
 import PublicExplore from '../components/PublicExplore'
@@ -21,8 +20,8 @@ const EXPLORE_QUERY = graphql`
 
 const ExploreScreen = () => {
   const {setOptions} = useNavigation()
-  const [searchVisible, setSearchVisible] = useState(false)
-  const {signedIn} = useAuth()
+  const [, setSearchVisible] = useState(false)
+  const {auth: store} = useStore()
 
   setOptions({
     header: () => <ExploreHeader setSearchVisible={setSearchVisible} />,
@@ -30,9 +29,9 @@ const ExploreScreen = () => {
 
   return (
     <Container>
-      <Query query={EXPLORE_QUERY} variables={{signedIn}}>
+      <Query query={EXPLORE_QUERY} variables={{signedIn: store.signedIn}}>
         {({props, error, retry}) => {
-          if (signedIn) {
+          if (store.signedIn) {
             if (props && props.viewer) {
               return <></>
             } else if (!props && error) {
@@ -56,8 +55,4 @@ const ExploreScreen = () => {
   )
 }
 
-const Title = styled(SmallTitle)`
-  margin-bottom: 5px;
-`
-
-export default ExploreScreen
+export default observer(ExploreScreen)

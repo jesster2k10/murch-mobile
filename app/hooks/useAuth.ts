@@ -2,7 +2,7 @@ import {useSelector, useDispatch} from 'react-redux'
 import {useCallback, useState} from 'react'
 import AuthActions from 'features/auth/store/actions'
 import AuthSelectors from 'features/auth/store/selectors'
-import api from 'store/api'
+import api from 'services/api'
 import isEmpty from 'lodash/isEmpty'
 
 function useAuth() {

@@ -9,7 +9,8 @@ import {
 } from 'components'
 import {useNavigation} from '@react-navigation/native'
 import routes from 'navigation/routes'
-import {useAuth, useAuthModal} from 'hooks'
+import {useAuthModal, useStore} from 'hooks'
+import {observer} from 'mobx-react'
 import User from '../components/User'
 
 const ME_QUERY = graphql`
@@ -26,7 +27,9 @@ const ME_QUERY = graphql`
 
 const MeScreen = () => {
   const {setOptions} = useNavigation()
-  const {signedIn} = useAuth()
+  const {
+    auth: {signedIn},
+  } = useStore()
   const modalProps = useAuthModal()
 
   setOptions({
@@ -58,4 +61,4 @@ const MeScreen = () => {
   )
 }
 
-export default MeScreen
+export default observer(MeScreen)
