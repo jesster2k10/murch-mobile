@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
 } from 'react-native'
 import {Small} from 'components/typography'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {Icon, IconProps} from 'components/layout/Icon'
 import isEmpty from 'lodash/isEmpty'
 import {useTheme} from 'styled-components'

@@ -1,18 +1,14 @@
 import React from 'react'
 import {Formik} from 'formik'
 import {Form, Container} from 'components'
-import {useAuth} from 'hooks'
 import * as yup from 'yup'
 
 const ForgotPasswordScreen = () => {
-  const {resetPassword, resetPasswordLoading} = useAuth()
   const initialValues = {
     login: '',
   }
 
-  const onSubmit = ({login}: typeof initialValues) => {
-    resetPassword(login)
-  }
+  const onSubmit = ({login}: typeof initialValues) => {}
 
   return (
     <Container>
@@ -29,7 +25,7 @@ const ForgotPasswordScreen = () => {
               name="login"
               placeholder="Enter your email or Username"
             />
-            <Form.Submit title="Submit" loading={resetPasswordLoading} />
+            <Form.Submit title="Submit" />
           </Form.Group>
         </Form>
       </Formik>

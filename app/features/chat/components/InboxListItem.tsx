@@ -11,7 +11,7 @@ import {
 } from 'components'
 import styled, {css} from 'styled-components/native'
 import FastImage from 'react-native-fast-image'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {ChatActions} from 'navigation/actions'
 import {truncate} from 'utils/strings'
 

@@ -10,10 +10,12 @@ export type ListingItemDescription_listing = {
     readonly price: {
         readonly cents: number;
         readonly formatted: string;
+        readonly free: boolean;
     };
     readonly compareAtPrice: {
         readonly cents: number;
         readonly formatted: string;
+        readonly free: boolean;
     };
     readonly priceVaries: boolean;
     readonly currency: Currency;
@@ -52,6 +54,13 @@ v1 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -134,5 +143,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '776d4a86085cfed932d20261729f1726';
+(node as any).hash = '960252160d4b9d117b28b089269fbb6a';
 export default node;

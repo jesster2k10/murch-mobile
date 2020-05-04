@@ -1,4 +1,4 @@
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {Platform} from 'react-native'
 import {colors} from './colors'
 

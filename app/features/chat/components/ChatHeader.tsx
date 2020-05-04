@@ -8,7 +8,7 @@ import {
   IconButton,
   ListingRow,
 } from 'components'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {UserActions} from 'navigation/actions'
 import moment from 'moment'
 import {graphql, createFragmentContainer} from 'react-relay'

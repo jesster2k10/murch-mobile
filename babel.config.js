@@ -20,7 +20,7 @@ module.exports = {
           screens: './app/screens',
           stores: './app/stores',
           theme: './app/theme',
-          utils: './app/utils',
+          utils: './app/lib/utils',
           mutations: './app/relay/mutations',
           subscriptions: './app/relay/subscriptions',
           services: './app/services',

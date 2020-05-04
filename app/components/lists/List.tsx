@@ -14,7 +14,6 @@ import {
 import isEmpty from 'lodash/isEmpty'
 import get from 'lodash/get'
 import SortableList from 'react-native-sortable-list'
-import {nodesFromConnection} from 'utils/connections'
 import {parseError} from 'utils/errors'
 import Small from 'components/typography/Small'
 import {useTheme} from 'styled-components'
@@ -100,7 +99,7 @@ export function List<T>({
   const ListComponent = animated
     ? Animated.createAnimatedComponent(BaseListComponent)
     : BaseListComponent
-  const listData = nodesFromConnection(data, connection)
+  const listData = data
   const hasData = !isEmpty(listData)
 
   useEffect(() => {

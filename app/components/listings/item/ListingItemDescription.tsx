@@ -4,7 +4,7 @@ import styled from 'styled-components/native'
 import {TouchableOpacity} from 'react-native'
 import {Body} from 'components/typography'
 import {titleCase, truncate, parsePatterns} from 'utils/strings'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import ParsedText from 'react-native-parsed-text'
 import {fonts} from 'theme'
 import {ListingActions} from 'navigation/actions'
@@ -96,10 +96,12 @@ export default createFragmentContainer(ListingItemDescription, {
       price {
         cents
         formatted
+        free
       }
       compareAtPrice {
         cents
         formatted
+        free
       }
       priceVaries
       currency

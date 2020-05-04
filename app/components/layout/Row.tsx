@@ -4,7 +4,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler'
 import {ProgressiveImage} from 'components/media'
 import styled, {css} from 'styled-components/native'
 import {Body, Small, Uppercase} from 'components/typography'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 
 export interface RowProps {
   image?: React.ReactNode | string

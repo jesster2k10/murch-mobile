@@ -5,7 +5,7 @@ import {graphql, createFragmentContainer} from 'react-relay'
 import styled from 'styled-components/native'
 import {fontFamilies} from 'theme'
 import {Avatar} from 'components/media'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {BookmarkButton} from 'components/buttons'
 import {UserActions} from 'navigation/actions'
 

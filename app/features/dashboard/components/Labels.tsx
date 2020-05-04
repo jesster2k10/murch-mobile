@@ -2,7 +2,7 @@
 import React from 'react'
 import {Text} from 'react-native-svg'
 import {fontFamilies} from 'theme'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 
 export const createLabels = (input: number[]) => ({
   x,

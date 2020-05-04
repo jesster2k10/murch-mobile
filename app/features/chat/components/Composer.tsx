@@ -5,7 +5,7 @@ import {
   ComposerProps,
 } from 'react-native-gifted-chat'
 import {colors, fontFamilies} from 'theme'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {useTheme} from 'styled-components'
 
 const Composer = (props: ComposerProps) => {

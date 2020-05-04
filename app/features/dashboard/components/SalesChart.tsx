@@ -2,7 +2,7 @@ import React from 'react'
 import {View} from 'react-native'
 import {BarChart, Grid, XAxis} from 'react-native-svg-charts'
 import {metrics, fonts, fontFamilies, colors} from 'theme'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {createLabels} from './Labels'
 
 interface SalesChartProps {

@@ -1,7 +1,7 @@
 import React from 'react'
 import {TouchableOpacity} from 'react-native'
 import {Bold, Small} from 'components'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import styled from 'styled-components/native'
 
 interface UserStatProps {

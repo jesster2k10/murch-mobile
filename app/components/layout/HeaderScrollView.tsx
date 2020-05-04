@@ -18,7 +18,7 @@ import {
 } from 'react-native'
 import {ifIphoneX} from 'react-native-iphone-x-helper'
 import {FadeDirection, Fade} from 'components/animation/Fade'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {fonts} from 'theme/fonts'
 import {themeStyles} from 'theme/styles'
 import {headerTitleStyle} from 'theme/navigation'

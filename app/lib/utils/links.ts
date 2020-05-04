@@ -9,7 +9,7 @@ export const serializeQuery = (
   params: Record<string, any>,
   prefix?: string,
 ): string => {
-  const query = Object.keys(params).map(key => {
+  const query = Object.keys(params).map((key) => {
     const value = params[key]
 
     if (params.constructor === Array) key = `${prefix}[]`

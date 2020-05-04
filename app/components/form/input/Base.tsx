@@ -1,6 +1,6 @@
 import styled, {css} from 'styled-components/native'
 import {Body, Small} from 'components/typography'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {TextInputProps} from 'react-native'
 
 export type BaseInputProps = {

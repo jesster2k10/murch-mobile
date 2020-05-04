@@ -178,6 +178,8 @@ class Whisper extends Component {
             },
           ],
         }
+      default:
+        return {}
     }
   }
 

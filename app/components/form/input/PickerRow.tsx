@@ -3,7 +3,7 @@ import PickerSelect, {Item} from 'react-native-picker-select'
 import styled, {useTheme} from 'styled-components/native'
 import isEmpty from 'lodash/isEmpty'
 import {TextInputProps, Platform} from 'react-native'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {Icon} from '../../layout'
 import {MessageContainer, Message, Row, Title} from './Base'
 

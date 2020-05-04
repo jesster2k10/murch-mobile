@@ -1,4 +1,4 @@
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {fontFamilies, fonts, darkFonts} from './fonts'
 import {colors, darkColors} from './colors'
 import {themeStyles, darkThemeStyles} from './styles'

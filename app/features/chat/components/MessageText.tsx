@@ -1,6 +1,6 @@
 import React from 'react'
 import {MessageText} from 'react-native-gifted-chat'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {fonts} from 'theme'
 
 const MessageTextComponent = (props: MessageTextProps<IMessage>) => {

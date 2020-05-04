@@ -9,9 +9,9 @@ import {
 } from 'react-native'
 import {Title, Body} from 'components/typography'
 import {Button, IconButton} from 'components/buttons'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {useTheme} from 'styled-components'
-import {fontFamilies} from 'theme/'
+import {fontFamilies} from 'theme'
 
 export interface EmptyStateProps {
   title?: string

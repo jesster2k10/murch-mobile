@@ -1,6 +1,6 @@
 import {Dimensions} from 'react-native'
 import {getStatusBarHeight, ifIphoneX} from 'react-native-iphone-x-helper'
-import {selectDevice, getDeviceSize} from 'utils/deviceSize'
+import {selectDevice, getDeviceSize} from './deviceSize'
 
 const {width, height} = Dimensions.get('window')
 

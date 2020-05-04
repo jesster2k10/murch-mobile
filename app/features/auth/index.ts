@@ -6,8 +6,3 @@ export {default as RegisterBirthdayScreen} from './screens/RegisterBirthdayScree
 export {default as RegisterEmailScreen} from './screens/RegisterEmailScreen'
 export {default as RegisterUsernameScreen} from './screens/RegisterUsernameScreen'
 export {default as RegisterPasswordScreen} from './screens/RegisterPasswordScreen'
-
-export {default as AuthReducer} from './store/reducer'
-export {default as AuthActions} from './store/actions'
-export {default as AuthSelectors} from './store/selectors'
-export {default as authSagas} from './store/sagas'

@@ -4,7 +4,7 @@ import styled from 'styled-components/native'
 import {Small} from 'components/typography'
 import {ListingItem_listing} from 'generated/ListingItem_listing.graphql'
 import {Avatar} from 'components/media'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {colors} from 'theme'
 import {ListingActions, UserActions} from 'navigation/actions'
 
@@ -13,7 +13,8 @@ interface ListingItemComments {
 }
 
 const ListingItemComments = ({listing}: ListingItemComments) => {
-  const comment = listing.comments?.nodes && listing.comments.nodes[0]
+  // const comment = listing.comments?.nodes && listing.comments.nodes[0]
+  const comment: any = null
   if (!comment) return null
   return (
     <Container>

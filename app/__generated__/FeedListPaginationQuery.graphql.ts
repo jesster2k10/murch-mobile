@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 571ad7472db60a73683b9d253ea59fed */
+/* @relayHash f80e157180b80b7d618e72525cdeff81 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -80,10 +80,12 @@ fragment ListingItemDescription_listing on Listing {
   price {
     cents
     formatted
+    free
   }
   compareAtPrice {
     cents
     formatted
+    free
   }
   priceVaries
   currency
@@ -252,6 +254,13 @@ v7 = [
     "kind": "ScalarField",
     "alias": null,
     "name": "formatted",
+    "args": null,
+    "storageKey": null
+  },
+  {
+    "kind": "ScalarField",
+    "alias": null,
+    "name": "free",
     "args": null,
     "storageKey": null
   }
@@ -564,7 +573,7 @@ return {
     "operationKind": "query",
     "name": "FeedListPaginationQuery",
     "id": null,
-    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  id\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItemActions_listing on Listing {\n  id\n  user {\n    id\n  }\n  liked\n  soldOut\n}\n\nfragment ListingItemDescription_listing on Listing {\n  id\n  title\n  price {\n    cents\n    formatted\n  }\n  compareAtPrice {\n    cents\n    formatted\n  }\n  priceVaries\n  currency\n  description\n  user {\n    id\n    username\n  }\n}\n\nfragment ListingItemLikes_listing on Listing {\n  id\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      ...Avatar_user\n    }\n  }\n}\n\nfragment ListingItemMedia_listing on Listing {\n  id\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  liked\n}\n\nfragment ListingItemTopBar_listing on Listing {\n  id\n  user {\n    id\n    username\n    ...Avatar_user\n  }\n  bookmarked\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  ...ListingItemTopBar_listing\n  ...ListingItemLikes_listing\n  ...ListingItemMedia_listing\n  ...ListingItemActions_listing\n  ...ListingItemDescription_listing\n}\n",
+    "text": "query FeedListPaginationQuery(\n  $count: Int!\n  $cursor: String\n) {\n  viewer {\n    ...FeedList_viewer_1G22uz\n    id\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment FeedList_viewer_1G22uz on User {\n  id\n  feed(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        targetType\n        target {\n          __typename\n          ... on Listing {\n            ...ListingItem_listing\n          }\n          ... on Node {\n            id\n          }\n        }\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      endCursor\n      hasNextPage\n    }\n  }\n}\n\nfragment ListingItemActions_listing on Listing {\n  id\n  user {\n    id\n  }\n  liked\n  soldOut\n}\n\nfragment ListingItemDescription_listing on Listing {\n  id\n  title\n  price {\n    cents\n    formatted\n    free\n  }\n  compareAtPrice {\n    cents\n    formatted\n    free\n  }\n  priceVaries\n  currency\n  description\n  user {\n    id\n    username\n  }\n}\n\nfragment ListingItemLikes_listing on Listing {\n  id\n  likesCount\n  likes(first: 2) {\n    nodes {\n      id\n      username\n      ...Avatar_user\n    }\n  }\n}\n\nfragment ListingItemMedia_listing on Listing {\n  id\n  thumbs: media(variant: small) {\n    url\n    type\n    position\n  }\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  liked\n}\n\nfragment ListingItemTopBar_listing on Listing {\n  id\n  user {\n    id\n    username\n    ...Avatar_user\n  }\n  bookmarked\n}\n\nfragment ListingItem_listing on Listing {\n  id\n  media(variant: large) {\n    url\n    type\n    position\n  }\n  ...ListingItemTopBar_listing\n  ...ListingItemLikes_listing\n  ...ListingItemMedia_listing\n  ...ListingItemActions_listing\n  ...ListingItemDescription_listing\n}\n",
     "metadata": {}
   }
 };

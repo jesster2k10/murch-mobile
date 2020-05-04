@@ -5,7 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 import styled, {css} from 'styled-components/native'
 import {Avatar} from 'components/media'
 import {Body} from 'components/typography'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {ListingActions} from 'navigation/actions'
 import {createFragmentContainer, graphql} from 'react-relay'
 

@@ -10,7 +10,7 @@ import colors from 'theme/colors'
 import Icon from 'react-native-vector-icons/Ionicons'
 import {fonts} from 'theme/fonts'
 import {ButtonTheme, buttonThemes, darkButtonThemes} from 'theme/styles'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import {useColorScheme} from 'react-native-appearance'
 
 export interface TagProps {

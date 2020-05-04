@@ -12,7 +12,7 @@ import {
 import isEmpty from 'lodash/isEmpty'
 import Animated from 'react-native-reanimated'
 import {Bold} from 'components/typography'
-import {rfs} from 'utils/rfs'
+import {rfs} from 'theme/rfs'
 import get from 'lodash/get'
 import FastImage from 'react-native-fast-image'
 import styled from 'styled-components/native'
@@ -83,7 +83,7 @@ const Avatar: React.FunctionComponent<AvatarProps> = ({
         <ImageComponent
           {...props}
           style={style}
-          imageStyle={style}
+          imageStyle={style as any}
           source={{
             uri: imageSource,
           }}
