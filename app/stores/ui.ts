@@ -11,7 +11,7 @@ class UiStore {
    * @param message Progress Message
    * @param style Progress Style
    */
-  @action showProgress(message?: string, style?: any) {
+  @action showProgress(message?: string | null, style?: any) {
     ProgressHUD.show(message, style)
   }
 

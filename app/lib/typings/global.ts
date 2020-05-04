@@ -37,6 +37,10 @@ declare type ApiError = {
   status: number
   detail?: Record<string, any>
   extensions?: Record<string, any>
+  validation?: {
+    messages: string[]
+    errors: Record<string, string[]>
+  }
 }
 
 declare type SocialProvider = 'facebook' | 'google'

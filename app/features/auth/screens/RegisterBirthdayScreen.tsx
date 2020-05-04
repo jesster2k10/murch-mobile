@@ -5,10 +5,13 @@ import moment from 'moment'
 import {useNavigation} from '@react-navigation/native'
 import * as yup from 'yup'
 import routes from 'navigation/routes'
-import useSignUp from '../hooks/useSignUp'
+import {useStore} from 'hooks'
+import {observer} from 'mobx-react'
 
 const RegisterBirthdayScreenScreen = () => {
-  const {values, onChangeValues} = useSignUp()
+  const {
+    auth: {signUpForm: values, setSignUpFormValues},
+  } = useStore()
   const {navigate} = useNavigation()
   const maxDate = moment().subtract(16, 'years').toDate()
   const validationSchema = yup.object().shape({
@@ -16,7 +19,7 @@ const RegisterBirthdayScreenScreen = () => {
   })
 
   const onSubmit = (formValues: typeof values) => {
-    onChangeValues(formValues)
+    setSignUpFormValues(formValues)
     navigate(routes.auth.register.email)
   }
 
@@ -46,4 +49,4 @@ const RegisterBirthdayScreenScreen = () => {
   )
 }
 
-export default RegisterBirthdayScreenScreen
+export default observer(RegisterBirthdayScreenScreen)

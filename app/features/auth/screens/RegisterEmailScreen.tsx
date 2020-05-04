@@ -4,17 +4,20 @@ import {Formik} from 'formik'
 import * as yup from 'yup'
 import routes from 'navigation/routes'
 import {useNavigation} from '@react-navigation/native'
-import useSignUp from '../hooks/useSignUp'
+import {useStore} from 'hooks'
+import {observer} from 'mobx-react'
 import RegisterEmailForm from '../components/RegsterEmailForm'
 
-const RegisterEmailScreenScreen = () => {
-  const {values, onChangeValues} = useSignUp()
+const RegisterEmailScreen = () => {
+  const {
+    auth: {signUpForm: values, setSignUpFormValues},
+  } = useStore()
   const {navigate} = useNavigation()
   const validationSchema = yup.object().shape({
     email: yup.string().email().required(),
   })
   const onSubmit = (formValues: typeof values) => {
-    onChangeValues(formValues)
+    setSignUpFormValues(formValues)
     navigate(routes.auth.register.username)
   }
 
@@ -31,4 +34,4 @@ const RegisterEmailScreenScreen = () => {
   )
 }
 
-export default RegisterEmailScreenScreen
+export default observer(RegisterEmailScreen)

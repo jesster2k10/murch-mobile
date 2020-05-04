@@ -24,6 +24,8 @@ class AuthStore {
     fetchCurrentUser: 'idle',
   }
 
+  @observable signUpErrorMessages: string[] = []
+
   @observable socialSignInState: Record<SocialProvider, State> = {
     facebook: 'idle',
     google: 'idle',
@@ -46,10 +48,17 @@ class AuthStore {
     protected readonly uiStore: UiStore,
   ) {}
 
+  /**
+   * Returns wether the user is signed in
+   */
+
   @computed get signedIn() {
     return !isEmpty(this.accessToken) && !isEmpty(this.refreshToken)
   }
 
+  /**
+   * Fetches the current authenticated user
+   */
   @action
   async fetchCurrentUser() {
     this.state.fetchCurrentUser = 'pending'
@@ -64,6 +73,43 @@ class AuthStore {
         this.state.fetchCurrentUser = 'error'
       })
       // TODO
+    }
+  }
+
+  @action setSignUpFormValues(values: SignUpForm) {
+    this.signUpForm = values
+  }
+
+  /**
+   * Signs up a user
+   *
+   * @param values Form values
+   */
+
+  @action
+  async signUp(values: SignUpForm) {
+    this.state.signUp = 'pending'
+    this.uiStore.showProgress()
+
+    try {
+      const {
+        data: {
+          user,
+          token: {access_token, refresh_token},
+        },
+      } = await this.store.post('/users', {data: values})
+      await authService.storeTokens(access_token, refresh_token)
+      this.setUser(user)
+      this.setTokens(access_token, refresh_token)
+      this.uiStore.showProgress(null, 'success')
+      this.uiStore.navigate('Root')
+    } catch (error) {
+      this.uiStore.dismissProgress()
+      this.uiStore.showErrorAlert(error, {title: 'Failed to sign up'})
+      runInAction(() => {
+        this.state.signUp = 'error'
+        this.signUpErrorMessages = error?.validation?.messages || []
+      })
     }
   }
 
@@ -91,11 +137,10 @@ class AuthStore {
       const userName = user?.name || user?.username
       this.uiStore.showSuccessWhistle(`Welcome back ${userName}`)
       this.uiStore.navigate('Root')
+      this.setUser(user)
+      this.setTokens(access_token, refresh_token)
 
       runInAction(() => {
-        this.accessToken = access_token
-        this.refreshToken = refresh_token
-        this.currentUser = user
         this.state.signIn = 'success'
       })
     } catch (error) {
@@ -126,11 +171,11 @@ class AuthStore {
           this.socialSignInState[provider] = 'cancelled'
         })
       } else if (token && user) {
+        this.setUser(user)
+        this.setTokens(token.access_token, token.refresh_token)
+
         runInAction(() => {
           this.socialSignInState[provider] = 'success'
-          this.currentUser = user
-          this.accessToken = token.access_token
-          this.refreshToken = token.refresh_token
         })
 
         this.uiStore.showSuccessWhistle(`Welcome ${user.name || user.username}`)
@@ -172,15 +217,23 @@ class AuthStore {
       console.log(`[Logout Error]: ${error}`)
       // TODO: send error to firebase analytics
     } finally {
-      runInAction(() => {
-        this.accessToken = null
-        this.refreshToken = null
-        this.currentUser = null
-      })
-
+      this.setUser(null)
+      this.setTokens(null, null)
       this.uiStore.dismissProgress()
       this.uiStore.navigate('Auth')
     }
+  }
+
+  @action.bound setUser(user: ApiUser | null) {
+    this.currentUser = user
+  }
+
+  @action.bound setTokens(
+    accessToken: string | null,
+    refreshToken: string | null,
+  ) {
+    this.accessToken = accessToken
+    this.refreshToken = refreshToken
   }
 }
 

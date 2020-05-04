@@ -2,15 +2,13 @@ import React from 'react'
 import {Container, Form} from 'components'
 import {Formik} from 'formik'
 import * as yup from 'yup'
-import {SignUpMutation} from 'mutations'
-import ProgressHUD from '@jesster2k10/rn-progress-hud'
-import {Alert} from 'react-native'
-import {useNavigation} from '@react-navigation/native'
-import useSignUp from '../hooks/useSignUp'
+import {useStore} from 'hooks'
+import {observer} from 'mobx-react'
 
 const RegisterPasswordScreenScreen = () => {
-  const {values, onChangeValues} = useSignUp()
-  const {navigate} = useNavigation()
+  const {
+    auth: {signUp, signUpForm, signUpErrorMessages},
+  } = useStore()
   const validationSchema = yup.object().shape({
     password: yup
       .string()
@@ -23,26 +21,6 @@ const RegisterPasswordScreenScreen = () => {
       .min(8, 'Your password must be at least 8 characters')
       .required('This field is required'),
   })
-  const [signUp, {data}] = SignUpMutation.useMutation()
-
-  const onSubmit = (formValues: typeof values) => {
-    ProgressHUD.show()
-    onChangeValues(formValues)
-    signUp({
-      variables: formValues,
-      onCompleted: () => {
-        ProgressHUD.show('success')
-        navigate('Root')
-      },
-      onError: (error) => {
-        ProgressHUD.show(null, 'error')
-        Alert.alert(
-          'Failed to sign up',
-          'Unable to sign up at this time. Please try again later',
-        )
-      },
-    })
-  }
 
   return (
     <Container>
@@ -50,10 +28,10 @@ const RegisterPasswordScreenScreen = () => {
         validateOnMount
         validateOnChange
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
-        initialValues={values}>
+        onSubmit={signUp}
+        initialValues={signUpForm}>
         <Form>
-          <Form.ErrorMessages messages={data?.signUp?.errors?.fullMessages} />
+          <Form.ErrorMessages messages={signUpErrorMessages} />
           <Form.Group
             title="Create a Password"
             message="Your password must be at least 8 characters, include an uppercase characer, special character and a number">
@@ -71,4 +49,4 @@ const RegisterPasswordScreenScreen = () => {
   )
 }
 
-export default RegisterPasswordScreenScreen
+export default observer(RegisterPasswordScreenScreen)

@@ -1,6 +1,4 @@
-/* eslint-disable prettier/prettier */
 export {default as LoginScreen} from './screens/LoginScreen'
-export {default as RegisterScreen} from './screens/RegisterScreen'
 export {default as LandingScreen} from './screens/LandingScreen'
 export {default as RegisterOptionsScreen} from './screens/RegisterOptionsScreen'
 export {default as ForgotPasswordScreen} from './screens/ForgotPasswordScreen'

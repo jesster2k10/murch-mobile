@@ -4,23 +4,26 @@ import {Formik} from 'formik'
 import {useNavigation} from '@react-navigation/native'
 import {routes} from 'navigation/routes'
 import * as yup from 'yup'
+import {useStore} from 'hooks'
+import {observer} from 'mobx-react'
 import RegisterUsernameForm from '../components/RegisterUsernameForm'
-import useSignUp from '../hooks/useSignUp'
 
-const RegisterUsernameScreenScreen = () => {
-  const {values, onChangeValues} = useSignUp()
+const RegisterUsernameScreen = () => {
+  const {
+    auth: {setSignUpFormValues, signUpForm: values},
+  } = useStore()
   const {navigate} = useNavigation()
   const validationSchema = yup.object().shape({
     username: yup
       .string()
       .matches(
-        /^(?!.*\.\.)(?!.*\.\z)[^\W][\w.]{0,29}$/,
+        /^(?!.*\.\.)(?!.*\.z)[^\W][\w.]{0,29}$/,
         'This username is invalid',
       )
       .required(),
   })
   const onSubmit = (formValues: typeof values) => {
-    onChangeValues(formValues)
+    setSignUpFormValues(formValues)
     navigate(routes.auth.register.password)
   }
 
@@ -37,4 +40,4 @@ const RegisterUsernameScreenScreen = () => {
   )
 }
 
-export default RegisterUsernameScreenScreen
+export default observer(RegisterUsernameScreen)

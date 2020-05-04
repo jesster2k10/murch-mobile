@@ -25,6 +25,16 @@ class ErrorsService {
       }
     }
 
+    if (error.code === 'ValidationError') {
+      return {
+        ...error,
+        validation: {
+          messages: error.detail.messages,
+          detail: error.detail.errors,
+        },
+      }
+    }
+
     return error
   }
 
