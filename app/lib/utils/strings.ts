@@ -1,6 +1,6 @@
 import {StyleProp, TextStyle, StyleSheet} from 'react-native'
 import {ParseShape} from 'react-native-parsed-text'
-import {fonts, fontFamilies} from '../theme/fonts'
+import {fonts, fontFamilies} from 'theme/fonts'
 
 export enum ParsePatternType {
   URL = 'URL',
@@ -56,7 +56,6 @@ export function parsePatterns(
   handler?: ParsePatternHandler,
   baseStyle: StyleProp<TextStyle> = fonts.paragraph,
 ): ParseShape[] {
-  const parseHandler = handler || function () {}
   const flattenedBaseStyle = StyleSheet.flatten(baseStyle)
   const styles = StyleSheet.create({
     url: {
@@ -81,8 +80,11 @@ export function parsePatterns(
     },
   })
 
-  const handle = (type: ParsePatternType) => (text: string, index: number) =>
-    parseHandler(type, text, index)
+  const handle = (type: ParsePatternType) => (text: string, index: number) => {
+    if (handler) {
+      handler(type, text, index)
+    }
+  }
 
   return [
     {type: 'url', style: styles.url, onPress: handle(ParsePatternType.URL)},

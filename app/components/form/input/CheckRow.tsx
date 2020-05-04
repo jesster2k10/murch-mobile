@@ -1,7 +1,8 @@
 import React from 'react'
 import {StyleSheet} from 'react-native'
 import {Row, Icon} from 'components/layout'
-import {metrics, fonts} from 'theme'
+import {metrics} from 'theme'
+import {useTheme} from 'styled-components/native'
 
 export interface CheckRowProps {
   title: string
@@ -23,6 +24,7 @@ const CheckRow = ({
   messageStyle,
   titleStyle,
 }: CheckRowProps) => {
+  const {fontStyles: fonts} = useTheme()
   const disclosure = checked && (
     <Icon type="ion-icons" icon="ios-checkmark" size={24} />
   )

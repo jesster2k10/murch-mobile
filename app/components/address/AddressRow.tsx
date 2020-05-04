@@ -1,11 +1,11 @@
 import React from 'react'
 import {createFragmentContainer, graphql} from 'react-relay'
 import {AddressRow_address} from 'generated/AddressRow_address.graphql'
-import {fonts} from 'theme'
 import {TagCollection} from 'components/tags/TagCollection'
 import CheckRow from 'components/form/input/CheckRow'
 import TextRow from 'components/form/input/TextRow'
 import formatAddress from 'utils/formatAddress'
+import {useTheme} from 'styled-components'
 
 interface AddressRowProps {
   address: AddressRow_address
@@ -23,6 +23,7 @@ const AddressRow = ({
   showActions = true,
 }: AddressRowProps) => {
   const {title, address: message} = formatAddress(address)
+  const {fontStyles: fonts} = useTheme()
   const renderFooter = () => {
     if (!showActions) return null
     return <TagCollection tags={['Edit', 'Remove']} />

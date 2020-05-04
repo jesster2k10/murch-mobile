@@ -1,7 +1,7 @@
 import React, {createRef, useEffect, useCallback} from 'react'
 import {FormikProps} from 'formik'
-import {currencySymbol} from 'utils/money'
 import get from 'lodash/get'
+import isoCurrencies from 'static/isoCurrencies'
 import InputRow, {InputRowProps} from './InputRow'
 
 export type MoneyRowProps = InputRowProps & {
@@ -53,7 +53,7 @@ const MoneyRow = ({
         precision: 2,
         separator: '.',
         delimiter: ',',
-        unit: currencySymbol(currency),
+        unit: isoCurrencies[currency ?? 'USD']?.symbol,
         suffixUnit: '',
       }}
       onChangeText={handleTextChange}
