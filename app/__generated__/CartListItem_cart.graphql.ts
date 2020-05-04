@@ -10,6 +10,7 @@ export type CartListItem_cart = {
     readonly totalPrice: {
         readonly cents: number;
         readonly formatted: string;
+        readonly free: boolean;
     };
     readonly totalItems: number;
     readonly user: {
@@ -76,6 +77,13 @@ return {
           "name": "formatted",
           "args": null,
           "storageKey": null
+        },
+        {
+          "kind": "ScalarField",
+          "alias": null,
+          "name": "free",
+          "args": null,
+          "storageKey": null
         }
       ]
     },
@@ -136,5 +144,5 @@ return {
   ]
 };
 })();
-(node as any).hash = '140517c34dac00a50a6f0b8c9ae4bf59';
+(node as any).hash = 'b9907622d2d7bbe437a9fb79398f011e';
 export default node;

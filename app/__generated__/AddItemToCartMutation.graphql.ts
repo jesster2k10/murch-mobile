@@ -1,6 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
-/* @relayHash 503dbed5750cb1ff3c3dbea50ce0b0e2 */
+/* @relayHash e2e81ce7f3715a791e0981d8d87665e6 */
 
 import { ConcreteRequest } from "relay-runtime";
 import { FragmentRefs } from "relay-runtime";
@@ -66,6 +66,7 @@ fragment CartListItem_cart on Cart {
   totalPrice {
     cents
     formatted
+    free
   }
   totalItems
   user {
@@ -328,7 +329,14 @@ return {
                     "plural": false,
                     "selections": [
                       (v5/*: any*/),
-                      (v6/*: any*/)
+                      (v6/*: any*/),
+                      {
+                        "kind": "ScalarField",
+                        "alias": null,
+                        "name": "free",
+                        "args": null,
+                        "storageKey": null
+                      }
                     ]
                   },
                   {
@@ -506,7 +514,7 @@ return {
     "operationKind": "mutation",
     "name": "AddItemToCartMutation",
     "id": null,
-    "text": "mutation AddItemToCartMutation(\n  $cartId: ID!\n  $variantId: ID!\n  $quantity: Int!\n  $shippingRateId: ID\n) {\n  addItemToCart(input: {variantId: $variantId, cartId: $cartId, quantity: $quantity, shippingRateId: $shippingRateId}) {\n    cartEdge {\n      node {\n        ...CartListItem_cart\n        id\n      }\n    }\n    errors {\n      messages\n      fullMessages\n      description\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
+    "text": "mutation AddItemToCartMutation(\n  $cartId: ID!\n  $variantId: ID!\n  $quantity: Int!\n  $shippingRateId: ID\n) {\n  addItemToCart(input: {variantId: $variantId, cartId: $cartId, quantity: $quantity, shippingRateId: $shippingRateId}) {\n    cartEdge {\n      node {\n        ...CartListItem_cart\n        id\n      }\n    }\n    errors {\n      messages\n      fullMessages\n      description\n    }\n  }\n}\n\nfragment Avatar_user on User {\n  avatar {\n    url\n    dominantColor\n  }\n}\n\nfragment CartListItem_cart on Cart {\n  id\n  currency\n  totalPrice {\n    cents\n    formatted\n    free\n  }\n  totalItems\n  user {\n    id\n    name\n    username\n    ...Avatar_user\n  }\n  lineItems {\n    ...ListingRow_lineItem\n    id\n  }\n}\n\nfragment ListingRow_lineItem on LineItem {\n  id\n  quantity\n  variant {\n    id\n    title\n    formattedOptions\n    price {\n      formatted\n      cents\n    }\n    compareAtPrice {\n      formatted\n      cents\n    }\n    listing {\n      id\n      thumbnails: media(variant: small) {\n        url\n      }\n      currency\n      inventory\n      soldOut\n    }\n  }\n}\n",
     "metadata": {}
   }
 };

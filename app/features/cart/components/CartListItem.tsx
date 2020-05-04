@@ -30,7 +30,7 @@ const CartListItem = ({cart}: CartListItemProps) => {
         </TouchableOpacity>
         <Total>
           <Price>
-            {cart.totalPrice.cents < 1 ? 'FREE' : cart.totalPrice.currency}
+            {cart.totalPrice.free ? 'FREE' : cart.totalPrice.formatted}
           </Price>
           <Shipping>+ Shipping</Shipping>
         </Total>
@@ -107,6 +107,7 @@ export default createFragmentContainer(CartListItem, {
       totalPrice {
         cents
         formatted
+        free
       }
       totalItems
       user {
