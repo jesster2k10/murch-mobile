@@ -1,9 +1,8 @@
 import {State} from 'reducers'
 import {createSelector} from '@reduxjs/toolkit'
-import isEmpty from 'lodash/isEmpty'
 import {Destination} from '../actions'
-import UiSelectors from './ui'
 import {Category} from '../reducers/categories'
+import UiSelectors from './ui'
 
 const categoriesSelector = (state: State) => {
   return Object.values(state.categories.categories)
@@ -11,17 +10,17 @@ const categoriesSelector = (state: State) => {
 
 const parentCategoriesSelector = createSelector(
   (state: State) => state.categories.categories,
-  categories => {
+  (categories) => {
     const mapper = (category: Category) => ({
       ...category,
-      subcategories: category.subcategories?.map(i => categories[i]),
+      subcategories: category.subcategories?.map((i) => categories[i]),
     })
     const data = Object.values(categories)
-      .filter(item => !item.parent_category_id)
-      .map(category => ({
+      .filter((item) => !item.parent_category_id)
+      .map((category) => ({
         ...category,
         subcategories: category.subcategories
-          ?.map(i => categories[i])
+          ?.map((i) => categories[i])
           ?.map(mapper),
       }))
     return data

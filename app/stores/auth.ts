@@ -84,16 +84,16 @@ class AuthStore {
     try {
       const {
         session: {
-          token: {access_token, refresh_token},
+          token: {accessToken, refreshToken},
           user,
         },
       } = await this.store.post('/sessions', {data: {login, password}})
-      await authService.storeTokens(access_token, refresh_token)
+      await authService.storeTokens(accessToken, refreshToken)
       const userName = user?.name || user?.username
       this.uiStore.showSuccessWhistle(`Welcome back ${userName}`)
       this.uiStore.navigate('Root')
       this.setUser(user)
-      this.setTokens(access_token, refresh_token)
+      this.setTokens(accessToken, refreshToken)
 
       runInAction(() => {
         this.state.signIn = 'success'
@@ -126,10 +126,10 @@ class AuthStore {
           this.socialSignInState[provider] = 'cancelled'
         })
       } else if (token && user) {
-        await authService.storeTokens(token.access_token, token.refresh_token)
+        await authService.storeTokens(token.accessToken, token.refreshToken)
 
         this.setUser(user)
-        this.setTokens(token.access_token, token.refresh_token)
+        this.setTokens(token.accessToken, token.refreshToken)
 
         runInAction(() => {
           this.socialSignInState[provider] = 'success'

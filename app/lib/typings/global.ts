@@ -1,28 +1,24 @@
 interface ApiNode {
-  id: number
-  relay_id: string
-  created_at: Date
-  updated_at: Date
-  object: string
+  id: string
+  nodeId: string
 }
 
+declare type Maybe<T> = T | null | undefined
+
 declare interface AuthToken {
-  'access-token': string
-  client: string
-  'token-type': 'Bearer'
-  expiry: number
-  uid: string
+  accessToken: string
+  refreshToken: string
 }
 
 declare type ApiUser = ApiNode & {
-  id: number
-  relay_id: string
-  bio?: string
-  name?: string
+  bio: string
+  birthday?: Date
+  email: string
+  firstName: string
+  lastName: string
+  name: string
   username: string
   onboarded?: boolean
-  uid: string
-  provider: string
 }
 
 declare type ApiOption = ApiNode & {
@@ -41,6 +37,15 @@ declare type ApiError = {
     messages: string[]
     errors: Record<string, string[]>
   }
+}
+
+declare type ApiCategory = {
+  handle: string
+  iconName: string
+  iconType: string
+  name: string
+  parentCategoryId: Maybe<string>
+  subcategories: ApiCategory[]
 }
 
 declare type SocialProvider = 'facebook' | 'google'

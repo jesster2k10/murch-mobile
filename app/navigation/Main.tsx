@@ -5,7 +5,6 @@ import {CartScreen} from 'features/cart'
 import {BookmarksScreen} from 'features/bookmarks'
 import {OffersScreen} from 'features/offers'
 import {useNavigationStyles} from 'hooks'
-import {WebViewScreen} from '../screens'
 import {UserNavigator} from './navigators/UserNavigator'
 import {ListingNavigator} from './navigators/ListingNavigator'
 import {routes} from './routes'
@@ -66,11 +65,6 @@ const MainNavigator = () => {
         name={routes.main.settings}
         component={SettingsNavigator}
         options={nullHeader}
-      />
-      <Stack.Screen
-        name={routes.main.webView}
-        component={WebViewScreen}
-        options={{}}
       />
       <Stack.Screen
         name={routes.main.categories}

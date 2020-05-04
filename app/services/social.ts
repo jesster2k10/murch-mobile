@@ -12,8 +12,8 @@ type SignInResult = {
   status: 'success' | 'cancelled'
   user?: ApiUser
   token?: {
-    access_token: string
-    refresh_token: string
+    accessToken: string
+    refreshToken: string
   }
 }
 
