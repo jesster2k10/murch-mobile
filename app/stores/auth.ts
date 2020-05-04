@@ -126,6 +126,8 @@ class AuthStore {
           this.socialSignInState[provider] = 'cancelled'
         })
       } else if (token && user) {
+        await authService.storeTokens(token.access_token, token.refresh_token)
+
         this.setUser(user)
         this.setTokens(token.access_token, token.refresh_token)
 

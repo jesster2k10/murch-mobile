@@ -56,8 +56,6 @@ class SocialService {
         break
     }
 
-    console.log(data)
-
     return data
   }
 
