@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {BottomCard, Form} from 'components'
 import {Formik} from 'formik'
-import api from 'store/api'
+import api from 'services/api'
 import styled from 'styled-components/native'
 
 const CreateVariationScreen = () => {

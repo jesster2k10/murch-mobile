@@ -1,5 +1,5 @@
 import {useState, useEffect, useCallback} from 'react'
-import api from 'store/api'
+import api from 'services/api'
 import {AxiosRequestConfig, AxiosResponse} from 'axios'
 
 interface RetryConfig {

@@ -1,6 +1,7 @@
 /* eslint-disable global-require */
 import axios, {AxiosResponse} from 'axios'
-import {authService, ErrorsService} from 'services'
+import authService from 'services/auth'
+import ErrorsService from 'services/errors'
 
 const api = axios.create({
   baseURL: 'http://localhost:4000/api',
@@ -45,16 +46,19 @@ const createRefreshInterceptor = () => {
         return refresh(response)
       }
 
+      if (response.headers['client-type'] !== 'graphql') {
+        return {
+          ...response.data,
+          headers: response.headers,
+        }
+      }
+
       return response
     },
     (error) => {
       const {isAuthenticateError, apiError} = new ErrorsService(null, error)
       if (isAuthenticateError) {
         return refresh(error.response)
-      }
-
-      if (error.response.headers['Graphql-Client'] === true) {
-        return Promise.reject(error)
       }
 
       return Promise.reject(apiError)

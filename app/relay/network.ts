@@ -1,5 +1,5 @@
 import {Network, FetchFunction, QueryResponseCache} from 'relay-runtime'
-import api from 'store/api'
+import api from 'services/api'
 import {AxiosRequestConfig} from 'axios'
 import createSubscriptionHandler from './subscriptions'
 

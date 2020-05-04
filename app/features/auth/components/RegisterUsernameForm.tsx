@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react'
 import {useFormikContext} from 'formik'
 import {Form} from 'components'
-import api from 'store/api'
+import api from 'services/api'
 
 const RegisterUsernameForm = () => {
   const [loading, setLoading] = useState(false)

@@ -1,4 +1,4 @@
-import api from 'store/api'
+import api from 'services/api'
 import {AnyAction} from 'redux'
 import {takeLatest, fork, call, put} from 'redux-saga/effects'
 import actions from '../actions/categories'

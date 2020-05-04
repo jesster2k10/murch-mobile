@@ -1,7 +1,7 @@
 import {Alert} from 'react-native'
 import {fork, takeLatest, call, put} from 'redux-saga/effects'
 import {AnyAction} from 'redux'
-import api from 'store/api'
+import api from 'services/api'
 import get from 'lodash/get'
 import {navigate} from 'navigation/service'
 import {Whisper} from 'components'
