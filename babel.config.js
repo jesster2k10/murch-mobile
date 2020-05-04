@@ -18,7 +18,7 @@ module.exports = {
           features: './app/features',
           navigation: './app/navigation',
           screens: './app/screens',
-          store: './app/store',
+          stores: './app/stores',
           theme: './app/theme',
           utils: './app/utils',
           mutations: './app/relay/mutations',

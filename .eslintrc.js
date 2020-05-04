@@ -11,7 +11,7 @@ module.exports = {
   plugins: ['@typescript-eslint', 'react-hooks', 'detox', 'unused-imports'],
   rules: {
     semi: 'off',
-    'react/jsx-filename-extension': [1, {extensions: ['.js', '.tsx']}],
+    'react/jsx-filename-extension': [1, { extensions: ['.js', '.tsx'] }],
     'lines-between-class-members': 'off',
     'import/prefer-default-export': 'off',
     'react/jsx-props-no-spreading': 'off',
@@ -41,7 +41,7 @@ module.exports = {
           'sagas',
           'screens',
           'selectors',
-          'store',
+          'stores',
           'static',
           'networking',
           'mutations',
@@ -74,10 +74,10 @@ module.exports = {
     'unused-imports/no-unused-imports-ts': 'error',
     'unused-imports/no-unused-vars': 1,
     // Allow importing dev dependencies (redux-logger, axios-logger react-native-dotenv)
-    'import/no-extraneous-dependencies': ['error', {devDependencies: true}],
+    'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
     // Clashes with typescript
     'no-useless-constructor': 'off',
-    'no-empty-function': ['error', {allow: ['constructors']}],
+    'no-empty-function': ['error', { allow: ['constructors'] }],
   },
   settings: {
     'import/resolver': {
