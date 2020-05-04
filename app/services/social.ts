@@ -1,5 +1,6 @@
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin'
 import {LoginManager, AccessToken} from 'react-native-fbsdk'
+import api from './api'
 
 type SignInData = {
   status: 'success' | 'cancelled' | 'error' | 'in_progress'
@@ -7,11 +8,40 @@ type SignInData = {
   accessToken?: string | null
 }
 
+type SignInResult = {
+  status: 'success' | 'cancelled'
+  user?: ApiUser
+  token?: {
+    access_token: string
+    refresh_token: string
+  }
+}
+
 class SocialService {
   constructor(protected readonly provider: SocialProvider) {}
 
   private scopes = {
     facebook: ['email', 'public_profile', 'user_birthday'],
+  }
+
+  signIn = async (): Promise<SignInResult> => {
+    const {status, error, accessToken} = await this.presentLogin()
+    if (status === 'success') {
+      const {
+        identity: {token, user},
+      } = await api.post(`/identities/${this.provider}`, {
+        data: {token: accessToken},
+      })
+      return {
+        status: 'success',
+        token,
+        user,
+      }
+    } else if (status === 'error') {
+      return Promise.reject(error)
+    } else {
+      return {status: 'cancelled'}
+    }
   }
 
   presentLogin = async (): Promise<SignInData> => {

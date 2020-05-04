@@ -31,4 +31,12 @@ declare type ApiOption = ApiNode & {
   slug: string
 }
 
+declare type ApiError = {
+  code: string
+  message: string
+  status: number
+  detail?: Record<string, any>
+  extensions?: Record<string, any>
+}
+
 declare type SocialProvider = 'facebook' | 'google'

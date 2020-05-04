@@ -10,7 +10,7 @@ class ErrorsService {
     protected readonly error?: AxiosError,
   ) {}
 
-  get apiError() {
+  get apiError(): ApiError {
     const response = this.error?.response
     const error = response?.data?.error || {}
 
@@ -30,11 +30,7 @@ class ErrorsService {
 
   get isAuthenticateError() {
     const {response, error} = this
-    if (
-      response &&
-      response.data?.errors &&
-      response.headers['graphql-client']
-    ) {
+    if (response && response.data?.errors && response.headers['client-type']) {
       const authenticationError = response.data?.errors.find(
         ({message}: Error) => message === 'authentication required',
       )
