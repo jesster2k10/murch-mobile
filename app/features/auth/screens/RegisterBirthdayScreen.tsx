@@ -10,7 +10,7 @@ import {observer} from 'mobx-react'
 
 const RegisterBirthdayScreenScreen = () => {
   const {
-    auth: {signUpForm: values, setSignUpFormValues},
+    registration: {values, setValues},
   } = useStore()
   const {navigate} = useNavigation()
   const maxDate = moment().subtract(16, 'years').toDate()
@@ -19,7 +19,7 @@ const RegisterBirthdayScreenScreen = () => {
   })
 
   const onSubmit = (formValues: typeof values) => {
-    setSignUpFormValues(formValues)
+    setValues(formValues)
     navigate(routes.auth.register.email)
   }
 

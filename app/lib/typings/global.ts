@@ -44,3 +44,9 @@ declare type ApiError = {
 }
 
 declare type SocialProvider = 'facebook' | 'google'
+declare type ObservableState =
+  | 'idle'
+  | 'pending'
+  | 'success'
+  | 'error'
+  | 'cancelled'

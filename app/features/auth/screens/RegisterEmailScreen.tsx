@@ -10,14 +10,14 @@ import RegisterEmailForm from '../components/RegsterEmailForm'
 
 const RegisterEmailScreen = () => {
   const {
-    auth: {signUpForm: values, setSignUpFormValues},
+    registration: {setValues, values},
   } = useStore()
   const {navigate} = useNavigation()
   const validationSchema = yup.object().shape({
     email: yup.string().email().required(),
   })
   const onSubmit = (formValues: typeof values) => {
-    setSignUpFormValues(formValues)
+    setValues(formValues)
     navigate(routes.auth.register.username)
   }
 

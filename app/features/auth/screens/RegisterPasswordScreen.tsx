@@ -7,7 +7,7 @@ import {observer} from 'mobx-react'
 
 const RegisterPasswordScreenScreen = () => {
   const {
-    auth: {signUp, signUpForm, signUpErrorMessages},
+    registration: {signUp, setValues, values: initialValues, errorMessages},
   } = useStore()
   const validationSchema = yup.object().shape({
     password: yup
@@ -22,16 +22,21 @@ const RegisterPasswordScreenScreen = () => {
       .required('This field is required'),
   })
 
+  const handleSubmit = (values: typeof initialValues) => {
+    setValues(values)
+    signUp()
+  }
+
   return (
     <Container>
       <Formik
         validateOnMount
         validateOnChange
         validationSchema={validationSchema}
-        onSubmit={signUp}
-        initialValues={signUpForm}>
+        onSubmit={handleSubmit}
+        initialValues={initialValues}>
         <Form>
-          <Form.ErrorMessages messages={signUpErrorMessages} />
+          <Form.ErrorMessages messages={errorMessages} />
           <Form.Group
             title="Create a Password"
             message="Your password must be at least 8 characters, include an uppercase characer, special character and a number">

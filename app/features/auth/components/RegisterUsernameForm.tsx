@@ -1,36 +1,33 @@
-import React, {useState, useEffect} from 'react'
+import React, {useEffect, useCallback} from 'react'
 import {useFormikContext} from 'formik'
 import {Form} from 'components'
-import api from 'services/api'
+import {observer} from 'mobx-react'
+import {useStore} from 'hooks'
+import {SignUpForm} from 'stores/registration'
 
 const RegisterUsernameForm = () => {
-  const [loading, setLoading] = useState(false)
-  const [exists, setExists] = useState(false)
-  const {values, submitForm} = useFormikContext<any>()
-  const {username} = values
+  const {registration: store} = useStore()
+  const {state, usernameExists} = store
+  const {values, submitForm, setFieldValue} = useFormikContext<SignUpForm>()
 
-  const checkForUsername = async () => {
-    setLoading(true)
-    try {
-      const response = await api.get('/logins', {
-        params: {username, type: 'username'},
-      })
-      const usernameExists = response.data?.data?.exists ?? false
-      setExists(usernameExists)
-      if (!usernameExists) {
-        submitForm()
-      }
-    } catch (error) {
-      setExists(false)
-      submitForm()
-    } finally {
-      setLoading(false)
-    }
-  }
+  const checkForUsername = useCallback(
+    () => store.checkIfUsernameExists(values.username),
+    [values.username],
+  )
 
   useEffect(() => {
-    setExists(false)
+    store.resetUsernameExists()
   }, [values.username])
+
+  useEffect(() => {
+    if (state.checkForUsername === 'success' && !usernameExists) {
+      submitForm()
+    }
+  }, [state.checkForUsername])
+
+  useEffect(() => {
+    setFieldValue('username', store.suggestedUsername)
+  }, [])
 
   return (
     <Form>
@@ -40,12 +37,12 @@ const RegisterUsernameForm = () => {
         <Form.InputRow
           name="username"
           message="Your username must not contain any spaces and cannot be longer than 30 characters"
-          additionalError={exists ? 'This username has been taken' : ''}
+          additionalError={usernameExists ? 'This username has been taken' : ''}
           autoCapitalize="none"
         />
         <Form.Submit
           title="Next"
-          loading={loading}
+          loading={state.checkForUsername === 'pending'}
           onPress={checkForUsername}
         />
       </Form.Group>
@@ -53,4 +50,4 @@ const RegisterUsernameForm = () => {
   )
 }
 
-export default RegisterUsernameForm
+export default observer(RegisterUsernameForm)

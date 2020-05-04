@@ -1,40 +1,30 @@
-import React, {useState, useEffect} from 'react'
+import React, {useCallback, useEffect} from 'react'
 import {Form} from 'components'
 import {useFormikContext} from 'formik'
-import api from 'services/api'
+import {observer} from 'mobx-react'
+import {useStore} from 'hooks'
+import {SignUpForm} from 'stores/registration'
 
 const RegisterEmailForm = () => {
-  const [loading, setLoading] = useState(false)
-  const [exists, setExists] = useState(false)
-  const {values, submitForm, setFieldValue} = useFormikContext<any>()
-  const {email} = values
+  const {registration: store} = useStore()
+  const {values, submitForm, setFieldValue} = useFormikContext<SignUpForm>()
+  const {state, emailExists} = store
 
-  const checkForEmail = async () => {
-    setLoading(true)
-    try {
-      let response = await api.get('/logins', {
-        params: {email, type: 'email'},
-      })
-      const emailExists = response.data?.login?.exists ?? false
-      response = await api.get('logins/suggested', {
-        params: {email, type: 'suggested'},
-      })
-      const suggestion = response.data?.login?.suggestion
-      setExists(emailExists)
-      setFieldValue('username', suggestion)
-      if (!emailExists) {
-        submitForm()
-      }
-    } catch (error) {
-      setExists(false)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const checkForEmail = useCallback(
+    () => store.checkIfEmailExists(values.email),
+    [values.email],
+  )
 
   useEffect(() => {
-    setExists(false)
+    store.resetEmailExists()
   }, [values.email])
+
+  useEffect(() => {
+    if (state.fetchSuggestion === 'success' && !emailExists) {
+      setFieldValue('username', store.suggestedUsername)
+      submitForm()
+    }
+  }, [state.fetchSuggestion])
 
   return (
     <Form>
@@ -43,11 +33,15 @@ const RegisterEmailForm = () => {
         title="What's your email address?"
         placeholder="Email"
         message="By continuing, you agree to our Terms of Use and confirm that you have read our Privacy Policy"
-        additionalError={exists ? 'This email has been taken' : ''}
+        additionalError={store.emailExists ? 'This email has been taken' : ''}
       />
-      <Form.Submit title="Next" loading={loading} onPress={checkForEmail} />
+      <Form.Submit
+        title="Next"
+        loading={store.state.checkForEmail === 'pending'}
+        onPress={checkForEmail}
+      />
     </Form>
   )
 }
 
-export default RegisterEmailForm
+export default observer(RegisterEmailForm)

@@ -5,13 +5,7 @@ import {AxiosInstance} from 'axios'
 import isEmpty from 'lodash/isEmpty'
 import UiStore from './ui'
 
-export type SignUpForm = {
-  username: string
-  birthday: string
-  email: string
-}
-
-type Keys = 'signIn' | 'signUp' | 'socialSignIn' | 'fetchCurrentUser'
+type Keys = 'signIn' | 'socialSignIn' | 'fetchCurrentUser'
 type State = 'idle' | 'pending' | 'success' | 'error' | 'cancelled'
 
 class AuthStore {
@@ -19,7 +13,6 @@ class AuthStore {
   @observable suggestedUsername: string
   @observable state: Record<Keys, State> = {
     signIn: 'idle',
-    signUp: 'idle',
     socialSignIn: 'idle',
     fetchCurrentUser: 'idle',
   }
@@ -41,7 +34,6 @@ class AuthStore {
   @persist @observable refreshToken: string | null
 
   @persist('object') @observable currentUser: ApiUser | null
-  @persist('object') @observable signUpForm: SignUpForm
 
   constructor(
     protected readonly store: AxiosInstance,
@@ -73,43 +65,6 @@ class AuthStore {
         this.state.fetchCurrentUser = 'error'
       })
       // TODO
-    }
-  }
-
-  @action setSignUpFormValues(values: SignUpForm) {
-    this.signUpForm = values
-  }
-
-  /**
-   * Signs up a user
-   *
-   * @param values Form values
-   */
-
-  @action
-  async signUp(values: SignUpForm) {
-    this.state.signUp = 'pending'
-    this.uiStore.showProgress()
-
-    try {
-      const {
-        data: {
-          user,
-          token: {access_token, refresh_token},
-        },
-      } = await this.store.post('/users', {data: values})
-      await authService.storeTokens(access_token, refresh_token)
-      this.setUser(user)
-      this.setTokens(access_token, refresh_token)
-      this.uiStore.showProgress(null, 'success')
-      this.uiStore.navigate('Root')
-    } catch (error) {
-      this.uiStore.dismissProgress()
-      this.uiStore.showErrorAlert(error, {title: 'Failed to sign up'})
-      runInAction(() => {
-        this.state.signUp = 'error'
-        this.signUpErrorMessages = error?.validation?.messages || []
-      })
     }
   }
 

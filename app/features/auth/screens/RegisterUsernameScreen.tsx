@@ -10,7 +10,7 @@ import RegisterUsernameForm from '../components/RegisterUsernameForm'
 
 const RegisterUsernameScreen = () => {
   const {
-    auth: {setSignUpFormValues, signUpForm: values},
+    registration: {values, setValues},
   } = useStore()
   const {navigate} = useNavigation()
   const validationSchema = yup.object().shape({
@@ -23,7 +23,7 @@ const RegisterUsernameScreen = () => {
       .required(),
   })
   const onSubmit = (formValues: typeof values) => {
-    setSignUpFormValues(formValues)
+    setValues(formValues)
     navigate(routes.auth.register.password)
   }
 
