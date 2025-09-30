@@ -30,7 +30,7 @@
     "@react-navigation/stack": "^5.2.4",
     "@reduxjs/toolkit": "^1.2.5",
     "actioncable": "^5.2.4-2",
-    "axios": "^0.19.2",
+    "axios": "^0.30.2",
     "babel-plugin-relay": "^9.0.0",
     "buffer": "^5.5.0",
     "color": "^3.1.2",
